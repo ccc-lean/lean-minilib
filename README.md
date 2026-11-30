@@ -26,6 +26,18 @@ import Minilib
 #print axioms Minilib.ProbSpace.p_compl
 ```
 
+## 範例與測試
+
+`Examples.lean` 逐模組示範用法（同時作為迴歸測試，編譯通過即所有範例成立）：
+
+```sh
+lake build Examples
+```
+
+內容包含：邏輯具體實例、`Nat` 上的集合運算、二元素群與包裝整數的
+環實例撰寫、完備性公理套用於單元集、座標幾何、機率公理與補集公式，
+以及 `#print axioms` 公理稽核。
+
 ## 建置
 
 ```sh

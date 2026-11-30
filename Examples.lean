@@ -1,0 +1,283 @@
+/-
+# Examples
+
+本檔案示範如何使用 minilib 的六個模組，同時作為迴歸測試：
+**編譯通過即代表所有範例（定理）皆成立**。
+
+執行測試：
+```sh
+lake build Examples
+```
+-/
+
+import Minilib
+
+/-! ## 1. 邏輯（`Minilib.Logic`） -/
+
+namespace Examples.Logic
+
+open Minilib
+
+/-- 排中律用於具體命題。 -/
+example (P : Prop) : P ∨ ¬ P := em P
+
+/-- 雙重否定消去。 -/
+example : ¬ ¬ (2 + 2 = 4) → (2 + 2 = 4) := dne
+
+/-- 德摩根律（合取版）。 -/
+example : ¬ (1 = 2 ∧ 1 = 3) → ¬ (1 = 2) ∨ ¬ (1 = 3) := demorgan_and.mp
+
+/-- 逆否命題。 -/
+example (h : (1 : Nat) = 2 → (3 : Nat) = 4) : ¬ (3 = 4) → ¬ (1 = 2) :=
+  contraposition h
+
+/-- `¬∀ ↔ ∃¬`。 -/
+example : ¬ (∀ n : Nat, n + 1 = n) ↔ ∃ n : Nat, ¬ (n + 1 = n) := not_forall
+
+/-- Peano 歸納。 -/
+example : ∀ n : Nat, n = n := peano_induction rfl (fun _ _ => rfl)
+
+end Examples.Logic
+
+/-! ## 2. 集合（`Minilib.Set`） -/
+
+namespace Examples.Set
+
+open Minilib Set
+
+/-- 偶數集。 -/
+def evens : Set Nat := fun n => n % 2 = 0
+
+/-- 奇數集。 -/
+def odds : Set Nat := fun n => n % 2 = 1
+
+/-- 屬於集合＝謂詞成立，可直接 `rfl` 計算。 -/
+example : 4 ∈ evens := rfl
+
+/-- 不屬於：先脫去 `Membership` 包裝，交給 `omega` 處理餘式。 -/
+example : 5 ∉ evens := fun h => by
+  have h' : (5 : Nat) % 2 = 0 := h
+  omega
+
+/-- 聯集：屬於其一即可。 -/
+example : 4 ∈ evens ∪ odds := Or.inl rfl
+
+/-- 交集：兩個條件都要成立。 -/
+example : 4 ∈ evens ∩ univ := ⟨rfl, trivial⟩
+
+/-- 補集：`5 ∈ evensᶜ` 表示 `5 ∉ evens`。 -/
+example : 5 ∈ compl evens := fun h => by
+  have h' : (5 : Nat) % 2 = 0 := h
+  omega
+
+/-- 原像：`3` 映到 `5`，屬於 `{5}` 的原像。 -/
+example : (3 : Nat) ∈ preimage (fun n => n + 2) (singleton 5) := rfl
+
+/-- 映像：把 `{1}` 平移一格得到 `{2}`。 -/
+example : 2 ∈ image (fun n : Nat => n + 1) (singleton 1) := ⟨1, rfl, rfl⟩
+
+/-- 映像的否定：`3` 不在 `{1}` 的平移像中。 -/
+example : 3 ∉ image (fun n : Nat => n + 1) (singleton 1) := by
+  intro h
+  cases h with
+  | intro a ha =>
+    cases ha with
+    | intro ha hab =>
+      have h1 : a = 1 := ha
+      have h2 : a + 1 = 3 := hab
+      omega
+
+/-- 用外延性證明集合等式：`{1} + 1 的映像 = {2}`。 -/
+example : image (fun n : Nat => n + 1) (singleton 1) = singleton 2 := by
+  refine ext fun b => ?_
+  show b ∈ image (fun n : Nat => n + 1) (singleton 1) ↔ b = 2
+  constructor
+  · intro h
+    cases h with
+    | intro a ha =>
+      cases ha with
+      | intro ha hab =>
+        have h1 : a = 1 := ha
+        calc b = (fun n : Nat => n + 1) a := hab.symm
+          _ = (fun n : Nat => n + 1) 1 := by rw [h1]
+          _ = 2 := rfl
+  · intro h
+    exact ⟨1, rfl, by rw [h]⟩
+
+end Examples.Set
+
+/-! ## 3. 代數（`Minilib.Algebra`）
+
+core 已內建 `Mul Nat`/`Mul Int` 實例，為避免衝突，示範時用自訂的小型型別。
+-/
+
+namespace Examples.Algebra
+
+open Minilib
+
+/-! ### 3.1 二元素群：`{e, a}`，其中 `a * a = e` -/
+
+/-- 兩個元素的型別。 -/
+inductive Two where
+  | e | a
+
+instance : Mul Two := ⟨fun x y =>
+  match x, y with
+  | .e, y => y
+  | .a, .e => .a
+  | .a, .a => .e⟩
+
+/-- 以乘法表接上么半群類別（證明全是窮舉＋計算）。 -/
+instance : Monoid Two where
+  one := .e
+  mul_assoc := by intro x y z; cases x <;> cases y <;> cases z <;> rfl
+  one_mul := by intro x; cases x <;> rfl
+  mul_one := by intro x; cases x <;> rfl
+
+/-- 加上反元素即成群（每個元素自己就是自己的反元素）。 -/
+instance : Group Two where
+  inv x := x
+  mul_left_inv := by intro x; cases x <;> rfl
+
+open Two in
+/-- 庫存定理直接可用：`a * a⁻¹ = e`。 -/
+example : a * Group.inv a = e := Group.mul_right_inv a
+
+open Two in
+/-- 庫存定理直接可用：左消去律。 -/
+example (x y : Two) (h : e * x = e * y) : x = y := Group.mul_left_cancel e x y h
+
+/-! ### 3.2 包裝的整數：環實例的撰寫示範 -/
+
+/-- 包裝一層整數（避免與 core 的 `Int` 實例衝突）。 -/
+structure MulInt where
+  val : Int
+
+namespace MulInt
+
+instance : Zero MulInt := ⟨⟨0⟩⟩
+
+instance : One MulInt := ⟨⟨1⟩⟩
+
+instance : Add MulInt := ⟨fun a b => ⟨a.val + b.val⟩⟩
+
+instance : Mul MulInt := ⟨fun a b => ⟨a.val * b.val⟩⟩
+
+instance : Neg MulInt := ⟨fun a => ⟨-a.val⟩⟩
+
+/-- 把環公理逐條化約到 `Int` 的既有事實。 -/
+instance : Ring MulInt where
+  add_assoc a b c := congrArg MulInt.mk (Int.add_assoc a.val b.val c.val)
+  add_comm a b := congrArg MulInt.mk (Int.add_comm a.val b.val)
+  add_zero a := congrArg MulInt.mk (Int.add_zero a.val)
+  add_left_neg a := congrArg MulInt.mk (Int.add_left_neg a.val)
+  mul_assoc a b c := congrArg MulInt.mk (Int.mul_assoc a.val b.val c.val)
+  one_mul a := congrArg MulInt.mk (Int.one_mul a.val)
+  mul_one a := congrArg MulInt.mk (Int.mul_one a.val)
+  left_distrib a b c := congrArg MulInt.mk (Int.mul_add a.val b.val c.val)
+  right_distrib a b c := congrArg MulInt.mk (Int.add_mul a.val b.val c.val)
+  zero_ne_one := fun h => absurd (MulInt.mk.inj h) (by decide)
+
+open Ring in
+/-- 環定理直接可用：加法消去律。 -/
+example (a x y : MulInt) (h : a + x = a + y) : x = y := add_left_cancel a x y h
+
+open Ring in
+/-- 環定理直接可用：`0 * a = 0`。 -/
+example (a : MulInt) : 0 * a = 0 := zero_mul a
+
+open Ring in
+/-- 環定理直接可用：`a - a = 0`，並且可用字面值 `0`。 -/
+example (a : MulInt) : a - a = 0 := sub_self a
+
+open Ring in
+/-- 封閉計算也可行。 -/
+example : (MulInt.mk 2 - MulInt.mk 5) + MulInt.mk 5 = MulInt.mk 2 := rfl
+
+end MulInt
+
+end Examples.Algebra
+
+/-! ## 4. 微積分（`Minilib.Calculus`） -/
+
+namespace Examples.Calculus
+
+open Minilib LinearOrderedField
+
+/-- 平方非負。 -/
+example (a : Real) : 0 ≤ a * a := sq_nonneg a
+
+/-- `0 < 1`。 -/
+example : (0 : Real) < 1 := zero_lt_one
+
+/-- 完備性公理的用法：單元集 `{1}` 的最小上界存在，且恰好是 `1`
+（`Real` 目前僅支援 `0`、`1` 字面值）。 -/
+example : ∃ L : Real,
+    (∀ x ∈ Set.singleton 1, x ≤ L) ∧ L ≤ 1 ∧ 1 ≤ L := by
+  have ⟨L, hmem, hbdd⟩ :=
+    completeness (Set.singleton (1 : Real))
+      (⟨(1 : Real), rfl⟩ : ∃ x : Real, x ∈ Set.singleton 1)
+      (⟨(1 : Real), fun x hx => by rw [hx]; exact le_refl 1⟩ :
+        ∃ b : Real, ∀ x ∈ Set.singleton 1, x ≤ b)
+  exact ⟨L, hmem, hbdd 1 fun x hx => by rw [hx]; exact le_refl 1, hmem 1 rfl⟩
+
+end Examples.Calculus
+
+/-! ## 5. 幾何（`Minilib.Geometry`） -/
+
+namespace Examples.Geometry
+
+open Minilib Point Ring
+
+/-- 距離平方的對稱性。 -/
+example : distSq (0, 0) (1, 1) = distSq (1, 1) (0, 0) := distSq_comm _ _
+
+/-- 距離平方的自反性。 -/
+example (p : Point) : distSq p p = 0 := distSq_self p
+
+/-- 退化情形的共線。 -/
+example (p q : Point) : collinear p p q := collinear_self p q
+
+/-- 庫存定理：零向量在左邊的外積為零。 -/
+example (u : Point) : cross zero u = 0 := cross_zero_left u
+
+/-- 用本庫自己證一個新定理：零向量在右邊的外積也是零。 -/
+example (u : Point) : cross u zero = 0 := by
+  simp only [cross, zero]
+  rw [mul_zero, mul_zero, sub_self]
+
+end Examples.Geometry
+
+/-! ## 6. 機率（`Minilib.ProbStat`） -/
+
+namespace Examples.ProbStat
+
+open Minilib ProbSpace Set Ring
+
+/-- 公理：空事件機率為零。 -/
+example (Ω : Type) [ProbSpace Ω] : P (∅ : Set Ω) = 0 := p_empty
+
+/-- 公理：全集機率為一。 -/
+example (Ω : Type) [ProbSpace Ω] : P (univ : Set Ω) = 1 := p_full
+
+/-- 公理：機率非負。 -/
+example (Ω : Type) [ProbSpace Ω] (s : Set Ω) : 0 ≤ P s := p_nonneg s
+
+/-- 庫存定理：補集公式。 -/
+example (Ω : Type) [ProbSpace Ω] (s : Set Ω) : P (compl s) = 1 - P s := p_compl s
+
+/-- 結合環層引理推論：`P s + P sᶜ = 1`。 -/
+example (Ω : Type) [ProbSpace Ω] (s : Set Ω) : P s + P (compl s) = 1 := by
+  rw [p_compl, add_comm, sub_eq_add_neg, add_assoc, add_left_neg, add_zero]
+
+end Examples.ProbStat
+
+/-! ## 7. 公理稽核
+
+編譯時的 `#print axioms` 輸出可確認每個結果依賴哪些公理。
+-/
+
+#print axioms Minilib.em
+#print axioms Minilib.Ring.mul_zero
+#print axioms Minilib.LinearOrderedField.sq_nonneg
+#print axioms Minilib.ProbSpace.p_compl
