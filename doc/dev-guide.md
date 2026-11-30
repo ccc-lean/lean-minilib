@@ -1,0 +1,269 @@
+# minilib 開發者指南：設計想法與證明方法
+
+這份文件不是使用手冊（見 `README.md` 與 `Examples.lean`），
+而是解釋 minilib **為什麼這樣設計**、以及**函式庫內部的證明是怎麼寫出來的**。
+目標讀者：想讀懂 `Minilib/` 原始碼、或想貢獻新定理的人。
+
+---
+
+## 1. 設計想法
+
+### 1.1 極小化：只依賴 Lean core
+
+minilib 不依賴 Mathlib。整個函式庫編譯產物不到 1 MB，
+原因是 Lean 的證明檢查只需要 **kernel + 本庫的公理與定理**。
+這使得 minilib 可以被純前端（WASM）的 Lean 檢查器離線載入。
+
+代價是：沒有 `ring`、`linarith`、`simp_arith` 這類自動化 tactic，
+也沒有 Mathlib 的數千條引理。因此每一層只挑選最重要的定理，
+證明寫法偏手工（見第 2 節）。
+
+### 1.2 公理透明：每層的公理是「看得見的」
+
+本庫的核心承諾：**使用者能明確知道每個定理的驗證依據**。
+做法有三：
+
+1. **公理數量極少且集中**。例如邏輯層唯一公理是排中律：
+   ```lean
+   axiom em (p : Prop) : p ∨ ¬ p
+   ```
+2. **代數結構的公理就是 class 欄位**。`Monoid`/`Group`/`Ring`/`Field`
+   的每個欄位（`mul_assoc`、`add_left_neg`、`mul_inv_cancel`…）
+   就是該結構的公理清單，寫在 `Minilib/Algebra.lean` 裡一目了然。
+3. **每個模組檔頭附公理清單**，彙整於 `doc/axioms.md`。
+   並且任何定理都可以隨時稽核：
+   ```lean
+   #print axioms Minilib.ProbSpace.p_compl
+   -- 依賴：propext, Minilib.Real, Minilib.em, instLinearOrderedFieldReal, Quot.sound
+   ```
+   若某定理意外混入 `sorryAx`，這裡會立刻現形。
+
+### 1.3 分層：上層只依賴下層
+
+```
+Logic ─┬─ Set ─┬─ Calculus ─┬─ Geometry
+       │       │            └─ ProbStat
+       └───────┴─ Algebra ──┘
+```
+
+只要邏輯＋機率，就不必載入微積分。每層檔頭註明自己引入了哪些公理，
+沒寫的就是零公理層（`Set`、`Geometry` 都不新增公理）。
+
+### 1.4 幾個關鍵的取捨
+
+| 決策 | 理由 | 放棄了什麼 |
+|---|---|---|
+| 集合定義為謂詞 `Set α := α → Prop` | 零公理、零依賴；外延性由 `funext`＋`propext` 導出 | 不做 ZFC 集合理論、不有大基數 |
+| 實數直接公理化（`axiom Real : Type`） | 從 ℚ 構造實數（Cauchy 列/Dedekind 割切）是 Mathlib 中最龐大的部分之一 | `Real` 不是可計算型別；所有用到 `Real` 的定義要 `noncomputable` |
+| 距離用「距離平方」`distSq` | 開方函數的存在性需要從完備性另證，成本高 | 語句以平方距離呈現 |
+| 機率先做抽象機率空間 class | 有限/離散場景即可使用；連續版本需要測度論，工作量接近微積分 | 尚無具體（如均勻分佈）實例 |
+| 環的 `zero_mul`、群的右反元素等**不列為公理** | 都可由更少的公理導出；公理越少，信任面越小 | 定理檔稍長 |
+
+### 1.5 字面值的設計細節：`0`/`1` 從哪來
+
+環類別繼承 core 的 `Zero`/`One`：
+
+```lean
+class Ring (R : Type) extends Zero R, One R, Add R, Mul R, Neg R where
+  add_zero : ∀ a : R, a + 0 = a
+  ...
+```
+
+並在類別**之前**宣告：
+
+```lean
+scoped instance {R : Type} [Zero R] : OfNat R 0 := ⟨Zero.zero⟩
+scoped instance {R : Type} [One R]  : OfNat R 1 := ⟨One.one⟩
+```
+
+這樣類別欄位與定理都寫同一個 `0`/`1`，`rw` 的語法匹配才不會
+因為「`OfNat.ofNat` 對上 `Zero.zero` 兩個不同常數」而失敗。
+這是本庫踩過最隱蔽的坑（見 2.5 節）。
+
+---
+
+## 2. 證明方法
+
+以下用庫裡真實的證明，介紹本庫的六種基本套路。
+讀者只需要 Lean 基礎（`intro`、`exact`、`rw`）。
+
+### 2.1 逐案分析：`cases`
+
+古典邏輯的核心手法——對排中律分案：
+
+```lean
+theorem by_contra {p : Prop} (h : ¬ p → False) : p := by
+  cases em p with
+  | inl hp => exact hp          -- p 成立，直接用
+  | inr hnp => exact absurd hnp h   -- ¬p 成立，與假設矛盾
+```
+
+對 `Or`、`Exists` 的分解一律用 tactic `cases`，不要用 term-mode 的
+`h.left`／`h.elim`：`Exists` 的投影受宇宙限制（無法從
+`∃ x, p x` 直接取出 `x : α`），而且 `Or.elim` 在型別未定案時
+容易產生難解的統一錯誤。要取出存在量詞的內容，用 `Exists.elim`：
+
+```lean
+| inl hx => exact Exists.elim hx fun x hp => ⟨x, Or.inl hp⟩
+```
+
+### 2.2 等式鏈：`calc` 與 `rw`
+
+代數層的標準證明長這樣（群的左消去律）：
+
+```lean
+theorem mul_left_cancel (a x y : G) (h : a * x = a * y) : x = y :=
+  calc x = one * x := (one_mul x).symm
+    _ = (inv a * a) * x := by rw [mul_left_inv]
+    _ = inv a * (a * x) := mul_assoc _ _ _
+    _ = inv a * (a * y) := by rw [h]
+    _ = (inv a * a) * y := (mul_assoc _ _ _).symm
+    _ = one * y := by rw [mul_left_inv]
+    _ = y := one_mul y
+```
+
+要點：
+
+- **每一步只動一個地方**，方向與理由並列，讀起來像紙筆證明。
+- `calc` 步驟接受**定義等價**（defeq），所以混合 `rw` 步與 term 步沒有問題。
+- 寫 `rw` 時若目標裡有兩處長得一樣，先給顯式參數定位：
+  `rw [← add_assoc (-b) a b]` 比 `rw [← add_assoc]` 安全。
+- 注意 `rw` 結束後會自動嘗試 `rfl`，但那是**可歸約透明度**的 `rfl`；
+  若需要展開普通 `def` 才能關閉目標，要自己補一行 `rfl`。
+
+### 2.3 「唯一性」套路：先證唯一性引理，其餘免費
+
+代數層最有價值的模式。先證一個夠通用的唯一性引理：
+
+```lean
+-- 群：反元素唯一性
+theorem inv_unique {a b c : G} (h1 : b * a = one) (h2 : a * c = one) : b = c :=
+  calc b = b * one := (mul_one b).symm
+    _ = b * (a * c) := by rw [h2]
+    _ = b * a * c := (mul_assoc b a c).symm
+    _ = one * c := by rw [h1]
+    _ = c := one_mul c
+
+-- 環：加法反元素唯一性
+theorem neg_unique {a b : R} (h : b + a = 0) : b = -a := ...
+```
+
+之後的定理全變成一行代填空：
+
+```lean
+theorem inv_inv (a : G) : inv (inv a) = a :=
+  inv_unique (mul_left_inv (inv a)) (mul_left_inv a)
+--          ^^^^^^ b := inv (inv a)      ^^^^^^ c := a，中間元素都是 inv a
+```
+
+寫這種證明時，先在紙上把引理的每個變數對應到誰，再下筆。
+
+### 2.4 展開定義：`simp only` 只餵「正好需要」的引理
+
+集合層的恆等式幾乎都是「外延性 + 逐點邏輯」：
+
+```lean
+theorem compl_union (s t : Set α) : compl (s ∪ t) = compl s ∩ compl t :=
+  ext fun a =>
+    ⟨fun h => ⟨fun hs => h (Or.inl hs), fun ht => h (Or.inr ht)⟩,
+     fun h hp => by
+       cases hp with
+       | inl hs => exact h.left hs
+       | inr ht => exact h.right ht⟩
+```
+
+（`ext` 是本庫自己證的外延性定理：`funext` + `propext`。）
+
+需要展開 `def` 時，用 `simp only [名字]` 而不是 `unfold`：
+
+```lean
+theorem distSq_self (p : Point) : distSq p p = 0 := by
+  simp only [distSq, sq, sub_self, mul_zero, add_zero]
+```
+
+原則：`simp only` 清單裡只放「正好需要」的，
+讓每個改寫都有明確理由——這也是本庫不放全域 `@[simp]` 集合的原因。
+
+### 2.5 公理欄位與定理必須「同一個詞項」
+
+本庫踩過最隱蔽的坑，值得記錄。最初環類別寫成：
+
+```lean
+add_zero : ∀ a : R, a + Zero.zero = a   -- 類別欄位用 Zero.zero
+theorem foo ... := by rw [add_zero]      -- 定理裡卻寫 0（= OfNat.ofNat ...）
+```
+
+`rw` 做的是**語法匹配**：`Zero.zero` 和 `@OfNat.ofNat R 0 inst`
+是兩個不同的常數，即使 def-eq 也不匹配，改寫直接失敗。
+解法就是 1.5 節的設計：把 `OfNat` 實例掛在 `[Zero R]` 上、
+宣告在類別之前，讓欄位與定理都產生**同一個詞項**。
+
+同類陷阱還有：
+
+- 類別欄位 `zero_ne_one : 0 ≠ 1` 中，`0` 沒有任何 `R` 型別的項可錨定，
+  會被推成 `Nat` 字面值——要寫 `(0 : R) ≠ 1`。
+- 敘述裡完全沒用到類別參數 `G` 的定理（如 `inv one = one`），
+  型別類推導會卡死——要在敘述中給錨：`inv (one : G) = (one : G)`。
+
+### 2.6 把具體型別接上層級：`congrArg` 技巧
+
+`Examples.lean` 示範了如何為自訂型別 `MulInt`（包裝 `Int`）寫環實例。
+因為運算定義在包裝層（`a + b = ⟨a.val + b.val⟩`），
+結合律這類公理的證明全部化約為「對建構子作用」：
+
+```lean
+instance : Ring MulInt where
+  add_assoc a b c := congrArg MulInt.mk (Int.add_assoc a.val b.val c.val)
+  add_zero a      := congrArg MulInt.mk (Int.add_zero a.val)
+  ...
+```
+
+`exact` 接受 def-eq，所以 `congrArg mk h` 的型別
+`⟨x⟩ = ⟨y⟩` 與目標 `a + b + c = a + (b + c)` 統一得起來
+（實例投影與結構 eta 會自動展開）。
+另一個極端是有限型別：直接窮舉＋計算即可——
+
+```lean
+instance : Monoid Two where
+  one := .e
+  mul_assoc := by intro x y z; cases x <;> cases y <;> cases z <;> rfl
+  one_mul := by intro x; cases x <;> rfl
+  mul_one := by intro x; cases x <;> rfl
+```
+
+### 2.7 定義等價的兩個小工具
+
+- **`show`**：把目標換成 def-eq 的敘述，讓後續改寫有具體形狀可抓。
+- **`have` 型別歸屬**：假設的名字常裹著 `Membership`/實例投影，
+  `omega` 等自動化看不到算術內容。先歸屬一次：
+
+  ```lean
+  example : 5 ∉ evens := fun h => by
+    have h' : (5 : Nat) % 2 = 0 := h   -- def-eq 歸屬，脫去包裝
+    omega
+  ```
+
+---
+
+## 3. 加入新定理的工作流
+
+1. **選對層**：只用序與域公理 → `Calculus`；只用環公理 → `Algebra`。
+   上層定理不得在下層重複。
+2. **先查引理再動手**：本庫引理少，但 `Algebra.lean` 的
+   `neg_*`/`sub_*` 系列已覆蓋大部分負號搬移。
+3. **寫完即稽核**：
+   ```lean
+   #print axioms Minilib.你的定理
+   ```
+   確認依賴的公理與該層檔頭宣告一致。
+4. **在 `Examples.lean` 加一個具體實例**：這既是使用說明，
+   也是迴歸測試——`lake build Examples` 通過即代表新定理可用且敘述合理。
+
+## 4. 已知限制與未來方向
+
+- `Real` 的字面值目前只有 `0`、`1`（見 `Examples.lean` 中
+  完備性範例的註記）；要支援更多數字需實作 `Nat → Real` 的嵌入。
+- ε-δ 極限、導數、畢氏定理、條件機率/Bayes 均在路線圖上
+  （`doc/architecture.md`），難度評估也寫在那裡。
+- 與 Mathlib 的命名對照表尚未建立；所有命名都在 `Minilib` 命名空間內，
+  共存不衝突。

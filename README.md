@@ -15,7 +15,9 @@
 | `Minilib.Geometry` | 座標點、距離平方、外積、共線 | 0 |
 | `Minilib.ProbStat` | 機率空間公理、補集公式 | 類別欄位 |
 
-詳細設計見 [`doc/design.md`](doc/design.md)，各層公理清單見 [`doc/axioms.md`](doc/axioms.md)。
+分層架構與路線圖見 [`doc/architecture.md`](doc/architecture.md)，
+各層公理清單見 [`doc/axioms.md`](doc/axioms.md)，
+設計想法與證明方法的開發者指南見 [`doc/dev-guide.md`](doc/dev-guide.md)。
 
 ## 使用
 

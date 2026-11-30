@@ -1,4 +1,4 @@
-# minilib 設計文件
+# minilib 架構與路線圖
 
 ## 目標
 
