@@ -225,6 +225,13 @@ theorem eq_union_diff {s t : Set α} (h : s ⊆ t) : t = s ∪ (t \ s) :=
     ⟨fun ha => (em (a ∈ s)).elim Or.inl fun hns => Or.inr ⟨ha, hns⟩,
      fun hst => hst.elim (fun hs => h hs) fun hd => hd.left⟩
 
+/-- 差集只補上不在 `s` 的部分（無條件成立，依賴 `em`）。 -/
+theorem union_diff_self (s t : Set α) : s ∪ (t \ s) = s ∪ t :=
+  ext fun a =>
+    ⟨fun h => h.elim Or.inl fun hd => Or.inr hd.left,
+     fun h =>
+       (em (a ∈ s)).elim Or.inl fun hns => Or.inr ⟨h.resolve_left hns, hns⟩⟩
+
 /-- `s ∩ sᶜ = ∅`。 -/
 theorem inter_compl_self (s : Set α) : s ∩ compl s = ∅ :=
   ext fun a => ⟨fun h => h.right h.left, fun h => absurd h (not_mem_empty a)⟩

@@ -118,6 +118,25 @@ theorem forall_and_distrib {α : Sort u} {p q : α → Prop} :
   ⟨fun h => ⟨fun x => (h x).left, fun x => (h x).right⟩,
    fun h x => ⟨h.left x, h.right x⟩⟩
 
+/-- 合取對析取的分配。 -/
+theorem and_or_distrib_left {p q r : Prop} : p ∧ (q ∨ r) ↔ (p ∧ q) ∨ (p ∧ r) :=
+  ⟨fun h =>
+    (em q).elim
+      (fun hq => Or.inl ⟨h.left, hq⟩)
+      (fun hnq => Or.inr ⟨h.left, h.right.resolve_left hnq⟩),
+   fun h =>
+    h.elim (fun hpq => ⟨hpq.left, Or.inl hpq.right⟩)
+      (fun hpr => ⟨hpr.left, Or.inr hpr.right⟩)⟩
+
+/-- 析取對合取的分配。 -/
+theorem or_and_distrib_left {p q r : Prop} : p ∨ (q ∧ r) ↔ (p ∨ q) ∧ (p ∨ r) :=
+  ⟨fun h =>
+    h.elim (fun hp => ⟨Or.inl hp, Or.inl hp⟩)
+      (fun hqr => ⟨Or.inr hqr.left, Or.inr hqr.right⟩),
+   fun h =>
+    (em p).elim (fun hp => Or.inl hp)
+      (fun hnp => Or.inr ⟨h.left.resolve_left hnp, h.right.resolve_left hnp⟩)⟩
+
 /-- 存在量詞對析取分配。 -/
 theorem exists_or_distrib {α : Sort u} {p q : α → Prop} :
     (∃ x, p x ∨ q x) ↔ (∃ x, p x) ∨ (∃ x, q x) :=

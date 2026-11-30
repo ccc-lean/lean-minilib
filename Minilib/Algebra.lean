@@ -177,6 +177,12 @@ theorem neg_add (a b : R) : -(a + b) = -a + -b := by
     _ = -a + a := by rw [add_zero]
     _ = 0 := add_left_neg a
 
+theorem sub_zero (a : R) : a - 0 = a := by
+  rw [sub_eq_add_neg, neg_zero, add_zero]
+
+theorem neg_sub (a b : R) : -(a - b) = -a + b := by
+  rw [sub_eq_add_neg, neg_add, neg_neg]
+
 theorem sub_swap (a b : R) : a - b = -(b - a) := by
   have h1 : -(b + -a) = -b + a := by rw [neg_add, neg_neg]
   calc a - b = a + -b := rfl

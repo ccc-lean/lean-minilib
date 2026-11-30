@@ -61,6 +61,17 @@
   `dot_neg_right`、`distSq_eq_dot_self`（`distSq p q = dot (p−q) (p−q)`，定義展開即 rfl）
 - [x] **README**：CI badge
 
+## P1.7：零風險收尾批次二（當前批次）
+
+- [x] **Logic**：`and_or_distrib_left`、`or_and_distrib_left`（命題邏輯分配律補齊）
+- [x] **Algebra**：`sub_zero`、`neg_sub`、`add_le_add`（Calculus）
+- [x] **Calculus**：`natCast_le_natCast`、`natCast_lt_natCast`、`natCast_inj`
+  （嵌入完全保序——日後 sup/IVT 論證基礎）
+- [x] **Set**：`union_diff_self`（無條件版 `s ∪ (t\s) = s ∪ t`）
+- [x] **Geometry**：`distSq_nonneg`、`subP_self`、`subP_zero_left`、
+  `cross_neg_left/right`
+- [x] **ProbStat**：`p_diff_le`、`listSum_mono`、`mean_mono`（逐點 ≤ 則平均 ≤）
+
 ## P2：大塊數學（依需求啟動，交辦外部）
 
 - [ ] ε-δ 極限與導數（`Calculus`）

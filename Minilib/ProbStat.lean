@@ -125,6 +125,10 @@ theorem p_inter_le_left (s t : Set Ω) : P (s ∩ t) ≤ P s :=
 theorem p_inter_le_right (s t : Set Ω) : P (s ∩ t) ≤ P t :=
   p_mono (inter_subset_right s t)
 
+/-- 差集機率不超過被減事件。 -/
+theorem p_diff_le (s t : Set Ω) : P (t \ s) ≤ P t :=
+  p_mono (diff_subset t s)
+
 /-- 差集公式：`P (s \ t) = P s − P (s ∩ t)`。 -/
 theorem p_diff (s t : Set Ω) : P (s \ t) = P s - P (s ∩ t) := by
   have hsplit : s = (s ∩ t) ∪ (s \ t) := by
@@ -277,6 +281,16 @@ theorem listSum_nonneg {xs : List Real} (h : ∀ x ∈ xs, 0 ≤ x) : 0 ≤ list
   | cons x xs ih =>
     exact add_nonneg (h x (List.Mem.head xs)) (ih fun y hy => h y (List.Mem.tail _ hy))
 
+/-- 逐點不超過則總和不超過。 -/
+theorem listSum_mono {xs : List Real} {f g : Real → Real}
+    (h : ∀ x ∈ xs, f x ≤ g x) : listSum (xs.map f) ≤ listSum (xs.map g) := by
+  induction xs with
+  | nil => exact le_refl 0
+  | cons x xs ih =>
+    show f x + listSum (xs.map f) ≤ g x + listSum (xs.map g)
+    exact add_le_add (h x (List.Mem.head xs))
+      (ih fun y hy => h y (List.Mem.tail _ hy))
+
 /-- 平均數（總和除以長度；空列表定為 0）。 -/
 noncomputable def mean (xs : List Real) : Real :=
   listSum xs / natCast xs.length
@@ -286,6 +300,15 @@ theorem mean_nonneg {xs : List Real} (hne : xs ≠ []) (h : ∀ x ∈ xs, 0 ≤ 
     0 ≤ mean xs := by
   show 0 ≤ listSum xs * inv (natCast xs.length)
   exact mul_nonneg (listSum_nonneg h)
+    (le_of_lt (inv_pos (natCast_pos _ (list_length_pos hne))))
+
+/-- 逐點不超過則平均數不超過（非空）。 -/
+theorem mean_mono {xs : List Real} (hne : xs ≠ []) {f g : Real → Real}
+    (h : ∀ x ∈ xs, f x ≤ g x) : mean (xs.map f) ≤ mean (xs.map g) := by
+  show listSum (xs.map f) * inv (natCast (xs.map f).length)
+      ≤ listSum (xs.map g) * inv (natCast (xs.map g).length)
+  rw [List.length_map, List.length_map]
+  exact mul_le_mul_right (listSum_mono h)
     (le_of_lt (inv_pos (natCast_pos _ (list_length_pos hne))))
 
 /-- 變異數：偏差平方的平均。 -/

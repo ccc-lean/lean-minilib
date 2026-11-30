@@ -46,8 +46,11 @@ kernel 已保證，不需額外公理。
 | `instLinearOrderedFieldReal : LinearOrderedField Real` | 實數是線性有序域（序公理見類別欄位：`le_refl`、`le_trans`、`le_antisymm`、`le_total`、`add_le_add_left`、`mul_le_mul_left`、`zero_le_one`） |
 | `completeness` | 完備性：非空有上界的集合有最小上界（Dedekind） |
 
-定理：`zero_lt_one`、`add_le_add_right`、`neg_nonneg`、`mul_le_mul_right`、
-`sq_nonneg`（平方非負）等。
+定理：`zero_lt_one`、`add_le_add_right`、`add_nonneg`、`add_le_add`、
+`le_add_of_nonneg_*`、`neg_nonneg`、`mul_le_mul_right`、`mul_nonneg`、
+`inv_pos`、`sq_nonneg`（平方非負）、`natCast_*`（嵌入的代數與序性質：
+`natCast_add/mul`、`natCast_nonneg/pos`、`natCast_le/lt_natCast`、
+`natCast_inj`）等。
 
 ## 5. 幾何（`Minilib/Geometry.lean`）
 

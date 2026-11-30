@@ -219,6 +219,11 @@ example : (0 : Real) < 1 := zero_lt_one
 /-- 自然數嵌入保持正性：`0 < 2`（`natCast` 讓小字面值可用）。 -/
 example : (0 : Real) < 2 := natCast_pos 2 (by decide)
 
+/-- 嵌入保持 ≤ 與單射。 -/
+example (m n : Nat) (h : m ≤ n) : natCast m ≤ natCast n := natCast_le_natCast h
+
+example (m n : Nat) (h : natCast m = natCast n) : m = n := natCast_inj h
+
 /-- 完備性公理的用法：單元集 `{1}` 的最小上界存在，且恰好是 `1`
 （`Real` 目前僅支援 `0`、`1` 字面值）。 -/
 example : ∃ L : Real,
@@ -258,6 +263,9 @@ example (p : Point) : distSq p p = 0 ↔ p = p := distSq_eq_zero_iff p p
 /-- 距離平方即差向量與自己的內積。 -/
 example (p q : Point) : distSq p q = dot (subP p q) (subP p q) :=
   distSq_eq_dot_self p q
+
+/-- 距離平方非負。 -/
+example (p q : Point) : 0 ≤ distSq p q := distSq_nonneg p q
 
 /-- 內積交換。 -/
 example (u v : Point) : dot u v = dot v u := dot_comm u v
@@ -325,6 +333,10 @@ example (xs : List Nat) (h : xs ≠ []) (s t : Set Nat) :
 example (Ω : Type) [ProbSpace Ω] (s t : Set Ω) : P (s ∩ t) ≤ P s :=
   p_inter_le_left s t
 
+/-- 差集機率不超過被減事件。 -/
+example (Ω : Type) [ProbSpace Ω] (s t : Set Ω) : P (t \ s) ≤ P t :=
+  p_diff_le s t
+
 /-- 變異數非負。 -/
 example (xs : List Real) : 0 ≤ variance xs := variance_nonneg xs
 
@@ -335,6 +347,11 @@ example (xs : List Real) (h : xs ≠ []) (h2 : ∀ x ∈ xs, (0 : Real) ≤ x) :
 /-- 非空常數列表的平均數就是該常數。 -/
 example (xs : List Real) (h : xs ≠ []) (c : Real) :
     mean (xs.map fun _ => c) = c := mean_map_const h c
+
+/-- 逐點不超過則平均數不超過。 -/
+example (xs : List Real) (h : xs ≠ []) (f g : Real → Real)
+    (hf : ∀ x ∈ xs, f x ≤ g x) : mean (xs.map f) ≤ mean (xs.map g) :=
+  mean_mono h hf
 
 end Examples.ProbStat
 

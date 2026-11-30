@@ -141,6 +141,33 @@ theorem dot_neg_right (u v : Point) :
 theorem distSq_eq_dot_self (p q : Point) :
     distSq p q = dot (subP p q) (subP p q) := rfl
 
+/-- 距離平方非負。 -/
+theorem distSq_nonneg (p q : Point) : 0 ≤ distSq p q := by
+  show 0 ≤ sq (p.1 - q.1) + sq (p.2 - q.2)
+  exact add_nonneg (sq_nonneg _) (sq_nonneg _)
+
+/-- 向量與自己的差為零向量。 -/
+theorem subP_self (p : Point) : subP p p = zero := by
+  simp only [subP, sub_self]
+  rfl
+
+/-- 減去零向量不變。 -/
+theorem subP_zero_left (p : Point) : subP p zero = p := by
+  simp only [subP, zero, sub_zero]
+  rfl
+
+/-- 與相反向量（左側）的外積為原外積的相反數。 -/
+theorem cross_neg_left (u v : Point) :
+    cross (⟨-u.1, -u.2⟩ : Point) v = -(cross u v) := by
+  simp only [cross]
+  rw [neg_mul, neg_mul, sub_eq_add_neg, neg_neg, neg_sub]
+
+/-- 與相反向量（右側）的外積為原外積的相反數。 -/
+theorem cross_neg_right (u v : Point) :
+    cross u (⟨-v.1, -v.2⟩ : Point) = -(cross u v) := by
+  simp only [cross]
+  rw [mul_neg, mul_neg, sub_eq_add_neg, neg_neg, neg_sub]
+
 /-- 共線的自反退化情形：`(p, p, q)` 共線。 -/
 theorem collinear_self (p q : Point) : collinear p p q := by
   have h : subP p p = zero := by

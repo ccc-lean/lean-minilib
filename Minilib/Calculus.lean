@@ -120,6 +120,11 @@ theorem le_add_of_nonneg_left {a b : F} (h : 0 ≤ a) : b ≤ a + b := by
   have h1 := add_le_add_right h b
   rwa [zero_add] at h1
 
+/-- 雙邊保序加法。 -/
+theorem add_le_add {a b c d : F} (h1 : a ≤ b) (h2 : c ≤ d) : a + c ≤ b + d := by
+  have h : a + c ≤ b + c := add_le_add_right h1 c
+  exact le_trans _ _ _ h (add_le_add_left h2 b)
+
 /-- 正數的倒數為正。 -/
 theorem inv_pos {a : F} (h : 0 < a) : 0 < inv a := by
   have hne : inv a ≠ 0 := inv_ne_zero a h.right.symm
@@ -199,6 +204,45 @@ theorem natCast_mul (m n : Nat) : natCast (m * n) = natCast m * natCast n := by
     have he : m * (n + 1) = m * n + m := Nat.mul_succ m n
     rw [he, natCast_add, ih, show natCast (n + 1) = natCast n + 1 from rfl,
       Ring.left_distrib, Ring.mul_one]
+
+/-- 嵌入保持 ≤。 -/
+theorem natCast_le_natCast {m n : Nat} (h : m ≤ n) : natCast m ≤ natCast n := by
+  induction n with
+  | zero =>
+    have hm : m = 0 := Nat.le_zero.mp h
+    rw [hm]
+    exact le_refl 0
+  | succ n ih =>
+    cases Nat.eq_or_lt_of_le h with
+    | inl heq =>
+      rw [heq]
+      exact le_refl _
+    | inr hlt =>
+      rw [show natCast (n + 1) = natCast n + 1 from rfl]
+      exact le_trans _ _ _ (ih (Nat.lt_succ_iff.mp hlt))
+        (le_add_of_nonneg_right zero_le_one)
+
+/-- 嵌入保持 <。 -/
+theorem natCast_lt_natCast {m n : Nat} (h : m < n) : natCast m < natCast n := by
+  have h2 : natCast (m + 1) ≤ natCast n :=
+    natCast_le_natCast (Nat.succ_le_of_lt h)
+  rw [show natCast (m + 1) = natCast m + 1 from rfl] at h2
+  refine ⟨natCast_le_natCast (Nat.le_of_lt h), ?_⟩
+  intro heq
+  rw [← heq] at h2
+  have h3 : natCast m ≤ natCast m + 1 := le_add_of_nonneg_right zero_le_one
+  have h4 : natCast m + 1 = natCast m := le_antisymm _ _ h2 h3
+  have h5 : natCast m + 1 = natCast m + 0 := by rw [h4, add_zero]
+  exact zero_ne_one (add_left_cancel _ _ _ h5).symm
+
+/-- 嵌入單射。 -/
+theorem natCast_inj {m n : Nat} (h : natCast m = natCast n) : m = n := by
+  cases Nat.lt_or_ge m n with
+  | inl hlt => exact absurd h (natCast_lt_natCast hlt).right
+  | inr hge =>
+    cases Nat.lt_or_ge n m with
+    | inl hlt => exact absurd h.symm (natCast_lt_natCast hlt).right
+    | inr hle => exact Nat.le_antisymm hle hge
 
 end NatCast
 
