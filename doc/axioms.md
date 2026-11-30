@@ -1,0 +1,79 @@
+# 各層公理清單
+
+原則：公理越少越好，其餘皆為定理。每條公理可用 `#print axioms <定理名>` 追蹤。
+
+## 1. 邏輯（`Minilib/Logic.lean`）
+
+| 公理 | 敘述 | 說明 |
+|---|---|---|
+| `em` | `∀ p : Prop, p ∨ ¬ p` | 排中律；本層唯一公理，經典邏輯的標記 |
+
+註：Peano 公理由內建 `Nat` 歸納型別實現（`succ_ne_zero`、`peano_induction`），
+kernel 已保證，不需額外公理。
+
+## 2. 集合（`Minilib/Set.lean`）
+
+**無公理。** 集合定義為謂詞 `Set α := α → Prop`，所有運算（併、交、補、差、
+子集、映像、原像）皆為定義，恆等式（外延性、德摩根、分配律）皆為定理。
+
+## 3. 代數（`Minilib/Algebra.lean`）
+
+類別（class）欄位即為該結構的公理清單：
+
+### 群 `Group`（繼承么半群 `Monoid`）
+- `mul_assoc`：`(a * b) * c = a * (b * c)`
+- `one_mul`、`mul_one`：單位元
+- `mul_left_inv`：`a⁻¹ * a = 1`
+- （右反元素、消去律、`a⁻¹⁻¹ = a` 均為定理）
+
+### 環 `Ring`
+- 加法：`add_assoc`、`add_comm`、`add_zero`、`add_left_neg`
+- 乘法：`mul_assoc`、`one_mul`、`mul_one`
+- 分配：`left_distrib`、`right_distrib`
+- `zero_ne_one`
+
+### 域 `Field`（繼承交換環 `CommRing`）
+- `mul_comm`：乘法交換
+- `mul_inv_cancel`：`a ≠ 0 → a * a⁻¹ = 1`
+
+## 4. 微積分（`Minilib/Calculus.lean`）
+
+實數**直接公理化**，不從有理數構造：
+
+| 公理 | 敘述 |
+|---|---|
+| `Real : Type` | 實數型別 |
+| `instLinearOrderedFieldReal : LinearOrderedField Real` | 實數是線性有序域（序公理見類別欄位：`le_refl`、`le_trans`、`le_antisymm`、`le_total`、`add_le_add_left`、`mul_le_mul_left`、`zero_le_one`） |
+| `completeness` | 完備性：非空有上界的集合有最小上界（Dedekind） |
+
+定理：`zero_lt_one`、`add_le_add_right`、`neg_nonneg`、`mul_le_mul_right`、
+`sq_nonneg`（平方非負）等。
+
+## 5. 幾何（`Minilib/Geometry.lean`）
+
+**無新增公理。** 點定義為 `Point := Real × Real`，全部依賴微積分層的
+實數公理。距離以「距離平方」表示（避免引進開方）。
+
+定理：`distSq_self`（`distSq p p = 0`）、`distSq_comm`（對稱性）、
+`cross_zero_left`、`collinear_self`（退化共線）。
+
+## 6. 機率統計（`Minilib/ProbStat.lean`）
+
+機率空間為類別 `ProbSpace Ω`，欄位即公理：
+
+| 公理 | 敘述 |
+|---|---|
+| `P : Set Ω → Real` | 機率測度 |
+| `p_nonneg` | `∀ s, 0 ≤ P s` |
+| `p_empty` | `P ∅ = 0` |
+| `p_full` | `P univ = 1` |
+| `p_add` | 不相交則可加：`Disjoint s t → P s + P t = P (s ∪ t)` |
+
+定理：`p_compl`（補集公式 `P sᶜ = 1 − P s`）。
+條件機率、Bayes 等為待補定理。
+
+## 已知可再緊縮處
+
+- 環的 `right_distrib` 可由 `left_distrib`＋`mul_comm` 導出（僅在交換環中）；
+  非交換環需保留兩條。
+- `zero_mul`、`mul_zero`、`zero_add` 均可由現有公理導出，列為定理。

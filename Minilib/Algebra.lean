@@ -1,0 +1,244 @@
+/-
+# Minilib.Algebra
+
+群、環、域的最小層級。
+
+## 公理清單
+
+各類別的欄位即為該結構的公理（見 `doc/axioms.md`）。
+注意：右反元素、消去律、`a⁻¹⁻¹ = a`、`zero_add`、`neg_neg`、
+`mul_zero`、`zero_mul` 等皆為**定理**，不是公理。
+-/
+
+import Minilib.Logic
+
+namespace Minilib
+
+/-! ## 字面值 -/
+
+/-- 有零元的型別可寫 `0`。 -/
+scoped instance {R : Type} [Zero R] : OfNat R 0 := ⟨Zero.zero⟩
+
+/-- 有單位元的型別可寫 `1`。 -/
+scoped instance {R : Type} [One R] : OfNat R 1 := ⟨One.one⟩
+
+/-! ## 么半群 -/
+
+class Monoid (G : Type) extends Mul G where
+  one : G
+  mul_assoc : ∀ a b c : G, a * b * c = a * (b * c)
+  one_mul : ∀ a : G, one * a = a
+  mul_one : ∀ a : G, a * one = a
+
+namespace Monoid
+
+variable {G : Type} [Monoid G]
+
+/-- 左單位元唯一性。 -/
+theorem one_unique (e : G) (h1 : ∀ a, e * a = a) : e = one :=
+  calc e = e * one := (mul_one e).symm
+    _ = one := h1 one
+
+end Monoid
+
+/-! ## 群 -/
+
+class Group (G : Type) extends Monoid G where
+  inv : G → G
+  mul_left_inv : ∀ a : G, inv a * a = one
+
+namespace Group
+
+open Monoid
+
+variable {G : Type} [Group G]
+
+/-- 左消去律。 -/
+theorem mul_left_cancel (a x y : G) (h : a * x = a * y) : x = y :=
+  calc x = one * x := (one_mul x).symm
+    _ = (inv a * a) * x := by rw [mul_left_inv]
+    _ = inv a * (a * x) := mul_assoc _ _ _
+    _ = inv a * (a * y) := by rw [h]
+    _ = (inv a * a) * y := (mul_assoc _ _ _).symm
+    _ = one * y := by rw [mul_left_inv]
+    _ = y := one_mul y
+
+/-- 右反元素存在（由左反元素導出）。 -/
+theorem mul_right_inv (a : G) : a * inv a = one :=
+  mul_left_cancel (inv a) (a * inv a) one
+    (by rw [← mul_assoc, mul_left_inv, one_mul, mul_one])
+
+/-- 右消去律。 -/
+theorem mul_right_cancel (x a y : G) (h : x * a = y * a) : x = y := by
+  have h1 : x * a * inv a = y * a * inv a := by rw [h]
+  rw [mul_assoc, mul_assoc, mul_right_inv, mul_one, mul_one] at h1
+  exact h1
+
+/-- 反元素唯一性：`b * a = 1` 且 `a * c = 1` 則 `b = c`。 -/
+theorem inv_unique {a b c : G} (h1 : b * a = one) (h2 : a * c = one) : b = c :=
+  calc b = b * one := (mul_one b).symm
+    _ = b * (a * c) := by rw [h2]
+    _ = b * a * c := (mul_assoc b a c).symm
+    _ = one * c := by rw [h1]
+    _ = c := one_mul c
+
+/-- 反元素的反元素。 -/
+theorem inv_inv (a : G) : inv (inv a) = a :=
+  inv_unique (mul_left_inv (inv a)) (mul_left_inv a)
+
+/-- 單位元的反元素。 -/
+theorem one_inv : inv (one : G) = (one : G) := by
+  have h := mul_right_inv (one : G)
+  rw [one_mul] at h
+  exact h
+
+end Group
+
+/-! ## 環 -/
+
+class Ring (R : Type) extends Zero R, One R, Add R, Mul R, Neg R where
+  add_assoc : ∀ a b c : R, a + b + c = a + (b + c)
+  add_comm : ∀ a b : R, a + b = b + a
+  add_zero : ∀ a : R, a + 0 = a
+  add_left_neg : ∀ a : R, -a + a = 0
+  mul_assoc : ∀ a b c : R, a * b * c = a * (b * c)
+  one_mul : ∀ a : R, 1 * a = a
+  mul_one : ∀ a : R, a * 1 = a
+  left_distrib : ∀ a b c : R, a * (b + c) = a * b + a * c
+  right_distrib : ∀ a b c : R, (a + b) * c = a * c + b * c
+  zero_ne_one : (0 : R) ≠ 1
+
+namespace Ring
+
+variable {R : Type} [Ring R]
+
+/-- 減法。 -/
+instance : HSub R R R := ⟨fun a b => a + -b⟩
+
+theorem sub_eq_add_neg (a b : R) : a - b = a + -b := rfl
+
+theorem zero_add (a : R) : 0 + a = a := by rw [add_comm, add_zero]
+
+theorem add_right_neg (a : R) : a + -a = 0 := by rw [add_comm, add_left_neg]
+
+theorem add_left_cancel (a x y : R) (h : a + x = a + y) : x = y := by
+  have h1 : -a + (a + x) = -a + (a + y) := by rw [h]
+  rw [← add_assoc, ← add_assoc, add_left_neg, zero_add, zero_add] at h1
+  exact h1
+
+theorem add_right_cancel (x a y : R) (h : x + a = y + a) : x = y := by
+  rw [add_comm x a, add_comm y a] at h
+  exact add_left_cancel a x y h
+
+theorem neg_unique {a b : R} (h : b + a = 0) : b = -a :=
+  calc b = b + 0 := (add_zero b).symm
+    _ = b + (a + -a) := by rw [add_right_neg]
+    _ = (b + a) + -a := (add_assoc b a (-a)).symm
+    _ = 0 + -a := by rw [h]
+    _ = -a := zero_add _
+
+theorem neg_neg (a : R) : - -a = a := (neg_unique (add_right_neg a)).symm
+
+theorem neg_zero : -(0 : R) = 0 := by
+  refine add_left_cancel (a := 0) (x := -(0 : R)) (y := 0) ?_
+  rw [add_right_neg, zero_add]
+
+theorem mul_zero (a : R) : a * 0 = 0 := by
+  have h : a * 0 + 0 = a * 0 + a * 0 := by
+    rw [add_zero, ← left_distrib, add_zero]
+  exact (add_left_cancel _ _ _ h).symm
+
+theorem zero_mul (a : R) : 0 * a = 0 := by
+  have h : 0 * a + 0 = 0 * a + 0 * a := by
+    rw [add_zero, ← right_distrib, add_zero]
+  exact (add_left_cancel _ _ _ h).symm
+
+theorem neg_mul (a b : R) : -a * b = -(a * b) := by
+  refine neg_unique ?_
+  rw [← right_distrib, add_left_neg, zero_mul]
+
+theorem mul_neg (a b : R) : a * -b = -(a * b) := by
+  refine neg_unique ?_
+  rw [← left_distrib, add_left_neg, mul_zero]
+
+theorem neg_add (a b : R) : -(a + b) = -a + -b := by
+  refine (neg_unique (a := a + b) (b := -a + -b) ?_).symm
+  calc -a + -b + (a + b) = -a + (-b + (a + b)) := add_assoc _ _ _
+    _ = -a + ((-b + a) + b) := by rw [← add_assoc (-b) a b]
+    _ = -a + ((a + -b) + b) := by rw [add_comm (-b) a]
+    _ = -a + (a + (-b + b)) := by rw [add_assoc a (-b) b]
+    _ = -a + (a + 0) := by rw [add_left_neg]
+    _ = -a + a := by rw [add_zero]
+    _ = 0 := add_left_neg a
+
+theorem sub_swap (a b : R) : a - b = -(b - a) := by
+  have h1 : -(b + -a) = -b + a := by rw [neg_add, neg_neg]
+  calc a - b = a + -b := rfl
+    _ = -b + a := add_comm a (-b)
+    _ = -(b + -a) := h1.symm
+
+theorem sub_self (a : R) : a - a = 0 := add_right_neg a
+
+end Ring
+
+/-! ## 交換環 -/
+
+class CommRing (R : Type) extends Ring R where
+  mul_comm : ∀ a b : R, a * b = b * a
+
+/-! ## 域 -/
+
+class Field (F : Type) extends CommRing F where
+  inv : F → F
+  mul_inv_cancel : ∀ a : F, a ≠ 0 → a * inv a = 1
+
+namespace Field
+
+open Ring CommRing
+
+variable {F : Type} [Field F]
+
+theorem inv_mul_cancel (a : F) (ha : a ≠ 0) : inv a * a = 1 := by
+  rw [mul_comm, mul_inv_cancel a ha]
+
+theorem inv_ne_zero (a : F) (ha : a ≠ 0) : inv a ≠ 0 := by
+  intro h
+  have h1 : a * inv a = a * 0 := by rw [h]
+  rw [mul_inv_cancel a ha, mul_zero] at h1
+  exact Ring.zero_ne_one (R := F) h1.symm
+
+theorem mul_left_cancel (a : F) (ha : a ≠ 0) (x y : F) (h : a * x = a * y) : x = y :=
+  calc x = 1 * x := (one_mul x).symm
+    _ = (inv a * a) * x := by rw [inv_mul_cancel a ha]
+    _ = inv a * (a * x) := mul_assoc _ _ _
+    _ = inv a * (a * y) := by rw [h]
+    _ = (inv a * a) * y := (mul_assoc _ _ _).symm
+    _ = 1 * y := by rw [inv_mul_cancel a ha]
+    _ = y := one_mul y
+
+theorem mul_eq_zero (a b : F) (h : a * b = 0) : a = 0 ∨ b = 0 := by
+  cases em (a = 0) with
+  | inl h0 => exact Or.inl h0
+  | inr h0 =>
+    refine Or.inr ?_
+    calc b = 1 * b := (one_mul b).symm
+      _ = (inv a * a) * b := by rw [inv_mul_cancel a h0]
+      _ = inv a * (a * b) := mul_assoc _ _ _
+      _ = inv a * 0 := by rw [h]
+      _ = 0 := mul_zero _
+
+theorem inv_inv (a : F) (ha : a ≠ 0) : inv (inv a) = a := by
+  have h1 : inv a * inv (inv a) = 1 := mul_inv_cancel (inv a) (inv_ne_zero a ha)
+  have h2 : inv a * a = 1 := inv_mul_cancel a ha
+  exact (mul_left_cancel (inv a) (inv_ne_zero a ha) _ _ (by rw [h1, h2])).symm
+
+/-- 除法。 -/
+instance : Div F := ⟨fun a b => a * inv b⟩
+
+theorem div_eq_mul_inv (a b : F) : a / b = a * inv b := rfl
+
+theorem div_self (a : F) (ha : a ≠ 0) : a / a = 1 := mul_inv_cancel a ha
+
+end Field
+
+end Minilib
