@@ -12,6 +12,8 @@
 
 import Minilib.Logic
 
+set_option autoImplicit false
+
 namespace Minilib
 
 /-! ## 字面值 -/
@@ -29,6 +31,8 @@ class Monoid (G : Type) extends Mul G where
   mul_assoc : ∀ a b c : G, a * b * c = a * (b * c)
   one_mul : ∀ a : G, one * a = a
   mul_one : ∀ a : G, a * one = a
+
+attribute [simp] Monoid.one_mul Monoid.mul_one
 
 namespace Monoid
 
@@ -108,6 +112,8 @@ class Ring (R : Type) extends Zero R, One R, Add R, Mul R, Neg R where
   right_distrib : ∀ a b c : R, (a + b) * c = a * c + b * c
   zero_ne_one : (0 : R) ≠ 1
 
+attribute [simp] Ring.add_zero Ring.one_mul Ring.mul_one
+
 namespace Ring
 
 variable {R : Type} [Ring R]
@@ -117,7 +123,7 @@ instance : HSub R R R := ⟨fun a b => a + -b⟩
 
 theorem sub_eq_add_neg (a b : R) : a - b = a + -b := rfl
 
-theorem zero_add (a : R) : 0 + a = a := by rw [add_comm, add_zero]
+@[simp] theorem zero_add (a : R) : 0 + a = a := by rw [add_comm, add_zero]
 
 theorem add_right_neg (a : R) : a + -a = 0 := by rw [add_comm, add_left_neg]
 
@@ -143,12 +149,12 @@ theorem neg_zero : -(0 : R) = 0 := by
   refine add_left_cancel (a := 0) (x := -(0 : R)) (y := 0) ?_
   rw [add_right_neg, zero_add]
 
-theorem mul_zero (a : R) : a * 0 = 0 := by
+@[simp] theorem mul_zero (a : R) : a * 0 = 0 := by
   have h : a * 0 + 0 = a * 0 + a * 0 := by
     rw [add_zero, ← left_distrib, add_zero]
   exact (add_left_cancel _ _ _ h).symm
 
-theorem zero_mul (a : R) : 0 * a = 0 := by
+@[simp] theorem zero_mul (a : R) : 0 * a = 0 := by
   have h : 0 * a + 0 = 0 * a + 0 * a := by
     rw [add_zero, ← right_distrib, add_zero]
   exact (add_left_cancel _ _ _ h).symm
@@ -177,7 +183,7 @@ theorem sub_swap (a b : R) : a - b = -(b - a) := by
     _ = -b + a := add_comm a (-b)
     _ = -(b + -a) := h1.symm
 
-theorem sub_self (a : R) : a - a = 0 := add_right_neg a
+@[simp] theorem sub_self (a : R) : a - a = 0 := add_right_neg a
 
 end Ring
 

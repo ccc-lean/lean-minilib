@@ -11,12 +11,20 @@
 
 import Minilib.Logic
 
+set_option autoImplicit false
+
 namespace Minilib
+
+universe u
+universe v
 
 /-- 集合＝謂詞。 -/
 abbrev Set (α : Type u) := α → Prop
 
 namespace Set
+
+variable {α : Type u}
+variable {β : Type v}
 
 /-- 屬於集合＝謂詞成立。 -/
 instance : Membership α (Set α) where

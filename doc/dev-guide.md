@@ -261,8 +261,8 @@ instance : Monoid Two where
 
 ## 4. 已知限制與未來方向
 
-- `Real` 的字面值目前只有 `0`、`1`（見 `Examples.lean` 中
-  完備性範例的註記）；要支援更多數字需實作 `Nat → Real` 的嵌入。
+- `Real` 的字面值：`0`、`1` 由 `Zero`/`One` 實例提供（scoped），
+  `2` 到 `9` 由 `natCast` 提供（全域）；更大的數字待補。
 - ε-δ 極限、導數、畢氏定理、條件機率/Bayes 均在路線圖上
   （`doc/architecture.md`），難度評估也寫在那裡。
 - 與 Mathlib 的命名對照表尚未建立；所有命名都在 `Minilib` 命名空間內，

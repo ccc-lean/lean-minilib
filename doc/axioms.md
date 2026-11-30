@@ -70,7 +70,8 @@ kernel 已保證，不需額外公理。
 | `p_add` | 不相交則可加：`Disjoint s t → P s + P t = P (s ∪ t)` |
 
 定理：`p_compl`（補集公式 `P sᶜ = 1 − P s`）。
-條件機率、Bayes 等為待補定理。
+**具體模型**：`uniformProbSpace`——非空列表上的均勻分佈滿足全部公理，
+故公理至少相對一致。條件機率、Bayes 等為待補定理。
 
 ## 已知可再緊縮處
 

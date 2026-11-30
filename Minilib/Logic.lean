@@ -9,6 +9,10 @@
 其餘全部為定理。
 -/
 
+set_option autoImplicit false
+
+universe u
+
 namespace Minilib
 
 /-! ## 經典公理 -/

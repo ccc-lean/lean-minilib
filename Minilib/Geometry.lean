@@ -9,6 +9,8 @@
 
 import Minilib.Calculus
 
+set_option autoImplicit false
+
 namespace Minilib
 
 /-- 平面上的點。 -/

@@ -14,6 +14,8 @@
 import Minilib.Algebra
 import Minilib.Set
 
+set_option autoImplicit false
+
 namespace Minilib
 
 /-- 實數型別（公理化）。 -/
@@ -34,6 +36,30 @@ axiom instLinearOrderedFieldReal : LinearOrderedField Real
 
 attribute [instance] instLinearOrderedFieldReal
 
+/-! ## 自然數嵌入 -/
+
+/-- 自然數嵌入實數（遞迴定義，零新公理）。 -/
+noncomputable def natCast : Nat → Real
+  | 0 => 0
+  | n + 1 => natCast n + 1
+
+/-- `2` 到 `9` 的字面值（`0`、`1` 由 `Zero`/`One` 實例提供）。 -/
+noncomputable instance : OfNat Real 2 := ⟨natCast 2⟩
+
+noncomputable instance : OfNat Real 3 := ⟨natCast 3⟩
+
+noncomputable instance : OfNat Real 4 := ⟨natCast 4⟩
+
+noncomputable instance : OfNat Real 5 := ⟨natCast 5⟩
+
+noncomputable instance : OfNat Real 6 := ⟨natCast 6⟩
+
+noncomputable instance : OfNat Real 7 := ⟨natCast 7⟩
+
+noncomputable instance : OfNat Real 8 := ⟨natCast 8⟩
+
+noncomputable instance : OfNat Real 9 := ⟨natCast 9⟩
+
 /-- Dedekind 完備性：非空且有上界的實數子集必有最小上界。 -/
 axiom completeness (s : Set Real) :
     (∃ x, x ∈ s) → (∃ b, ∀ x ∈ s, x ≤ b) →
@@ -41,7 +67,7 @@ axiom completeness (s : Set Real) :
 
 namespace LinearOrderedField
 
-open Ring CommRing
+open Ring CommRing Field
 
 variable {F : Type} [LinearOrderedField F]
 
@@ -73,6 +99,23 @@ theorem mul_le_mul_right {a b c : F} (h : a ≤ b) (hc : 0 ≤ c) : a * c ≤ b 
   rw [mul_comm a c, mul_comm b c]
   exact mul_le_mul_left h c hc
 
+/-- 非負數相乘非負。 -/
+theorem mul_nonneg {a b : F} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a * b := by
+  have h := mul_le_mul_right ha hb
+  rwa [zero_mul] at h
+
+/-- 正數的倒數為正。 -/
+theorem inv_pos {a : F} (h : 0 < a) : 0 < inv a := by
+  have hne : inv a ≠ 0 := inv_ne_zero a h.right.symm
+  refine ⟨?_, Ne.symm hne⟩
+  cases le_total 0 (inv a) with
+  | inl hle => exact hle
+  | inr hle =>
+    exfalso
+    have h1 : inv a * a ≤ 0 * a := mul_le_mul_right hle h.left
+    rw [zero_mul, inv_mul_cancel a h.right.symm] at h1
+    exact absurd (le_antisymm _ _ h1 zero_le_one).symm zero_ne_one
+
 /-- 平方非負。 -/
 theorem sq_nonneg (a : F) : 0 ≤ a * a := by
   cases le_total 0 a with
@@ -88,5 +131,48 @@ theorem sq_nonneg (a : F) : 0 ≤ a * a := by
     exact h2
 
 end LinearOrderedField
+
+/-! ## 嵌入的基本性質 -/
+
+section NatCast
+
+open LinearOrderedField Ring
+
+/-- 嵌入非負。 -/
+theorem natCast_nonneg (n : Nat) : 0 ≤ natCast n := by
+  induction n with
+  | zero => exact le_refl 0
+  | succ n ih =>
+    have h1 : 0 + 1 ≤ natCast n + 1 := add_le_add_right ih 1
+    rw [zero_add] at h1
+    rw [show natCast (n + 1) = natCast n + 1 from rfl]
+    exact le_trans _ _ _ zero_le_one h1
+
+/-- 嵌入正實數。 -/
+theorem natCast_pos (n : Nat) (h : 0 < n) : 0 < natCast n := by
+  cases n with
+  | zero => exact absurd h (by decide)
+  | succ n =>
+    have h1 : 0 + 1 ≤ natCast n + 1 := add_le_add_right (natCast_nonneg n) 1
+    rw [zero_add] at h1
+    have h2 : natCast (n + 1) = natCast n + 1 := rfl
+    refine ⟨?_, ?_⟩
+    · rw [h2]
+      exact le_trans _ _ _ zero_le_one h1
+    · intro heq
+      rw [← h2, ← heq] at h1
+      exact absurd (le_antisymm _ _ h1 zero_le_one).symm zero_ne_one
+
+/-- 嵌入與加法相容。 -/
+theorem natCast_add (m n : Nat) : natCast (m + n) = natCast m + natCast n := by
+  induction n with
+  | zero => show natCast m = natCast m + 0; rw [add_zero]
+  | succ n ih =>
+    have he : m + (n + 1) = m + n + 1 := by omega
+    rw [he, show natCast (m + n + 1) = natCast (m + n) + 1 from rfl, ih, add_assoc]
+    rfl
+
+end NatCast
+
 
 end Minilib

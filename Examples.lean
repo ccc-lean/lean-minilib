@@ -12,6 +12,8 @@ lake build Examples
 
 import Minilib
 
+set_option autoImplicit false
+
 /-! ## 1. 邏輯（`Minilib.Logic`） -/
 
 namespace Examples.Logic
@@ -210,6 +212,9 @@ example (a : Real) : 0 ≤ a * a := sq_nonneg a
 /-- `0 < 1`。 -/
 example : (0 : Real) < 1 := zero_lt_one
 
+/-- 自然數嵌入保持正性：`0 < 2`（`natCast` 讓小字面值可用）。 -/
+example : (0 : Real) < 2 := natCast_pos 2 (by decide)
+
 /-- 完備性公理的用法：單元集 `{1}` 的最小上界存在，且恰好是 `1`
 （`Real` 目前僅支援 `0`、`1` 字面值）。 -/
 example : ∃ L : Real,
@@ -269,6 +274,18 @@ example (Ω : Type) [ProbSpace Ω] (s : Set Ω) : P (compl s) = 1 - P s := p_com
 /-- 結合環層引理推論：`P s + P sᶜ = 1`。 -/
 example (Ω : Type) [ProbSpace Ω] (s : Set Ω) : P s + P (compl s) = 1 := by
   rw [p_compl, add_comm, sub_eq_add_neg, add_assoc, add_left_neg, add_zero]
+
+/-- 具體模型：非空列表上的均勻分佈滿足全部五條公理。 -/
+noncomputable example (xs : List Nat) (h : xs ≠ []) : ProbSpace Nat :=
+  uniformProbSpace xs h
+
+/-- 在模型上使用庫存定理：均勻分佈也滿足 `P s + P sᶜ = 1`。
+    用 `@` 顯式提供模型實例，再以歸屬後的等式改寫。 -/
+example (xs : List Nat) (h : xs ≠ []) (s : Set Nat) :
+    uniform xs s + uniform xs (compl s) = 1 := by
+  have h1 : uniform xs (compl s) = 1 - uniform xs s :=
+    @p_compl Nat (uniformProbSpace xs h) s
+  rw [h1, add_comm, sub_eq_add_neg, add_assoc, add_left_neg, add_zero]
 
 end Examples.ProbStat
 

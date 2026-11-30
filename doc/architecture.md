@@ -51,6 +51,9 @@ Logic  ─┬─ Set ─┬─ Calculus ─┬─ Geometry
 - [x] `Geometry`：distSq 基本性質、外積、共線；之後補畢氏定理
 - [x] `ProbStat`：P(∅)、P(Ω)、補集公式；之後補條件機率、Bayes
 - [x] `README` 使用說明與 `#print axioms` 驗證清單
+- [x] 工程基礎：`natCast` 與 `Real` 字面值、可逆引理 `@[simp]`、
+  `autoImplicit false`、GitHub Actions CI
+- [x] 均勻分佈模型 `uniformProbSpace`：`ProbSpace` 公理的具體模型
 
 ## 風險與對策
 
