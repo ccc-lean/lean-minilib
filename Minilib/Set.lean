@@ -185,6 +185,14 @@ theorem union_distrib_left (s t u : Set α) : s ∪ (t ∩ u) = (s ∪ t) ∩ (s
       | inl hs => exact Or.inl hs
       | inr hu => exact Or.inr ⟨ht, hu⟩
 
+/-- 分配律（右版本，由左版本與交換律導出）。 -/
+theorem inter_distrib_right (s t u : Set α) : (t ∪ u) ∩ s = (t ∩ s) ∪ (u ∩ s) := by
+  rw [inter_comm (t ∪ u) s, inter_distrib_left s t u, inter_comm s t, inter_comm s u]
+
+/-- 分配律（右版本，由左版本與交換律導出）。 -/
+theorem union_distrib_right (s t u : Set α) : (t ∩ u) ∪ s = (t ∪ s) ∩ (u ∪ s) := by
+  rw [union_comm (t ∩ u) s, union_distrib_left s t u, union_comm s t, union_comm s u]
+
 /-! ## 補集與德摩根律 -/
 
 theorem compl_inter (s t : Set α) : compl (s ∩ t) = compl s ∪ compl t := by
@@ -220,6 +228,19 @@ theorem eq_union_diff {s t : Set α} (h : s ⊆ t) : t = s ∪ (t \ s) :=
 /-- `s ∩ sᶜ = ∅`。 -/
 theorem inter_compl_self (s : Set α) : s ∩ compl s = ∅ :=
   ext fun a => ⟨fun h => h.right h.left, fun h => absurd h (not_mem_empty a)⟩
+
+/-- 雙重補集回到原集合（依賴 `em`）。 -/
+theorem compl_compl (s : Set α) : compl (compl s) = s :=
+  ext fun a =>
+    ⟨fun h => (em (a ∈ s)).elim id fun hns => absurd hns h, fun h hn => hn h⟩
+
+/-- 空集的補集是全集。 -/
+theorem compl_empty : compl (∅ : Set α) = univ :=
+  ext fun _a => ⟨fun _ => trivial, fun _ h => h⟩
+
+/-- 全集的補集是空集。 -/
+theorem compl_univ : compl (univ : Set α) = ∅ :=
+  ext fun _a => ⟨fun h => h trivial, fun h => absurd h (not_mem_empty _)⟩
 
 /-! ## 映像與原像 -/
 

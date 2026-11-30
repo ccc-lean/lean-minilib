@@ -45,6 +45,22 @@
   `variance_nonneg`（前置：`Calculus.add_nonneg`）
   完成後即為「離散統計」最小可用集，配合 `uniformProbSpace`
 
+## P1.6：零風險收尾批次（當前批次）
+
+原則同 P1.5：不碰 ε-δ 凍結區、零新公理。執行順序 1 → 2 → 5 → 3 → 4。
+
+- [x] **1. 機率層收尾**：`p_inter_le_left/right`（各一行，`p_mono`＋
+  `inter_subset_*`）、`p_diff`（`P(s\t) = P s − P(s∩t)`，
+  日後 Bayes 會消費的形狀）
+- [x] **2. `Set` 層對稱補齊**：`compl_compl`、`compl_empty`、`compl_univ`、
+  `inter_distrib_right`、`union_distrib_right`（各一行）
+- [x] **5. 統計可用性**：`listSum_append`、`listSum_map_const`、
+  `mean_map_const`（非空）；前置：`Ring.mul_left_comm`
+- [x] **3. `natCast_mul`**：嵌入與乘法相容（Bayes 分式運算的前置）
+- [x] **4. `dot` 向量基礎**（畢氏前置）：`dot_comm`、`dot_zero_left/right`、
+  `dot_neg_right`、`distSq_eq_dot_self`（`distSq p q = dot (p−q) (p−q)`，定義展開即 rfl）
+- [x] **README**：CI badge
+
 ## P2：大塊數學（依需求啟動，交辦外部）
 
 - [ ] ε-δ 極限與導數（`Calculus`）

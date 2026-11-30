@@ -255,6 +255,13 @@ example (p q : Point) : collinear p q q := collinear_right p q
 /-- 距離平方為零等價於兩點相同。 -/
 example (p : Point) : distSq p p = 0 ↔ p = p := distSq_eq_zero_iff p p
 
+/-- 距離平方即差向量與自己的內積。 -/
+example (p q : Point) : distSq p q = dot (subP p q) (subP p q) :=
+  distSq_eq_dot_self p q
+
+/-- 內積交換。 -/
+example (u v : Point) : dot u v = dot v u := dot_comm u v
+
 /-- 庫存定理：零向量在左邊的外積為零。 -/
 example (u : Point) : cross zero u = 0 := cross_zero_left u
 
@@ -309,12 +316,25 @@ example (xs : List Nat) (h : xs ≠ []) (s t : Set Nat) (hst : s ⊆ t) :
     uniform xs s ≤ uniform xs t :=
   @p_mono Nat (uniformProbSpace xs h) s t hst
 
+/-- 模型上的差集公式。 -/
+example (xs : List Nat) (h : xs ≠ []) (s t : Set Nat) :
+    uniform xs (s \ t) = uniform xs s - uniform xs (s ∩ t) :=
+  @p_diff Nat (uniformProbSpace xs h) s t
+
+/-- 交集機率不超過任一事件。 -/
+example (Ω : Type) [ProbSpace Ω] (s t : Set Ω) : P (s ∩ t) ≤ P s :=
+  p_inter_le_left s t
+
 /-- 變異數非負。 -/
 example (xs : List Real) : 0 ≤ variance xs := variance_nonneg xs
 
 /-- 非負資料的平均數非負。 -/
 example (xs : List Real) (h : xs ≠ []) (h2 : ∀ x ∈ xs, (0 : Real) ≤ x) :
     0 ≤ mean xs := mean_nonneg h h2
+
+/-- 非空常數列表的平均數就是該常數。 -/
+example (xs : List Real) (h : xs ≠ []) (c : Real) :
+    mean (xs.map fun _ => c) = c := mean_map_const h c
 
 end Examples.ProbStat
 

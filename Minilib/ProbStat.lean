@@ -117,6 +117,36 @@ theorem p_compl_union (s t : Set Ω) :
     P (compl (s ∪ t)) = 1 - (P s + P t - P (s ∩ t)) := by
   rw [p_compl, p_union]
 
+/-- 交集機率不超過左事件。 -/
+theorem p_inter_le_left (s t : Set Ω) : P (s ∩ t) ≤ P s :=
+  p_mono (inter_subset_left s t)
+
+/-- 交集機率不超過右事件。 -/
+theorem p_inter_le_right (s t : Set Ω) : P (s ∩ t) ≤ P t :=
+  p_mono (inter_subset_right s t)
+
+/-- 差集公式：`P (s \ t) = P s − P (s ∩ t)`。 -/
+theorem p_diff (s t : Set Ω) : P (s \ t) = P s - P (s ∩ t) := by
+  have hsplit : s = (s ∩ t) ∪ (s \ t) := by
+    refine Set.ext fun a => ?_
+    constructor
+    · intro h
+      cases em (a ∈ t) with
+      | inl ht => exact Or.inl ⟨h, ht⟩
+      | inr hnt => exact Or.inr ⟨h, hnt⟩
+    · intro h
+      cases h with
+      | inl hst => exact hst.left
+      | inr hd => exact hd.left
+  have hdisj : Set.Disjoint (s ∩ t) (s \ t) := by
+    intro a hpair
+    have hp1 : a ∈ s ∧ a ∈ t := hpair.left
+    have hp2 : a ∈ s ∧ ¬ a ∈ t := hpair.right
+    exact hp2.right hp1.right
+  have hp := p_add (s ∩ t) (s \ t) hdisj
+  rw [← hsplit] at hp
+  exact eq_sub_of_add_eq hp
+
 end ProbSpace
 
 /-! ## 均勻分佈：`ProbSpace` 公理的具體模型 -/
@@ -230,6 +260,16 @@ noncomputable def listSum : List Real → Real
   | [] => 0
   | x :: xs => x + listSum xs
 
+/-- 總和對串接可拆。 -/
+theorem listSum_append (xs ys : List Real) :
+    listSum (xs ++ ys) = listSum xs + listSum ys := by
+  induction xs with
+  | nil =>
+    show listSum ys = (0 : Real) + listSum ys
+    rw [Ring.zero_add]
+  | cons x xs ih =>
+    rw [List.cons_append, listSum, listSum, ih, add_assoc]
+
 /-- 全非負的列表，總和非負。 -/
 theorem listSum_nonneg {xs : List Real} (h : ∀ x ∈ xs, 0 ≤ x) : 0 ≤ listSum xs := by
   induction xs with
@@ -251,6 +291,26 @@ theorem mean_nonneg {xs : List Real} (hne : xs ≠ []) (h : ∀ x ∈ xs, 0 ≤ 
 /-- 變異數：偏差平方的平均。 -/
 noncomputable def variance (xs : List Real) : Real :=
   mean (xs.map fun x => Ring.sq (x - mean xs))
+
+/-- 常數列表的總和＝長度 × 常數。 -/
+theorem listSum_map_const (xs : List Real) (c : Real) :
+    listSum (xs.map fun _ => c) = natCast xs.length * c := by
+  induction xs with
+  | nil => show (0 : Real) = (0 : Real) * c; exact (Ring.zero_mul c).symm
+  | cons x xs ih =>
+    show c + listSum (xs.map fun _ => c) = natCast (xs.length + 1) * c
+    rw [ih, show natCast (xs.length + 1) = natCast xs.length + 1 from rfl,
+      Ring.right_distrib, Ring.one_mul, Ring.add_comm]
+
+/-- 非空常數列表的平均數就是該常數。 -/
+theorem mean_map_const {xs : List Real} (hne : xs ≠ []) (c : Real) :
+    mean (xs.map fun _ => c) = c := by
+  have hne0 : natCast xs.length ≠ 0 :=
+    Ne.symm (natCast_pos _ (list_length_pos hne)).right
+  show listSum (xs.map fun _ => c) * inv (natCast (xs.map fun _ => c).length) = c
+  rw [listSum_map_const, List.length_map, Ring.mul_assoc,
+    ← CommRing.mul_left_comm c (natCast xs.length) (inv (natCast xs.length)),
+    mul_inv_cancel (natCast xs.length) hne0, Ring.mul_one]
 
 /-- 變異數非負。 -/
 theorem variance_nonneg (xs : List Real) : 0 ≤ variance xs := by

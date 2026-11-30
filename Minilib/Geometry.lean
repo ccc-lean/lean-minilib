@@ -117,6 +117,30 @@ theorem collinear_right (p q : Point) : collinear p q q := by
   simp only [collinear, subP]
   exact cross_self (subP q p)
 
+/-- 內積交換。 -/
+theorem dot_comm (u v : Point) : dot u v = dot v u := by
+  simp only [dot]
+  rw [mul_comm u.1 v.1, mul_comm u.2 v.2]
+
+/-- 零向量的內積為零（左側）。 -/
+theorem dot_zero_left (v : Point) : dot zero v = 0 := by
+  simp only [dot, zero]
+  rw [zero_mul, zero_mul, add_zero]
+
+/-- 零向量的內積為零（右側）。 -/
+theorem dot_zero_right (u : Point) : dot u zero = 0 := by
+  rw [dot_comm, dot_zero_left]
+
+/-- 與相反向量（右側）的內積為原內積的相反數。 -/
+theorem dot_neg_right (u v : Point) :
+    dot u (⟨-v.1, -v.2⟩ : Point) = -(dot u v) := by
+  simp only [dot]
+  rw [mul_neg, mul_neg, ← neg_add]
+
+/-- 距離平方即差向量與自己的內積（定義展開即是，畢氏定理前置）。 -/
+theorem distSq_eq_dot_self (p q : Point) :
+    distSq p q = dot (subP p q) (subP p q) := rfl
+
 /-- 共線的自反退化情形：`(p, p, q)` 共線。 -/
 theorem collinear_self (p q : Point) : collinear p p q := by
   have h : subP p p = zero := by

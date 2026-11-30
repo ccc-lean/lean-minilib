@@ -227,6 +227,18 @@ end Ring
 class CommRing (R : Type) extends Ring R where
   mul_comm : ∀ a b : R, a * b = b * a
 
+namespace CommRing
+
+open Ring
+
+variable {R : Type} [CommRing R]
+
+/-- 乘法左交換（由交換律與結合律導出）。 -/
+theorem mul_left_comm (a b c : R) : a * (b * c) = b * (a * c) := by
+  rw [← mul_assoc, mul_comm a b, mul_assoc]
+
+end CommRing
+
 /-! ## 域 -/
 
 class Field (F : Type) extends CommRing F where

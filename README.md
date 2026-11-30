@@ -1,5 +1,7 @@
 # mini-lean-lib
 
+[![CI](https://github.com/ccc-lean/lean-minilib/actions/workflows/ci.yml/badge.svg)](https://github.com/ccc-lean/lean-minilib/actions/workflows/ci.yml)
+
 極小的 Lean 4 函式庫（「small mathlib」）：涵蓋邏輯、集合、代數、幾何、
 微積分、機率統計六大領域的基本公理與定理。**不依賴 Mathlib**，只用 Lean core，
 編譯產物小於 1 MB，適合教學、展示與離線驗證。

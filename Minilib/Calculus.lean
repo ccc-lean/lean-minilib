@@ -188,6 +188,18 @@ theorem natCast_add (m n : Nat) : natCast (m + n) = natCast m + natCast n := by
     rw [he, show natCast (m + n + 1) = natCast (m + n) + 1 from rfl, ih, add_assoc]
     rfl
 
+/-- 嵌入與乘法相容。 -/
+theorem natCast_mul (m n : Nat) : natCast (m * n) = natCast m * natCast n := by
+  induction n with
+  | zero =>
+    rw [Nat.mul_zero]
+    show (0 : Real) = natCast m * (0 : Real)
+    exact (Ring.mul_zero _).symm
+  | succ n ih =>
+    have he : m * (n + 1) = m * n + m := Nat.mul_succ m n
+    rw [he, natCast_add, ih, show natCast (n + 1) = natCast n + 1 from rfl,
+      Ring.left_distrib, Ring.mul_one]
+
 end NatCast
 
 

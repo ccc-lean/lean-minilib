@@ -57,7 +57,9 @@ kernel 已保證，不需額外公理。
 定理：`distSq_self`（`distSq p p = 0`）、`distSq_comm`（對稱性）、
 `distSq_eq_zero_iff`（`distSq p q = 0 ↔ p = q`）、
 `cross_zero_left/right`、`cross_self`、
-`collinear_self/left/right`（三種退化共線）。
+`collinear_self/left/right`（三種退化共線）、
+`dot_comm`、`dot_zero_left/right`、`dot_neg_right`、
+`distSq_eq_dot_self`（`distSq p q = dot (p−q) (p−q)`，畢氏前置）。
 
 ## 6. 機率統計（`Minilib/ProbStat.lean`）
 
@@ -72,7 +74,9 @@ kernel 已保證，不需額外公理。
 | `p_add` | 不相交則可加：`Disjoint s t → P s + P t = P (s ∪ t)` |
 
 定理：`p_compl`（補集公式 `P sᶜ = 1 − P s`）、`p_mono`（單調性）、
-`p_union`（容斥 `P(s∪t) = P s + P t − P(s∩t)`）、`p_compl_union`；
+`p_union`（容斥 `P(s∪t) = P s + P t − P(s∩t)`）、`p_compl_union`、
+`p_inter_le_left/right`（交集不超過任一事件）、
+`p_diff`（差集公式 `P(s\t) = P s − P(s∩t)`）；
 有限統計：`listSum`、`mean`、`variance`，及 `variance_nonneg`、
 `mean_nonneg`（非負資料的平均非負）。
 **具體模型**：`uniformProbSpace`——非空列表上的均勻分佈滿足全部公理，
