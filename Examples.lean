@@ -75,6 +75,10 @@ example : 5 ∈ compl evens := fun h => by
 /-- 原像：`3` 映到 `5`，屬於 `{5}` 的原像。 -/
 example : (3 : Nat) ∈ preimage (fun n => n + 2) (singleton 5) := rfl
 
+/-- 映像對子集單調。 -/
+example (s t : Set Nat) (h : s ⊆ t) :
+    image (fun n : Nat => n + 1) s ⊆ image (fun n : Nat => n + 1) t := image_mono h
+
 /-- 映像：把 `{1}` 平移一格得到 `{2}`。 -/
 example : 2 ∈ image (fun n : Nat => n + 1) (singleton 1) := ⟨1, rfl, rfl⟩
 
@@ -243,6 +247,14 @@ example (p : Point) : distSq p p = 0 := distSq_self p
 /-- 退化情形的共線。 -/
 example (p q : Point) : collinear p p q := collinear_self p q
 
+/-- 共線的另兩個退化情形。 -/
+example (p q : Point) : collinear p q p := collinear_left p q
+
+example (p q : Point) : collinear p q q := collinear_right p q
+
+/-- 距離平方為零等價於兩點相同。 -/
+example (p : Point) : distSq p p = 0 ↔ p = p := distSq_eq_zero_iff p p
+
 /-- 庫存定理：零向量在左邊的外積為零。 -/
 example (u : Point) : cross zero u = 0 := cross_zero_left u
 
@@ -286,6 +298,23 @@ example (xs : List Nat) (h : xs ≠ []) (s : Set Nat) :
   have h1 : uniform xs (compl s) = 1 - uniform xs s :=
     @p_compl Nat (uniformProbSpace xs h) s
   rw [h1, add_comm, sub_eq_add_neg, add_assoc, add_left_neg, add_zero]
+
+/-- 模型上的容斥公式。 -/
+example (xs : List Nat) (h : xs ≠ []) (s t : Set Nat) :
+    uniform xs (s ∪ t) = uniform xs s + uniform xs t - uniform xs (s ∩ t) :=
+  @p_union Nat (uniformProbSpace xs h) s t
+
+/-- 模型上的單調性。 -/
+example (xs : List Nat) (h : xs ≠ []) (s t : Set Nat) (hst : s ⊆ t) :
+    uniform xs s ≤ uniform xs t :=
+  @p_mono Nat (uniformProbSpace xs h) s t hst
+
+/-- 變異數非負。 -/
+example (xs : List Real) : 0 ≤ variance xs := variance_nonneg xs
+
+/-- 非負資料的平均數非負。 -/
+example (xs : List Real) (h : xs ≠ []) (h2 : ∀ x ∈ xs, (0 : Real) ≤ x) :
+    0 ≤ mean xs := mean_nonneg h h2
 
 end Examples.ProbStat
 

@@ -183,6 +183,41 @@ theorem sub_swap (a b : R) : a - b = -(b - a) := by
     _ = -b + a := add_comm a (-b)
     _ = -(b + -a) := h1.symm
 
+theorem sub_eq_zero {a b : R} (h : a - b = 0) : a = b :=
+  calc a = 0 + a := (zero_add a).symm
+    _ = (b + -b) + a := by rw [add_right_neg]
+    _ = b + (-b + a) := add_assoc b (-b) a
+    _ = b + (a + -b) := by rw [add_comm (-b) a]
+    _ = b + (a - b) := rfl
+    _ = b + 0 := by rw [h]
+    _ = b := add_zero b
+
+theorem eq_sub_of_add_eq {a b c : R} (h : a + b = c) : b = c - a :=
+  calc b = 0 + b := (zero_add b).symm
+    _ = (-a + a) + b := by rw [add_left_neg a]
+    _ = -a + (a + b) := add_assoc _ _ _
+    _ = -a + c := by rw [h]
+    _ = c + -a := by rw [add_comm]
+    _ = c - a := rfl
+
+/-- 平方。 -/
+def sq (a : R) : R := a * a
+
+theorem sq_neg (a : R) : sq (-a) = sq a := by
+  simp only [sq, mul_neg, neg_mul, neg_neg]
+
+/-- 平方展開（一般環形式，不使用字面值 2）。 -/
+theorem sq_add (a b : R) : sq (a + b) = sq a + b * a + (a * b + sq b) :=
+  calc sq (a + b) = (a + b) * (a + b) := rfl
+    _ = (a + b) * a + (a + b) * b := left_distrib _ _ _
+    _ = (a * a + b * a) + (a * b + b * b) := by rw [right_distrib, right_distrib]
+    _ = sq a + b * a + (a * b + sq b) := rfl
+
+/-- 平方差展開。 -/
+theorem sq_sub (a b : R) : sq (a - b) = sq a + -(b * a) + (-(a * b) + sq b) := by
+  have h : a - b = a + -b := rfl
+  rw [h, sq_add, sq_neg, neg_mul, mul_neg]
+
 @[simp] theorem sub_self (a : R) : a - a = 0 := add_right_neg a
 
 end Ring
@@ -232,6 +267,11 @@ theorem mul_eq_zero (a b : F) (h : a * b = 0) : a = 0 ∨ b = 0 := by
       _ = inv a * (a * b) := mul_assoc _ _ _
       _ = inv a * 0 := by rw [h]
       _ = 0 := mul_zero _
+
+theorem sq_eq_zero {a : F} (h : sq a = 0) : a = 0 := by
+  cases mul_eq_zero a a h with
+  | inl h0 => exact h0
+  | inr h0 => exact h0
 
 theorem inv_inv (a : F) (ha : a ≠ 0) : inv (inv a) = a := by
   have h1 : inv a * inv (inv a) = 1 := mul_inv_cancel (inv a) (inv_ne_zero a ha)

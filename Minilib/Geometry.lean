@@ -18,7 +18,7 @@ def Point := Real × Real
 
 namespace Point
 
-open Ring
+open Ring CommRing LinearOrderedField
 
 /-- 平方。 -/
 noncomputable def sq (x : Real) : Real := x * x
@@ -46,6 +46,22 @@ theorem sq_neg (x : Real) : sq (-x) = sq x := by
   simp only [sq]
   rw [mul_neg, neg_mul, neg_neg]
 
+/-- 平方為零則該數為零。 -/
+theorem sq_eq_zero {x : Real} (h : sq x = 0) : x = 0 := by
+  cases Field.mul_eq_zero x x h with
+  | inl h0 => exact h0
+  | inr h0 => exact h0
+
+/-- 非負數和為零則兩數皆為零。 -/
+theorem add_eq_zero_of_nonneg {a b : Real} (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (h : a + b = 0) : a = 0 ∧ b = 0 := by
+  have h1 : a ≤ a + b := le_add_of_nonneg_right hb
+  rw [h] at h1
+  refine ⟨le_antisymm _ _ h1 ha, ?_⟩
+  have h2 : b ≤ a + b := le_add_of_nonneg_left ha
+  rw [h] at h2
+  exact le_antisymm _ _ h2 hb
+
 /-- 距離平方的自反性：`distSq p p = 0`。 -/
 theorem distSq_self (p : Point) : distSq p p = 0 := by
   simp only [distSq, sq, sub_self, mul_zero, add_zero]
@@ -61,6 +77,45 @@ theorem distSq_comm (p q : Point) : distSq p q = distSq q p := by
 theorem cross_zero_left (v : Point) : cross zero v = 0 := by
   simp only [cross, zero]
   rw [zero_mul, zero_mul, sub_self]
+
+/-- 零向量在右側的外積亦為零。 -/
+theorem cross_zero_right (u : Point) : cross u zero = 0 := by
+  simp only [cross, zero]
+  rw [mul_zero, mul_zero, sub_self]
+
+/-- 向量與自己的外積為零。 -/
+theorem cross_self (u : Point) : cross u u = 0 := by
+  simp only [cross]
+  rw [mul_comm u.1 u.2, sub_self]
+
+/-- 距離平方為零當且僅當兩點相同。 -/
+theorem distSq_eq_zero_iff (p q : Point) : distSq p q = 0 ↔ p = q := by
+  constructor
+  · intro h
+    have h1 : sq (p.1 - q.1) = 0 :=
+      (add_eq_zero_of_nonneg (sq_nonneg _) (sq_nonneg _) h).left
+    have h2 : sq (p.2 - q.2) = 0 :=
+      (add_eq_zero_of_nonneg (sq_nonneg _) (sq_nonneg _) h).right
+    have f1 : p.1 = q.1 := sub_eq_zero (sq_eq_zero h1)
+    have f2 : p.2 = q.2 := sub_eq_zero (sq_eq_zero h2)
+    show (p.1, p.2) = (q.1, q.2)
+    rw [f1, f2]
+  · intro h
+    rw [h]
+    exact distSq_self q
+
+/-- 共線的退化情形：`(p, q, p)`。 -/
+theorem collinear_left (p q : Point) : collinear p q p := by
+  have h : subP p p = zero := by
+    simp only [subP, sub_self]
+    rfl
+  simp only [collinear, h]
+  exact cross_zero_right (subP q p)
+
+/-- 共線的退化情形：`(p, q, q)`。 -/
+theorem collinear_right (p q : Point) : collinear p q q := by
+  simp only [collinear, subP]
+  exact cross_self (subP q p)
 
 /-- 共線的自反退化情形：`(p, p, q)` 共線。 -/
 theorem collinear_self (p q : Point) : collinear p p q := by

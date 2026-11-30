@@ -23,12 +23,41 @@
   （公理化結構至少要一個非平凡模型，是極小化的誠信底線。）
 - [x] **文件**：更新 `architecture.md` 路線圖與 `axioms.md`。
 
-## P2：大塊數學（依需求啟動）
+## P1.5：確定可做的收尾（當前批次）
+
+原則：不碰 ε-δ、不新增公理、只消費現有引理。執行順序 2 → 3 → 1 → 5 → 4。
+
+- [x] **2. `sq` 展開引理**（`Algebra`，畢氏前置，先存起來）
+  `Ring.sq` 定義、`sq_add`、`sq_sub`（一般環形式，避開字面值 2）、
+  `sq_eq_zero`（Field）
+- [x] **3. 幾何基本完備性**（`Geometry`）
+  `distSq_eq_zero_iff`（用 `sq_nonneg`＋`sq_eq_zero`）、
+  `cross_zero_right`、`cross_self`、共線對稱變體
+- [x] **1. 機率推論定理**（`ProbStat`）
+  `p_mono`（單調性）、`p_union`（容斥 `P(s∪t) = P s + P t - P(s∩t)`）、
+  `p_compl_union`；前置：`Ring.eq_sub_of_add_eq`、
+  `Calculus.le_add_of_nonneg_right`
+- [x] **5. `Set` 層小補強**
+  `eq_union_diff`（`s ⊆ t → t = s ∪ (t\s)`）、`diff_subset`、
+  `image_mono`、`preimage_mono`
+- [x] **4. 有限統計**（`ProbStat`）
+  `listSum`、`mean`、`variance`；`listSum_nonneg`、`mean_nonneg`、
+  `variance_nonneg`（前置：`Calculus.add_nonneg`）
+  完成後即為「離散統計」最小可用集，配合 `uniformProbSpace`
+
+## P2：大塊數學（依需求啟動，交辦外部）
 
 - [ ] ε-δ 極限與導數（`Calculus`）
-- [ ] 畢氏定理（`Geometry`；需先補 `sq` 的展開引理）
+      —— 設計與風險評估見 [`limits-design.md`](limits-design.md)；
+      動工順序：先交付第 0 步基礎設施（`abs`/`min`/序搬移引理，
+      **引理清單凍結為**：`abs_of_nonneg`、`abs_of_nonpos`、`abs_nonneg`、
+      `abs_le`、`abs_triangle`、`min_le_left`、`min_le_right`、`lt_min`、
+      `half_pos`、`half_add`、`half_lt_self`、`add_lt_add_left`、
+      `lt_of_lt_of_le`、`lt_trans`、`le_of_add_le_add_right`），
+      稽核後再動 `TendsTo`
+- [ ] 畢氏定理（`Geometry`；`sq` 展開引理已於 P1.5-2 備妥）
 - [ ] 條件機率與 Bayes（`ProbStat`）
-- [ ] 有限統計：平均數、變異數（配合均勻模型）
+- [ ] ~~有限統計：平均數、變異數~~（已提前至 P1.5-4）
 
 ## 不做（守住極小化）
 

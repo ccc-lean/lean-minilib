@@ -55,7 +55,9 @@ kernel 已保證，不需額外公理。
 實數公理。距離以「距離平方」表示（避免引進開方）。
 
 定理：`distSq_self`（`distSq p p = 0`）、`distSq_comm`（對稱性）、
-`cross_zero_left`、`collinear_self`（退化共線）。
+`distSq_eq_zero_iff`（`distSq p q = 0 ↔ p = q`）、
+`cross_zero_left/right`、`cross_self`、
+`collinear_self/left/right`（三種退化共線）。
 
 ## 6. 機率統計（`Minilib/ProbStat.lean`）
 
@@ -69,7 +71,10 @@ kernel 已保證，不需額外公理。
 | `p_full` | `P univ = 1` |
 | `p_add` | 不相交則可加：`Disjoint s t → P s + P t = P (s ∪ t)` |
 
-定理：`p_compl`（補集公式 `P sᶜ = 1 − P s`）。
+定理：`p_compl`（補集公式 `P sᶜ = 1 − P s`）、`p_mono`（單調性）、
+`p_union`（容斥 `P(s∪t) = P s + P t − P(s∩t)`）、`p_compl_union`；
+有限統計：`listSum`、`mean`、`variance`，及 `variance_nonneg`、
+`mean_nonneg`（非負資料的平均非負）。
 **具體模型**：`uniformProbSpace`——非空列表上的均勻分佈滿足全部公理，
 故公理至少相對一致。條件機率、Bayes 等為待補定理。
 

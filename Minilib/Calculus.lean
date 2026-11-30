@@ -104,6 +104,22 @@ theorem mul_nonneg {a b : F} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a * b := by
   have h := mul_le_mul_right ha hb
   rwa [zero_mul] at h
 
+/-- 非負數相加非負。 -/
+theorem add_nonneg {a b : F} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a + b := by
+  have h1 : a + 0 ≤ a + b := add_le_add_left hb a
+  rw [add_zero] at h1
+  exact le_trans _ _ _ ha h1
+
+/-- 右加非負數不改變大小。 -/
+theorem le_add_of_nonneg_right {a b : F} (h : 0 ≤ b) : a ≤ a + b := by
+  have h1 := add_le_add_left h a
+  rwa [add_zero] at h1
+
+/-- 左加非負數不改變大小。 -/
+theorem le_add_of_nonneg_left {a b : F} (h : 0 ≤ a) : b ≤ a + b := by
+  have h1 := add_le_add_right h b
+  rwa [zero_add] at h1
+
 /-- 正數的倒數為正。 -/
 theorem inv_pos {a : F} (h : 0 < a) : 0 < inv a := by
   have hne : inv a ≠ 0 := inv_ne_zero a h.right.symm

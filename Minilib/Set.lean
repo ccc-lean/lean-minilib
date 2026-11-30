@@ -94,6 +94,13 @@ theorem mem_singleton {a b : α} : b ∈ singleton a ↔ b = a := Iff.rfl
 theorem mem_image {f : α → β} {s : Set α} {b : β} :
     b ∈ image f s ↔ ∃ a, a ∈ s ∧ f a = b := Iff.rfl
 
+/-- 差集包含於原集合。 -/
+theorem diff_subset (s t : Set α) : s \ t ⊆ s := fun _a h => h.left
+
+/-- 映像對子集單調。 -/
+theorem image_mono {f : α → β} {s t : Set α} (h : s ⊆ t) : image f s ⊆ image f t :=
+  fun _b hb => Exists.elim hb fun a ha => ⟨a, h ha.left, ha.right⟩
+
 theorem mem_preimage {f : α → β} {t : Set β} {a : α} :
     a ∈ preimage f t ↔ f a ∈ t := Iff.rfl
 
@@ -204,6 +211,12 @@ theorem compl_union (s t : Set α) : compl (s ∪ t) = compl s ∩ compl t :=
 theorem union_compl (s : Set α) : s ∪ compl s = univ :=
   ext fun a => ⟨fun _h => trivial, fun _ => em (a ∈ s)⟩
 
+/-- 子集的差集分解：`s ⊆ t` 時 `t` 可拆成 `s` 與 `t \ s`（依賴 `em`）。 -/
+theorem eq_union_diff {s t : Set α} (h : s ⊆ t) : t = s ∪ (t \ s) :=
+  ext fun a =>
+    ⟨fun ha => (em (a ∈ s)).elim Or.inl fun hns => Or.inr ⟨ha, hns⟩,
+     fun hst => hst.elim (fun hs => h hs) fun hd => hd.left⟩
+
 /-- `s ∩ sᶜ = ∅`。 -/
 theorem inter_compl_self (s : Set α) : s ∩ compl s = ∅ :=
   ext fun a => ⟨fun h => h.right h.left, fun h => absurd h (not_mem_empty a)⟩
@@ -240,6 +253,11 @@ theorem preimage_compl (f : α → β) (t : Set β) :
     preimage f (compl t) = compl (preimage f t) := by
   refine ext fun _a => ?_
   simp only [mem_preimage, mem_compl]
+
+/-- 原像對子集單調。 -/
+theorem preimage_mono {f : α → β} {s t : Set β} (h : s ⊆ t) :
+    preimage f s ⊆ preimage f t :=
+  fun _a ha => h ha
 
 end Set
 
