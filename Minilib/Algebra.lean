@@ -180,8 +180,21 @@ theorem neg_add (a b : R) : -(a + b) = -a + -b := by
 theorem sub_zero (a : R) : a - 0 = a := by
   rw [sub_eq_add_neg, neg_zero, add_zero]
 
+theorem sub_add_cancel (a b : R) : (a - b) + b = a := by
+  rw [sub_eq_add_neg, add_assoc, add_left_neg, add_zero]
+
 theorem neg_sub (a b : R) : -(a - b) = -a + b := by
   rw [sub_eq_add_neg, neg_add, neg_neg]
+
+theorem sub_add_sub_cancel (a b c : R) : (a - b) + (b - c) = a - c := by
+  rw [sub_eq_add_neg a b, sub_eq_add_neg b c, add_assoc a (-b) (b + -c),
+    ← add_assoc (-b) b (-c), add_left_neg, zero_add]
+  rfl
+
+theorem sub_sub_sub_cancel_right (a b c : R) : a - c - (b - c) = a - b := by
+  rw [sub_eq_add_neg, neg_sub, add_comm (-b) c, ← sub_eq_add_neg c b,
+    sub_add_sub_cancel a c b]
+
 
 theorem sub_swap (a b : R) : a - b = -(b - a) := by
   have h1 : -(b + -a) = -b + a := by rw [neg_add, neg_neg]

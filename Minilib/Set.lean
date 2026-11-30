@@ -126,6 +126,37 @@ theorem inter_subset_left (s t : Set α) : s ∩ t ⊆ s := fun _ h => h.left
 
 theorem inter_subset_right (s t : Set α) : s ∩ t ⊆ t := fun _ h => h.right
 
+/-! ## 冪等律、單位律、吸收律 -/
+
+/-- 冪等律（交）。 -/
+theorem inter_self (s : Set α) : s ∩ s = s :=
+  ext fun _a => ⟨fun h => h.left, fun h => ⟨h, h⟩⟩
+
+/-- 冪等律（聯）。 -/
+theorem union_self (s : Set α) : s ∪ s = s :=
+  ext fun _a => ⟨fun h => h.elim id id, fun h => Or.inl h⟩
+
+/-- 單位律（交全集）。 -/
+theorem inter_univ (s : Set α) : s ∩ univ = s :=
+  ext fun _a => ⟨fun h => h.left, fun h => ⟨h, trivial⟩⟩
+
+/-- 單位律（聯空集）。 -/
+theorem union_empty (s : Set α) : s ∪ ∅ = s :=
+  ext fun _a =>
+    ⟨fun h => h.elim id fun h => absurd h (not_mem_empty _), fun h => Or.inl h⟩
+
+/-- 自差為空。 -/
+theorem diff_self (s : Set α) : s \ s = ∅ :=
+  ext fun _a => ⟨fun h => h.right h.left, fun h => absurd h (not_mem_empty _)⟩
+
+/-- 吸收律（聯交）。 -/
+theorem union_inter_self (s t : Set α) : s ∪ (s ∩ t) = s :=
+  ext fun _a => ⟨fun h => h.elim id fun hst => hst.left, fun h => Or.inl h⟩
+
+/-- 吸收律（交聯）。 -/
+theorem inter_union_self (s t : Set α) : s ∩ (s ∪ t) = s :=
+  ext fun _a => ⟨fun h => h.left, fun h => ⟨h, Or.inl h⟩⟩
+
 /-! ## 交換律與結合律 -/
 
 theorem inter_comm (s t : Set α) : s ∩ t = t ∩ s :=

@@ -52,16 +52,6 @@ theorem sq_eq_zero {x : Real} (h : sq x = 0) : x = 0 := by
   | inl h0 => exact h0
   | inr h0 => exact h0
 
-/-- 非負數和為零則兩數皆為零。 -/
-theorem add_eq_zero_of_nonneg {a b : Real} (ha : 0 ≤ a) (hb : 0 ≤ b)
-    (h : a + b = 0) : a = 0 ∧ b = 0 := by
-  have h1 : a ≤ a + b := le_add_of_nonneg_right hb
-  rw [h] at h1
-  refine ⟨le_antisymm _ _ h1 ha, ?_⟩
-  have h2 : b ≤ a + b := le_add_of_nonneg_left ha
-  rw [h] at h2
-  exact le_antisymm _ _ h2 hb
-
 /-- 距離平方的自反性：`distSq p p = 0`。 -/
 theorem distSq_self (p : Point) : distSq p p = 0 := by
   simp only [distSq, sq, sub_self, mul_zero, add_zero]
@@ -167,6 +157,64 @@ theorem cross_neg_right (u v : Point) :
     cross u (⟨-v.1, -v.2⟩ : Point) = -(cross u v) := by
   simp only [cross]
   rw [mul_neg, mul_neg, sub_eq_add_neg, neg_neg, neg_sub]
+
+/-- 相反向量。 -/
+noncomputable def pneg (u : Point) : Point := ⟨-u.1, -u.2⟩
+
+/-- 向量加法（逐分量）。 -/
+noncomputable instance : Add Point := ⟨fun a b => (a.1 + b.1, a.2 + b.2)⟩
+
+/-- 內積對左加法分配。 -/
+theorem dot_add_left (u v w : Point) :
+    dot (u + v) w = dot u w + dot v w := by
+  cases u with
+  | mk u1 u2 =>
+    cases v with
+    | mk v1 v2 =>
+      cases w with
+      | mk w1 w2 =>
+        show (u1 + v1) * w1 + (u2 + v2) * w2
+            = (u1 * w1 + u2 * w2) + (v1 * w1 + v2 * w2)
+        rw [right_distrib, right_distrib, add_assoc,
+          ← add_assoc (v1 * w1) (u2 * w2) (v2 * w2),
+          add_comm (v1 * w1) (u2 * w2),
+          add_assoc (u2 * w2) (v1 * w1) (v2 * w2)]
+        exact (add_assoc _ _ _).symm
+
+/-- 內積對右加法分配。 -/
+theorem dot_add_right (u v w : Point) :
+    dot u (v + w) = dot u v + dot u w := by
+  rw [dot_comm, dot_add_left, dot_comm v u, dot_comm w u]
+
+theorem dot_pneg_left (u v : Point) : dot (pneg u) v = -(dot u v) := by
+  simp only [dot, pneg]
+  rw [neg_mul, neg_mul, ← neg_add]
+
+theorem dot_pneg_right (u v : Point) : dot u (pneg v) = -(dot u v) := by
+  rw [dot_comm, dot_pneg_left, dot_comm]
+
+theorem dot_pneg_both (u v : Point) : dot (pneg u) (pneg v) = dot u v := by
+  rw [dot_pneg_left, dot_pneg_right, neg_neg]
+
+/-- 垂直分解的核心引理：`u ⊥ w` 時
+    `dot (u + pneg w) (u + pneg w) = dot u u + dot w w`。 -/
+theorem dot_add_pneg_self (u w : Point) (h : dot u w = 0) :
+    dot (u + pneg w) (u + pneg w) = dot u u + dot w w := by
+  rw [dot_add_left u (pneg w) (u + pneg w),
+    dot_add_right u u (pneg w), dot_add_right (pneg w) u (pneg w),
+    dot_pneg_right u w, dot_pneg_left w u, dot_pneg_both w w,
+    dot_comm w u, h, neg_zero, add_zero, zero_add]
+
+/-- 畢氏定理：兩向量垂直則距離平方相加。 -/
+theorem pythagoras (p q r : Point) (h : dot (subP p q) (subP r q) = 0) :
+    distSq p r = distSq p q + distSq q r := by
+  have hcomp : subP p r = subP p q + pneg (subP r q) := by
+    show (p.1 - r.1, p.2 - r.2)
+        = ((p.1 - q.1) - (r.1 - q.1), (p.2 - q.2) - (r.2 - q.2))
+    rw [sub_sub_sub_cancel_right, sub_sub_sub_cancel_right]
+  rw [distSq_eq_dot_self p r, hcomp,
+    dot_add_pneg_self (subP p q) (subP r q) h,
+    distSq_eq_dot_self p q, distSq_comm q r, distSq_eq_dot_self r q]
 
 /-- 共線的自反退化情形：`(p, p, q)` 共線。 -/
 theorem collinear_self (p q : Point) : collinear p p q := by

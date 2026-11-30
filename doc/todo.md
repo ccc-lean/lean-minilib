@@ -72,6 +72,24 @@
   `cross_neg_left/right`
 - [x] **ProbStat**：`p_diff_le`、`listSum_mono`、`mean_mono`（逐點 ≤ 則平均 ≤）
 
+## P1.8：前置存款兌現批次（Bayes 與畢氏提前解鎖）
+
+P1.5–P1.7 的存款使原 P2 兩項提前可證。執行順序 4 → 5 → 3 → 1 → 2 → 6。
+
+- [x] **4. Set 恆等式**：冪等（`inter_self`、`union_self`）、單位
+  （`inter_univ`、`union_empty`、`diff_self`）、吸收律
+  （`union_inter_self`、`inter_union_self`）
+- [x] **5. 序與域**：`Ring.sub_add_cancel`、`sub_le_self`、`sub_nonneg`、
+  `lt_of_lt_of_le`、`inv_le_inv`
+- [x] **3. 機率周邊**：`p_add_compl`（重構 `p_compl`）、`p_le_one`、
+  `p_inter_le` 族已備
+- [x] **1. 條件機率＋Bayes**：`p_cond` 定義、`p_cond_le_one`、`p_cond_self`、
+  `bayes`、`p_total`（全機率公式，二分割）
+- [x] **2. 畢氏定理**：`Add Point`、`pneg`、`dot_pneg_*`、`dot_add_left/right`、
+  `dot_add_pneg_self`、`Algebra.sub_add_sub_cancel`、
+  `sub_sub_sub_cancel_right`、`pythagoras`
+- [x] **6. 統計**：`listSum_eq_zero`（全非負總和為零則各項為零）
+
 ## P2：大塊數學（依需求啟動，交辦外部）
 
 - [ ] ε-δ 極限與導數（`Calculus`）

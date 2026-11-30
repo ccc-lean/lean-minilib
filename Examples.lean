@@ -270,6 +270,10 @@ example (p q : Point) : 0 ≤ distSq p q := distSq_nonneg p q
 /-- 內積交換。 -/
 example (u v : Point) : dot u v = dot v u := dot_comm u v
 
+/-- 畢氏定理。 -/
+example (p q r : Point) (h : dot (subP p q) (subP r q) = 0) :
+    distSq p r = distSq p q + distSq q r := pythagoras p q r h
+
 /-- 庫存定理：零向量在左邊的外積為零。 -/
 example (u : Point) : cross zero u = 0 := cross_zero_left u
 
@@ -337,6 +341,14 @@ example (Ω : Type) [ProbSpace Ω] (s t : Set Ω) : P (s ∩ t) ≤ P s :=
 example (Ω : Type) [ProbSpace Ω] (s t : Set Ω) : P (t \ s) ≤ P t :=
   p_diff_le s t
 
+/-- 條件機率不超過一。 -/
+example (Ω : Type) [ProbSpace Ω] (s t : Set Ω) (ht : P t ≠ 0) :
+    p_cond s t ht ≤ 1 := p_cond_le_one s t ht
+
+/-- Bayes 定理。 -/
+example (Ω : Type) [ProbSpace Ω] (s t : Set Ω) (hs : P s ≠ 0) (ht : P t ≠ 0) :
+    p_cond s t ht = p_cond t s hs * P s / P t := bayes s t hs ht
+
 /-- 變異數非負。 -/
 example (xs : List Real) : 0 ≤ variance xs := variance_nonneg xs
 
@@ -352,6 +364,13 @@ example (xs : List Real) (h : xs ≠ []) (c : Real) :
 example (xs : List Real) (h : xs ≠ []) (f g : Real → Real)
     (hf : ∀ x ∈ xs, f x ≤ g x) : mean (xs.map f) ≤ mean (xs.map g) :=
   mean_mono h hf
+
+/-- 全非負且總和為零，則每項為零。 -/
+example (xs : List Real) (h : ∀ x ∈ xs, (0 : Real) ≤ x) (hz : listSum xs = 0) :
+    ∀ x ∈ xs, x = 0 := listSum_eq_zero h hz
+
+/-- 機率不超過一。 -/
+example (Ω : Type) [ProbSpace Ω] (s : Set Ω) : P s ≤ 1 := p_le_one s
 
 end Examples.ProbStat
 

@@ -125,6 +125,36 @@ theorem add_le_add {a b c d : F} (h1 : a ≤ b) (h2 : c ≤ d) : a + c ≤ b + d
   have h : a + c ≤ b + c := add_le_add_right h1 c
   exact le_trans _ _ _ h (add_le_add_left h2 b)
 
+/-- 非負數和為零則兩數皆為零。 -/
+theorem add_eq_zero_of_nonneg {a b : F} (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (h : a + b = 0) : a = 0 ∧ b = 0 := by
+  have h1 : a ≤ a + b := le_add_of_nonneg_right hb
+  rw [h] at h1
+  refine ⟨le_antisymm _ _ h1 ha, ?_⟩
+  have h2 : b ≤ a + b := le_add_of_nonneg_left ha
+  rw [h] at h2
+  exact le_antisymm _ _ h2 hb
+
+/-- 減去非負數不超過原數。 -/
+theorem sub_le_self {a b : F} (h : 0 ≤ b) : a - b ≤ a := by
+  have h1 : a - b ≤ (a - b) + b := le_add_of_nonneg_right h
+  have h2 : (a - b) + b = a := Ring.sub_add_cancel a b
+  rw [h2] at h1
+  exact h1
+
+/-- 被減數不小於減數，則差非負。 -/
+theorem sub_nonneg {a b : F} (h : b ≤ a) : 0 ≤ a - b := by
+  have h1 := add_le_add_right h (-b)
+  rw [Ring.add_right_neg] at h1
+  exact h1
+
+/-- 嚴格小於與 ≤ 的傳遞。 -/
+theorem lt_of_lt_of_le {a b c : F} (hab : a < b) (hbc : b ≤ c) : a < c := by
+  refine ⟨le_trans _ _ _ hab.left hbc, ?_⟩
+  intro heq
+  rw [← heq] at hbc
+  exact hab.right (le_antisymm _ _ hab.left hbc)
+
 /-- 正數的倒數為正。 -/
 theorem inv_pos {a : F} (h : 0 < a) : 0 < inv a := by
   have hne : inv a ≠ 0 := inv_ne_zero a h.right.symm
@@ -136,6 +166,18 @@ theorem inv_pos {a : F} (h : 0 < a) : 0 < inv a := by
     have h1 : inv a * a ≤ 0 * a := mul_le_mul_right hle h.left
     rw [zero_mul, inv_mul_cancel a h.right.symm] at h1
     exact absurd (le_antisymm _ _ h1 zero_le_one).symm zero_ne_one
+
+/-- 倒數反序。 -/
+theorem inv_le_inv {a b : F} (ha : 0 < a) (h : a ≤ b) : inv b ≤ inv a := by
+  have hb : 0 < b := lt_of_lt_of_le ha h
+  have h1 : a * inv b ≤ b * inv b := mul_le_mul_right h (le_of_lt (inv_pos hb))
+  rw [mul_inv_cancel b (Ne.symm hb.right)] at h1
+  have h2 : a * inv b * inv a ≤ 1 * inv a :=
+    mul_le_mul_right h1 (le_of_lt (inv_pos ha))
+  rw [Ring.one_mul, Ring.mul_assoc, CommRing.mul_comm (inv b) (inv a),
+    ← Ring.mul_assoc, mul_inv_cancel a (Ne.symm ha.right), Ring.one_mul] at h2
+  exact h2
+
 
 /-- 平方非負。 -/
 theorem sq_nonneg (a : F) : 0 ≤ a * a := by
