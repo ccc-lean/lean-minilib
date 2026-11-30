@@ -285,6 +285,11 @@ theorem pair_neg_pair (x : R) : (x + x) + ((-x) + (-x)) = 0 := by
   rw [add_assoc x x ((-x) + (-x)), ← add_assoc x (-x) (-x), add_right_neg x,
     zero_add, add_right_neg x]
 
+/-- 四項交換：`(a + b) + (c + d) = (a + c) + (b + d)`。 -/
+theorem add_add_swap (a b c d : R) : (a + b) + (c + d) = (a + c) + (b + d) := by
+  rw [add_assoc a b (c + d), ← add_assoc b c d, add_comm b c,
+    add_assoc c b d, ← add_assoc a c (b + d)]
+
 end CommRing
 
 /-! ## 域 -/

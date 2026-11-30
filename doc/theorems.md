@@ -79,7 +79,7 @@
 | 平方 | **`sq_nonneg`**（平方非負） |
 | 嵌入（代數） | `natCast_add`、`natCast_mul` |
 | 嵌入（序） | `natCast_nonneg`、`natCast_pos`、**`natCast_le_natCast`**、`natCast_lt_natCast`、**`natCast_inj`** |
-| 完備性 | `completeness`（公理：非空有上界集合有最小上界） |
+| 完備性 | `completeness`（公理：非空有上界集合有最小上界）、**`archimedean`**（Archimedean 性質：`∀ x, ∃ n, x < natCast n`——完備性的第一次兌現） |
 
 ---
 
@@ -113,7 +113,7 @@
 | 獨立性 | `Independent`（定義 `P(s∩t) = P s·P t`）、`independent_symm`、`independent_compl_left/right`、**`independent_iff_cond`** |
 | 招牌 | **`bayes`**（`P(s\|t) = P(t\|s)·P(s)/P(t)`）、**`p_total`**（全機率公式，二分割） |
 | 均勻模型 | `setFilter`＋計數引理（`length_setFilter_union`、`setFilter_ne_nil_of_mem`）、`uniform`、`uniform_empty/full`、`uniform_pos`、**`uniformProbSpace`**（公理的具體模型） |
-| 有限統計 | `listSum`、`listSum_append`、`listSum_nonneg`、`listSum_mono`、**`listSum_eq_zero`**、`mean`、`mean_nonneg`、`mean_mono`、`mean_map_const`、`variance`、**`variance_nonneg`**、`listSum_map_const` |
+| 有限統計 | `listSum`、`listSum_append`、`listSum_nonneg`、`listSum_mono`、**`listSum_eq_zero`**、`listSum_congr`、`listSum_add_map`、`listSum_map_mul_neg_left/right`、`listSum_map_id`、`mean`、`mean_congr`、`mean_add_map`、`mean_neg_map`、`mean_nonneg`、`mean_mono`、`mean_map_const`、`variance`、**`variance_nonneg`**、**`variance_eq`**（E[X²]−E[X]²）、`listSum_map_const` |
 
 ---
 

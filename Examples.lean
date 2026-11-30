@@ -372,6 +372,11 @@ example (Ω : Type) [ProbSpace Ω] (s t : Set Ω) (ht : P t ≠ 0) :
 /-- 變異數非負。 -/
 example (xs : List Real) : 0 ≤ variance xs := variance_nonneg xs
 
+/-- 變異數計算公式：E[X²] − E[X]²。 -/
+example (xs : List Real) (h : xs ≠ []) :
+    variance xs = mean (xs.map (fun x => Ring.sq x)) - Ring.sq (mean xs) :=
+  variance_eq xs h
+
 /-- 非負資料的平均數非負。 -/
 example (xs : List Real) (h : xs ≠ []) (h2 : ∀ x ∈ xs, (0 : Real) ≤ x) :
     0 ≤ mean xs := mean_nonneg h h2
@@ -391,6 +396,9 @@ example (xs : List Real) (h : ∀ x ∈ xs, (0 : Real) ≤ x) (hz : listSum xs =
 
 /-- 機率不超過一。 -/
 example (Ω : Type) [ProbSpace Ω] (s : Set Ω) : P s ≤ 1 := p_le_one s
+
+/-- Archimedean 性質：每個實數小於某個自然數的嵌入。 -/
+example (x : Real) : ∃ n : Nat, x < natCast n := archimedean x
 
 /-- 均勻分佈：命中樣本點的事件機率嚴格為正。 -/
 example (xs : List Nat) (h : xs ≠ []) (s : Set Nat)

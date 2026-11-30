@@ -102,10 +102,11 @@ P1.5–P1.7 的存款使原 P2 兩項提前可證。執行順序 4 → 5 → 3 �
 - [x] **5. 縮放與共線**：`scale`、`dot_scale_left/right`、`cross_comm`、
   `cross_scale_left/right`、`Algebra.mul_sub`、`subP_scale`、
   `distSq_scale`、`collinear_scale`
-- [ ] **6.（下一批）變異數計算公式** E[X²]−E[X]²：需 `listSum_map_mul`、
-  `listSum_map_neg`、`listSum_add_map`
-- [ ] **7.（下一批）Archimedean 性質**：完備性公理的第一次兌現
-  （`∀ x, ∃ n, x < natCast n`；反證 + sup 論證，有實質風險）
+- [x] **6. 變異數計算公式** E[X²]−E[X]²（`variance_eq`；前置：
+  `listSum_congr`、`listSum_add_map`、`listSum_map_mul_neg_left/right`、
+  `listSum_map_id`、`mean_congr`、`mean_add_map`、`mean_neg_map`）
+- [x] **7. Archimedean 性質**（`archimedean`：`∀ x, ∃ n, x < natCast n`；
+  完備性公理的第一次兌現——sup 論證＋`not_forall`/`not_imp` 反證）
 
 ## P2：大塊數學（依需求啟動，交辦外部）
 

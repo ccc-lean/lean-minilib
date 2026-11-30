@@ -163,6 +163,23 @@ theorem lt_of_lt_of_le {a b c : F} (hab : a < b) (hbc : b ≤ c) : a < c := by
   rw [← heq] at hbc
   exact hab.right (le_antisymm _ _ hab.left hbc)
 
+theorem lt_of_le_of_lt {a b c : F} (hab : a ≤ b) (hbc : b < c) : a < c := by
+  refine ⟨le_trans _ _ _ hab hbc.left, ?_⟩
+  intro heq
+  rw [heq] at hab
+  exact hbc.right (le_antisymm _ _ hbc.left hab)
+
+theorem add_lt_add_right {a b : F} (h : a < b) (c : F) : a + c < b + c :=
+  ⟨add_le_add_right h.left c, fun h' => h.right (add_right_cancel _ _ _ h')⟩
+
+theorem lt_add_one (a : F) : a < a + 1 := by
+  refine ⟨le_add_of_nonneg_right zero_le_one, ?_⟩
+  intro heq
+  have h : (0 : F) + a = 1 + a := by
+    rw [add_comm (1 : F) a, zero_add]
+    exact heq
+  exact zero_ne_one (add_right_cancel _ _ _ h)
+
 /-- 正數的倒數為正。 -/
 theorem inv_pos {a : F} (h : 0 < a) : 0 < inv a := by
   have hne : inv a ≠ 0 := inv_ne_zero a h.right.symm
@@ -296,5 +313,84 @@ theorem natCast_inj {m n : Nat} (h : natCast m = natCast n) : m = n := by
 
 end NatCast
 
+
+section Archimedean
+
+open LinearOrderedField Ring
+
+/-- **Archimedean 性質**：每個實數嚴格小於某個自然數的嵌入
+    （完備性公理的第一次兌現）。 -/
+theorem archimedean (x : Real) : ∃ n : Nat, x < natCast n := by
+  cases le_total x 0 with
+  | inl h => exact ⟨1, lt_of_le_of_lt h (natCast_pos 1 (by decide))⟩
+  | inr h =>
+    have h0 : 0 ≤ x := h
+    cases completeness (fun y => ∃ n : Nat, y = natCast n ∧ y ≤ x)
+      (⟨natCast 0, ⟨0, rfl, (h0 : natCast 0 ≤ x)⟩⟩ :
+        ∃ y, ∃ n : Nat, y = natCast n ∧ y ≤ x)
+      (⟨x, fun y hy => by
+        have hy2 : ∃ n : Nat, y = natCast n ∧ y ≤ x := hy
+        cases hy2 with
+        | intro n hn => exact hn.right⟩ :
+        ∃ b, ∀ y, y ∈ (fun y => ∃ n : Nat, y = natCast n ∧ y ≤ x) → y ≤ b) with
+    | intro L hL =>
+      have hLx : L ≤ x := by
+        refine hL.right x ?_
+        intro y hy
+        have hy2 : ∃ n : Nat, y = natCast n ∧ y ≤ x := hy
+        cases hy2 with
+        | intro n hn => exact hn.right
+      have h1 : L - 1 ≤ L := by
+        have h2 : L - 1 ≤ (L - 1) + 1 := le_add_of_nonneg_right zero_le_one
+        rwa [Ring.sub_add_cancel] at h2
+      have hLt : L - 1 < L := by
+        refine ⟨h1, ?_⟩
+        intro heq
+        have hL' : L = L + 1 :=
+          calc L = (L - 1) + 1 := (Ring.sub_add_cancel L 1).symm
+            _ = L + 1 := by rw [heq]
+        have h4 : L + 0 = L + 1 := by rw [← hL', Ring.add_zero]
+        rw [add_comm L 0, add_comm L 1] at h4
+        exact zero_ne_one (add_right_cancel _ _ _ h4)
+      have hnotub : ¬ ∀ y ∈ (fun y => ∃ n : Nat, y = natCast n ∧ y ≤ x), y ≤ L - 1 :=
+        fun hub => hLt.right (le_antisymm _ _ (hL.right (L - 1) hub) h1).symm
+      have hex := not_forall.mp hnotub
+      cases hex with
+      | intro y hy =>
+        have hyS : ∃ n : Nat, y = natCast n ∧ y ≤ x := (not_imp.mp hy).left
+        have hny : ¬ (y ≤ L - 1) := (not_imp.mp hy).right
+        have hlt : L - 1 < y := by
+          refine ⟨?_, ?_⟩
+          · cases le_total (L - 1) y with
+            | inl hle => exact hle
+            | inr hge => exact absurd hge hny
+          · intro heq
+            exact hny (by rw [← heq]; exact le_refl _)
+        cases hyS with
+        | intro n hn =>
+          have hup : L < natCast (n + 1) := by
+            have h4 := add_lt_add_right hlt 1
+            rw [Ring.sub_add_cancel, hn.left] at h4
+            show L < natCast n + 1
+            exact h4
+          cases le_total (natCast (n + 1)) x with
+          | inl hle =>
+            have hmem : (natCast (n + 1) ∈
+                (fun y => ∃ m : Nat, y = natCast m ∧ y ≤ x)) :=
+              ⟨n + 1, rfl, hle⟩
+            exact absurd (le_antisymm _ _ (hL.left _ hmem) hup.left)
+              (Ne.symm hup.right)
+          | inr hge =>
+            cases em (x = natCast (n + 1)) with
+            | inl heq' =>
+              refine ⟨n + 2, ?_⟩
+              have hx : x + 1 = natCast (n + 2) := by
+                show x + 1 = natCast (n + 1) + 1
+                rw [heq']
+              rw [← hx]
+              exact lt_add_one x
+            | inr hne' => exact ⟨n + 1, ⟨hge, hne'⟩⟩
+
+end Archimedean
 
 end Minilib

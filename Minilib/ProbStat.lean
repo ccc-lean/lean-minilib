@@ -430,7 +430,63 @@ theorem listSum_nonneg {xs : List Real} (h : ∀ x ∈ xs, 0 ≤ x) : 0 ≤ list
   | cons x xs ih =>
     exact add_nonneg (h x (List.Mem.head xs)) (ih fun y hy => h y (List.Mem.tail _ hy))
 
-/-- 逐點不超過則總和不超過。 -/
+/-- 恆等映射不變總和。 -/
+theorem listSum_map_id (xs : List Real) : listSum (xs.map fun x => x) = listSum xs := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    show x + listSum (xs.map fun x => x) = x + listSum xs
+    rw [ih]
+
+/-- 逐點相等的函數，總和相等。 -/
+theorem listSum_congr {xs : List Real} {f g : Real → Real}
+    (h : ∀ x ∈ xs, f x = g x) : listSum (xs.map f) = listSum (xs.map g) := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    show f x + listSum (xs.map f) = g x + listSum (xs.map g)
+    rw [h x (List.Mem.head xs), ih fun y hy => h y (List.Mem.tail _ hy)]
+
+/-- 總和對逐點加法分配。 -/
+theorem listSum_add_map (xs : List Real) (f g : Real → Real) :
+    listSum (xs.map fun x => f x + g x)
+      = listSum (xs.map f) + listSum (xs.map g) := by
+  induction xs with
+  | nil => show (0 : Real) = (0 : Real) + 0; rw [Ring.add_zero]
+  | cons x xs ih =>
+    show f x + g x + listSum (xs.map fun x => f x + g x)
+        = (f x + listSum (xs.map f)) + (g x + listSum (xs.map g))
+    rw [ih, CommRing.add_add_swap]
+
+/-- 逐點右乘常數的總和。 -/
+theorem listSum_map_mul_right (xs : List Real) (c : Real) :
+    listSum (xs.map fun x => x * c) = listSum xs * c := by
+  induction xs with
+  | nil => show (0 : Real) = (0 : Real) * c; exact (Ring.zero_mul c).symm
+  | cons x xs ih =>
+    show x * c + listSum (xs.map fun x => x * c) = (x + listSum xs) * c
+    rw [ih, Ring.right_distrib]
+
+/-- 逐點左乘取負的總和。 -/
+theorem listSum_map_mul_neg_left (xs : List Real) (c : Real) (f : Real → Real) :
+    listSum (xs.map fun x => -(c * f x)) = -(c * listSum (xs.map f)) := by
+  induction xs with
+  | nil => show (0 : Real) = -(c * (0 : Real)); rw [Ring.mul_zero, Ring.neg_zero]
+  | cons x xs ih =>
+    show -(c * f x) + listSum (xs.map fun x => -(c * f x))
+        = -(c * (f x + listSum (xs.map f)))
+    rw [ih, ← Ring.neg_add, ← Ring.left_distrib]
+
+/-- 逐點右乘取負的總和。 -/
+theorem listSum_map_mul_neg_right (xs : List Real) (c : Real) (f : Real → Real) :
+    listSum (xs.map fun x => -(f x * c)) = -(listSum (xs.map f) * c) := by
+  induction xs with
+  | nil => show (0 : Real) = -((0 : Real) * c); rw [Ring.zero_mul, Ring.neg_zero]
+  | cons x xs ih =>
+    show -(f x * c) + listSum (xs.map fun x => -(f x * c))
+        = -((f x + listSum (xs.map f)) * c)
+    rw [ih, ← Ring.neg_add, ← Ring.right_distrib]
+
 theorem listSum_mono {xs : List Real} {f g : Real → Real}
     (h : ∀ x ∈ xs, f x ≤ g x) : listSum (xs.map f) ≤ listSum (xs.map g) := by
   induction xs with
@@ -518,6 +574,76 @@ theorem variance_nonneg (xs : List Real) : 0 ≤ variance xs := by
     have ⟨z, _hz, hyz⟩ := List.mem_map.mp hy
     rw [← hyz]
     exact sq_nonneg _
+
+/-- 逐點相等的函數，平均數相等。 -/
+theorem mean_congr {xs : List Real} (_hne : xs ≠ []) {f g : Real → Real}
+    (h : ∀ x ∈ xs, f x = g x) : mean (xs.map f) = mean (xs.map g) := by
+  show listSum (xs.map f) * inv (natCast (xs.map f).length)
+      = listSum (xs.map g) * inv (natCast (xs.map g).length)
+  rw [listSum_congr h, List.length_map, List.length_map]
+
+/-- 平均數對逐點加法分配（非空）。 -/
+theorem mean_add_map {xs : List Real} (_hne : xs ≠ []) (f g : Real → Real) :
+    mean (xs.map fun x => f x + g x) = mean (xs.map f) + mean (xs.map g) := by
+  show listSum (xs.map fun x => f x + g x)
+      * inv (natCast (xs.map fun x => f x + g x).length)
+      = listSum (xs.map f) * inv (natCast (xs.map f).length)
+        + listSum (xs.map g) * inv (natCast (xs.map g).length)
+  rw [listSum_add_map, List.length_map, List.length_map, List.length_map,
+    Ring.right_distrib]
+
+/-- 逐點取負的平均數為平均數取負。 -/
+theorem mean_neg_map {xs : List Real} (_hne : xs ≠ []) (f : Real → Real) :
+    mean (xs.map fun x => -(f x)) = -(mean (xs.map f)) := by
+  show listSum (xs.map fun x => -(f x)) * inv (natCast (xs.map fun x => -(f x)).length)
+      = -(listSum (xs.map f) * inv (natCast (xs.map f).length))
+  have h1 : listSum (xs.map fun x => -(f x))
+      = listSum (xs.map fun x => -(1 * f x)) :=
+    listSum_congr fun x _ => by rw [Ring.one_mul]
+  rw [h1, listSum_map_mul_neg_left xs 1 f, List.length_map, List.length_map,
+    Ring.one_mul, ← Ring.neg_mul]
+
+/-- 變異數的計算公式：`variance xs = mean (map sq xs) − mean xs²`
+    （即 E[X²] − E[X]²）。 -/
+theorem variance_eq (xs : List Real) (hne : xs ≠ []) :
+    variance xs
+      = mean (xs.map fun x => Ring.sq x) - Ring.sq (mean xs) := by
+  show mean (xs.map fun x => Ring.sq (x - mean xs))
+      = mean (xs.map fun x => Ring.sq x) - Ring.sq (mean xs)
+  have e1 : mean (xs.map fun x => Ring.sq (x - mean xs))
+      = mean (xs.map fun x =>
+          Ring.sq x + (-(mean xs * x)) + (-(x * mean xs) + Ring.sq (mean xs))) :=
+    mean_congr hne fun x _ => Ring.sq_sub x (mean xs)
+  have e2 : mean (xs.map fun x =>
+          Ring.sq x + (-(mean xs * x)) + (-(x * mean xs) + Ring.sq (mean xs)))
+      = (mean (xs.map Ring.sq) + mean (xs.map fun x => -(mean xs * x)))
+        + (mean (xs.map fun x => -(x * mean xs))
+          + mean (xs.map fun _ => Ring.sq (mean xs))) := by
+    rw [mean_add_map hne (fun x => Ring.sq x + (-(mean xs * x)))
+          (fun x => -(x * mean xs) + Ring.sq (mean xs)),
+      mean_add_map hne (fun x => Ring.sq x) (fun x => -(mean xs * x)),
+      mean_add_map hne (fun x => -(x * mean xs)) (fun x => Ring.sq (mean xs))]
+  have e3 : mean (xs.map fun x => -(mean xs * x)) = -(mean xs * mean xs) := by
+    show listSum (xs.map fun x => -(mean xs * x))
+        * inv (natCast (xs.map fun x => -(mean xs * x)).length)
+        = -(mean xs * (listSum xs * inv (natCast xs.length)))
+    rw [listSum_map_mul_neg_left xs (mean xs) (fun x => x), List.length_map,
+      Ring.neg_mul, listSum_map_id, mul_assoc]
+  have e4 : mean (xs.map fun x => -(x * mean xs)) = -(mean xs * mean xs) := by
+    show listSum (xs.map fun x => -(x * mean xs))
+        * inv (natCast (xs.map fun x => -(x * mean xs)).length)
+        = -(mean xs * mean xs)
+    rw [listSum_map_mul_neg_right xs (mean xs) (fun x => x), List.length_map,
+      Ring.neg_mul, listSum_map_id, CommRing.mul_comm (listSum xs) (mean xs),
+      mul_assoc]
+    rfl
+  have e5 : mean (xs.map fun _ => Ring.sq (mean xs)) = Ring.sq (mean xs) :=
+    mean_map_const hne _
+  rw [e1, e2, e3, e4, e5]
+  simp only [Ring.sq]
+  rw [Ring.add_left_neg (mean xs * mean xs), Ring.add_zero]
+
+  rfl
 
 end Stats
 
