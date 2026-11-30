@@ -94,7 +94,8 @@
 | 外積 | `cross_zero_left/right`、`cross_self`、`cross_neg_left/right` |
 | 內積 | `dot_comm`、`dot_zero_left/right`、`dot_neg_right`、`dot_pneg_left/right/both`、**`dot_add_left`**、**`dot_add_right`**、`dot_add_pneg_self` |
 | 共線（退化） | `collinear_self`、`collinear_left`、`collinear_right` |
-| 招牌 | **`pythagoras`**：`dot (p−q) (r−q) = 0 → distSq p r = distSq p q + distSq q r` |
+| 招牌 | **`pythagoras`**：`dot (p−q) (r−q) = 0 → distSq p r = distSq p q + distSq q r`、**`parallelogram`**（平行四邊形定律） |
+| 縮放 | `scale`、`dot_scale_left/right`、`cross_comm`、`cross_scale_left/right`、`subP_scale`、`distSq_scale`、`collinear_scale`（縮放不破壞共線） |
 
 ---
 
@@ -108,9 +109,10 @@
 | 單調 | `p_mono`、`p_inter_le_left/right`、`p_diff_le` |
 | 容斥 | **`p_union`**（`P(s∪t) = P s + P t − P(s∩t)`）、`p_compl_union` |
 | 差集 | `p_diff`（`P(s\t) = P s − P(s∩t)`） |
-| 條件機率 | **`p_cond`**（定義 `P(s∩t)/P t`）、`p_cond_le_one`、`p_cond_self` |
+| 條件機率 | **`p_cond`**（定義 `P(s∩t)/P t`）、`p_cond_le_one`、`p_cond_self`、`p_cond_add`（可加性） |
+| 獨立性 | `Independent`（定義 `P(s∩t) = P s·P t`）、`independent_symm`、`independent_compl_left/right`、**`independent_iff_cond`** |
 | 招牌 | **`bayes`**（`P(s\|t) = P(t\|s)·P(s)/P(t)`）、**`p_total`**（全機率公式，二分割） |
-| 均勻模型 | `setFilter`＋計數引理（`length_setFilter_union`）、`uniform`、`uniform_empty/full`、**`uniformProbSpace`**（公理的具體模型） |
+| 均勻模型 | `setFilter`＋計數引理（`length_setFilter_union`、`setFilter_ne_nil_of_mem`）、`uniform`、`uniform_empty/full`、`uniform_pos`、**`uniformProbSpace`**（公理的具體模型） |
 | 有限統計 | `listSum`、`listSum_append`、`listSum_nonneg`、`listSum_mono`、**`listSum_eq_zero`**、`mean`、`mean_nonneg`、`mean_mono`、`mean_map_const`、`variance`、**`variance_nonneg`**、`listSum_map_const` |
 
 ---
@@ -120,6 +122,8 @@
 - 六層、約 **130 個**定義與定理、零 `sorry`。
 - 公理總數：`em`（1）＋ 實數三條（`Real`、有序域、完備性）＋
   各代數類別欄位 ＋ 機率五條。
+- 新增招牌的依賴：`parallelogram`、`independent_iff_cond` 僅
+  `[Real, instLinearOrderedFieldReal]`。
 - 招牌定理的公理依賴（`#print axioms` 實測）：
   - `pythagoras`：`[Real, instLinearOrderedFieldReal]`
   - `bayes`：`[propext, Real, instLinearOrderedFieldReal, Quot.sound]`

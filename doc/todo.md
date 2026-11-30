@@ -90,6 +90,23 @@ P1.5–P1.7 的存款使原 P2 兩項提前可證。執行順序 4 → 5 → 3 �
   `sub_sub_sub_cancel_right`、`pythagoras`
 - [x] **6. 統計**：`listSum_eq_zero`（全非負總和為零則各項為零）
 
+## P1.9：零風險收尾批次三（當前批次）
+
+- [x] **1. 條件機率可加性**：`Field.div_add_distrib`、`p_cond_add`
+- [x] **2. 平行四邊形定律**：`dot_add_self`、`dot_sub_self`、
+  Real 引理 `add_add_neg_add`、`add_add_right`、`add_add_left`、
+  `pair_neg_pair`、`parallelogram`
+- [x] **4. 均勻模型正性**：`mul_pos`、`setFilter_ne_nil_of_mem`、`uniform_pos`
+- [x] **3. 機率獨立性**：`Independent` 定義、`independent_symm`、
+  `independent_compl_left/right`、`independent_iff_cond`
+- [x] **5. 縮放與共線**：`scale`、`dot_scale_left/right`、`cross_comm`、
+  `cross_scale_left/right`、`Algebra.mul_sub`、`subP_scale`、
+  `distSq_scale`、`collinear_scale`
+- [ ] **6.（下一批）變異數計算公式** E[X²]−E[X]²：需 `listSum_map_mul`、
+  `listSum_map_neg`、`listSum_add_map`
+- [ ] **7.（下一批）Archimedean 性質**：完備性公理的第一次兌現
+  （`∀ x, ∃ n, x < natCast n`；反證 + sup 論證，有實質風險）
+
 ## P2：大塊數學（依需求啟動，交辦外部）
 
 - [ ] ε-δ 極限與導數（`Calculus`）

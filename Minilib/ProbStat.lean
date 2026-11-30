@@ -179,6 +179,20 @@ theorem p_total (s t₁ t₂ : Set Ω) (hcov : t₁ ∪ t₂ = univ) (hdisj : Di
     rw [hsplit]
   exact (p_add (s ∩ t₁) (s ∩ t₂) hd).symm
 
+/-- 條件機率的可加性：`s₁ ∩ s₂ = ∅` 時
+    `P(s₁∪s₂ | t) = P(s₁|t) + P(s₂|t)`。 -/
+theorem p_cond_add (s₁ s₂ t : Set Ω) (h : Disjoint s₁ s₂) (ht : P t ≠ 0) :
+    p_cond (s₁ ∪ s₂) t ht = p_cond s₁ t ht + p_cond s₂ t ht := by
+  show P ((s₁ ∪ s₂) ∩ t) / P t = P (s₁ ∩ t) / P t + P (s₂ ∩ t) / P t
+  rw [← Field.div_add_distrib (P (s₁ ∩ t)) (P (s₂ ∩ t)) (P t)]
+  have hsplit : (s₁ ∪ s₂) ∩ t = (s₁ ∩ t) ∪ (s₂ ∩ t) := inter_distrib_right t s₁ s₂
+  have hd : Disjoint (s₁ ∩ t) (s₂ ∩ t) := by
+    intro a hpair
+    have h1 : a ∈ s₁ ∧ a ∈ t := hpair.left
+    have h2 : a ∈ s₂ ∧ a ∈ t := hpair.right
+    exact h a ⟨h1.left, h2.left⟩
+  rw [hsplit, p_add (s₁ ∩ t) (s₂ ∩ t) hd]
+
 /-- 差集公式：`P (s \ t) = P s − P (s ∩ t)`。 -/
 theorem p_diff (s t : Set Ω) : P (s \ t) = P s - P (s ∩ t) := by
   have hsplit : s = (s ∩ t) ∪ (s \ t) := by
@@ -282,6 +296,39 @@ theorem uniform_full (xs : List α) (hne : xs ≠ []) :
   have hpos : 0 < natCast xs.length := natCast_pos _ (list_length_pos hne)
   exact mul_inv_cancel (natCast xs.length) (Ne.symm hpos.right)
 
+/-- 支撐引理：`s` 命中列表中的元素，則過濾結果非空。 -/
+theorem setFilter_ne_nil_of_mem {s : Set α} {xs : List α}
+    (h : ∃ x, x ∈ xs ∧ s x) : setFilter s xs ≠ [] := by
+  induction xs with
+  | nil =>
+    cases h with
+    | intro x hx => cases hx.left
+  | cons y ys ih =>
+    intro hnil
+    cases h with
+    | intro x hx =>
+      cases hx.left with
+      | head =>
+        rw [setFilter_cons, ite_eq_left hx.right] at hnil
+        exact List.cons_ne_nil _ _ hnil
+      | tail _ hy' =>
+        cases em (s y) with
+        | inl hsy =>
+          rw [setFilter_cons, ite_eq_left hsy] at hnil
+          exact List.cons_ne_nil _ _ hnil
+        | inr hnsy =>
+          rw [setFilter_cons, ite_eq_right hnsy] at hnil
+          exact ih ⟨x, hy', hx.right⟩ hnil
+
+/-- 均勻分佈：事件命中樣本點則機率嚴格為正。 -/
+theorem uniform_pos {xs : List α} (hne : xs ≠ []) {s : Set α}
+    (h : ∃ x, x ∈ xs ∧ s x) : 0 < uniform xs s := by
+  show 0 < natCast (setFilter s xs).length * inv (natCast xs.length)
+  have h1 : 0 < natCast (setFilter s xs).length :=
+    natCast_pos _ (list_length_pos (setFilter_ne_nil_of_mem h))
+  have h2 : 0 < natCast xs.length := natCast_pos _ (list_length_pos hne)
+  exact mul_pos h1 (inv_pos h2)
+
 set_option warn.classDefReducibility false in
 /-- **`ProbSpace` 公理的具體模型**：非空列表上的均勻分佈。
     這證明五條公理至少是相對一致的。 -/
@@ -302,6 +349,58 @@ noncomputable def uniformProbSpace (xs : List α) (hne : xs ≠ []) :
     rw [length_setFilter_union hd, natCast_add, Ring.right_distrib]
 
 end Uniform
+
+/-! ## 獨立性 -/
+
+section Independent
+
+open Set Ring CommRing Field ProbSpace
+
+variable {Ω : Type} [ProbSpace Ω]
+
+/-- 兩事件獨立：`P (s ∩ t) = P s · P t`。 -/
+def Independent (s t : Set Ω) : Prop := P (s ∩ t) = P s * P t
+
+/-- 獨立性對稱。 -/
+theorem independent_symm {s t : Set Ω} (h : Independent s t) : Independent t s := by
+  show P (t ∩ s) = P t * P s
+  rw [inter_comm t s, h, mul_comm]
+
+/-- 與補集事件獨立（左側）。 -/
+theorem independent_compl_left {s t : Set Ω} (h : Independent s t) :
+    Independent (compl s) t := by
+  show P (compl s ∩ t) = P (compl s) * P t
+  have h1 : compl s ∩ t = t \ s := by
+    refine ext fun a => ?_
+    constructor
+    · intro hh; exact ⟨hh.right, hh.left⟩
+    · intro hh; exact ⟨hh.right, hh.left⟩
+  rw [h1, p_diff t s, inter_comm t s, h, p_compl s,
+    sub_eq_add_neg (1) (P s), right_distrib, one_mul, neg_mul,
+    sub_eq_add_neg (P t) (P s * P t)]
+
+/-- 與補集事件獨立（右側）。 -/
+theorem independent_compl_right {s t : Set Ω} (h : Independent s t) :
+    Independent s (compl t) := by
+  show P (s \ t) = P s * P (compl t)
+  rw [p_diff s t, h, p_compl t, sub_eq_add_neg (1) (P t), left_distrib, mul_one,
+    mul_neg, sub_eq_add_neg (P s) (P s * P t)]
+
+/-- 獨立性與條件機率的等價。 -/
+theorem independent_iff_cond (s t : Set Ω) (ht : P t ≠ 0) :
+    Independent s t ↔ p_cond s t ht = P s := by
+  show P (s ∩ t) = P s * P t ↔ P (s ∩ t) * inv (P t) = P s
+  constructor
+  · intro h
+    rw [h, mul_comm (P s) (P t), mul_assoc (P t) (P s) (inv (P t)),
+      mul_comm (P s) (inv (P t)), ← mul_assoc (P t) (inv (P t)) (P s),
+      mul_inv_cancel (P t) ht, one_mul]
+  · intro h
+    have h1 : P (s ∩ t) * inv (P t) * P t = P s * P t := by rw [h]
+    rw [mul_assoc, inv_mul_cancel (P t) ht, mul_one] at h1
+    exact h1
+
+end Independent
 
 /-! ## 有限統計 -/
 

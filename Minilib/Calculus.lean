@@ -104,6 +104,14 @@ theorem mul_nonneg {a b : F} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a * b := by
   have h := mul_le_mul_right ha hb
   rwa [zero_mul] at h
 
+/-- 正數相乘為正。 -/
+theorem mul_pos {a b : F} (ha : 0 < a) (hb : 0 < b) : 0 < a * b := by
+  refine ⟨mul_nonneg ha.left hb.left, ?_⟩
+  intro heq
+  cases mul_eq_zero a b heq.symm with
+  | inl h0 => exact ha.right (by rw [h0])
+  | inr h0 => exact hb.right (by rw [h0])
+
 /-- 非負數相加非負。 -/
 theorem add_nonneg {a b : F} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a + b := by
   have h1 : a + 0 ≤ a + b := add_le_add_left hb a

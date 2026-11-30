@@ -237,6 +237,10 @@ theorem sq_sub (a b : R) : sq (a - b) = sq a + -(b * a) + (-(a * b) + sq b) := b
   have h : a - b = a + -b := rfl
   rw [h, sq_add, sq_neg, neg_mul, mul_neg]
 
+theorem mul_sub (a b c : R) : a * (b - c) = a * b - a * c := by
+  rw [sub_eq_add_neg b c, left_distrib, mul_neg, sub_eq_add_neg (a * b) (a * c)]
+
+
 @[simp] theorem sub_self (a : R) : a - a = 0 := add_right_neg a
 
 end Ring
@@ -255,6 +259,31 @@ variable {R : Type} [CommRing R]
 /-- 乘法左交換（由交換律與結合律導出）。 -/
 theorem mul_left_comm (a b c : R) : a * (b * c) = b * (a * c) := by
   rw [← mul_assoc, mul_comm a b, mul_assoc]
+
+theorem sq_mul (a x : R) : sq (a * x) = a * a * sq x := by
+  show a * x * (a * x) = a * a * (x * x)
+  rw [mul_assoc a x (a * x), ← mul_assoc x a x, mul_comm x a, mul_assoc a x x,
+    ← mul_assoc a a (x * x)]
+
+/-- `(a + b) + (a + -b) = a + a`（配對消去）。 -/
+theorem add_add_neg_add (a b : R) : (a + b) + (a + -b) = a + a := by
+  rw [add_assoc a b (a + -b), ← add_assoc b a (-b), add_comm b a,
+    add_assoc a b (-b), add_right_neg b, add_zero]
+
+/-- `(p + d) + (q + d) = (p + q) + (d + d)`。 -/
+theorem add_add_right (p q d : R) : (p + d) + (q + d) = (p + q) + (d + d) := by
+  rw [add_assoc p d (q + d), ← add_assoc d q d, add_comm d q,
+    add_assoc q d d, ← add_assoc p q (d + d)]
+
+/-- `(a + x) + (a + y) = (a + a) + (x + y)`。 -/
+theorem add_add_left (a x y : R) : (a + x) + (a + y) = (a + a) + (x + y) := by
+  rw [add_assoc a x (a + y), ← add_assoc x a y, add_comm x a,
+    add_assoc a x y, add_assoc a a (x + y)]
+
+/-- `(x + x) + ((-x) + (-x)) = 0`。 -/
+theorem pair_neg_pair (x : R) : (x + x) + ((-x) + (-x)) = 0 := by
+  rw [add_assoc x x ((-x) + (-x)), ← add_assoc x (-x) (-x), add_right_neg x,
+    zero_add, add_right_neg x]
 
 end CommRing
 
@@ -315,6 +344,9 @@ instance : Div F := ⟨fun a b => a * inv b⟩
 theorem div_eq_mul_inv (a b : F) : a / b = a * inv b := rfl
 
 theorem div_self (a : F) (ha : a ≠ 0) : a / a = 1 := mul_inv_cancel a ha
+
+theorem div_add_distrib (a b c : F) : (a + b) / c = a / c + b / c := by
+  rw [div_eq_mul_inv, div_eq_mul_inv, div_eq_mul_inv, right_distrib]
 
 end Field
 

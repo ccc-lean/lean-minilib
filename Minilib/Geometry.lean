@@ -216,6 +216,104 @@ theorem pythagoras (p q r : Point) (h : dot (subP p q) (subP r q) = 0) :
     dot_add_pneg_self (subP p q) (subP r q) h,
     distSq_eq_dot_self p q, distSq_comm q r, distSq_eq_dot_self r q]
 
+/-- 展開式：`|u+w|² = |u|² + 2(u·w) + |w|²`（不使用字面值 2）。 -/
+theorem dot_add_self (u w : Point) :
+    dot (u + w) (u + w)
+      = dot u u + (dot u w + dot u w) + dot w w := by
+  rw [dot_add_left u w (u + w), dot_add_right u u w, dot_add_right w u w,
+    dot_comm w u]
+  rw [add_assoc (dot u u) (dot u w) (dot u w + dot w w),
+    ← add_assoc (dot u w) (dot u w) (dot w w),
+    ← add_assoc (dot u u) (dot u w + dot u w) (dot w w)]
+
+/-- 展開式：`|u−w|² = |u|² − 2(u·w) + |w|²`（不使用字面值 2）。 -/
+theorem dot_sub_self (u w : Point) :
+    dot (u + pneg w) (u + pneg w)
+      = dot u u + (-(dot u w) + -(dot u w)) + dot w w := by
+  rw [dot_add_left u (pneg w) (u + pneg w), dot_add_right u u (pneg w),
+    dot_add_right (pneg w) u (pneg w), dot_pneg_right u w, dot_pneg_left w u,
+    dot_pneg_both w w, dot_comm w u]
+  rw [add_assoc (dot u u) (-(dot u w)) (-(dot u w) + dot w w),
+    ← add_assoc (-(dot u w)) (-(dot u w)) (dot w w),
+    ← add_assoc (dot u u) (-(dot u w) + -(dot u w)) (dot w w)]
+
+/-- 平行四邊形定律：`|u+w|² + |u−w|² = 2|u|² + 2|w|²`。 -/
+theorem parallelogram (u w : Point) :
+    dot (u + w) (u + w) + dot (u + pneg w) (u + pneg w)
+      = (dot u u + dot u u) + (dot w w + dot w w) := by
+  rw [dot_add_self u w, dot_sub_self u w,
+    CommRing.add_add_right (dot u u + (dot u w + dot u w))
+      (dot u u + (-(dot u w) + -(dot u w))) (dot w w),
+    CommRing.add_add_left (dot u u) (dot u w + dot u w)
+      (-(dot u w) + -(dot u w)),
+    CommRing.pair_neg_pair (dot u w), Ring.add_zero]
+
+/-- 純量乘法（逐分量）。 -/
+noncomputable def scale (c : Real) (u : Point) : Point := (c * u.1, c * u.2)
+
+/-- 內積對左純量。 -/
+theorem dot_scale_left (c : Real) (u v : Point) :
+    dot (scale c u) v = c * dot u v := by
+  cases u with
+  | mk u1 u2 =>
+    cases v with
+    | mk v1 v2 =>
+      show c * u1 * v1 + c * u2 * v2 = c * (u1 * v1 + u2 * v2)
+      rw [mul_assoc, mul_assoc, ← left_distrib]
+
+/-- 內積對右純量。 -/
+theorem dot_scale_right (c : Real) (u v : Point) :
+    dot u (scale c v) = c * dot u v := by
+  rw [dot_comm, dot_scale_left, dot_comm]
+
+/-- 外積交換＝反對稱。 -/
+theorem cross_comm (u v : Point) : cross u v = -(cross v u) := by
+  simp only [cross]
+  rw [mul_comm u.1 v.2, mul_comm u.2 v.1, sub_eq_add_neg, add_comm, neg_sub]
+
+/-- 外積對左純量。 -/
+theorem cross_scale_left (c : Real) (u v : Point) :
+    cross (scale c u) v = c * cross u v := by
+  cases u with
+  | mk u1 u2 =>
+    cases v with
+    | mk v1 v2 =>
+      show c * u1 * v2 - c * u2 * v1 = c * (u1 * v2 - u2 * v1)
+      rw [mul_sub, mul_assoc, mul_assoc]
+
+/-- 外積對右純量。 -/
+theorem cross_scale_right (c : Real) (u v : Point) :
+    cross u (scale c v) = c * cross u v := by
+  rw [cross_comm, cross_scale_left, cross_comm, mul_neg, neg_neg]
+
+/-- 差向量的純量。 -/
+theorem subP_scale (c : Real) (p q : Point) :
+    subP (scale c p) (scale c q) = scale c (subP p q) := by
+  cases p with
+  | mk p1 p2 =>
+    cases q with
+    | mk q1 q2 =>
+      show (c * p1 - c * q1, c * p2 - c * q2) = (c * (p1 - q1), c * (p2 - q2))
+      rw [mul_sub, mul_sub]
+
+/-- 距離平方的純量公式：`distSq (c·p) (c·q) = c²·distSq p q`。 -/
+theorem distSq_scale (c : Real) (p q : Point) :
+    distSq (scale c p) (scale c q) = c * c * distSq p q := by
+  cases p with
+  | mk p1 p2 =>
+    cases q with
+    | mk q1 q2 =>
+      show Ring.sq (c * p1 - c * q1) + Ring.sq (c * p2 - c * q2)
+          = c * c * (Ring.sq (p1 - q1) + Ring.sq (p2 - q2))
+      rw [← mul_sub c p1 q1, ← mul_sub c p2 q2, sq_mul, sq_mul, ← left_distrib]
+
+/-- 縮放不破壞共線性。 -/
+theorem collinear_scale (c : Real) (p q r : Point) (h : collinear p q r) :
+    collinear (scale c p) (scale c q) (scale c r) := by
+  show cross (subP (scale c q) (scale c p)) (subP (scale c r) (scale c p)) = 0
+  rw [subP_scale, subP_scale, cross_scale_left, cross_scale_right, h,
+    Ring.mul_zero, Ring.mul_zero]
+
 /-- 共線的自反退化情形：`(p, p, q)` 共線。 -/
 theorem collinear_self (p q : Point) : collinear p p q := by
   have h : subP p p = zero := by

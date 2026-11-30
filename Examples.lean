@@ -274,6 +274,16 @@ example (u v : Point) : dot u v = dot v u := dot_comm u v
 example (p q r : Point) (h : dot (subP p q) (subP r q) = 0) :
     distSq p r = distSq p q + distSq q r := pythagoras p q r h
 
+/-- 平行四邊形定律。 -/
+example (u w : Point) :
+    dot (u + w) (u + w) + dot (u + pneg w) (u + pneg w)
+      = (dot u u + dot u u) + (dot w w + dot w w) :=
+  parallelogram u w
+
+/-- 縮放不破壞共線性。 -/
+example (c : Real) (p q r : Point) (h : collinear p q r) :
+    collinear (scale c p) (scale c q) (scale c r) := collinear_scale c p q r h
+
 /-- 庫存定理：零向量在左邊的外積為零。 -/
 example (u : Point) : cross zero u = 0 := cross_zero_left u
 
@@ -349,6 +359,16 @@ example (Ω : Type) [ProbSpace Ω] (s t : Set Ω) (ht : P t ≠ 0) :
 example (Ω : Type) [ProbSpace Ω] (s t : Set Ω) (hs : P s ≠ 0) (ht : P t ≠ 0) :
     p_cond s t ht = p_cond t s hs * P s / P t := bayes s t hs ht
 
+/-- 條件機率的可加性。 -/
+example (Ω : Type) [ProbSpace Ω] (s₁ s₂ t : Set Ω) (h : Disjoint s₁ s₂)
+    (ht : P t ≠ 0) :
+    p_cond (s₁ ∪ s₂) t ht = p_cond s₁ t ht + p_cond s₂ t ht :=
+  p_cond_add s₁ s₂ t h ht
+
+/-- 獨立性與條件機率的等價。 -/
+example (Ω : Type) [ProbSpace Ω] (s t : Set Ω) (ht : P t ≠ 0) :
+    Independent s t ↔ p_cond s t ht = P s := independent_iff_cond s t ht
+
 /-- 變異數非負。 -/
 example (xs : List Real) : 0 ≤ variance xs := variance_nonneg xs
 
@@ -371,6 +391,10 @@ example (xs : List Real) (h : ∀ x ∈ xs, (0 : Real) ≤ x) (hz : listSum xs =
 
 /-- 機率不超過一。 -/
 example (Ω : Type) [ProbSpace Ω] (s : Set Ω) : P s ≤ 1 := p_le_one s
+
+/-- 均勻分佈：命中樣本點的事件機率嚴格為正。 -/
+example (xs : List Nat) (h : xs ≠ []) (s : Set Nat)
+    (hs : ∃ x, x ∈ xs ∧ s x) : 0 < uniform xs s := uniform_pos h hs
 
 end Examples.ProbStat
 
