@@ -5,7 +5,7 @@
 
 ## 文件清單
 
-* **[`overview.md`](./overview.md)** — **整體架構與公理依賴總覽**：說明五個核心模組的分層依賴、公理與定理分佈、跨模組數學主線及文件索引。
+* **[`Overview.md`](./Overview.md)** — **整體架構與公理依賴總覽**：說明五個核心模組的分層依賴、公理與定理分佈、跨模組數學主線及文件索引。
 * **[`Logic.md`](./Logic.md)** — **`Minilib.Logic` 命題邏輯與一階邏輯核心**：解說 `em` 公理、`by_contra`、`dne`、`not_not`、蘊含／合取／析取分配律、德摩根律、 `not_forall` 與 Peano 公理對接。
 * **[`Set.md`](./Set.md)** — **`Minilib.Set` 謂詞式集合**：解說 `Set α := α → Prop`、集合外延性 `ext`、冪等／單位／吸收／交換／結合／分配律、補集與德摩根律、映像與原像性質。
 * **[`Algebra.md`](./Algebra.md)** — **`Minilib.Algebra` 群、環、域最小層級**：解說 `0`／ `1` 字面值、 `npow`、 `Monoid`、 `Group` 消去與反元素性質、 `Ring`／ `CommRing` 運算恆等式與 `Field` 除法性質。
