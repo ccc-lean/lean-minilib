@@ -62,3 +62,4 @@
 | v0.54 | **Bernoulli 不等式** `Real.bernoulli`、**反向三角不等式** `abs_abs_sub_le`（泛型）、**中線長公式** `Point.apollonius`（`\|PA\|² + \|PB\|² = 2\|PM\|² + 2\|AM\|²`；一維 `apollonius_coord`） |
 | v0.55 | `NumberTheory`：`prime_two`、**Euclid 引理** `euclid_lemma`（借用 core 的 gcd／互質引理）、**`no_sqrt_prime`**（`x² = p·y²` 無正整數解）；`no_sqrt_two` 改為其特例（移除 `even_of_sq_even`、`lt_two_mul_self`）；`Sqrt`：**`sqrt_prime_irrational`**（對每個質數 `p`，√p 是無理數），`sqrt_two_irrational` 改為其特例 |
 | v0.56 | **費馬小定理** `fermat_little`（`p ∣ aᵖ − a`）：吸收恆等式 `choose_absorb`、**`prime_dvd_choose`**（`p ∣ C(p, k)`）、`CommRing Int` 實例（core 引理）、`npow_int`、`nsmul_int`、`dvd_sumRange`、`add_one_pow_prime`；`NumberTheory` 改為也匯入 `Binomial` |
+| v0.57 | `Sequence`：`IsCauchy`、**收斂 ⇒ Cauchy**、**Cauchy ⇒ 有界**（`runMax`）；`limsup_exists`（上極限的兩個性質）、**Bolzano–Weierstrass**（聚點形式）、**Cauchy ⇒ 收斂**、**`cauchy_iff`**——不需要子數列 |

@@ -802,6 +802,11 @@ example (f : Minilib.Real → Minilib.Real) (a : Minilib.Real) :
       ∀ u : Nat → Minilib.Real, SeqTendsTo u a → SeqTendsTo (fun n => f (u n)) (f a) :=
   continuousAt_iff_seq
 
+/-- **Cauchy 判準**：實數列收斂 ⇔ Cauchy；**Bolzano–Weierstrass**（聚點形式）。 -/
+example (u : Nat → Minilib.Real) : IsCauchy u ↔ ∃ L, SeqTendsTo u L := cauchy_iff
+example (u : Nat → Minilib.Real) (B : Minilib.Real) (hB : ∀ n, abs (u n) ≤ B) :
+    ∃ L, ∀ ε, 0 < ε → ∀ N, ∃ n, N ≤ n ∧ abs (u n - L) < ε := bolzano_weierstrass hB
+
 end Examples.Sequence
 
 /-! ## 13. 級數與 `exp`（`Minilib.Series`） -/
@@ -937,4 +942,5 @@ end Examples.FDeriv
 #print axioms Minilib.Matrix.det2_mul
 #print axioms Minilib.Point.apollonius
 #print axioms Minilib.NumberTheory.fermat_little
+#print axioms Minilib.RealAnalysis.cauchy_iff
 #print axioms Minilib.Real.sqrt_two_irrational

@@ -147,6 +147,8 @@ kernel 已保證，不需額外公理。
 `seq_inv_nat` 用 Archimedean 性質、`monotone_convergence` 用上確界，兩者依賴完備性。
 `continuousAt_seq`（連續 ⇒ 保持數列收斂）對任意有序域成立；反方向 `continuousAt_of_seq`
 用 `seq_inv_nat` 與 `Classical.choose`，因此依賴完備性。
+Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意有序域成立；
+`limsup_exists`、`bolzano_weierstrass`、`tendsTo_of_cauchy`（Cauchy ⇒ 收斂）用上確界，依賴完備性。
 
 ## 12. 向量微積分（`Minilib/VectorCalculus.lean`）
 

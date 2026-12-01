@@ -24,7 +24,7 @@
 | 11 | [`Minilib.Limits`](../Minilib/Limits.lean) | 51 |
 | 12 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 21 |
 | 13 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 27 |
-| 14 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 15 |
+| 14 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 24 |
 | 15 | [`Minilib.Series`](../Minilib/Series.lean) | 25 |
 | 16 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
 | 17 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 61 |
@@ -33,7 +33,7 @@
 | 20 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 73 |
 | 21 | [`Minilib.Complex`](../Minilib/Complex.lean) | 77 |
 
-統計：定理 704、定義 100、類別 8、結構 1、實例 23、公理 4。
+統計：定理 711、定義 102、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -946,11 +946,30 @@
 |---|---|---|
 | **`LinearOrderedField.tendsTo_seq`** | 定理 | **數列刻劃（函數極限 ⇒ 數列極限）**：`f x → L`（`x → a`）， `uₙ → a` 且 `uₙ ≠ a`，則 `f(uₙ) → L`。 |
 | **`LinearOrderedField.continuousAt_seq`** | 定理 | **連續 ⇒ 保持數列收斂**：`f` 在 `a` 連續、`uₙ → a`，則 `f(uₙ) → f(a)` （不需 `uₙ ≠ a`：`uₙ = a` 的項誤差為零）。 |
+
+### Cauchy 數列
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`LinearOrderedField.IsCauchy`** | 定義 | **Cauchy 數列**：`∀ ε > 0, ∃ N, ∀ m, n ≥ N, \|uₘ − uₙ\| < ε`。 |
+| **`LinearOrderedField.cauchy_of_tendsTo`** | 定理 | **收斂 ⇒ Cauchy**。 |
+| `LinearOrderedField.runMax` | 定義 | 前 `n + 1` 項絕對值的最大值。 |
+| `LinearOrderedField.le_runMax` | 定理 |  |
+| **`LinearOrderedField.cauchy_bounded`** | 定理 | **Cauchy ⇒ 有界**：取 `ε = 1` 的 `N`，界為 `max(前 N 項, \|u_N\| + 1)`。 |
 | **`RealAnalysis.seq_inv_nat`** | 定理 | **`1/(n+1) → 0`**（Archimedean 性質）。 |
 | **`RealAnalysis.monotone_convergence`** | 定理 | **單調收斂定理**：遞增且有上界的實數列收斂（極限為上確界，且是一個上界）。 |
 | **`RealAnalysis.antitone_convergence`** | 定理 | **單調收斂定理（遞減版）**：遞減且有下界的實數列收斂。 |
 | **`RealAnalysis.continuousAt_of_seq`** | 定理 | **連續的數列刻劃（反方向）**：若每個收斂到 `a` 的數列 `uₙ` 都使 `f(uₙ) → f(a)`， 則 `f` 在 `a` 連續。反證：不連續時對每個 `n` 取 `\|xₙ − a\| < 1/(n+1)` 而 `\|f(xₙ) − f(a)\| ≥ ε` 的點（`Classical.choose`），得到矛盾。 |
 | **`RealAnalysis.continuousAt_iff_seq`** | 定理 | **連續的數列刻劃**：`f` 在 `a` 連續 ⇔ 每個 `uₙ → a` 都有 `f(uₙ) → f(a)`。 |
+
+### Bolzano–Weierstrass 與 Cauchy 判準
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`RealAnalysis.limsup_exists`** | 定理 | **上極限的兩個性質**：有界數列有 `L` 使得 （a）對每個 `ε`，有無限多項 `> L − ε`；（b）對每個 `ε`，從某項起都 `< L + ε`。 `L` 取 `{x \| 有無限多項 ≥ x}` 的上確界。 |
+| **`RealAnalysis.bolzano_weierstrass`** | 定理 | **Bolzano–Weierstrass（聚點形式）**：有界數列有聚點—— 對每個 `ε > 0` 與 `N`，都有 `n ≥ N` 使 `\|uₙ − L\| < ε`。 |
+| **`RealAnalysis.tendsTo_of_cauchy`** | 定理 | **Cauchy ⇒ 收斂**（實數的完備性）：Cauchy 數列有界，取其聚點 `L`，再用 Cauchy 性質收斂到 `L`。 |
+| **`RealAnalysis.cauchy_iff`** | 定理 | **Cauchy 判準**：實數列收斂 ⇔ 是 Cauchy 數列。 |
 
 ---
 

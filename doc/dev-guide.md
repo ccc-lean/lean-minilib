@@ -370,6 +370,9 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `Series.one_add_le_exp` | `Real.add_one_le_exp` | Mathlib 對所有實數 |
 | `RealAnalysis.heine_cantor` | `CompactSpace.uniformContinuous_of_continuous` | Mathlib 對緊緻空間 |
 | `RealAnalysis.monotone_convergence` | `tendsto_atTop_ciSup` | |
+| `RealAnalysis.bolzano_weierstrass` | `tendsto_subseq_of_bounded` | Mathlib 給收斂子列；本庫給聚點 |
+| `RealAnalysis.tendsTo_of_cauchy` | `cauchySeq_tendsto_of_complete` | Mathlib 對任意完備一致空間 |
+| `LinearOrderedField.cauchy_of_tendsTo` | `Filter.Tendsto.cauchySeq` | |
 | `RealAnalysis.seq_inv_nat` | `tendsto_one_div_add_atTop_nhds_zero_nat` | |
 | `Real.mul_self_sqrt` | `Real.mul_self_sqrt` | 同名 |
 | `Real.sqrt_two_irrational` | `irrational_sqrt_two` | Mathlib 用 `Irrational` 謂詞 |

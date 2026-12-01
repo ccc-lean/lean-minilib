@@ -6,6 +6,8 @@
 - 數列極限的定義與代數（常數、和、負、唯一性）對任意有序域成立。
 - `seq_inv_nat`：`1/(n+1) → 0`（Archimedean 性質）。
 - **單調收斂定理**：遞增且有上界的實數列收斂到其上確界（完備性）；遞減版本取負號即得。
+- **Cauchy 判準**（`cauchy_iff`）：實數列收斂 ⇔ Cauchy；途中證明 **Bolzano–Weierstrass**（聚點形式，
+  取上極限），不需要子數列。
 - **兩種極限的橋**：函數極限把收斂數列送到收斂數列（`tendsTo_seq`、`continuousAt_seq`）；
   在實數上反之亦然（`continuousAt_iff_seq`，連續的數列刻劃）。
 
@@ -125,6 +127,56 @@ theorem continuousAt_seq {f : F → F} {a : F} (hf : ContinuousAt f a) {u : Nat 
   | inl h => show abs (f (u n) - f a) < ε; rw [h]; exact abs_sub_self_lt hε
   | inr h => exact hfδ (u n) h (hN n hn)
 
+/-! ## Cauchy 數列 -/
+
+/-- **Cauchy 數列**：`∀ ε > 0, ∃ N, ∀ m, n ≥ N, |uₘ − uₙ| < ε`。 -/
+def IsCauchy (u : Nat → F) : Prop :=
+  ∀ ε, 0 < ε → ∃ N : Nat, ∀ m n, N ≤ m → N ≤ n → abs (u m - u n) < ε
+
+/-- **收斂 ⇒ Cauchy**。 -/
+theorem cauchy_of_tendsTo {u : Nat → F} {L : F} (hu : SeqTendsTo u L) : IsCauchy u := by
+  intro ε hε
+  obtain ⟨N, hN⟩ := hu (half ε) (half_pos hε)
+  refine ⟨N, fun m n hm hn => ?_⟩
+  have e : u m - u n = (u m - L) + -(u n - L) := by ring_ac_cancel_left L
+  rw [e]
+  refine lt_of_le_of_lt (abs_triangle _ _) ?_
+  rw [abs_neg]
+  have := add_lt_add_of_lt_of_le (hN m hm) (le_of_lt (hN n hn))
+  rwa [half_add] at this
+
+/-- 前 `n + 1` 項絕對值的最大值。 -/
+noncomputable def runMax (u : Nat → F) : Nat → F
+  | 0 => abs (u 0)
+  | n + 1 => max (runMax u n) (abs (u (n + 1)))
+
+theorem le_runMax (u : Nat → F) {k n : Nat} (h : k ≤ n) : abs (u k) ≤ runMax u n := by
+  induction n with
+  | zero => have : k = 0 := by omega
+            rw [this]; exact le_refl _
+  | succ n ih =>
+    cases Nat.lt_or_ge k (n + 1) with
+    | inl hlt => exact le_trans _ _ _ (ih (by omega)) (le_max_left _ _)
+    | inr hge =>
+      have : k = n + 1 := by omega
+      rw [this]; exact le_max_right _ _
+
+/-- **Cauchy ⇒ 有界**：取 `ε = 1` 的 `N`，界為 `max(前 N 項, |u_N| + 1)`。 -/
+theorem cauchy_bounded {u : Nat → F} (hu : IsCauchy u) : ∃ B, ∀ n, abs (u n) ≤ B := by
+  obtain ⟨N, hN⟩ := hu 1 zero_lt_one
+  refine ⟨max (runMax u N) (abs (u N) + 1), fun n => ?_⟩
+  cases Nat.lt_or_ge n N with
+  | inl hlt => exact le_trans _ _ _ (le_runMax u (Nat.le_of_lt hlt)) (le_max_left _ _)
+  | inr hge =>
+    refine le_trans _ _ _ ?_ (le_max_right _ _)
+    have e : u n = (u n - u N) + u N := (Ring.sub_add_cancel _ _).symm
+    have h1 : abs (u n) ≤ abs (u n - u N) + abs (u N) := by
+      calc abs (u n) = abs ((u n - u N) + u N) := by rw [← e]
+        _ ≤ abs (u n - u N) + abs (u N) := abs_triangle _ _
+    refine le_trans _ _ _ h1 ?_
+    rw [add_comm (abs (u N)) 1]
+    exact add_le_add_right (le_of_lt (hN n N hge (Nat.le_refl N))) _
+
 end LinearOrderedField
 
 namespace RealAnalysis
@@ -209,6 +261,72 @@ theorem continuousAt_iff_seq {f : Real → Real} {a : Real} :
     ContinuousAt f a ↔
       ∀ u : Nat → Real, SeqTendsTo u a → SeqTendsTo (fun n => f (u n)) (f a) :=
   ⟨fun hf _ hu => continuousAt_seq hf hu, continuousAt_of_seq⟩
+
+/-! ## Bolzano–Weierstrass 與 Cauchy 判準 -/
+
+/-- **上極限的兩個性質**：有界數列有 `L` 使得
+    （a）對每個 `ε`，有無限多項 `> L − ε`；（b）對每個 `ε`，從某項起都 `< L + ε`。
+    `L` 取 `{x | 有無限多項 ≥ x}` 的上確界。 -/
+theorem limsup_exists {u : Nat → Real} {B : Real} (hB : ∀ n, abs (u n) ≤ B) :
+    ∃ L, (∀ ε, 0 < ε → ∀ N, ∃ n, N ≤ n ∧ L - ε < u n) ∧
+      (∀ ε, 0 < ε → ∃ N, ∀ n, N ≤ n → u n < L + ε) := by
+  let S : Set Real := fun x => ∀ N, ∃ n, N ≤ n ∧ x ≤ u n
+  have hSne : ∃ x, x ∈ S :=
+    ⟨-B, fun N => ⟨N, Nat.le_refl N, (abs_le.mp (hB N)).left⟩⟩
+  have hSbd : ∃ b, ∀ x ∈ S, x ≤ b := ⟨B, fun x hx => by
+    obtain ⟨n, _, hxn⟩ := hx 0
+    exact le_trans _ _ _ hxn (le_trans _ _ _ (le_abs_self _) (hB n))⟩
+  obtain ⟨L, hL⟩ := completeness S hSne hSbd
+  refine ⟨L, fun ε hε N => ?_, fun ε hε => ?_⟩
+  · obtain ⟨x, hxS, hx⟩ := exists_lt_of_sup hε hSne hSbd hL
+    obtain ⟨n, hn, hxn⟩ := hxS N
+    exact ⟨n, hn, lt_of_lt_of_le hx hxn⟩
+  · refine by_contra fun hno => ?_
+    -- 否則 `L + ε ∈ S`，與 `L` 是上界矛盾
+    have hmem : (L + ε) ∈ S := fun N => by
+      refine by_contra fun hc => hno ⟨N, fun n hn => ?_⟩
+      refine by_contra fun hlt => hc ⟨n, hn, le_of_not_lt hlt⟩
+    exact lt_irrefl L (lt_of_lt_of_le (lt_add_of_pos hε) (hL.left _ hmem))
+
+/-- **Bolzano–Weierstrass（聚點形式）**：有界數列有聚點——
+    對每個 `ε > 0` 與 `N`，都有 `n ≥ N` 使 `|uₙ − L| < ε`。 -/
+theorem bolzano_weierstrass {u : Nat → Real} {B : Real} (hB : ∀ n, abs (u n) ≤ B) :
+    ∃ L, ∀ ε, 0 < ε → ∀ N, ∃ n, N ≤ n ∧ abs (u n - L) < ε := by
+  obtain ⟨L, ha, hb⟩ := limsup_exists hB
+  refine ⟨L, fun ε hε N => ?_⟩
+  obtain ⟨N', hN'⟩ := hb ε hε
+  obtain ⟨n, hn, hlo⟩ := ha ε hε (N + N')
+  exact ⟨n, by omega, abs_sub_lt_of_lt hlo (hN' n (by omega))⟩
+
+/-- **Cauchy ⇒ 收斂**（實數的完備性）：Cauchy 數列有界，取其聚點 `L`，再用 Cauchy 性質收斂到 `L`。 -/
+theorem tendsTo_of_cauchy {u : Nat → Real} (hu : IsCauchy u) : ∃ L, SeqTendsTo u L := by
+  obtain ⟨B, hB⟩ := cauchy_bounded hu
+  obtain ⟨L, ha, hb⟩ := limsup_exists hB
+  refine ⟨L, fun ε hε => ?_⟩
+  have hh := half_pos hε
+  obtain ⟨N, hN⟩ := hu (half ε) hh
+  obtain ⟨N', hN'⟩ := hb (half ε) hh
+  refine ⟨N, fun n hn => ?_⟩
+  -- 下界：有 `m ≥ N` 使 `u m > L − ε/2`，而 `|uₙ − uₘ| < ε/2`
+  obtain ⟨m, hm, hlo⟩ := ha (half ε) hh N
+  have h1 : L - ε < u n := by
+    have hd := lt_of_abs_sub_lt_lo (hN n m hn hm)
+    have e : L - half ε - half ε = L - ε := by
+      rw [sub_eq_add_neg, sub_eq_add_neg, sub_eq_add_neg, add_assoc, ← neg_add, half_add]
+    rw [← e]
+    exact lt_trans (add_lt_add_right hlo (-half ε)) (by rw [← sub_eq_add_neg]; exact hd)
+  -- 上界：取 `k ≥ N, N'`，`u k < L + ε/2`，而 `|uₙ − u_k| < ε/2`
+  have h2 : u n < L + ε := by
+    have hk := hN' (N + N') (Nat.le_add_left N' N)
+    have hd := lt_of_abs_sub_lt_hi (hN n (N + N') hn (Nat.le_add_right N N'))
+    have e : L + half ε + half ε = L + ε := by rw [add_assoc, half_add]
+    rw [← e]
+    exact lt_trans hd (add_lt_add_right hk (half ε))
+  exact abs_sub_lt_of_lt h1 h2
+
+/-- **Cauchy 判準**：實數列收斂 ⇔ 是 Cauchy 數列。 -/
+theorem cauchy_iff {u : Nat → Real} : IsCauchy u ↔ ∃ L, SeqTendsTo u L :=
+  ⟨tendsTo_of_cauchy, fun ⟨_, hL⟩ => cauchy_of_tendsTo hL⟩
 
 end RealAnalysis
 
