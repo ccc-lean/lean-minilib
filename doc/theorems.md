@@ -18,7 +18,7 @@
 | 5 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 83 |
 | 6 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
 | 7 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 20 |
-| 8 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 28 |
+| 8 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 43 |
 | 9 | [`Minilib.Order`](../Minilib/Order.lean) | 93 |
 | 10 | [`Minilib.Real`](../Minilib/Real.lean) | 26 |
 | 11 | [`Minilib.Limits`](../Minilib/Limits.lean) | 51 |
@@ -33,7 +33,7 @@
 | 20 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 73 |
 | 21 | [`Minilib.Complex`](../Minilib/Complex.lean) | 77 |
 
-統計：定理 678、定義 97、類別 8、結構 1、實例 22、公理 4。
+統計：定理 690、定義 100、類別 8、結構 1、實例 22、公理 4。
 
 ---
 
@@ -523,6 +523,26 @@
 | `Matrix.transpose_transpose` | 定理 | 轉置兩次回到原矩陣。 |
 | **`Matrix.transpose_mul`** | 定理 | **`(AB)ᵀ = BᵀAᵀ`**。 |
 | `Matrix.smul_mul` | 定理 | 純量倍與乘法交換：`(cA)B = c(AB)`。 |
+| `Matrix.mul_smul` | 定理 | 純量倍與乘法交換：`A(cB) = c(AB)`。 |
+| `Matrix.smul_smul` | 定理 | `c(dA) = (cd)A`。 |
+| `Matrix.one_smul` | 定理 | `1·A = A`。 |
+
+### 小維度行列式
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Matrix.sumFin_two` | 定理 |  |
+| `Matrix.sumFin_three` | 定理 |  |
+| `Matrix.fin2_cases` | 定理 |  |
+| `Matrix.det2` | 定義 | 2×2 行列式 `ad − bc`。 |
+| **`Matrix.det2_mul`** | 定理 | **2×2 行列式乘法性**：`det(AB) = det A · det B`。 |
+| `Matrix.det2_one` | 定理 | `det I = 1`。 |
+| `Matrix.adj2` | 定義 | 2×2 伴隨矩陣 `[[d, −b], [−c, a]]`。 |
+| **`Matrix.mul_adj2`** | 定理 | **伴隨矩陣公式**：`A · adj(A) = det(A) · I`。 |
+| `Matrix.det3` | 定義 | 3×3 行列式（Sarrus 公式）。 |
+| **`Matrix.det3_transpose`** | 定理 | **`det Aᵀ = det A`**（3×3）。 |
+| `Matrix.det2_transpose` | 定理 | `det Aᵀ = det A`（2×2）。 |
+| **`Matrix.mul_inv2`** | 定理 | **2×2 反矩陣**（域上）：`det A ≠ 0` ⇒ `A · (det A)⁻¹·adj(A) = I`。 |
 
 ---
 

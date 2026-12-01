@@ -233,6 +233,12 @@ example {R : Type} [CommRing R] (n : Nat) (A B C : Matrix.Mat n R) :
 example {R : Type} [CommRing R] (n : Nat) (A B : Matrix.Mat n R) :
     Matrix.transpose (A * B) = Matrix.transpose B * Matrix.transpose A := Matrix.transpose_mul A B
 
+/-- 2×2：**`det(AB) = det A · det B`**、伴隨矩陣公式。 -/
+example {R : Type} [CommRing R] (A B : Matrix.Mat 2 R) :
+    Matrix.det2 (A * B) = Matrix.det2 A * Matrix.det2 B := Matrix.det2_mul A B
+example {R : Type} [CommRing R] (A : Matrix.Mat 2 R) :
+    A * Matrix.adj2 A = Matrix.smul (Matrix.det2 A) Matrix.one := Matrix.mul_adj2 A
+
 end Examples.Algebra
 
 /-! ## 4. 微積分（`Minilib.Calculus`） -/
@@ -907,4 +913,5 @@ end Examples.FDeriv
 #print axioms Minilib.Point.law_of_cosines
 #print axioms Minilib.RealAnalysis.lhopital
 #print axioms Minilib.Matrix.mul_assoc
+#print axioms Minilib.Matrix.det2_mul
 #print axioms Minilib.Real.sqrt_two_irrational

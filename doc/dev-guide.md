@@ -298,6 +298,10 @@ instance : Monoid Two where
 - 為什麼不寫真正的 `ring`：那需要 `import Lean` 寫元程式，
   每個下游模組都會載入整個 Lean 環境，違反極小原則。
 - 適合用在逐分量的代數恆等式（例如複數的環公理每條一行）。
+- **效能注意**：`ring_ac` 用 simp 的有序改寫排序單項式，項數一多（數十項以上）或單項式裡有
+  `A 0 0`、`p.1` 這類複合式時會逾時。對策：先用 `generalize` 把複合式換成變數
+  （`Matrix.det2_mul`），或把大恆等式拆成幾個小恆等式（`Point.law_of_cosines`）。
+  約 300 項的展開（3×3 行列式乘法性）超出它的能力。
 
 另一個常用手法是**抽出共同論證**（v0.41 再進一步：三者共同的上確界延拓抽成 `interval_induction`，`bound_extend` 與 `heine_cantor` 都由它推出）：`continuousOn_bddAbove` 與 `EVT`
 原本各自重寫同一段 sup 延拓論證（合計 300 多行），抽成 `bound_extend`
@@ -380,6 +384,9 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `Matrix.mul_assoc` | `Matrix.mul_assoc` | 同名；Mathlib 對任意有限型別指標 |
 | `Matrix.transpose_mul` | `Matrix.transpose_mul` | 同名 |
 | `Matrix.sumFin_comm` | `Finset.sum_comm` | |
+| `Matrix.det2_mul` | `Matrix.det_mul` | Mathlib 對一般 `n` |
+| `Matrix.det2_transpose`、`det3_transpose` | `Matrix.det_transpose` | |
+| `Matrix.mul_adj2` | `Matrix.mul_adjugate` | |
 | `Binomial.binomial` | `add_pow` | Mathlib 用 `Finset.range` 的和與 `Nat.cast` |
 | `Binomial.choose` | `Nat.choose` | 同樣是 Pascal 遞迴 |
 | `Binomial.geom_sum` | `mul_neg_geom_sum` | 同樣是無除法形式 |

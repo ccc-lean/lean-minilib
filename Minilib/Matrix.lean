@@ -7,7 +7,9 @@
   線性、可交換求和順序（`sumFin_comm`）、指示和（`sumFin_ite`）。
 - 矩陣加法、乘法、單位矩陣、純量倍、轉置；
   **乘法結合律**、分配律、`IA = AI = A`、`(AB)ᵀ = BᵀAᵀ`。
-- 行列式只做小維度的明確公式（`det2`、`det3`，v0.53）；
+- 小維度行列式（v0.53）：2×2 的**乘法性** `det2_mul`、**伴隨矩陣公式** `mul_adj2`、
+  **反矩陣** `mul_inv2`（域上、`det ≠ 0`）、`det Aᵀ = det A`；3×3 的 Sarrus 公式 `det3` 與 `det3_transpose`。
+  3×3 乘法性用 `ring_ac` 直接展開（約 288 項）逾時，需要多線性＋交錯性，歸入一般行列式的規劃。
   一般 `n` 的行列式需要排列與交錯多線性理論，暫不做（見 `doc/roadmap.md`）。
 -/
 
@@ -218,6 +220,111 @@ theorem smul_mul (c : R) (A B : Mat n R) : smul c A * B = smul c (A * B) := by
   show sumFin n (fun k => c * A i k * B k j) = c * sumFin n (fun k => A i k * B k j)
   rw [mul_sumFin]
   apply sumFin_congr; intro k; exact Ring.mul_assoc _ _ _
+
+/-- 純量倍與乘法交換：`A(cB) = c(AB)`。 -/
+theorem mul_smul (c : R) (A B : Mat n R) : A * smul c B = smul c (A * B) := by
+  apply ext; intro i j
+  show sumFin n (fun k => A i k * (c * B k j)) = c * sumFin n (fun k => A i k * B k j)
+  rw [mul_sumFin]
+  apply sumFin_congr; intro k; ring_ac
+
+/-- `c(dA) = (cd)A`。 -/
+theorem smul_smul (c d : R) (A : Mat n R) : smul c (smul d A) = smul (c * d) A :=
+  ext fun i j => (Ring.mul_assoc c d (A i j)).symm
+
+/-- `1·A = A`。 -/
+theorem one_smul (A : Mat n R) : smul 1 A = A := ext fun i j => Ring.one_mul (A i j)
+
+/-! ## 小維度行列式 -/
+
+theorem sumFin_two (f : Fin 2 → R) : sumFin 2 f = f 0 + f 1 := by
+  show (0 : R) + f _ + f _ = _
+  rw [zero_add]; rfl
+
+theorem sumFin_three (f : Fin 3 → R) : sumFin 3 f = f 0 + f 1 + f 2 := by
+  show (0 : R) + f _ + f _ + f _ = _
+  rw [zero_add]; rfl
+
+theorem fin2_cases (i : Fin 2) : i = 0 ∨ i = 1 := by
+  match i with
+  | ⟨0, _⟩ => exact Or.inl rfl
+  | ⟨1, _⟩ => exact Or.inr rfl
+
+/-- 2×2 行列式 `ad − bc`。 -/
+def det2 (A : Mat 2 R) : R := A 0 0 * A 1 1 - A 0 1 * A 1 0
+
+/-- **2×2 行列式乘法性**：`det(AB) = det A · det B`。 -/
+theorem det2_mul (A B : Mat 2 R) : det2 (A * B) = det2 A * det2 B := by
+  show (A * B) 0 0 * (A * B) 1 1 - (A * B) 0 1 * (A * B) 1 0 = _
+  rw [mul_apply, mul_apply, mul_apply, mul_apply, sumFin_two, sumFin_two, sumFin_two, sumFin_two]
+  show _ = (A 0 0 * A 1 1 - A 0 1 * A 1 0) * (B 0 0 * B 1 1 - B 0 1 * B 1 0)
+  -- 先把八個元素換成變數，讓 `ring_ac` 只比較變數
+  generalize A 0 0 = a
+  generalize A 0 1 = b
+  generalize A 1 0 = c
+  generalize A 1 1 = d
+  generalize B 0 0 = e
+  generalize B 0 1 = f
+  generalize B 1 0 = g
+  generalize B 1 1 = h
+  ring_ac_cancel (a * c * e * f + b * d * g * h)
+
+/-- `det I = 1`。 -/
+theorem det2_one : det2 (one : Mat 2 R) = 1 := by
+  show (if (0 : Fin 2) = 0 then (1 : R) else 0) * (if (1 : Fin 2) = 1 then 1 else 0)
+    - (if (0 : Fin 2) = 1 then 1 else 0) * (if (1 : Fin 2) = 0 then 1 else 0) = 1
+  rw [ite_eq_left rfl, ite_eq_left rfl, ite_eq_right (by decide), ite_eq_right (by decide),
+    Ring.one_mul, zero_mul, sub_zero]
+
+/-- 2×2 伴隨矩陣 `[[d, −b], [−c, a]]`。 -/
+def adj2 (A : Mat 2 R) : Mat 2 R := fun i j =>
+  if i = 0 then (if j = 0 then A 1 1 else -A 0 1) else (if j = 0 then -A 1 0 else A 0 0)
+
+/-- **伴隨矩陣公式**：`A · adj(A) = det(A) · I`。 -/
+theorem mul_adj2 (A : Mat 2 R) : A * adj2 A = smul (det2 A) one := by
+  apply ext; intro i j
+  rw [mul_apply, sumFin_two]
+  show A i 0 * adj2 A 0 j + A i 1 * adj2 A 1 j = det2 A * (if i = j then 1 else 0)
+  have h00 : adj2 A 0 0 = A 1 1 := by
+    show (if (0 : Fin 2) = 0 then _ else _) = _; rw [ite_eq_left rfl, ite_eq_left rfl]
+  have h01 : adj2 A 0 1 = -A 0 1 := by
+    show (if (0 : Fin 2) = 0 then _ else _) = _
+    rw [ite_eq_left rfl, ite_eq_right (by decide)]
+  have h10 : adj2 A 1 0 = -A 1 0 := by
+    show (if (1 : Fin 2) = 0 then _ else _) = _
+    rw [ite_eq_right (by decide), ite_eq_left rfl]
+  have h11 : adj2 A 1 1 = A 0 0 := by
+    show (if (1 : Fin 2) = 0 then _ else _) = _
+    rw [ite_eq_right (by decide), ite_eq_right (by decide)]
+  unfold det2
+  rcases fin2_cases i with rfl | rfl <;> rcases fin2_cases j with rfl | rfl
+  · rw [h00, h10, ite_eq_left rfl, Ring.mul_one]; ring_ac
+  · rw [h01, h11, ite_eq_right (by decide), mul_zero]; ring_ac_cancel (A 0 0 * A 0 1)
+  · rw [h00, h10, ite_eq_right (by decide), mul_zero]; ring_ac_cancel (A 1 0 * A 1 1)
+  · rw [h01, h11, ite_eq_left rfl, Ring.mul_one]; ring_ac
+
+/-- 3×3 行列式（Sarrus 公式）。 -/
+def det3 (A : Mat 3 R) : R :=
+  A 0 0 * (A 1 1 * A 2 2 - A 1 2 * A 2 1)
+    - A 0 1 * (A 1 0 * A 2 2 - A 1 2 * A 2 0)
+    + A 0 2 * (A 1 0 * A 2 1 - A 1 1 * A 2 0)
+
+/-- **`det Aᵀ = det A`**（3×3）。 -/
+theorem det3_transpose (A : Mat 3 R) : det3 (transpose A) = det3 A := by
+  show A 0 0 * (A 1 1 * A 2 2 - A 2 1 * A 1 2) - A 1 0 * (A 0 1 * A 2 2 - A 2 1 * A 0 2)
+    + A 2 0 * (A 0 1 * A 1 2 - A 1 1 * A 0 2) = det3 A
+  unfold det3
+  ring_ac
+
+/-- `det Aᵀ = det A`（2×2）。 -/
+theorem det2_transpose (A : Mat 2 R) : det2 (transpose A) = det2 A := by
+  show A 0 0 * A 1 1 - A 1 0 * A 0 1 = A 0 0 * A 1 1 - A 0 1 * A 1 0
+  ring_ac
+
+/-- **2×2 反矩陣**（域上）：`det A ≠ 0` ⇒ `A · (det A)⁻¹·adj(A) = I`。 -/
+theorem mul_inv2 {F : Type} [Field F] (A : Mat 2 F) (h : det2 A ≠ 0) :
+    A * smul (Field.inv (det2 A)) (adj2 A) = one := by
+  rw [mul_smul, mul_adj2, smul_smul, mul_comm, Field.mul_inv_cancel _ h, one_smul]
 
 end Matrix
 
