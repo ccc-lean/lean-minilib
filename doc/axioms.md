@@ -168,6 +168,7 @@ kernel 已保證，不需額外公理。
 
 **無新增公理**，只依賴 Lean core 的 `Nat`。`no_sqrt_prime`（`x² = p·y²` 無正整數解，`p` 質數）
 由 Euclid 引理與無窮遞降證明（`no_sqrt_two` 是特例）；實數版 `Real.sqrt_prime_irrational` 在 `Sqrt`。
+**費馬小定理** `fermat_little` 用 `Binomial` 的二項式定理；為此以 core 的 `Int` 引理建立 `CommRing Int` 實例（不新增公理）。
 質數 `Prime`、階乘 `fact`、`exists_prime_dvd`、**`exists_prime_gt`（質數無限多）**；整除沿用 Lean core。
 
 ## 已知可再緊縮處

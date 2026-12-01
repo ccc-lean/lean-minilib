@@ -746,6 +746,11 @@ example (p a b : Nat) (hp : NumberTheory.Prime p) (h : p ∣ a * b) : p ∣ a �
 example (p x y : Nat) (hp : NumberTheory.Prime p) (hy : y ≠ 0) :
     natCast x * Field.inv (natCast y) ≠ sqrt (natCast p) := sqrt_prime_irrational hp x y hy
 
+/-- **費馬小定理**：`p ∣ aᵖ − a`；以及 `p ∣ C(p, k)`（`0 < k < p`）。 -/
+example (p a : Nat) (hp : NumberTheory.Prime p) : (p : Int) ∣ (a : Int) ^ p - a :=
+  NumberTheory.fermat_little hp a
+example : (7 : Int) ∣ (3 : Int) ^ 7 - 3 := by decide
+
 /-- **質數有無限多個**（Euclid）；每個 `n ≥ 2` 都有質因數。 -/
 example (n : Nat) : ∃ p, n < p ∧ NumberTheory.Prime p := NumberTheory.exists_prime_gt n
 example (n : Nat) (h : 2 ≤ n) : ∃ p, NumberTheory.Prime p ∧ p ∣ n := NumberTheory.exists_prime_dvd n h
@@ -931,4 +936,5 @@ end Examples.FDeriv
 #print axioms Minilib.Matrix.mul_assoc
 #print axioms Minilib.Matrix.det2_mul
 #print axioms Minilib.Point.apollonius
+#print axioms Minilib.NumberTheory.fermat_little
 #print axioms Minilib.Real.sqrt_two_irrational

@@ -6,12 +6,15 @@
 - **Euclid 引理**（`euclid_lemma`）：質數整除乘積 ⇒ 整除其中一個因數（借用 core 的 gcd 引理）。
 - **`x² = p·y²` 沒有正整數解**（`no_sqrt_prime`，`p` 質數，無窮遞降）：√p 是無理數的算術核心；
   `no_sqrt_two` 是 `p = 2` 的特例。實數版本 `Real.sqrt_prime_irrational` 在 `Sqrt`。
+- **費馬小定理**（`fermat_little`）：`p ∣ aᵖ − a`。用吸收恆等式與 Euclid 引理證 `p ∣ C(p, k)`，
+  再對 `a` 歸納並用 `Binomial` 的二項式定理（為此給 core 的 `Int` 建了 `CommRing` 實例）。
 - 質數 `Prime`、階乘 `fact`；**每個 `n ≥ 2` 都有質因數**（`exists_prime_dvd`，強歸納）；
   **質數有無限多個**（`exists_prime_gt`，Euclid：`n! + 1` 的質因數大於 `n`）。
   整除 `∣` 與其基本引理沿用 Lean core。
 -/
 
 import Minilib.Logic
+import Minilib.Binomial
 
 set_option autoImplicit false
 
@@ -140,6 +143,131 @@ theorem no_sqrt_prime {p : Nat} (hp : Prime p) (x : Nat) :
 /-- **`p² = 2q²` 沒有 `q ≠ 0` 的自然數解**（`no_sqrt_prime` 取 `p = 2`）。 -/
 theorem no_sqrt_two (p : Nat) : ∀ q : Nat, q ≠ 0 → p * p ≠ 2 * q * q :=
   no_sqrt_prime prime_two p
+
+/-! ## 費馬小定理 -/
+
+open Binomial
+
+/-- 吸收恆等式：`(k+1)·C(n+1, k+1) = (n+1)·C(n, k)`。 -/
+theorem choose_absorb : ∀ (n k : Nat), (k + 1) * choose (n + 1) (k + 1) = (n + 1) * choose n k
+  | 0, 0 => rfl
+  | 0, k + 1 => by
+    rw [choose_succ_succ, choose_eq_zero_of_lt (by omega : 0 < k + 1),
+      choose_eq_zero_of_lt (by omega : 0 < k + 1 + 1)]
+    simp
+  | n + 1, 0 => by
+    have ih := choose_absorb n 0
+    rw [choose_succ_succ (n + 1) 0, choose_zero_right]
+    rw [choose_zero_right] at ih
+    generalize choose (n + 1) (0 + 1) = Z at *
+    omega
+  | n + 1, k + 1 => by
+    have ih1 := choose_absorb n k
+    have ih2 := choose_absorb n (k + 1)
+    rw [choose_succ_succ (n + 1) (k + 1), choose_succ_succ n k] at *
+    generalize choose n k = X at *
+    generalize choose n (k + 1) = Y at *
+    generalize choose (n + 1) (k + 1 + 1) = W at *
+    simp only [Nat.mul_add, Nat.add_mul] at *
+    generalize k * X = kX at *
+    generalize k * Y = kY at *
+    generalize k * W = kW at *
+    generalize n * X = nX at *
+    generalize n * Y = nY at *
+    omega
+
+/-- `p` 質數、`0 < k < p` ⇒ **`p ∣ C(p, k)`**（吸收恆等式＋Euclid 引理）。 -/
+theorem prime_dvd_choose {p k : Nat} (hp : Prime p) (hk0 : 0 < k) (hkp : k < p) :
+    p ∣ choose p k := by
+  obtain ⟨m, rfl⟩ : ∃ m, p = m + 1 := ⟨p - 1, by have := hp.left; omega⟩
+  obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+  have hdvd : m + 1 ∣ (j + 1) * choose (m + 1) (j + 1) := ⟨choose m j, choose_absorb m j⟩
+  cases euclid_lemma hp hdvd with
+  | inl h1 => exact absurd (Nat.le_of_dvd (by omega) h1) (by omega)
+  | inr h2 => exact h2
+
+/-- 整數是本庫意義下的交換環（欄位用 Lean core 的 `Int` 引理填入）。 -/
+instance intCommRing : CommRing Int where
+  add_assoc := Int.add_assoc
+  add_comm := Int.add_comm
+  add_zero := Int.add_zero
+  add_left_neg := Int.add_left_neg
+  mul_assoc := Int.mul_assoc
+  one_mul := Int.one_mul
+  mul_one := Int.mul_one
+  left_distrib := Int.mul_add
+  right_distrib := Int.add_mul
+  zero_ne_one := by decide
+  mul_comm := Int.mul_comm
+
+/-- 本庫的冪就是 core 的 `^`。 -/
+theorem npow_int (x : Int) (n : Nat) : npow x n = x ^ n := by
+  induction n with
+  | zero => rw [npow_zero, Int.pow_zero]; rfl
+  | succ n ih => rw [npow_succ, ih, Int.pow_succ]
+
+/-- `nsmul m x = m·x`。 -/
+theorem nsmul_int (m : Nat) (x : Int) : nsmul m x = (m : Int) * x := by
+  induction m with
+  | zero => show (0 : Int) = 0 * x; rw [Int.zero_mul]
+  | succ m ih =>
+    show nsmul m x + x = ((m + 1 : Nat) : Int) * x
+    rw [ih, Int.natCast_add, Int.add_mul]
+    show (m : Int) * x + x = (m : Int) * x + 1 * x
+    rw [Int.one_mul]
+
+/-- `1ⁿ = 1`。 -/
+theorem npow_one_left (n : Nat) : npow (1 : Int) n = 1 := by
+  rw [npow_int]; exact Int.one_pow
+
+/-- 每項都被 `d` 整除 ⇒ 有限和被 `d` 整除。 -/
+theorem dvd_sumRange {d : Int} {f : Nat → Int} {n : Nat} (h : ∀ k, k < n → d ∣ f k) :
+    d ∣ sumRange f n := by
+  induction n with
+  | zero => exact Int.dvd_zero d
+  | succ n ih => exact Int.dvd_add (ih fun k hk => h k (by omega)) (h n (Nat.lt_succ_self n))
+
+/-- `(x + 1)ᵖ = xᵖ + 1 + M`，其中 `p ∣ M`（`p` 質數；二項式定理的中間項）。 -/
+theorem add_one_pow_prime {p : Nat} (hp : Prime p) (x : Int) :
+    ∃ M, (p : Int) ∣ M ∧ (x + 1) ^ p = x ^ p + 1 + M := by
+  obtain ⟨m, rfl⟩ : ∃ m, p = m + 1 := ⟨p - 1, by have := hp.left; omega⟩
+  have hb := binomial x 1 (m + 1)
+  rw [sumRange_shift, sumRange_succ] at hb
+  refine ⟨sumRange (fun k => term x 1 (m + 1) (k + 1)) m, ?_, ?_⟩
+  · apply dvd_sumRange
+    intro k hk
+    show (↑(m + 1) : Int) ∣ nsmul (choose (m + 1) (k + 1)) (npow x (k + 1) * npow 1 (m + 1 - (k + 1)))
+    rw [nsmul_int]
+    exact Int.dvd_trans (Int.natCast_dvd_natCast.mpr (prime_dvd_choose hp (by omega) (by omega)))
+      (Int.dvd_mul_right _ _)
+  · have h0 : term x 1 (m + 1) 0 = 1 := by
+      show nsmul (choose (m + 1) 0) (npow x 0 * npow 1 (m + 1 - 0)) = 1
+      rw [choose_zero_right, nsmul_one, npow_one_left]; rfl
+    have hp' : term x 1 (m + 1) (m + 1) = x ^ (m + 1) := by
+      show nsmul (choose (m + 1) (m + 1)) (npow x (m + 1) * npow 1 (m + 1 - (m + 1))) = _
+      rw [choose_self, nsmul_one, npow_one_left, npow_int]; exact Int.mul_one _
+    rw [← npow_int, hb, h0, hp']
+    generalize sumRange (fun k => term x 1 (m + 1) (k + 1)) m = M
+    generalize x ^ (m + 1) = P
+    show 1 + (M + P) = P + 1 + M
+    omega
+
+/-- **費馬小定理**：`p` 質數 ⇒ `p ∣ aᵖ − a`（對每個自然數 `a`）。
+    對 `a` 歸納：`(a+1)ᵖ − (a+1) = M + (aᵖ − a)`，`M` 是二項式展開的中間項。 -/
+theorem fermat_little {p : Nat} (hp : Prime p) (a : Nat) : (p : Int) ∣ (a : Int) ^ p - a := by
+  induction a with
+  | zero =>
+    have hp0 : p ≠ 0 := by have := hp.left; omega
+    show (p : Int) ∣ (0 : Int) ^ p - 0
+    rw [Int.zero_pow hp0]; exact Int.dvd_zero _
+  | succ a ih =>
+    obtain ⟨M, hM, hpow⟩ := add_one_pow_prime hp (a : Int)
+    have e : ((a + 1 : Nat) : Int) ^ p - ((a + 1 : Nat) : Int) = M + ((a : Int) ^ p - a) := by
+      rw [Int.natCast_add, show ((1 : Nat) : Int) = 1 from rfl, hpow]
+      generalize (a : Int) ^ p = P
+      omega
+    rw [e]
+    exact Int.dvd_add hM ih
 
 end NumberTheory
 

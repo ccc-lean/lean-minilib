@@ -12,7 +12,7 @@
 | # | 模組 | 宣告數 |
 |---|---|---|
 | 1 | [`Minilib.Logic`](../Minilib/Logic.lean) | 22 |
-| 2 | [`Minilib.NumberTheory`](../Minilib/NumberTheory.lean) | 10 |
+| 2 | [`Minilib.NumberTheory`](../Minilib/NumberTheory.lean) | 19 |
 | 3 | [`Minilib.Set`](../Minilib/Set.lean) | 65 |
 | 4 | [`Minilib.Function`](../Minilib/Function.lean) | 17 |
 | 5 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 83 |
@@ -33,7 +33,7 @@
 | 20 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 73 |
 | 21 | [`Minilib.Complex`](../Minilib/Complex.lean) | 77 |
 
-統計：定理 696、定義 100、類別 8、結構 1、實例 22、公理 4。
+統計：定理 704、定義 100、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -119,6 +119,20 @@
 | **`NumberTheory.euclid_lemma`** | 定理 | **Euclid 引理**：質數 `p` 整除 `ab` ⇒ `p ∣ a` 或 `p ∣ b`。 `gcd(p, a)` 整除 `p`，只能是 `1`（互質，用 core 的 `Coprime.dvd_of_dvd_mul_left`）或 `p`。 |
 | **`NumberTheory.no_sqrt_prime`** | 定理 | **`x² = p·y²` 沒有 `y ≠ 0` 的自然數解**（`p` 質數；無窮遞降）： 由 Euclid 引理 `p ∣ x`，寫成 `x = pk`，得 `y² = p·k²` 是更小的解。 |
 | **`NumberTheory.no_sqrt_two`** | 定理 | **`p² = 2q²` 沒有 `q ≠ 0` 的自然數解**（`no_sqrt_prime` 取 `p = 2`）。 |
+
+### 費馬小定理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.choose_absorb` | 定理 | 吸收恆等式：`(k+1)·C(n+1, k+1) = (n+1)·C(n, k)`。 |
+| **`NumberTheory.prime_dvd_choose`** | 定理 | `p` 質數、`0 < k < p` ⇒ **`p ∣ C(p, k)`**（吸收恆等式＋Euclid 引理）。 |
+| `NumberTheory.intCommRing` | 實例 | 整數是本庫意義下的交換環（欄位用 Lean core 的 `Int` 引理填入）。 |
+| `NumberTheory.npow_int` | 定理 | 本庫的冪就是 core 的 `^`。 |
+| `NumberTheory.nsmul_int` | 定理 | `nsmul m x = m·x`。 |
+| `NumberTheory.npow_one_left` | 定理 | `1ⁿ = 1`。 |
+| `NumberTheory.dvd_sumRange` | 定理 | 每項都被 `d` 整除 ⇒ 有限和被 `d` 整除。 |
+| `NumberTheory.add_one_pow_prime` | 定理 | `(x + 1)ᵖ = xᵖ + 1 + M`，其中 `p ∣ M`（`p` 質數；二項式定理的中間項）。 |
+| **`NumberTheory.fermat_little`** | 定理 | **費馬小定理**：`p` 質數 ⇒ `p ∣ aᵖ − a`（對每個自然數 `a`）。 對 `a` 歸納：`(a+1)ᵖ − (a+1) = M + (aᵖ − a)`，`M` 是二項式展開的中間項。 |
 
 ---
 
