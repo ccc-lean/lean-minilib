@@ -8,11 +8,14 @@
 - `sqrt a` 以 `Classical.choose` 取定，`a < 0` 時定為 `0`。
 - 唯一性靠「非負數平方相等則相等」（`eq_of_mul_self_eq`）。
 - Minkowski 不等式 `sqrt_add_le` 同時給出 `Complex.abs_add` 與 `Geometry.dist_triangle`。
+- **√2 是無理數**（`sqrt_two_irrational`，由 `NumberTheory.no_sqrt_two`）、
+  **算幾不等式** `2√(ab) ≤ a + b`（`am_gm`）。
 - **二次方程求根公式**（`quadratic_formula`）：判別式 `D ≥ 0` 時，
   `ax² + bx + c = 0 ⇔ x = (−b ± √D) / (2a)`（任意域版本 `Field.quadratic_eq_zero_iff` 的實數特例）。
 -/
 
 import Minilib.RealAnalysis
+import Minilib.NumberTheory
 
 set_option autoImplicit false
 
@@ -190,6 +193,49 @@ theorem quadratic_formula {a b c x : Real} (ha : a ≠ 0)
       x = (-b - sqrt (b * b - 4 * a * c)) / (2 * a) :=
   Field.quadratic_eq_zero_iff two_eq (Ne.symm two_pos.right) ha
     (by rw [← four_eq, mul_self_sqrt hD])
+
+/-! ## √2 是無理數、算幾不等式 -/
+
+/-- **√2 是無理數**：對任何自然數 `p, q`（`q ≠ 0`），`p/q ≠ √2`。 -/
+theorem sqrt_two_irrational (p q : Nat) (hq : q ≠ 0) :
+    natCast p * Field.inv (natCast q) ≠ sqrt 2 := by
+  intro h
+  have hqpos : (0 : Real) < natCast q := natCast_pos q (Nat.pos_of_ne_zero hq)
+  have hw : Field.inv (natCast q) * natCast q = 1 := Field.inv_mul_cancel _ (Ne.symm hqpos.right)
+  have hsq : natCast p * Field.inv (natCast q) * (natCast p * Field.inv (natCast q)) = 2 := by
+    rw [h]; exact mul_self_sqrt_two
+  -- 兩邊乘 `q²`：`p² = 2q²`
+  have hreal : natCast p * natCast p = 2 * natCast q * natCast q := by
+    calc natCast p * natCast p
+        = natCast p * Field.inv (natCast q) * (natCast p * Field.inv (natCast q))
+          * (natCast q * natCast q) := by
+          have e : natCast p * Field.inv (natCast q) * (natCast p * Field.inv (natCast q))
+                * (natCast q * natCast q)
+              = natCast p * natCast p * ((Field.inv (natCast q) * natCast q)
+                * (Field.inv (natCast q) * natCast q)) := by ring_ac
+          rw [e, hw, mul_one, mul_one]
+      _ = 2 * natCast q * natCast q := by rw [hsq, mul_assoc]
+  have hnat : p * p = 2 * q * q := by
+    apply natCast_inj
+    rw [natCast_mul, natCast_mul, natCast_mul]
+    exact hreal
+  exact NumberTheory.no_sqrt_two p q hq hnat
+
+/-- `0 ≤ a − b` ⇒ `b ≤ a`。 -/
+theorem le_of_sub_nonneg {a b : Real} (h : 0 ≤ a - b) : b ≤ a := by
+  have h1 := add_le_add_right h b
+  rwa [zero_add, Ring.sub_add_cancel] at h1
+
+/-- **算幾不等式**：`a, b ≥ 0` ⇒ `2√(ab) ≤ a + b`（由 `(√a − √b)² ≥ 0`）。 -/
+theorem am_gm {a b : Real} (ha : 0 ≤ a) (hb : 0 ≤ b) : 2 * sqrt (a * b) ≤ a + b := by
+  have h := sq_nonneg (sqrt a - sqrt b)
+  have e : (sqrt a - sqrt b) * (sqrt a - sqrt b)
+      = sqrt a * sqrt a + sqrt b * sqrt b - (sqrt a * sqrt b + sqrt a * sqrt b) := by ring_ac
+  rw [e, mul_self_sqrt ha, mul_self_sqrt hb] at h
+  have h2 := le_of_sub_nonneg h
+  have e2 : 2 * sqrt (a * b) = sqrt a * sqrt b + sqrt a * sqrt b := by
+    rw [sqrt_mul ha hb, two_eq]; ring_ac
+  rw [e2]; exact h2
 
 end Real
 

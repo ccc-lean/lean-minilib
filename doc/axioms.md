@@ -148,6 +148,11 @@ kernel 已保證，不需額外公理。
 **無新增公理。** 收斂判別都經由單調收斂定理，因此依賴完備性；
 `exp` 以 `Classical.choose` 從收斂性取出和（用到 Lean 標準的 `Classical.choice`）。
 
+## 15. 初等數論（`Minilib/NumberTheory.lean`）
+
+**無新增公理**，只依賴 Lean core 的 `Nat`。`no_sqrt_two`（`p² = 2q²` 無正整數解）
+由無窮遞降證明；實數版 `Real.sqrt_two_irrational` 在 `Sqrt`。
+
 ## 已知可再緊縮處
 
 - 環的 `right_distrib` 可由 `left_distrib`＋`mul_comm` 導出（僅在交換環中）；

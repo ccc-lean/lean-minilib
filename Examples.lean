@@ -664,6 +664,14 @@ example (a b c x : Minilib.Real) (ha : a ≠ 0) (hD : 0 ≤ b * b - 4 * a * c) :
       x = (-b + sqrt (b * b - 4 * a * c)) / (2 * a) ∨
       x = (-b - sqrt (b * b - 4 * a * c)) / (2 * a) := quadratic_formula ha hD
 
+/-- **√2 是無理數**；**算幾不等式**。 -/
+example (p q : Nat) (hq : q ≠ 0) : natCast p * Field.inv (natCast q) ≠ sqrt 2 :=
+  sqrt_two_irrational p q hq
+example (a b : Minilib.Real) (ha : 0 ≤ a) (hb : 0 ≤ b) : 2 * sqrt (a * b) ≤ a + b := am_gm ha hb
+
+/-- 算術核心：`p² = 2q²` 沒有正整數解。 -/
+example (p q : Nat) (hq : q ≠ 0) : p * p ≠ 2 * q * q := NumberTheory.no_sqrt_two p q hq
+
 end Examples.Sqrt
 
 /-! ## 9. 多項式與微積分（`Minilib.PolyCalculus`） -/
@@ -830,3 +838,5 @@ end Examples.FDeriv
 #print axioms Minilib.RealAnalysis.heine_cantor
 #print axioms Minilib.Series.exp_summable
 #print axioms Minilib.RealAnalysis.monotone_of_deriv_nonneg
+#print axioms Minilib.NumberTheory.no_sqrt_two
+#print axioms Minilib.Real.sqrt_two_irrational

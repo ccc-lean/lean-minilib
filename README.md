@@ -15,6 +15,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | 模組 | 內容 | 新增公理 |
 |---|---|---|
 | `Minilib.Logic` | 命題邏輯、量詞邏輯、Peano 包裝 | 1（排中律 `em`） |
+| `Minilib.NumberTheory` | 自然數初等數論：`p² = 2q²` 無正整數解（√2 無理的核心） | 0 |
 | `Minilib.Set` | 謂詞式集合 `α → Prop`：併、交、補、差、映像、原像 | 0 |
 | `Minilib.Algebra` | 群、環、交換環、域；`ring_ac` 迷你正規化 tactic | 類別欄位 |
 | `Minilib.Polynomial` | 係數串列多項式、求值同態、因式定理、`n` 次至多 `n` 根 | 0 |
@@ -37,6 +38,8 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 ```mermaid
 flowchart LR
   Logic --> Set
+  Logic --> NumberTheory
+  NumberTheory --> Sqrt
   Logic --> Algebra
   Algebra --> Polynomial
   Algebra --> Order
@@ -67,10 +70,10 @@ flowchart LR
 |---|---|
 | 代數 | 複數是域（`instance : Field Complex`）、`i² = −1`、`\|zw\| = \|z\|\|w\|`、**每個複數都有平方根**、**複係數二次方程必有根** |
 | 多項式 | 求值是環同態、因式定理、`n` 次多項式至多 `n` 個根、**奇次實多項式必有實根** |
-| 實數 | Archimedean 性質、√2 存在、非負實數開方、**二次方程求根公式**（對任意域） |
+| 實數 | Archimedean 性質、√2 存在、**√2 是無理數**、非負實數開方、**二次方程求根公式**（對任意域） |
 | 級數 | 比較判別法、絕對收斂 ⇒ 收斂、比值判別法、`exp` 收斂、`exp 0 = 1`、`1 + x ≤ exp x` |
 | 分析 | ε-δ 極限與導數（含鏈式法則、`(xⁿ)' = n·xⁿ⁻¹`）、夾擠定理、導數符號決定單調、**中間值定理**、**極值定理**、Rolle、**均值定理**、**單調收斂定理**、**Heine–Cantor**（均勻連續）、連續 ⇔ 保持數列收斂、**Schwarz 定理**（混合偏導可交換）、全微分與多變數鏈式法則 |
-| 不等式 | 三角不等式、Cauchy–Schwarz、Minkowski、Markov、Chebyshev |
+| 不等式 | 三角不等式、Cauchy–Schwarz、Minkowski、**算幾不等式**、Markov、Chebyshev |
 | 幾何 | **畢氏定理**、平行四邊形定律、距離三角不等式、圓的切線垂直半徑 |
 | 機率 | **Bayes 定理**、全機率公式、獨立性、變異數公式 `E[X²] − E[X]²` |
 
