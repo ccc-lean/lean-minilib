@@ -57,3 +57,4 @@
 | v0.49 | **`Binomial`** 新模組——`choose`（Pascal）、`choose_eq_zero_of_lt`、`choose_self`、`nsmul`、有限和 `sumRange`（平移、加法、分配）、**二項式定理** `binomial`（任意交換環） |
 | v0.50 | **等比數列求和** `Binomial.geom_sum`（任意交換環，無除法）、**等差數列求和** `Series.gauss_sum`、**期望值的線性性** `expectation_add`／`expectation_const_mul`、**餘弦定理** `Point.law_of_cosines`（向量形式；一維恆等式 `sq_sub_sub`） |
 | v0.51 | **Cauchy 均值定理** `cauchy_mvt`（Rolle）、**L'Hôpital 法則（0/0 型）** `lhopital`（分左右兩側 `lhopital_left`／`lhopital_right`）；`Field.div_eq_div_of_mul_eq`；`Order` 新增 `neg_lt_neg`、`abs_sub_le_left/right`、`abs_sub_lt_left/right` |
+| v0.52 | **`Matrix`** 新模組——任意交換環上的 `n×n` 矩陣 `Mat n R`：`sumFin`（線性、**交換求和順序** `sumFin_comm`、指示和 `sumFin_ite`）、加法、乘法、單位矩陣、純量倍、轉置；**乘法結合律**、分配律、`IA = AI = A`、`(AB)ᵀ = BᵀAᵀ` |

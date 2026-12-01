@@ -99,6 +99,11 @@ kernel 已保證，不需額外公理。
 **無新增公理**，只依賴 `Algebra`。係數用 `nsmul`（重複加法）乘到環元素上，
 因此對任意交換環成立，不需要自然數嵌入。
 
+## 6.6 矩陣（`Minilib/Matrix.lean`）
+
+**無新增公理**，只依賴 `Algebra`。矩陣是 `Fin n → Fin n → R`；單位矩陣用 `Fin` 的可判定相等
+（Lean core 的 `DecidableEq (Fin n)`）。
+
 ## 7. 多項式（`Minilib/Polynomial.lean`）
 
 **無新增公理**，只依賴 `Algebra`。交換環 `R` 上的多項式為係數串列

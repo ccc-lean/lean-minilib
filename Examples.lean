@@ -227,6 +227,12 @@ example {R : Type} [CommRing R] (r : R) (n : Nat) :
 /-- Pascal 三角形：`C(4, 2) = 6`。 -/
 example : Binomial.choose 4 2 = 6 := rfl
 
+/-- **矩陣乘法結合律**與 `(AB)ᵀ = BᵀAᵀ`（任意 `n`、任意交換環）。 -/
+example {R : Type} [CommRing R] (n : Nat) (A B C : Matrix.Mat n R) :
+    A * B * C = A * (B * C) := Matrix.mul_assoc A B C
+example {R : Type} [CommRing R] (n : Nat) (A B : Matrix.Mat n R) :
+    Matrix.transpose (A * B) = Matrix.transpose B * Matrix.transpose A := Matrix.transpose_mul A B
+
 end Examples.Algebra
 
 /-! ## 4. 微積分（`Minilib.Calculus`） -/
@@ -900,4 +906,5 @@ end Examples.FDeriv
 #print axioms Minilib.Binomial.binomial
 #print axioms Minilib.Point.law_of_cosines
 #print axioms Minilib.RealAnalysis.lhopital
+#print axioms Minilib.Matrix.mul_assoc
 #print axioms Minilib.Real.sqrt_two_irrational

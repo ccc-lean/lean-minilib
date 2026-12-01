@@ -377,6 +377,9 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `Complex.csqrt` | `Complex.cpow` 取 `1/2` | Mathlib 經由複數指數；本庫用實數開方的公式直接構造 |
 | `Complex.I_mul_I` | `Complex.I_mul_I` | 同名 |
 | `Complex.normSq_mul` | `Complex.normSq_mul` | 同名 |
+| `Matrix.mul_assoc` | `Matrix.mul_assoc` | 同名；Mathlib 對任意有限型別指標 |
+| `Matrix.transpose_mul` | `Matrix.transpose_mul` | 同名 |
+| `Matrix.sumFin_comm` | `Finset.sum_comm` | |
 | `Binomial.binomial` | `add_pow` | Mathlib 用 `Finset.range` 的和與 `Nat.cast` |
 | `Binomial.choose` | `Nat.choose` | 同樣是 Pascal 遞迴 |
 | `Binomial.geom_sum` | `mul_neg_geom_sum` | 同樣是無除法形式 |

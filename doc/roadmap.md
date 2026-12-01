@@ -204,4 +204,7 @@ D7 完成後再重新評估 FTC。
 - **級數與 `exp`**：基本部分 ✅ v0.42（`Series`：比較、絕對收斂、比值判別法、`exp` 收斂、`exp 0 = 1`、`1 + x ≤ exp x`）。待評估：`exp(x+y) = exp x · exp y`（級數乘積）、`exp' = exp`（逐項微分）。
 - **Riemann 積分與 FTC**：仍是最大的一塊。前置的 Heine–Cantor 已於 v0.41 完成（約 130 行，加上共用的 `interval_induction` 約 40 行），比預估的 150–250 行少。
 - ~~**複數開方與複係數二次方程**~~：✅ v0.40（`csqrt`、`Field.quadratic_eq_zero_iff`、`quadratic_has_root`）。
+- **一般 `n` 的行列式**（暫緩）：`det(AB) = det A · det B`、`A·adj(A) = det(A)·I`、`det Aᵀ = det A`
+  需要排列、符號與交錯多線性理論（估計 800–1,500 行），應獨立成一組模組規劃。
+  `Matrix` 目前提供通用矩陣代數與 2×2、3×3 行列式的明確公式。
 - ~~**`nonneg` 小巨集**~~：**決定不做**（v0.42 後實測）。全庫只有 15 行串接兩個以上非負引理，且都是一行的短式（如 `add_nonneg (sq_nonneg a) (sq_nonneg b)`）；巨集省下的字很少，卻多一個讀者看不到內部的 tactic，不利可讀性。
