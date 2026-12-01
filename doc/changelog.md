@@ -50,3 +50,4 @@
 | v0.42.1 | 評估 `nonneg` 巨集：全庫只有 15 行非負引理鏈且都很短，**決定不做**（記入 roadmap） |
 | v0.43 | **均值定理推論**：`monotone_of_deriv_nonneg`、`strictMono_of_deriv_pos`、`const_of_deriv_zero`（`mvt_sub`、`continuousOn_sub`）；**夾擠定理** `tendsTo_squeeze`（泛型）與 `seq_squeeze`；**`(xⁿ)' = n·xⁿ⁻¹`** `deriv_npow`；泛型 `deriv_eq_of` 取代 `Point.deriv_eq` |
 | v0.44 | **`NumberTheory`** 新模組——`no_sqrt_two`（`p² = 2q²` 無正整數解，無窮遞降）；`Sqrt`：**√2 是無理數** `sqrt_two_irrational`、**算幾不等式** `am_gm`、`le_of_sub_nonneg` |
+| v0.45 | **`Function`** 新模組（命名空間 `Fn`）——`Bijective`（單射、滿射沿用 Lean core）、合成保持性與反向推論、左右反函數、**雙射 ⇔ 有雙邊反函數**、反函數唯一、與 `image`／`preimage` 的關係、**Cantor 定理** |

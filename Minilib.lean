@@ -3,6 +3,7 @@
 import Minilib.Logic
 import Minilib.NumberTheory
 import Minilib.Set
+import Minilib.Function
 import Minilib.Algebra
 import Minilib.Polynomial
 import Minilib.Calculus

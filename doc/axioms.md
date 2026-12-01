@@ -16,6 +16,11 @@ kernel 已保證，不需額外公理。
 **無公理。** 集合定義為謂詞 `Set α := α → Prop`，所有運算（併、交、補、差、
 子集、映像、原像）皆為定義，恆等式（外延性、德摩根、分配律）皆為定理。
 
+## 2.5 函數（`Minilib/Function.lean`）
+
+**無新增公理。** `Injective`／`Surjective`／`LeftInverse`／`RightInverse` 沿用 Lean core 的定義；
+`bijective_iff_has_inverse` 的「⇒」方向用 `Classical.choose` 選原像。
+
 ## 3. 代數（`Minilib/Algebra.lean`）
 
 類別（class）欄位即為該結構的公理清單：

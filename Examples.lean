@@ -110,6 +110,13 @@ example : image (fun n : Nat => n + 1) (singleton 1) = singleton 2 := by
   · intro h
     exact ⟨1, rfl, by rw [h]⟩
 
+/-- 合成保持雙射；雙射 ⇔ 有雙邊反函數。 -/
+example (f : Nat → Nat) (g : Nat → Nat) (hf : Fn.Bijective f) (hg : Fn.Bijective g) :
+    Fn.Bijective (fun x => g (f x)) := Fn.bijective_comp hg hf
+
+/-- **Cantor 定理**：`ℕ` 到 `Set ℕ` 沒有滿射。 -/
+example (f : Nat → Set Nat) : ¬ Function.Surjective f := Fn.cantor f
+
 end Examples.Set
 
 /-! ## 3. 代數（`Minilib.Algebra`）
@@ -839,4 +846,5 @@ end Examples.FDeriv
 #print axioms Minilib.Series.exp_summable
 #print axioms Minilib.RealAnalysis.monotone_of_deriv_nonneg
 #print axioms Minilib.NumberTheory.no_sqrt_two
+#print axioms Minilib.Fn.cantor
 #print axioms Minilib.Real.sqrt_two_irrational

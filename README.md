@@ -17,6 +17,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Logic` | 命題邏輯、量詞邏輯、Peano 包裝 | 1（排中律 `em`） |
 | `Minilib.NumberTheory` | 自然數初等數論：`p² = 2q²` 無正整數解（√2 無理的核心） | 0 |
 | `Minilib.Set` | 謂詞式集合 `α → Prop`：併、交、補、差、映像、原像 | 0 |
+| `Minilib.Function` | 單射、滿射、雙射、合成、反函數、與 `image`／`preimage` 的關係、**Cantor 定理** | 0 |
 | `Minilib.Algebra` | 群、環、交換環、域；`ring_ac` 迷你正規化 tactic | 類別欄位 |
 | `Minilib.Polynomial` | 係數串列多項式、求值同態、因式定理、`n` 次至多 `n` 根 | 0 |
 | `Minilib.Order` | 泛型線性有序域、序引理、`abs`／`min`／`max` | 類別欄位 |
@@ -39,6 +40,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 flowchart LR
   Logic --> Set
   Logic --> NumberTheory
+  Set --> Function
   NumberTheory --> Sqrt
   Logic --> Algebra
   Algebra --> Polynomial
@@ -68,6 +70,7 @@ flowchart LR
 
 | 領域 | 定理 |
 |---|---|
+| 集合與函數 | 德摩根律、**雙射 ⇔ 有雙邊反函數**、**Cantor 定理**（無 `α → Set α` 的滿射） |
 | 代數 | 複數是域（`instance : Field Complex`）、`i² = −1`、`\|zw\| = \|z\|\|w\|`、**每個複數都有平方根**、**複係數二次方程必有根** |
 | 多項式 | 求值是環同態、因式定理、`n` 次多項式至多 `n` 個根、**奇次實多項式必有實根** |
 | 實數 | Archimedean 性質、√2 存在、**√2 是無理數**、非負實數開方、**二次方程求根公式**（對任意域） |

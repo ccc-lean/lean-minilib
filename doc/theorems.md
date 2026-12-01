@@ -14,23 +14,24 @@
 | 1 | [`Minilib.Logic`](../Minilib/Logic.lean) | 22 |
 | 2 | [`Minilib.NumberTheory`](../Minilib/NumberTheory.lean) | 3 |
 | 3 | [`Minilib.Set`](../Minilib/Set.lean) | 65 |
-| 4 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 82 |
-| 5 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
-| 6 | [`Minilib.Order`](../Minilib/Order.lean) | 84 |
-| 7 | [`Minilib.Real`](../Minilib/Real.lean) | 26 |
-| 8 | [`Minilib.Limits`](../Minilib/Limits.lean) | 47 |
-| 9 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 17 |
-| 10 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 26 |
-| 11 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 15 |
-| 12 | [`Minilib.Series`](../Minilib/Series.lean) | 24 |
-| 13 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
-| 14 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 57 |
-| 15 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
-| 16 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
-| 17 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 69 |
-| 18 | [`Minilib.Complex`](../Minilib/Complex.lean) | 73 |
+| 4 | [`Minilib.Function`](../Minilib/Function.lean) | 17 |
+| 5 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 82 |
+| 6 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
+| 7 | [`Minilib.Order`](../Minilib/Order.lean) | 84 |
+| 8 | [`Minilib.Real`](../Minilib/Real.lean) | 26 |
+| 9 | [`Minilib.Limits`](../Minilib/Limits.lean) | 47 |
+| 10 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 17 |
+| 11 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 26 |
+| 12 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 15 |
+| 13 | [`Minilib.Series`](../Minilib/Series.lean) | 24 |
+| 14 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
+| 15 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 57 |
+| 16 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
+| 17 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
+| 18 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 69 |
+| 19 | [`Minilib.Complex`](../Minilib/Complex.lean) | 73 |
 
-統計：定理 595、定義 82、類別 8、結構 1、實例 20、公理 4。
+統計：定理 611、定義 83、類別 8、結構 1、實例 20、公理 4。
 
 ---
 
@@ -212,7 +213,51 @@
 
 ---
 
-## 4. Minilib.Algebra
+## 4. Minilib.Function
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Fn.Bijective`** | 定義 | **雙射**：既單射又滿射。 |
+
+### 恆等與合成
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Fn.injective_id` | 定理 |  |
+| `Fn.surjective_id` | 定理 |  |
+| `Fn.bijective_id` | 定理 |  |
+| `Fn.injective_comp` | 定理 | 單射的合成是單射。 |
+| `Fn.surjective_comp` | 定理 | 滿射的合成是滿射。 |
+| `Fn.bijective_comp` | 定理 | 雙射的合成是雙射。 |
+| `Fn.injective_of_comp` | 定理 | `g ∘ f` 單射 ⇒ `f` 單射。 |
+| `Fn.surjective_of_comp` | 定理 | `g ∘ f` 滿射 ⇒ `g` 滿射。 |
+
+### 反函數
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Fn.injective_of_leftInverse` | 定理 | 有左反函數（`g (f x) = x`）⇒ 單射。 |
+| `Fn.surjective_of_rightInverse` | 定理 | 有右反函數（`f (g y) = y`）⇒ 滿射。 |
+| **`Fn.bijective_iff_has_inverse`** | 定理 | **雙射 ⇔ 有雙邊反函數**（`⇒` 用選擇：對每個 `y` 取一個原像）。 |
+| `Fn.inverse_unique` | 定理 | 反函數唯一：兩個雙邊反函數相等。 |
+
+### 與集合的關係
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Fn.preimage_image_of_injective` | 定理 | 單射 ⇒ `f⁻¹(f(s)) = s`。 |
+| `Fn.image_preimage_of_surjective` | 定理 | 滿射 ⇒ `f(f⁻¹(t)) = t`。 |
+| `Fn.image_inter_of_injective` | 定理 | 單射 ⇒ `f(s ∩ t) = f(s) ∩ f(t)`。 |
+
+### Cantor 定理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Fn.cantor`** | 定理 | **Cantor 定理**：沒有從 `α` 到 `Set α` 的滿射（對角論證：`{x \| x ∉ f x}` 不在值域中）。 |
+
+---
+
+## 5. Minilib.Algebra
 
 ### 自然數冪
 
@@ -333,7 +378,7 @@
 
 ---
 
-## 5. Minilib.Polynomial
+## 6. Minilib.Polynomial
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -376,7 +421,7 @@
 
 ---
 
-## 6. Minilib.Order
+## 7. Minilib.Order
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -497,7 +542,7 @@
 
 ---
 
-## 7. Minilib.Real
+## 8. Minilib.Real
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -545,7 +590,7 @@
 
 ---
 
-## 8. Minilib.Limits
+## 9. Minilib.Limits
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -619,7 +664,7 @@
 
 ---
 
-## 9. Minilib.RealAnalysis
+## 10. Minilib.RealAnalysis
 
 ### 中間值定理（Real，第 6 步）
 
@@ -660,7 +705,7 @@
 
 ---
 
-## 10. Minilib.Sqrt
+## 11. Minilib.Sqrt
 
 ### 非負數的平方比較（泛型有序域）
 
@@ -715,7 +760,7 @@
 
 ---
 
-## 11. Minilib.Sequence
+## 12. Minilib.Sequence
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -742,7 +787,7 @@
 
 ---
 
-## 12. Minilib.Series
+## 13. Minilib.Series
 
 ### 數列的兩個序性質
 
@@ -785,7 +830,7 @@
 
 ---
 
-## 13. Minilib.PolyCalculus
+## 14. Minilib.PolyCalculus
 
 ### 連續與導數
 
@@ -818,7 +863,7 @@
 
 ---
 
-## 14. Minilib.Geometry
+## 15. Minilib.Geometry
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -892,7 +937,7 @@
 
 ---
 
-## 15. Minilib.VectorCalculus
+## 16. Minilib.VectorCalculus
 
 ### 平面曲線
 
@@ -947,7 +992,7 @@
 
 ---
 
-## 16. Minilib.FDeriv
+## 17. Minilib.FDeriv
 
 ### 一維輔助：導數 ⇔ 線性誤差界
 
@@ -1005,7 +1050,7 @@
 
 ---
 
-## 17. Minilib.ProbStat
+## 18. Minilib.ProbStat
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1116,7 +1161,7 @@
 
 ---
 
-## 18. Minilib.Complex
+## 19. Minilib.Complex
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
