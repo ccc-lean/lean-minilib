@@ -687,6 +687,31 @@ theorem lt_of_abs_sub_lt_hi {y L ε : F} (h : abs (y - L) < ε) : y < L + ε := 
   have h2 := add_lt_add_right h1 L
   rwa [Ring.sub_add_cancel, add_comm ε L] at h2
 
+/-- `x ≠ 0` ⇒ `0 < |x|`。 -/
+theorem abs_pos_of_ne {x : F} (h : x ≠ 0) : 0 < abs x := by
+  refine ⟨abs_nonneg x, fun h0 => h ?_⟩
+  cases le_total 0 x with
+  | inl hn => rw [abs_of_nonneg hn] at h0; exact h0.symm
+  | inr hn => rw [abs_of_nonpos hn] at h0; rw [← neg_neg x, ← h0, neg_zero]
+
+/-- `|x⁻¹| = |x|⁻¹`（`x ≠ 0`）。 -/
+theorem abs_inv {x : F} (h : x ≠ 0) : abs (inv x) = inv (abs x) := by
+  have hA := abs_pos_of_ne h
+  apply Field.mul_left_cancel (abs x) (Ne.symm hA.right)
+  rw [← abs_mul, Field.mul_inv_cancel x h, Field.mul_inv_cancel _ (Ne.symm hA.right),
+    abs_of_nonneg zero_le_one]
+
+/-- `x⁻¹ − y⁻¹ = −(x − y)·(x⁻¹ y⁻¹)`（`x, y ≠ 0`）。 -/
+theorem inv_sub_inv {x y : F} (hx : x ≠ 0) (hy : y ≠ 0) :
+    inv x - inv y = -(x - y) * (inv x * inv y) := by
+  have e : -(x - y) * (inv x * inv y) = (y * inv y) * inv x - (x * inv x) * inv y := by ring_ac
+  rw [e, Field.mul_inv_cancel x hx, Field.mul_inv_cancel y hy, one_mul, one_mul]
+
+/-- `a + b < a + c` ⇒ `b < c`。 -/
+theorem lt_of_add_lt_add_left {a b c : F} (h : a + b < a + c) : b < c := by
+  have h1 := add_lt_add_left h (-a)
+  rwa [← add_assoc, ← add_assoc, add_left_neg, zero_add, zero_add] at h1
+
 end LinearOrderedField
 
 end Minilib

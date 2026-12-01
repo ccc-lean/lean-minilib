@@ -262,6 +262,58 @@ theorem notIsolated_self (a : F) : NotIsolated F a := by
     rw [hxa, abs_of_nonneg (le_of_lt hδhalf)]
     exact half_lt_self hδ
 
+/-- 只在 `a` 附近相等就能替換函數。 -/
+theorem tendsTo_congr_near {f g : X → F} {a : X} {L : F} {δ0 : F} (hδ0 : 0 < δ0)
+    (h : ∀ x, x ≠ a → dist x a < δ0 → f x = g x) (hf : TendsTo f a L) : TendsTo g a L := by
+  intro ε hε
+  obtain ⟨δ, hδ, hb⟩ := hf ε hε
+  refine ⟨min δ δ0, lt_min hδ hδ0, fun x hx hd => ?_⟩
+  rw [← h x hx (lt_of_lt_of_le hd (min_le_right _ _))]
+  exact hb x hx (lt_of_lt_of_le hd (min_le_left _ _))
+
+/-- **倒數的極限**：`g → L ≠ 0` ⇒ `1/g → 1/L`。
+    在 `a` 附近 `|g| > |L|/2`，於是 `|1/g − 1/L| = |g − L|/(|g||L|) ≤ |g − L|·(|L|/2)⁻¹|L|⁻¹`。 -/
+theorem lim_inv {g : X → F} {a : X} {L : F} (hg : TendsTo g a L) (hL : L ≠ 0) :
+    TendsTo (fun x => inv (g x)) a (inv L) := by
+  intro ε hε
+  have hA : 0 < abs L := abs_pos_of_ne hL
+  have hH : 0 < half (abs L) := half_pos hA
+  obtain ⟨δ1, hδ1, h1⟩ := hg (half (abs L)) hH
+  obtain ⟨δ2, hδ2, h2⟩ := hg (ε * abs L * half (abs L)) (mul_pos (mul_pos hε hA) hH)
+  refine ⟨min δ1 δ2, lt_min hδ1 hδ2, fun x hx hd => ?_⟩
+  have e1 := h1 x hx (lt_of_lt_of_le hd (min_le_left _ _))
+  have e2 := h2 x hx (lt_of_lt_of_le hd (min_le_right _ _))
+  -- `|g x| > |L|/2`
+  have hgx : half (abs L) < abs (g x) := by
+    have htri : abs L ≤ abs (g x - L) + abs (g x) := by
+      have e : L = -(g x - L) + g x := by ring_ac_cancel_left (g x)
+      calc abs L = abs (-(g x - L) + g x) := by rw [← e]
+        _ ≤ abs (-(g x - L)) + abs (g x) := abs_triangle _ _
+        _ = abs (g x - L) + abs (g x) := by rw [abs_neg]
+    have h3 := lt_of_le_of_lt htri (add_lt_add_right e1 (abs (g x)))
+    have h4 : half (abs L) + half (abs L) < half (abs L) + abs (g x) := by
+      rw [half_add]; exact h3
+    exact lt_of_add_lt_add_left h4
+  have hgpos : 0 < abs (g x) := lt_trans hH hgx
+  have hgne : g x ≠ 0 := fun h0 => (Ne.symm hgpos.right) (by rw [h0, abs_of_nonneg (le_refl 0)])
+  show abs (inv (g x) - inv L) < ε
+  rw [inv_sub_inv hgne hL, abs_mul, abs_neg, abs_mul, abs_inv hgne, abs_inv hL]
+  have hle : inv (abs (g x)) ≤ inv (half (abs L)) := inv_le_inv hH (le_of_lt hgx)
+  have hK : 0 < inv (half (abs L)) * inv (abs L) := mul_pos (inv_pos hH) (inv_pos hA)
+  have s1 : abs (g x - L) * (inv (abs (g x)) * inv (abs L))
+      ≤ abs (g x - L) * (inv (half (abs L)) * inv (abs L)) :=
+    mul_le_mul_left (mul_le_mul_right hle (le_of_lt (inv_pos hA))) _ (abs_nonneg _)
+  have s2 : abs (g x - L) * (inv (half (abs L)) * inv (abs L))
+      < ε * abs L * half (abs L) * (inv (half (abs L)) * inv (abs L)) :=
+    mul_lt_mul_right e2 hK
+  have s3 : ε * abs L * half (abs L) * (inv (half (abs L)) * inv (abs L)) = ε := by
+    have e : ε * abs L * half (abs L) * (inv (half (abs L)) * inv (abs L))
+        = ε * (abs L * inv (abs L)) * (half (abs L) * inv (half (abs L))) := by ring_ac
+    rw [e, Field.mul_inv_cancel _ (Ne.symm hA.right), Field.mul_inv_cancel _ (Ne.symm hH.right),
+      mul_one, mul_one]
+  rw [← s3]
+  exact lt_of_le_of_lt s1 s2
+
 /-- 若 `L < M`，則 `f` 不可能同時趨近 `L` 與 `M`（`a` 非孤立點）。 -/
 theorem lim_lt_lim_false_of {f : X → F} {a : X} {L M : F} (ha : NotIsolated F a)
     (hLM : L < M) (hL : TendsTo f a L) (hM : TendsTo f a M) : False := by
@@ -461,6 +513,34 @@ theorem deriv_comp {f g : F → F} {a f' g' : F}
     rw [ite_eq_right hne]
     exact Field.div_mul_div_cancel (g (f x) - g (f a))
       (f x - f a) (x - a) (fun h => hne (Ring.sub_eq_zero h))
+
+/-- **倒數的導數**：`(1/f)' = −f'/f²`（`f(a) ≠ 0`）。 -/
+theorem deriv_inv {f : F → F} {a f' : F} (hf : HasDerivAt f a f') (ha : f a ≠ 0) :
+    HasDerivAt (fun x => inv (f x)) a (-f' * (inv (f a) * inv (f a))) := by
+  have hc : TendsTo f a (f a) := deriv_continuous hf
+  -- 差商在 `a` 附近等於 `−[(f x − f a)/(x − a)] · (1/f x)(1/f a)`
+  have hq : TendsTo (fun x => -((f x - f a) / (x - a)) * (inv (f x) * inv (f a))) a
+      (-f' * (inv (f a) * inv (f a))) :=
+    lim_mul (lim_neg hf) (lim_mul (lim_inv hc ha) (lim_const _ a))
+  have hA : 0 < abs (f a) := abs_pos_of_ne ha
+  obtain ⟨δ0, hδ0, h0⟩ := hc (abs (f a)) hA
+  refine tendsTo_congr_near hδ0 (fun x hx hd => ?_) hq
+  have hfx : f x ≠ 0 := fun h => by
+    have := h0 x hx hd
+    rw [h, Ring.sub_eq_add_neg, zero_add, abs_neg] at this
+    exact lt_irrefl _ this
+  show -((f x - f a) / (x - a)) * (inv (f x) * inv (f a)) = (inv (f x) - inv (f a)) / (x - a)
+  rw [inv_sub_inv hfx ha, div_eq_mul_inv, div_eq_mul_inv]
+  ring_ac
+
+/-- **商的求導法則**：`(f/g)' = (f'g − fg')/g²`（`g(a) ≠ 0`）。 -/
+theorem deriv_div {f g : F → F} {a f' g' : F} (hf : HasDerivAt f a f') (hg : HasDerivAt g a g')
+    (ha : g a ≠ 0) :
+    HasDerivAt (fun x => f x / g x) a ((f' * g a - f a * g') * (inv (g a) * inv (g a))) := by
+  refine deriv_eq_of (deriv_mul hf (deriv_inv hg ha)) ?_
+  have e : (f' * g a - f a * g') * (inv (g a) * inv (g a))
+      = f' * (g a * inv (g a)) * inv (g a) + f a * (-g' * (inv (g a) * inv (g a))) := by ring_ac
+  rw [e, Field.mul_inv_cancel _ ha, mul_one]
 
 /-- **Fermat 引理**：內點取得局部極大且可微，則導數為零。 -/
 theorem fermat {f : F → F} {c f' : F}

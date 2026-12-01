@@ -386,6 +386,12 @@ example (f f' : Minilib.Real → Minilib.Real) (a b : Minilib.Real) (hcont : Con
 example (n : Nat) (a : Minilib.Real) :
     HasDerivAt (fun x => npow x n) a (natCast n * npow a (n - 1)) := RealAnalysis.deriv_npow n a
 
+/-- **商的求導法則**：`(f/g)' = (f'g − fg')/g²`。 -/
+example (f g : Minilib.Real → Minilib.Real) (a f' g' : Minilib.Real) (hf : HasDerivAt f a f')
+    (hg : HasDerivAt g a g') (ha : g a ≠ 0) :
+    HasDerivAt (fun x => f x / g x) a ((f' * g a - f a * g') * (Field.inv (g a) * Field.inv (g a))) :=
+  deriv_div hf hg ha
+
 /-- **夾擠定理**。 -/
 example (f g h : Minilib.Real → Minilib.Real) (a L : Minilib.Real)
     (hfg : ∀ x, x ≠ a → f x ≤ g x) (hgh : ∀ x, x ≠ a → g x ≤ h x)
@@ -852,4 +858,5 @@ end Examples.FDeriv
 #print axioms Minilib.NumberTheory.no_sqrt_two
 #print axioms Minilib.Fn.cantor
 #print axioms Minilib.NumberTheory.exists_prime_gt
+#print axioms Minilib.LinearOrderedField.deriv_div
 #print axioms Minilib.Real.sqrt_two_irrational

@@ -17,9 +17,9 @@
 | 4 | [`Minilib.Function`](../Minilib/Function.lean) | 17 |
 | 5 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 82 |
 | 6 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
-| 7 | [`Minilib.Order`](../Minilib/Order.lean) | 84 |
+| 7 | [`Minilib.Order`](../Minilib/Order.lean) | 88 |
 | 8 | [`Minilib.Real`](../Minilib/Real.lean) | 26 |
-| 9 | [`Minilib.Limits`](../Minilib/Limits.lean) | 47 |
+| 9 | [`Minilib.Limits`](../Minilib/Limits.lean) | 51 |
 | 10 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 17 |
 | 11 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 26 |
 | 12 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 15 |
@@ -31,7 +31,7 @@
 | 18 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 69 |
 | 19 | [`Minilib.Complex`](../Minilib/Complex.lean) | 73 |
 
-統計：定理 615、定義 85、類別 8、結構 1、實例 20、公理 4。
+統計：定理 623、定義 85、類別 8、結構 1、實例 20、公理 4。
 
 ---
 
@@ -550,6 +550,10 @@
 | `LinearOrderedField.abs_sub_lt_of_lt` | 定理 | 落在開區間 `(s − δ, s + δ)` ⇒ `\|y − s\| < δ`。 |
 | `LinearOrderedField.lt_of_abs_sub_lt_lo` | 定理 | `\|y − L\| < ε` ⇒ `L − ε < y`。 |
 | `LinearOrderedField.lt_of_abs_sub_lt_hi` | 定理 | `\|y − L\| < ε` ⇒ `y < L + ε`。 |
+| `LinearOrderedField.abs_pos_of_ne` | 定理 | `x ≠ 0` ⇒ `0 < \|x\|`。 |
+| `LinearOrderedField.abs_inv` | 定理 | `\|x⁻¹\| = \|x\|⁻¹`（`x ≠ 0`）。 |
+| `LinearOrderedField.inv_sub_inv` | 定理 | `x⁻¹ − y⁻¹ = −(x − y)·(x⁻¹ y⁻¹)`（`x, y ≠ 0`）。 |
+| `LinearOrderedField.lt_of_add_lt_add_left` | 定理 | `a + b < a + c` ⇒ `b < c`。 |
 
 ---
 
@@ -631,6 +635,8 @@
 | **`LinearOrderedField.tendsTo_eventually_pos`** | 定理 | **正極限的最終正性**：若 `f → L > 0`，則在 `a` 附近 `f > 0`。 |
 | `LinearOrderedField.NotIsolated` | 定義 | `a` 不是孤立點：任意近處都有異於 `a` 的點（極限唯一性需要）。 |
 | `LinearOrderedField.notIsolated_self` | 定理 | 有序域中沒有孤立點（取 `a + δ/2`）。 |
+| `LinearOrderedField.tendsTo_congr_near` | 定理 | 只在 `a` 附近相等就能替換函數。 |
+| **`LinearOrderedField.lim_inv`** | 定理 | **倒數的極限**：`g → L ≠ 0` ⇒ `1/g → 1/L`。 在 `a` 附近 `\|g\| > \|L\|/2`，於是 `\|1/g − 1/L\| = \|g − L\|/(\|g\|\|L\|) ≤ \|g − L\|·(\|L\|/2)⁻¹\|L\|⁻¹`。 |
 | `LinearOrderedField.lim_lt_lim_false_of` | 定理 | 若 `L < M`，則 `f` 不可能同時趨近 `L` 與 `M`（`a` 非孤立點）。 |
 | `LinearOrderedField.lim_lt_lim_false` | 定理 | 一維版本（有序域上自動非孤立）。 |
 | **`LinearOrderedField.lim_unique_of`** | 定理 | **極限唯一**（`a` 非孤立點）。 |
@@ -652,6 +658,8 @@
 | `LinearOrderedField.deriv_sub` | 定理 | 導數對減法封閉。 |
 | `LinearOrderedField.deriv_const_mul` | 定理 | 常數倍法則。 |
 | `LinearOrderedField.deriv_comp` | 定理 | 鏈式法則：`(g ∘ f)' = g'(f a) · f'(a)`。 |
+| **`LinearOrderedField.deriv_inv`** | 定理 | **倒數的導數**：`(1/f)' = −f'/f²`（`f(a) ≠ 0`）。 |
+| **`LinearOrderedField.deriv_div`** | 定理 | **商的求導法則**：`(f/g)' = (f'g − fg')/g²`（`g(a) ≠ 0`）。 |
 | **`LinearOrderedField.fermat`** | 定理 | **Fermat 引理**：內點取得局部極大且可微，則導數為零。 |
 | `LinearOrderedField.local_max_of_global` | 定理 | 全域上界在內點成為局部上界。 |
 

@@ -52,3 +52,4 @@
 | v0.44 | **`NumberTheory`** 新模組——`no_sqrt_two`（`p² = 2q²` 無正整數解，無窮遞降）；`Sqrt`：**√2 是無理數** `sqrt_two_irrational`、**算幾不等式** `am_gm`、`le_of_sub_nonneg` |
 | v0.45 | **`Function`** 新模組（命名空間 `Fn`）——`Bijective`（單射、滿射沿用 Lean core）、合成保持性與反向推論、左右反函數、**雙射 ⇔ 有雙邊反函數**、反函數唯一、與 `image`／`preimage` 的關係、**Cantor 定理** |
 | v0.46 | `NumberTheory`：質數 `Prime`、階乘 `fact`、`dvd_fact`、**每個 `n ≥ 2` 有質因數** `exists_prime_dvd`（強歸納）、**質數有無限多個** `exists_prime_gt`（Euclid） |
+| v0.47 | **商的求導法則**：`lim_inv`（倒數的極限）、`tendsTo_congr_near`、**`deriv_inv`**（`(1/f)' = −f'/f²`）、**`deriv_div`**；`Order` 新增 `abs_pos_of_ne`、`abs_inv`、`inv_sub_inv`、`lt_of_add_lt_add_left` |
