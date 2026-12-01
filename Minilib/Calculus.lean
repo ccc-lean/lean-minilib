@@ -499,5 +499,263 @@ theorem exists_lt_of_sup {s : Set Real} {L ε : Real} (hε : 0 < ε)
   exact (sub_lt_self hε).right
     (LinearOrderedField.le_antisymm _ _ hcon2 (sub_lt_self hε).left).symm
 
+/-! ## √2 的存在性 -/
+
+namespace LinearOrderedField
+
+open Ring CommRing Field
+
+variable {F : Type} [LinearOrderedField F]
+
+/-- 嚴格加法保序（左版本）。 -/
+theorem add_lt_add_left {a b : F} (h : a < b) (c : F) : c + a < c + b :=
+  ⟨add_le_add_left h.left c, fun heq => h.right (Ring.add_left_cancel c a b heq)⟩
+
+/-- 嚴格與非嚴格不等式相加。 -/
+theorem add_lt_add_of_lt_of_le {a b c d : F} (h1 : a < b) (h2 : c ≤ d) :
+    a + c < b + d :=
+  lt_of_lt_of_le (add_lt_add_right h1 c) (add_le_add_left h2 b)
+
+/-- 平方不超過自身（對 `0 ≤ a ≤ 1`）。 -/
+theorem sq_le_self {a : F} (h0 : 0 ≤ a) (h1 : a ≤ 1) : sq a ≤ a := by
+  have h := mul_le_mul_right h1 h0
+  rwa [Ring.one_mul] at h
+
+/-- 由 `¬ a < b` 得 `b ≤ a`。 -/
+theorem le_of_not_lt {a b : F} (h : ¬ a < b) : b ≤ a := by
+  cases le_total b a with
+  | inl hle => exact hle
+  | inr hab =>
+    cases em (a = b) with
+    | inl heq => rw [heq]; exact le_refl b
+    | inr hne => exact absurd ⟨hab, hne⟩ h
+
+/-- 由 `a − b < a − c` 得 `c < b`。 -/
+theorem lt_of_sub_lt_sub {a b c : F} (h : a - b < a - c) : c < b := by
+  have h1 : a + c < a + b := by
+    have hl : (a - b) + (b + c) = a + c := by
+      rw [← Ring.add_assoc, Ring.sub_add_cancel]
+    have hr : (a - c) + (b + c) = a + b := by
+      rw [Ring.add_comm b c, ← Ring.add_assoc, Ring.sub_add_cancel]
+    have hh := add_lt_add_right h (b + c)
+    rwa [hl, hr] at hh
+  have h2 := add_lt_add_left h1 (-a)
+  have hl : (-a) + (a + c) = c := by
+    rw [← Ring.add_assoc, Ring.add_left_neg, Ring.zero_add]
+  have hr : (-a) + (a + b) = b := by
+    rw [← Ring.add_assoc, Ring.add_left_neg, Ring.zero_add]
+  rwa [hl, hr] at h2
+
+/-- 單位元的倒數。 -/
+theorem inv_one : inv (1 : F) = 1 := by
+  have h := Field.inv_mul_cancel (1 : F) (Ne.symm Ring.zero_ne_one)
+  rwa [Ring.mul_one] at h
+
+/-- 除以非零元素再乘回。 -/
+theorem div_mul_cancel (a b : F) (hb : b ≠ 0) : a / b * b = a := by
+  rw [Field.div_eq_mul_inv, Ring.mul_assoc, Field.inv_mul_cancel b hb, Ring.mul_one]
+
+/-- 兩正數相除為正。 -/
+theorem div_pos {a b : F} (ha : 0 < a) (hb : 0 < b) : 0 < a / b :=
+  mul_pos ha (inv_pos hb)
+
+end LinearOrderedField
+
+section SqrtTwo
+
+open LinearOrderedField Ring CommRing Field
+
+/-- `2 = 1 + 1`。 -/
+theorem two_eq : (2 : Real) = 1 + 1 := by
+  show natCast (1 + 1) = (1 : Real) + 1
+  rw [natCast_add, natCast_one]
+
+/-- `0 < 2`。 -/
+theorem two_pos : (0 : Real) < 2 := by
+  show (0 : Real) < natCast 2
+  exact natCast_pos 2 (by decide)
+
+/-- `a * 2 = a + a`。 -/
+theorem mul_two (a : Real) : a * 2 = a + a := by
+  rw [two_eq, Ring.left_distrib, Ring.mul_one]
+
+/-- `2 < 2 * 2`。 -/
+theorem two_lt_two_mul_two : (2 : Real) < 2 * 2 := by
+  have h : (2 : Real) + 0 < 2 + 2 := add_lt_add_left two_pos 2
+  rw [Ring.add_zero] at h
+  rw [mul_two]
+  exact h
+
+/-- `2 ≤ y` 則 `2 < y²`。 -/
+theorem two_lt_sq_of_le {y : Real} (h : (2 : Real) ≤ y) : (2 : Real) < sq y := by
+  have h20 : (0 : Real) ≤ 2 := le_of_lt two_pos
+  have hy0 : (0 : Real) ≤ y := le_trans _ _ _ h20 h
+  have h22y : (2 : Real) * 2 ≤ 2 * y := mul_le_mul_left h 2 h20
+  have hyy : (2 : Real) * y ≤ y * y := mul_le_mul_right h hy0
+  have h222 : (2 : Real) < 2 * 2 := two_lt_two_mul_two
+  have h2y : (2 : Real) < 2 * y := lt_of_lt_of_le h222 h22y
+  show (2 : Real) < sq y
+  exact lt_of_lt_of_le h2y hyy
+
+/-- 集合 `{y | 0 ≤ y ∧ y² < 2}`。 -/
+def sqrtTwoSet : Set Real := fun y => 0 ≤ y ∧ sq y < 2
+
+/-- **√2 的存在性**：存在實數 `L` 使 `L² = 2`（完備性第二次兌現）。 -/
+theorem sqrt2_exists : ∃ L : Real, sq L = 2 := by
+  have h0S : (0 : Real) ∈ sqrtTwoSet := by
+    show 0 ≤ 0 ∧ sq 0 < 2
+    refine ⟨le_refl 0, ?_⟩
+    show sq (0 : Real) < 2
+    rw [show sq (0 : Real) = 0 from by show (0 : Real) * 0 = 0; rw [mul_zero]]
+    exact two_pos
+  have hSne : ∃ x, x ∈ sqrtTwoSet := ⟨0, h0S⟩
+  have hSbd : ∃ b, ∀ y ∈ sqrtTwoSet, y ≤ b := by
+    refine ⟨2, ?_⟩
+    intro y hy
+    have hy' : 0 ≤ y ∧ sq y < 2 := hy
+    cases le_total y 2 with
+    | inl hle => exact hle
+    | inr h2y =>
+      exfalso
+      have hlt : (2 : Real) < sq y := two_lt_sq_of_le h2y
+      exact lt_irrefl (2 : Real) (lt_of_lt_of_le hlt (le_of_lt hy'.right))
+  cases completeness sqrtTwoSet hSne hSbd with
+  | intro L hL =>
+    have hL0 : (0 : Real) ≤ L := hL.left 0 h0S
+    have hnotlt : ¬ sq L < 2 := by
+      intro hlt
+      have h2sub : 0 < 2 - sq L := sub_pos hlt
+      have hdpos : (0 : Real) < 2 * 2 + 1 := by
+        have h22pos : (0 : Real) < 2 * 2 := mul_pos two_pos two_pos
+        exact lt_of_lt_of_le h22pos (le_add_of_nonneg_right zero_le_one)
+      have hdne : (2 * 2 + 1 : Real) ≠ 0 := Ne.symm hdpos.right
+      let δ : Real := (2 - sq L) / (2 * 2 + 1)
+      have hδpos : 0 < δ := div_pos h2sub hdpos
+      have h2led : (2 : Real) ≤ 2 * 2 + 1 := by
+        have h1 : (2 : Real) ≤ 2 * 2 := by
+          rw [mul_two]
+          exact le_add_of_nonneg_right (le_of_lt two_pos)
+        exact le_trans _ _ _ h1 (le_add_of_nonneg_right zero_le_one)
+      have hδle1 : δ ≤ 1 := by
+        have hsuble : 2 - sq L ≤ 2 * 2 + 1 :=
+          le_trans _ _ _ (sub_le_self (sq_nonneg L)) h2led
+        have hle := mul_le_mul_right hsuble (le_of_lt (inv_pos hdpos))
+        rw [mul_inv_cancel (2 * 2 + 1) hdne] at hle
+        show (2 - sq L) * inv (2 * 2 + 1) ≤ 1
+        exact hle
+      have hδsq : sq δ ≤ δ := sq_le_self (le_of_lt hδpos) hδle1
+      have hLlt2 : L < 2 := by
+        cases le_total L 2 with
+        | inl hle =>
+          cases em (L = 2) with
+          | inl heq =>
+            exfalso
+            have hsq : sq L = 2 * 2 := by rw [heq]; rfl
+            have hlt22 : (2 * 2 : Real) < 2 := by rw [← hsq]; exact hlt
+            exact lt_irrefl (2 : Real)
+              (lt_of_lt_of_le two_lt_two_mul_two (le_of_lt hlt22))
+          | inr hne => exact ⟨hle, hne⟩
+        | inr h2L =>
+          exfalso
+          have hlt2 : (2 : Real) < sq L := two_lt_sq_of_le h2L
+          exact lt_irrefl (2 : Real) (lt_of_lt_of_le hlt2 (le_of_lt hlt))
+      have hLδlt : L * δ < 2 * δ := mul_lt_mul_right hLlt2 hδpos
+      have h1 : δ * L + L * δ < (2 * 2) * δ := by
+        have hδL : δ * L < 2 * δ := by
+          rw [mul_comm δ L]
+          exact hLδlt
+        have hadd := add_lt_add_of_lt_of_le hδL (le_of_lt hLδlt)
+        have h24 : (2 : Real) * δ + 2 * δ = (2 * 2) * δ := by
+          rw [← Ring.right_distrib,
+            show (2 : Real) + 2 = 2 * 2 from (mul_two 2).symm]
+        rwa [h24] at hadd
+      have h45 : (2 * 2) * δ + δ = (2 * 2 + 1) * δ := by
+        rw [Ring.right_distrib, Ring.one_mul]
+      have hsum : δ * L + (L * δ + sq δ) < (2 * 2 + 1) * δ := by
+        have hcomb := add_lt_add_of_lt_of_le h1 hδsq
+        rw [← Ring.add_assoc, ← h45]
+        exact hcomb
+      have hdδ : (2 * 2 + 1) * δ = 2 - sq L := by
+        show (2 * 2 + 1) * ((2 - sq L) / (2 * 2 + 1)) = 2 - sq L
+        rw [mul_comm (2 * 2 + 1)]
+        exact div_mul_cancel (2 - sq L) (2 * 2 + 1) hdne
+      have hlsq : sq (L + δ) < 2 := by
+        rw [Ring.sq_add, Ring.add_assoc (sq L) (δ * L) (L * δ + sq δ)]
+        have hstep : sq L + (δ * L + (L * δ + sq δ)) < sq L + ((2 * 2 + 1) * δ) :=
+          add_lt_add_left hsum (sq L)
+        have hfin : sq L + ((2 * 2 + 1) * δ) = 2 := by
+          rw [hdδ, add_comm (sq L) (2 - sq L), Ring.sub_add_cancel]
+        rw [hfin] at hstep
+        exact hstep
+      have hmem : (L + δ) ∈ sqrtTwoSet := by
+        show 0 ≤ L + δ ∧ sq (L + δ) < 2
+        exact ⟨add_nonneg hL0 (le_of_lt hδpos), hlsq⟩
+      have hle : L + δ ≤ L := hL.left (L + δ) hmem
+      have hlt' : L < L + δ := by
+        have hh := add_lt_add_left hδpos L
+        rwa [Ring.add_zero] at hh
+      exact lt_irrefl L (lt_of_lt_of_le hlt' hle)
+    have hnotgt : ¬ 2 < sq L := by
+      intro hgt
+      have hLpos : 0 < L := by
+        refine ⟨hL0, ?_⟩
+        intro heq
+        have hsq0 : sq L = 0 := by
+          rw [← heq]
+          show (0 : Real) * 0 = 0
+          rw [mul_zero]
+        have h20 : (2 : Real) < 0 := by rw [hsq0] at hgt; exact hgt
+        exact lt_irrefl (0 : Real) (lt_of_le_of_lt (le_of_lt two_pos) h20)
+      have hnumpos : 0 < sq L - 2 := sub_pos hgt
+      have hdenpos : 0 < 2 * L := mul_pos two_pos hLpos
+      let η : Real := (sq L - 2) / (2 * L)
+      have hηpos : 0 < η := div_pos hnumpos hdenpos
+      cases exists_lt_of_sup hηpos hSne hSbd hL with
+      | intro x hx =>
+        have hxmem : x ∈ sqrtTwoSet := hx.left
+        have hLηx : L - η < x := hx.right
+        have hxS : 0 ≤ x ∧ sq x < 2 := hxmem
+        have hx0 : (0 : Real) ≤ x := hxS.left
+        have hxsq : sq x < 2 := hxS.right
+        have hxle : x ≤ L := hL.left x hxmem
+        have hLxpos : 0 < L + x :=
+          lt_of_lt_of_le hLpos (le_add_of_nonneg_right hx0)
+        have hLxlt : L - x < η := by
+          have h1 : L < x + η := by
+            have hh := add_lt_add_right hLηx η
+            rwa [Ring.sub_add_cancel] at hh
+          have h2 := add_lt_add_right h1 (-x)
+          rw [show (x + η) + -x = η from by
+            rw [Ring.add_assoc x η (-x), Ring.add_comm η (-x),
+              ← Ring.add_assoc x (-x) η, Ring.add_right_neg, Ring.zero_add]] at h2
+          exact h2
+        have hprod_lt : (L - x) * (L + x) < η * (L + x) :=
+          mul_lt_mul_right hLxlt hLxpos
+        have hLxle : L + x ≤ 2 * L := by
+          have hh : L + x ≤ L + L := add_le_add_left hxle L
+          have hLL : L + L = 2 * L := by
+            have hm := mul_two L
+            rw [mul_comm L 2] at hm
+            exact hm.symm
+          rwa [hLL] at hh
+        have hηle : η * (L + x) ≤ η * (2 * L) :=
+          mul_le_mul_left hLxle η (le_of_lt hηpos)
+        have hprod_lt2 : (L - x) * (L + x) < η * (2 * L) :=
+          lt_of_lt_of_le hprod_lt hηle
+        have hprod_eq : (L - x) * (L + x) = sq L - sq x := by
+          show (L - x) * (L + x) = L * L - x * x
+          exact CommRing.mul_sub_mul_add L x
+        have hη2L : η * (2 * L) = sq L - 2 := by
+          show ((sq L - 2) / (2 * L)) * (2 * L) = sq L - 2
+          exact div_mul_cancel (sq L - 2) (2 * L) (Ne.symm hdenpos.right)
+        have hlt_sub : sq L - sq x < sq L - 2 := by
+          rw [← hprod_eq, ← hη2L]
+          exact hprod_lt2
+        have h2lt : (2 : Real) < sq x := lt_of_sub_lt_sub hlt_sub
+        exact lt_irrefl (2 : Real) (lt_of_lt_of_le h2lt (le_of_lt hxsq))
+    refine ⟨L, ?_⟩
+    exact le_antisymm (sq L) 2 (le_of_not_lt hnotgt) (le_of_not_lt hnotlt)
+
+end SqrtTwo
 
 end Minilib

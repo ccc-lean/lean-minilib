@@ -1044,9 +1044,9 @@ noncomputable def uniform (xs : List α) (s : Set α) : Real :=
   natCast (setFilter s xs).length / natCast xs.length
 ```
 
-$$
+```math
 P(s) = \frac{\#\{x \in \text{xs} \mid s(x)\}}{|\text{xs}|}
-$$
+```
 
 三條支撐引理讓證明可行。
 
@@ -1111,7 +1111,7 @@ theorem variance_eq (xs : List Real) (hne : xs ≠ []) :
 ```
 
 $$
-\operatorname{var}(X) = E[X^2] - (E[X])^2 \ge 0
+\mathrm{var}(X) = E[X^2] - (E[X])^2 \ge 0
 $$
 
 `variance_eq` 是實務上最常用的變異數計算公式。它的證明鏈極長
