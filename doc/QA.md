@@ -19,8 +19,8 @@ $$
 
 因為在 `minilib` 裡，`Set α` 的本質是 `α → Prop`（一個把元素映到命題的函數），所以要證明兩個集合 `s` 和 `t` 相等（`s = t`），剛好需要拆成兩層來證：
 
-1. **先把「兩個函數相等」化約成「對每個輸入的輸出都相等」** $\longrightarrow$ 用 `funext`
-2. **再把「兩個命題相等」化約成「兩個命題互相蘊含（等價）」** $\longrightarrow$ 用 `propext`
+1. **先把「兩個函數相等」化約成「對每個輸入的輸出都相等」** $`\longrightarrow`$ 用 `funext`
+2. **再把「兩個命題相等」化約成「兩個命題互相蘊含（等價）」** $`\longrightarrow`$ 用 `propext`
 
 ---
 
@@ -78,7 +78,6 @@ theorem ext {s t : Set α} (h : ∀ a, a ∈ s ↔ a ∈ t) : s = t := by
 * `propext` 在 Lean 4 中是直接內建的公理（`axiom`）。
 * `funext` 在 Lean 4 中**不是**獨立公理，而是用商型別（Quotient）的公理 `Quot.sound` 推導出來的**定理**。所以只要用到集合外延性 `ext`，背後就會連帶依賴 `propext` 和 `Quot.sound`。
 
-
 ## 問: 這種設計會有羅素集合悖論嗎？
 
 答：
@@ -95,8 +94,12 @@ theorem ext {s t : Set α} (h : ∀ a, a ∈ s ↔ a ∈ t) : s = t := by
 ### 1. 直接原因：`x ∈ x` 在型別檢查階段就過不了
 
 在樸素集合論中，羅素悖論需要構造集合：
-$$R = \{ x \mid x \notin x \}$$
-然後問 $R \in R$ 是否成立，進而導出 $R \in R \leftrightarrow R \notin R$ 的矛盾。
+
+$$
+R = \{ x \mid x \notin x \}
+$$
+
+然後問 $`R \in R`$ 是否成立，進而導出 $`R \in R \leftrightarrow R \notin R`$ 的矛盾。
 
 但在 `minilib` 的設計中：
 ```lean
@@ -142,4 +145,4 @@ instance : Membership α (Set α) where
 既然 `Set` 層（加上 `Logic` 層的 `em`）在型別論與經典邏輯下都是安全的，整個 `minilib` 中**唯一可能意外引入矛盾的地方**，只剩下第 6 章的 `axiom` 宣告：
 - `Real`、`instLinearOrderedFieldReal`、`completeness`
 
-不過這三條合起來剛好就是數學上標準的「**完備線性有序域**」（也就是實數 $\mathbb{R}$ 的二階公理化），在標準集合論（ZFC）中有真實模型存在，本身是一致的。只要後續擴充（例如做極限與導數）遵守文中說的「不再新增 `axiom`」，整個 `minilib` 就不會出現羅素悖論或公理矛盾。
+不過這三條合起來剛好就是數學上標準的「**完備線性有序域**」（也就是實數 $`\mathbb{R}`$ 的二階公理化），在標準集合論（ZFC）中有真實模型存在，本身是一致的。只要後續擴充（例如做極限與導數）遵守文中說的「不再新增 `axiom`」，整個 `minilib` 就不會出現羅素悖論或公理矛盾。

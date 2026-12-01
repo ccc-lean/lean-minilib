@@ -343,6 +343,18 @@ theorem npow_two (a : R) : npow a 2 = sq a := by
   show (1 * a) * a = a * a
   rw [one_mul]
 
+/-- 減去自身的差再減去。 -/
+theorem sub_sub_self (a b : R) : a - (a - b) = b := by
+  show a + (-(a + -b)) = b
+  rw [neg_add, ← add_assoc, add_right_neg, neg_neg, zero_add]
+
+/-- 平方差：`(a - b) * (a + b) = a² - b²`。 -/
+theorem mul_sub_mul_add (a b : R) : (a - b) * (a + b) = a * a - b * b := by
+  show (a + -b) * (a + b) = a * a - b * b
+  rw [left_distrib, right_distrib, right_distrib, neg_mul, neg_mul,
+    ← sub_eq_add_neg (a * a) (b * a), CommRing.mul_comm a b,
+    ← sub_eq_add_neg (b * a) (b * b), sub_add_sub_cancel (a * a) (b * a) (b * b)]
+
 end CommRing
 
 /-! ## 域 -/

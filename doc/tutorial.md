@@ -108,7 +108,7 @@ $$
 這是整個函式庫最重要的簡化。通常「集合」是一個獨立型別，
 需要額外的公理（外延性、ZFC 選擇公理等）。本庫直接把集合定義為**謂詞**：
 
-- 「$a \in s$」等於「$s\,a$ 成立」，零成本；
+- 「 $`a \in s`$ 」等於「 $`s\,a`$ 成立」，零成本；
 - 外延性變成 `funext` 加上 `propext` 的推論；
 - 不需要任何集合論公理。
 
@@ -230,7 +230,7 @@ def image (f : α → β) (s : Set α) : Set β := fun b => ∃ a, a ∈ s ∧ f
 def preimage (f : α → β) (t : Set β) : Set α := fun a => f a ∈ t
 ```
 
-對應的數學記號是 $s \cup t$、$s \cap t$、$s^c$、$s \setminus t$、$\{a\}$。
+對應的數學記號是 $`s \cup t`$ 、 $`s \cap t`$ 、 $`s^c`$ 、 $`s \setminus t`$ 、 $`\{a\}`$ 。
 映像的記號是 $`f[s]`$ ，原像是 $`f^{-1}[t]`$ 。
 這些定義透過 `Union`、`Inter`、`SDiff`、`EmptyCollection` 實例獲得中綴記號。
 
@@ -480,8 +480,8 @@ $$
 \mathsf{Group}(G): \quad e \cdot a = a,\; a \cdot e = a,\; (ab)c = a(bc),\; a^{-1}a = e
 $$
 
-**關鍵取捨**：`Group` 只公理化左反元素 $a^{-1}a = e$。
-右反元素 $a a^{-1} = e$、消去律、$a^{-1}a^{-1} = a$ 全部是**定理**。
+**關鍵取捨**：`Group` 只公理化左反元素 $`a^{-1}a = e`$ 。
+右反元素 $`a a^{-1} = e`$ 、消去律、 $`a^{-1}a^{-1} = a`$ 全部是**定理**。
 公理越少，信任面越小。
 
 ```lean
@@ -586,7 +586,7 @@ $$
 $$
 
 展開式刻意**不用字面值 2**，因為 2 在一般環裡沒有意義。
-寫成 $\mathrm{sq}\,a + b \ast a + (a \ast b + \mathrm{sq}\,b)$ 是同義的。
+寫成 $`\mathrm{sq}\,a + b \ast a + (a \ast b + \mathrm{sq}\,b)`$ 是同義的。
 
 ### 4.5 字面值陷阱
 
@@ -632,7 +632,7 @@ $$
 d^2(p,q) = (p_x - q_x)^2 + (p_y - q_y)^2
 $$
 
-為什麼不用 $\sqrt{\cdot}$？因為實數開方的**存在性**本身需要從
+為什麼不用 $`\sqrt{\cdot}`$ ？因為實數開方的**存在性**本身需要從
 Dedekind 完備性另證，成本遠高於收益。
 以平方距離表達，畢氏定理變成純代數等式。
 
@@ -674,7 +674,7 @@ $$
 d^2(p,q) = (p - q) \cdot (p - q)
 $$
 
-分解技巧是 $p - r = (p - q) + (-(r - q))$，再套用垂直分解引理。
+分解技巧是 $`p - r = (p - q) + (-(r - q))`$ ，再套用垂直分解引理。
 
 ```lean
 theorem dot_add_pneg_self (u w : Point) (h : dot u w = 0) :
@@ -829,7 +829,7 @@ $$
 \forall a \in F.\; 0 \le a^2
 $$
 
-證明靠 `le_total 0 a` 分兩種符號情況（$a \ge 0$ 或 $-a \ge 0$），
+證明靠 `le_total 0 a` 分兩種符號情況（ $`a \ge 0`$ 或 $`-a \ge 0`$ ），
 再套 `mul_le_mul_left`。這是有序域的標準論證，本庫把它手寫出來。
 
 ### 6.5 自然數嵌入
@@ -874,10 +874,10 @@ $$
 $$
 
 這是 `completeness` 公理第一次被真正使用。證明骨架是取
-$S = \{\iota(n) \mid \iota(n) \le x\}$，由完備性得 $\sup S = L$；
-若 $L$ 不是上界，則存在 $\iota(n) \in S$ 且 $\iota(n) > L$，推出矛盾。
+$`S = \{\iota(n) \mid \iota(n) \le x\}`$ ，由完備性得 $`\sup S = L`$ ；
+若 $`L`$ 不是上界，則存在 $`\iota(n) \in S`$ 且 $`\iota(n) > L`$ ，推出矛盾。
 
-此處 `Logic` 層的 `not_forall` 與 `not_imp` 是拆解「$L$ 不是上界」的必備工具。
+此處 `Logic` 層的 `not_forall` 與 `not_imp` 是拆解「 $`L`$ 不是上界」的必備工具。
 這說明為什麼邏輯層的量詞定律值得一開始就補齊。
 
 ### 6.7 尚未完成：極限與導數
@@ -953,7 +953,7 @@ P(s \cup t) = P(s) + P(t) - P(s \cap t),
 P(s \setminus t) = P(s) - P(s \cap t)
 $$
 
-其餘有 `p_le_one`（$P(s) \le 1$）、`p_inter_le_left` 與 `p_inter_le_right`、
+其餘有 `p_le_one`（ $`P(s) \le 1`$ ）、`p_inter_le_left` 與 `p_inter_le_right`、
 `p_diff_le`。
 
 ### 7.3 條件機率與 Bayes
@@ -967,9 +967,9 @@ $$
 P(s \mid t) = \frac{P(s \cap t)}{P(t)}, \qquad P(t) \neq 0
 $$
 
-`p_cond` 的一個設計細節：$P(t) \neq 0$ 的前提被收進**獨立的參數** `_ht`
+`p_cond` 的一個設計細節： $`P(t) \neq 0`$ 的前提被收進**獨立的參數** `_ht`
 （底線前綴表示刻意不使用，但呼叫時仍須提供，用來鎖住條件）。
-因此 $P(s \mid t)$ 與 $P(s \mid t')$ 是不同的項，條件機率不會
+因此 $`P(s \mid t)`$ 與 $`P(s \mid t')`$ 是不同的項，條件機率不會
 因為前提不同而被 Lean 混淆。
 
 三條核心定理。
