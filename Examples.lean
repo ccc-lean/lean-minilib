@@ -409,6 +409,11 @@ example (f f' : Minilib.Real → Minilib.Real) (a b : Minilib.Real) (hcont : Con
 example (n : Nat) (a : Minilib.Real) :
     HasDerivAt (fun x => npow x n) a (natCast n * npow a (n - 1)) := RealAnalysis.deriv_npow n a
 
+/-- **Bernoulli 不等式**；**反向三角不等式**。 -/
+example (x : Minilib.Real) (hx : -1 ≤ x) (n : Nat) : 1 + natCast n * x ≤ npow (1 + x) n :=
+  Real.bernoulli hx n
+example (a b : Minilib.Real) : abs (abs a - abs b) ≤ abs (a - b) := abs_abs_sub_le a b
+
 /-- **L'Hôpital 法則（0/0 型）**。 -/
 example (f g f' g' : Minilib.Real → Minilib.Real) (a L δ0 : Minilib.Real) (hδ0 : 0 < δ0)
     (hf : ∀ t, LinearOrderedField.abs (t - a) < δ0 → HasDerivAt f t (f' t))
@@ -493,6 +498,11 @@ example (u : Point) : cross zero u = 0 := cross_zero_left u
 example (u : Point) : cross u zero = 0 := by
   simp only [cross, zero]
   rw [mul_zero, mul_zero, sub_self]
+
+/-- **中線長公式（Apollonius）**：`|PA|² + |PB|² = 2|PM|² + 2|AM|²`。 -/
+example (P A B : Point) :
+    distSq P A + distSq P B = 2 * distSq P (midpoint A B) + 2 * distSq A (midpoint A B) :=
+  apollonius P A B
 
 /-- **餘弦定理（向量形式）**。 -/
 example (p q r : Point) :
@@ -914,4 +924,5 @@ end Examples.FDeriv
 #print axioms Minilib.RealAnalysis.lhopital
 #print axioms Minilib.Matrix.mul_assoc
 #print axioms Minilib.Matrix.det2_mul
+#print axioms Minilib.Point.apollonius
 #print axioms Minilib.Real.sqrt_two_irrational

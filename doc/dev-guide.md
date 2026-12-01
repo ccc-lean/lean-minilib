@@ -391,6 +391,9 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `Binomial.choose` | `Nat.choose` | 同樣是 Pascal 遞迴 |
 | `Binomial.geom_sum` | `mul_neg_geom_sum` | 同樣是無除法形式 |
 | `Series.gauss_sum` | `Finset.sum_range_id_mul_two` | |
+| `Point.apollonius` | `EuclideanGeometry.dist_sq_add_dist_sq_eq_two_mul_dist_midpoint_sq_add_half_dist_sq` | Mathlib 寫成 `2PM² + AB²/2` |
+| `Real.bernoulli` | `one_add_mul_le_pow` | Mathlib 只要求 `x ≥ −2` |
+| `LinearOrderedField.abs_abs_sub_le` | `abs_abs_sub_abs_le_abs_sub` | |
 | `Point.law_of_cosines` | `EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_sub_two_mul_dist_mul_dist_mul_cos_angle` | Mathlib 用角度與餘弦；本庫用內積 |
 | `Complex.eval_conj` | `Polynomial.aeval_conj` | Mathlib 對 `RCLike` |
 | `Poly.eval_mul` | `Polynomial.eval_mul` | Mathlib 的多項式是正規化的有限支撐函數 |

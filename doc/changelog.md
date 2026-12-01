@@ -59,3 +59,4 @@
 | v0.51 | **Cauchy 均值定理** `cauchy_mvt`（Rolle）、**L'Hôpital 法則（0/0 型）** `lhopital`（分左右兩側 `lhopital_left`／`lhopital_right`）；`Field.div_eq_div_of_mul_eq`；`Order` 新增 `neg_lt_neg`、`abs_sub_le_left/right`、`abs_sub_lt_left/right` |
 | v0.52 | **`Matrix`** 新模組——任意交換環上的 `n×n` 矩陣 `Mat n R`：`sumFin`（線性、**交換求和順序** `sumFin_comm`、指示和 `sumFin_ite`）、加法、乘法、單位矩陣、純量倍、轉置；**乘法結合律**、分配律、`IA = AI = A`、`(AB)ᵀ = BᵀAᵀ` |
 | v0.53 | `Matrix`：`sumFin_two`／`sumFin_three`、**2×2 行列式乘法性** `det2_mul`、`det2_one`、伴隨矩陣公式 `mul_adj2`、**反矩陣** `mul_inv2`（域上）、`det2_transpose`；3×3 Sarrus 公式 `det3`、`det3_transpose`；`mul_smul`、`smul_smul`、`one_smul`。3×3 乘法性用 `ring_ac` 逾時，歸入一般行列式規劃 |
+| v0.54 | **Bernoulli 不等式** `Real.bernoulli`、**反向三角不等式** `abs_abs_sub_le`（泛型）、**中線長公式** `Point.apollonius`（`\|PA\|² + \|PB\|² = 2\|PM\|² + 2\|AM\|²`；一維 `apollonius_coord`） |

@@ -19,21 +19,21 @@
 | 6 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
 | 7 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 20 |
 | 8 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 43 |
-| 9 | [`Minilib.Order`](../Minilib/Order.lean) | 93 |
-| 10 | [`Minilib.Real`](../Minilib/Real.lean) | 26 |
+| 9 | [`Minilib.Order`](../Minilib/Order.lean) | 94 |
+| 10 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
 | 11 | [`Minilib.Limits`](../Minilib/Limits.lean) | 51 |
 | 12 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 21 |
 | 13 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 26 |
 | 14 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 15 |
 | 15 | [`Minilib.Series`](../Minilib/Series.lean) | 25 |
 | 16 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
-| 17 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 59 |
+| 17 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 61 |
 | 18 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
 | 19 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
 | 20 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 73 |
 | 21 | [`Minilib.Complex`](../Minilib/Complex.lean) | 77 |
 
-統計：定理 690、定義 100、類別 8、結構 1、實例 22、公理 4。
+統計：定理 694、定義 100、類別 8、結構 1、實例 22、公理 4。
 
 ---
 
@@ -673,6 +673,7 @@
 | `LinearOrderedField.abs_sub_le_left` | 定理 | `x ≤ t ≤ a` ⇒ `\|t − a\| ≤ \|x − a\|`。 |
 | `LinearOrderedField.abs_sub_lt_right` | 定理 | `a ≤ t < x` ⇒ `\|t − a\| < \|x − a\|`。 |
 | `LinearOrderedField.abs_sub_lt_left` | 定理 | `x < t ≤ a` ⇒ `\|t − a\| < \|x − a\|`。 |
+| **`LinearOrderedField.abs_abs_sub_le`** | 定理 | **反向三角不等式**：`\|\|a\| − \|b\|\| ≤ \|a − b\|`。 |
 
 ---
 
@@ -721,6 +722,7 @@
 | `Real.sqrt2_not_lt` | 定理 | √2 第一步：`L = sup S` 時 `L² < 2` 不可能——取 `δ = (2 − L²)/5`， 則 `(L + δ)² < 2`，`L + δ ∈ S` 與 `L` 為上界矛盾。 |
 | `Real.sqrt2_not_gt` | 定理 | √2 第二步：`L = sup S` 時 `L² > 2` 不可能——取 `η = (L² − 2)/(2L)`， 由 sup 刻劃得 `x ∈ S` 且 `L − η < x`，推出 `x² > 2` 矛盾。 |
 | **`Real.sqrt2_exists`** | 定理 | **√2 的存在性**：存在實數 `L` 使 `L² = 2`（完備性第二次兌現）。 |
+| **`Real.bernoulli`** | 定理 | **Bernoulli 不等式**：`x ≥ −1` ⇒ `(1 + x)ⁿ ≥ 1 + n·x`。 |
 
 ---
 
@@ -1077,6 +1079,8 @@
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
+| `Point.apollonius_coord` | 定理 | 一維中線恆等式：`m = k(a + b)`、`k + k = 1` ⇒ `(x − a)² + (x − b)² = 2(x − m)² + 2(a − m)²`。 |
+| **`Point.apollonius`** | 定理 | **中線長公式（Apollonius）**：`M` 是 `AB` 的中點 ⇒ `\|PA\|² + \|PB\|² = 2\|PM\|² + 2\|AM\|²`。 |
 | `Point.dist` | 定義 | 兩點距離 `√distSq`。 |
 | `Point.dist_nonneg` | 定理 |  |
 | `Point.mul_self_dist` | 定理 | `dist² = distSq`。 |

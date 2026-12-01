@@ -467,6 +467,26 @@ theorem sqrt2_exists : ∃ L : Real, sq L = 2 := by
 
 end SqrtTwo
 
+open LinearOrderedField Ring CommRing Field in
+/-- **Bernoulli 不等式**：`x ≥ −1` ⇒ `(1 + x)ⁿ ≥ 1 + n·x`。 -/
+theorem bernoulli {x : Real} (hx : -1 ≤ x) (n : Nat) : 1 + natCast n * x ≤ npow (1 + x) n := by
+  have h1x : 0 ≤ 1 + x := by
+    have := add_le_add_left hx 1
+    rwa [add_right_neg] at this
+  induction n with
+  | zero =>
+    show 1 + (0 : Real) * x ≤ One.one
+    rw [zero_mul, add_zero]; exact le_refl _
+  | succ n ih =>
+    -- `(1 + x)ⁿ⁺¹ ≥ (1 + nx)(1 + x) = 1 + (n+1)x + nx² ≥ 1 + (n+1)x`
+    have h := mul_le_mul_right ih h1x
+    rw [← npow_succ] at h
+    refine le_trans _ _ _ ?_ h
+    have e : (1 + natCast n * x) * (1 + x) = 1 + (natCast n + 1) * x + natCast n * (x * x) := by
+      ring_ac
+    rw [e]
+    exact le_add_of_nonneg_right (mul_nonneg (natCast_nonneg n) (sq_nonneg x))
+
 end Real
 
 end Minilib

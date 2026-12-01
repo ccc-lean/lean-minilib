@@ -736,6 +736,27 @@ theorem abs_sub_lt_left {a t x : F} (h1 : x < t) (h2 : t ≤ a) : abs (t - a) < 
   rw [abs_sub_of_le h2, abs_sub_of_le (le_trans _ _ _ (le_of_lt h1) h2)]
   exact add_lt_add_left (neg_lt_neg h1) a
 
+/-- **反向三角不等式**：`||a| − |b|| ≤ |a − b|`。 -/
+theorem abs_abs_sub_le (a b : F) : abs (abs a - abs b) ≤ abs (a - b) := by
+  have h1 : abs a - abs b ≤ abs (a - b) := by
+    have ht : abs a ≤ abs (a - b) + abs b := by
+      have e : a = (a - b) + b := (Ring.sub_add_cancel a b).symm
+      calc abs a = abs ((a - b) + b) := by rw [← e]
+        _ ≤ abs (a - b) + abs b := abs_triangle _ _
+    have := add_le_add_right ht (-abs b)
+    rwa [add_assoc, add_right_neg, add_zero, ← sub_eq_add_neg] at this
+  have h2 : abs b - abs a ≤ abs (a - b) := by
+    have ht : abs b ≤ abs (a - b) + abs a := by
+      have e : b = -(a - b) + a := by ring_ac_cancel_left a
+      calc abs b = abs (-(a - b) + a) := by rw [← e]
+        _ ≤ abs (-(a - b)) + abs a := abs_triangle _ _
+        _ = abs (a - b) + abs a := by rw [abs_neg]
+    have := add_le_add_right ht (-abs a)
+    rwa [add_assoc, add_right_neg, add_zero, ← sub_eq_add_neg] at this
+  refine abs_le.mpr ⟨?_, h1⟩
+  have := neg_le_neg h2
+  rwa [← sub_swap] at this
+
 end LinearOrderedField
 
 end Minilib

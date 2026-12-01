@@ -386,6 +386,39 @@ theorem subP_midpoint_left (p q : Point) :
 
 /-! ## 距離（開方） -/
 
+/-- 一維中線恆等式：`m = k(a + b)`、`k + k = 1` ⇒ `(x − a)² + (x − b)² = 2(x − m)² + 2(a − m)²`。 -/
+theorem apollonius_coord (x a b k : Real) (hk : k + k = 1) :
+    sq (x - a) + sq (x - b) = 2 * sq (x - k * (a + b)) + 2 * sq (a - k * (a + b)) := by
+  generalize hm : k * (a + b) = m
+  -- 中點性質：`a − m = −(b − m)`
+  have hsum : (a - m) + (b - m) = 0 := by
+    have e : (a - m) + (b - m) = (a + b) * (1 - (k + k)) := by rw [← hm]; ring_ac
+    rw [e, hk, sub_self, mul_zero]
+  have ha : a - m = -(b - m) := neg_unique hsum
+  have e1 : x - a = (x - m) + (b - m) := by
+    have : x - a = (x - m) - (a - m) := by ring_ac_cancel_left m
+    rw [this, ha, sub_eq_add_neg, neg_neg]
+  have e2 : x - b = (x - m) - (b - m) := by ring_ac_cancel_left m
+  rw [e1, e2, ha, sq_neg]
+  generalize x - m = u
+  generalize b - m = d
+  simp only [sq]
+  rw [two_eq]
+  ring_ac_cancel (u * d + u * d)
+
+/-- **中線長公式（Apollonius）**：`M` 是 `AB` 的中點 ⇒ `|PA|² + |PB|² = 2|PM|² + 2|AM|²`。 -/
+theorem apollonius (P A B : Point) :
+    distSq P A + distSq P B = 2 * distSq P (midpoint A B) + 2 * distSq A (midpoint A B) := by
+  show sq (P.1 - A.1) + sq (P.2 - A.2) + (sq (P.1 - B.1) + sq (P.2 - B.2))
+    = 2 * (sq (P.1 - inv 2 * (A.1 + B.1)) + sq (P.2 - inv 2 * (A.2 + B.2)))
+      + 2 * (sq (A.1 - inv 2 * (A.1 + B.1)) + sq (A.2 - inv 2 * (A.2 + B.2)))
+  have h1 := apollonius_coord P.1 A.1 B.1 (inv 2) inv_natCast_pair
+  have h2 := apollonius_coord P.2 A.2 B.2 (inv 2) inv_natCast_pair
+  have e : sq (P.1 - A.1) + sq (P.2 - A.2) + (sq (P.1 - B.1) + sq (P.2 - B.2))
+      = (sq (P.1 - A.1) + sq (P.1 - B.1)) + (sq (P.2 - A.2) + sq (P.2 - B.2)) := by ring_ac
+  rw [e, h1, h2]
+  ring_ac
+
 /-- 兩點距離 `√distSq`。 -/
 noncomputable def dist (p q : Point) : Real := Real.sqrt (distSq p q)
 
