@@ -257,7 +257,7 @@ instance : Monoid Two where
    也是迴歸測試——`lake build` 通過即代表新定理可用且敘述合理。
 5. **更新定理總覽**：執行 `python3 scripts/gen_theorems.py` 重新產生 `doc/theorems.md`
    （CI 會檢查是否同步）；新定理請寫 docstring，招牌結果用 `**粗體**` 標記。
-6. **守住預算**：跑 `./scripts/budget.sh`，單一檔案 ≤ 1,000 行、
+6. **保持可讀**：跑 `./scripts/budget.sh`，單一檔案 ≤ 1,000 行、
    單一證明 ≤ 120 行（見 [`roadmap.md`](roadmap.md) §2）。
 
 ## 4. 設計決策紀錄：ε-δ 極限與導數

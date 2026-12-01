@@ -23,5 +23,5 @@ jobs:
       - name: 定理總覽與原始碼同步
         run: python3 scripts/gen_theorems.py --check
 
-      - name: 極小化預算（超標只警告）
+      - name: 可讀性規則：單檔與單一證明長度（超標只警告）
         run: ./scripts/budget.sh

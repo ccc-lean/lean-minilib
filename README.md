@@ -80,7 +80,7 @@ flowchart LR
 | [`doc/axioms.md`](doc/axioms.md) | 各層公理清單 |
 | [`doc/dev-guide.md`](doc/dev-guide.md) | 設計想法、證明方法、貢獻流程、命名慣例、Mathlib 對照 |
 | [`doc/QA.md`](doc/QA.md) | 問答（外延性、羅素悖論…） |
-| [`doc/roadmap.md`](doc/roadmap.md) | 路線圖：現況、預算與階段規劃 |
+| [`doc/roadmap.md`](doc/roadmap.md) | 路線圖：現況、原則與階段規劃 |
 | [`doc/changelog.md`](doc/changelog.md) | 版本歷史 |
 
 ## 使用
@@ -116,7 +116,7 @@ lake env lean scripts/AxiomAudit.lean
 - `lake build` 建置函式庫與 `Examples.lean`。`Examples.lean` 逐模組示範用法，
   同時是迴歸測試：編譯通過，所有範例就都成立。
 - `scripts/AxiomAudit.lean` 對全部定理、定義與實例做公理稽核。
-- `scripts/budget.sh` 檢查極小化預算（總行數、單檔行數、單一證明長度）。
+- `scripts/budget.sh` 檢查可讀性規則（單檔 ≤ 1,000 行、單一證明 ≤ 120 行），並記錄總行數。
 - `scripts/gen_theorems.py` 從原始碼產生 `doc/theorems.md`（`--check` 檢查是否同步）。
 
 需求：Lean 4（見 `lean-toolchain`）。

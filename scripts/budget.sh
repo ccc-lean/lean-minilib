@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
-# budget.sh — 檢查「極小化預算」（見 doc/plan.md §2）。
-# 超過預算只印警告；加 --strict 則以非零碼結束（供 CI 擋下）。
+# budget.sh — 檢查可讀性規則（見 doc/roadmap.md §2）：單一檔案與單一證明的長度。
+# 總行數只記錄、不設上限。超標只印警告；加 --strict 則以非零碼結束（供 CI 擋下）。
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
-MAX_TOTAL=8000   # 函式庫總行數
 MAX_FILE=1000    # 單一檔案行數
 MAX_PROOF=120    # 單一定理（含證明）行數
 
@@ -12,8 +11,7 @@ strict=0; [[ "${1:-}" == "--strict" ]] && strict=1
 fail=0
 
 total=$(cat Minilib/*.lean | wc -l | tr -d ' ')
-echo "函式庫總行數：$total（上限 $MAX_TOTAL）"
-(( total > MAX_TOTAL )) && { echo "⚠ 總行數超過預算"; fail=1; }
+echo "函式庫總行數：$total（只記錄，不設上限）"
 
 for f in Minilib/*.lean; do
   n=$(wc -l < "$f" | tr -d ' ')
@@ -34,6 +32,6 @@ if [[ -d .lake/build/lib/lean/Minilib ]]; then
   echo ".olean 總大小：$size（只記錄）"
 fi
 
-(( fail == 0 )) && echo "✔ 預算內"
+(( fail == 0 )) && echo "✔ 單檔與單一證明長度都在上限內"
 (( strict == 1 )) && exit $fail
 exit 0
