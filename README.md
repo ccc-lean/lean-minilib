@@ -24,6 +24,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.RealAnalysis` | 區間歸納原理、連續 ⇒ 有界、EVT、IVT、Rolle、MVT、Heine–Cantor（用到完備性） | 0 |
 | `Minilib.PolyCalculus` | 多項式連續、形式導數與可微、無窮遠行為、**奇次實多項式必有實根** | 0 |
 | `Minilib.Sequence` | 數列極限、`1/(n+1) → 0`、**單調收斂定理**、連續的數列刻劃 | 0 |
+| `Minilib.Series` | 級數：比較判別法、絕對收斂 ⇒ 收斂、比值判別法；**`exp x = Σ xⁿ/n!`** | 0 |
 | `Minilib.Sqrt` | 平方根（由 IVT）、Cauchy–Schwarz、Minkowski 三角不等式、二次方程求根公式 | 0 |
 | `Minilib.VectorCalculus` | 平面曲線的導數、圓的切線垂直半徑、偏導數、梯度、散度、旋度、**Schwarz 定理** | 0 |
 | `Minilib.FDeriv` | 平面全微分：⇒ 偏導與連續、線性法則、**C¹ 判準**、**曲線上的鏈式法則** | 0 |
@@ -47,6 +48,7 @@ flowchart LR
   RealAnalysis --> Sqrt
   Real --> Sequence
   Limits --> Sequence
+  Sequence --> Series
   Polynomial --> PolyCalculus
   RealAnalysis --> PolyCalculus
   Sqrt --> Geometry
@@ -66,6 +68,7 @@ flowchart LR
 | 代數 | 複數是域（`instance : Field Complex`）、`i² = −1`、`\|zw\| = \|z\|\|w\|`、**每個複數都有平方根**、**複係數二次方程必有根** |
 | 多項式 | 求值是環同態、因式定理、`n` 次多項式至多 `n` 個根、**奇次實多項式必有實根** |
 | 實數 | Archimedean 性質、√2 存在、非負實數開方、**二次方程求根公式**（對任意域） |
+| 級數 | 比較判別法、絕對收斂 ⇒ 收斂、比值判別法、`exp` 收斂、`exp 0 = 1`、`1 + x ≤ exp x` |
 | 分析 | ε-δ 極限與導數（含鏈式法則）、**中間值定理**、**極值定理**、Rolle、**均值定理**、**單調收斂定理**、**Heine–Cantor**（均勻連續）、連續 ⇔ 保持數列收斂、**Schwarz 定理**（混合偏導可交換）、全微分與多變數鏈式法則 |
 | 不等式 | 三角不等式、Cauchy–Schwarz、Minkowski、Markov、Chebyshev |
 | 幾何 | **畢氏定理**、平行四邊形定律、距離三角不等式、圓的切線垂直半徑 |

@@ -46,3 +46,4 @@
 | v0.39 | 階段 F 第 3 層：**`FDeriv`** 新模組——全微分 `HasFDerivAt`（誤差 ≤ ε·方框距離）、全微分 ⇒ 偏導（`fderiv_grad`）與連續、線性法則、**C¹ 判準** `fderiv_of_continuous_partials`（兩次均值定理）、`fderiv_xy`、**曲線上的鏈式法則** `fderiv_comp_curve`；一維輔助：導數 ⇔ 線性誤差界、不限順序的 `mvt_between`；`Order` 新增 `max_le`、`max_eq_left/right` |
 | v0.40 | **二次方程對任意域**：`Field.quadratic_eq_zero_iff`（`t = 1 + 1` 代表 2）、`eq_or_eq_neg_of_mul_self_eq`、`complete_square` 移到 `Algebra`，實數版 `quadratic_formula` 改為一行引用；**複數平方根** `csqrt`（`csqrt_mul_self`）與 **`quadratic_has_root`**（複係數二次方程必有根）；`Order` 新增 `lt_of_not_ge` |
 | v0.41 | **區間歸納原理** `interval_induction`（上確界延拓抽成一條定理，`bound_extend` 改由它推出）；**Heine–Cantor** `heine_cantor`（閉區間上連續 ⇒ 均勻連續 `UniformContinuousOn`）；`Order` 新增 `abs_sub_lt_of_lt` |
+| v0.42 | **`Series`** 新模組——部分和、`HasSum`、`lim_le_of_le`／`le_lim_of_mono`、非負有界 ⇒ 收斂、**比較判別法**、**絕對收斂 ⇒ 收斂**（正負部）、**比值判別法（1/2 版，不變量 `Sₙ + 2uₙ`）**；**`exp x = Σ xⁿ/n!`** 對所有實數收斂、`exp 0 = 1`、`x ≥ 0` 時 `1 + x ≤ exp x` |

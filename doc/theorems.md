@@ -21,14 +21,15 @@
 | 8 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 11 |
 | 9 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 23 |
 | 10 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 14 |
-| 11 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
-| 12 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 57 |
-| 13 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 32 |
-| 14 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
-| 15 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 69 |
-| 16 | [`Minilib.Complex`](../Minilib/Complex.lean) | 73 |
+| 11 | [`Minilib.Series`](../Minilib/Series.lean) | 24 |
+| 12 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
+| 13 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 57 |
+| 14 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 32 |
+| 15 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
+| 16 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 69 |
+| 17 | [`Minilib.Complex`](../Minilib/Complex.lean) | 73 |
 
-統計：定理 559、定義 78、類別 8、結構 1、實例 20、公理 4。
+統計：定理 579、定義 82、類別 8、結構 1、實例 20、公理 4。
 
 ---
 
@@ -701,7 +702,50 @@
 
 ---
 
-## 11. Minilib.PolyCalculus
+## 11. Minilib.Series
+
+### 數列的兩個序性質
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Series.lim_le_of_le` | 定理 | 數列每項 `≤ T` 且收斂到 `S` ⇒ `S ≤ T`。 |
+| `Series.le_lim_of_mono` | 定理 | 遞增數列收斂到 `L` ⇒ 每項 `≤ L`。 |
+
+### 部分和與級數和
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Series.partialSum` | 定義 | 前 `n` 項和 `u₀ + ⋯ + uₙ₋₁`。 |
+| `Series.HasSum` | 定義 | 級數 `Σ uₙ` 的和是 `S`：部分和收斂到 `S`。 |
+| `Series.hasSum_unique` | 定理 | 級數和唯一。 |
+| `Series.partialSum_mono` | 定理 | 非負項 ⇒ 部分和遞增。 |
+| `Series.partialSum_congr` | 定理 | 逐項相等 ⇒ 部分和相等。 |
+| `Series.partialSum_sub` | 定理 | 部分和對減法線性。 |
+| **`Series.hasSum_of_nonneg_bdd`** | 定理 | **非負且部分和有界 ⇒ 收斂**（單調收斂定理）。 |
+| **`Series.hasSum_of_le`** | 定理 | **比較判別法**：`0 ≤ uₙ ≤ vₙ` 且 `Σ vₙ = T` ⇒ `Σ uₙ` 收斂，和 `≤ T`。 |
+| **`Series.hasSum_of_abs`** | 定理 | **絕對收斂 ⇒ 收斂**：`Σ \|uₙ\|` 收斂 ⇒ `Σ uₙ` 收斂。 拆成正部 `max uₙ 0` 與負部 `max (−uₙ) 0`，兩者都被 `\|uₙ\|` 控制。 |
+| **`Series.hasSum_of_ratio_half`** | 定理 | **比值判別法（1/2 版）**：非負項，且從第 `N` 項起 `2·uₙ₊₁ ≤ uₙ` ⇒ 收斂。 不變量：`Sₙ + 2uₙ` 從 `N` 起遞減，所以部分和以 `S_N + 2u_N` 為上界。 |
+
+### 指數函數 `exp`
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Series.expTerm` | 定義 | `exp` 的第 `n` 項 `xⁿ/n!`（遞迴：`t₀ = 1`，`tₙ₊₁ = tₙ · x/(n+1)`）。 |
+| `Series.natCast_succ_pos` | 定理 |  |
+| `Series.expTerm_nonneg` | 定理 | `x ≥ 0` ⇒ 每項非負。 |
+| `Series.abs_expTerm` | 定理 | `\|xⁿ/n!\| = \|x\|ⁿ/n!`。 |
+| `Series.expTerm_ratio` | 定理 | 比值條件：`y ≥ 0` 時，從某項起 `2·tₙ₊₁ ≤ tₙ`。 |
+| **`Series.exp_summable`** | 定理 | **指數級數收斂**（對所有實數 `x`）：比值判別法＋絕對收斂。 |
+| **`Series.exp`** | 定義 | **指數函數** `exp x = Σ xⁿ/n!`。 |
+| `Series.hasSum_exp` | 定理 |  |
+| **`Series.exp_zero`** | 定理 | **`exp 0 = 1`**：除第一項外都是 0。 |
+| `Series.partialSum_expTerm_two` | 定理 | 前兩項：`1 + x`。 |
+| **`Series.one_add_le_exp`** | 定理 | **`x ≥ 0` ⇒ `1 + x ≤ exp x`**。 |
+| `Series.one_le_exp` | 定理 | `x ≥ 0` ⇒ `exp x ≥ 1 > 0`。 |
+
+---
+
+## 12. Minilib.PolyCalculus
 
 ### 連續與導數
 
@@ -734,7 +778,7 @@
 
 ---
 
-## 12. Minilib.Geometry
+## 13. Minilib.Geometry
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -808,7 +852,7 @@
 
 ---
 
-## 13. Minilib.VectorCalculus
+## 14. Minilib.VectorCalculus
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -867,7 +911,7 @@
 
 ---
 
-## 14. Minilib.FDeriv
+## 15. Minilib.FDeriv
 
 ### 一維輔助：導數 ⇔ 線性誤差界
 
@@ -925,7 +969,7 @@
 
 ---
 
-## 15. Minilib.ProbStat
+## 16. Minilib.ProbStat
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1036,7 +1080,7 @@
 
 ---
 
-## 16. Minilib.Complex
+## 17. Minilib.Complex
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

@@ -345,6 +345,10 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `RealAnalysis.EVT` | `IsCompact.exists_isMaxOn` | Mathlib 對緊緻集 |
 | `RealAnalysis.rolle` | `exists_deriv_eq_zero` | |
 | `RealAnalysis.MVT` | `exists_deriv_eq_slope` | |
+| `Series.hasSum_of_le` | `Summable.of_nonneg_of_le` | Mathlib 用無窮和 `tsum` 與濾子 |
+| `Series.hasSum_of_abs` | `Summable.of_norm` | |
+| `Series.exp` | `Real.exp` | Mathlib 由複數指數定義 |
+| `Series.one_add_le_exp` | `Real.add_one_le_exp` | Mathlib 對所有實數 |
 | `RealAnalysis.heine_cantor` | `CompactSpace.uniformContinuous_of_continuous` | Mathlib 對緊緻空間 |
 | `RealAnalysis.monotone_convergence` | `tendsto_atTop_ciSup` | |
 | `RealAnalysis.seq_inv_nat` | `tendsto_one_div_add_atTop_nhds_zero_nat` | |

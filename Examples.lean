@@ -698,6 +698,27 @@ example (f : Minilib.Real → Minilib.Real) (a : Minilib.Real) :
 
 end Examples.Sequence
 
+/-! ## 13. 級數與 `exp`（`Minilib.Series`） -/
+
+namespace Examples.Series
+
+open Minilib Series
+
+/-- **比較判別法**。 -/
+example (u v : Nat → Minilib.Real) (T : Minilib.Real) (h0 : ∀ n, 0 ≤ u n) (hle : ∀ n, u n ≤ v n)
+    (hv : HasSum v T) : ∃ S, HasSum u S ∧ S ≤ T := hasSum_of_le h0 hle hv
+
+/-- **絕對收斂 ⇒ 收斂**。 -/
+example (u : Nat → Minilib.Real) (T : Minilib.Real)
+    (h : HasSum (fun n => LinearOrderedField.abs (u n)) T) : ∃ S, HasSum u S := hasSum_of_abs h
+
+/-- `exp x = Σ xⁿ/n!` 對所有實數收斂；`exp 0 = 1`；`x ≥ 0` 時 `1 + x ≤ exp x`。 -/
+example (x : Minilib.Real) : HasSum (expTerm x) (exp x) := hasSum_exp x
+example : exp 0 = 1 := exp_zero
+example (x : Minilib.Real) (hx : 0 ≤ x) : 1 + x ≤ exp x := one_add_le_exp hx
+
+end Examples.Series
+
 /-! ## 11. 向量微積分（`Minilib.VectorCalculus`） -/
 
 namespace Examples.VectorCalculus
@@ -792,3 +813,4 @@ end Examples.FDeriv
 #print axioms Minilib.Point.fderiv_of_continuous_partials
 #print axioms Minilib.Complex.quadratic_has_root
 #print axioms Minilib.RealAnalysis.heine_cantor
+#print axioms Minilib.Series.exp_summable

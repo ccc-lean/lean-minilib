@@ -201,7 +201,7 @@ D7 完成後再重新評估 FTC。
 | 4 | 線積分、二重積分、Fubini、Green／Stokes／散度定理 | **暫緩**：需要先有一維積分與 FTC，估計 2,000–4,000 行以上。不再受總行數限制，但應先把積分做成獨立的一組模組（例如 `Integral`、`FTC`），再決定是否往二重積分走 |
 
 下一輪候選（需重新評估，依「簡單 × 重要 × 接軌」）：
-- **級數與 `exp`**：有了單調收斂定理，可定義正項級數與 `exp` 的冪級數（需要 Cauchy 列或比較判別法）。
+- **級數與 `exp`**：基本部分 ✅ v0.42（`Series`：比較、絕對收斂、比值判別法、`exp` 收斂、`exp 0 = 1`、`1 + x ≤ exp x`）。待評估：`exp(x+y) = exp x · exp y`（級數乘積）、`exp' = exp`（逐項微分）。
 - **Riemann 積分與 FTC**：仍是最大的一塊。前置的 Heine–Cantor 已於 v0.41 完成（約 130 行，加上共用的 `interval_induction` 約 40 行），比預估的 150–250 行少。
 - ~~**複數開方與複係數二次方程**~~：✅ v0.40（`csqrt`、`Field.quadratic_eq_zero_iff`、`quadratic_has_root`）。
 - **`nonneg` 小巨集**（極簡 `positivity`）：階段 C 暫緩的選做項目。

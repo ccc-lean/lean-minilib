@@ -143,6 +143,11 @@ kernel 已保證，不需額外公理。
 **曲線上的鏈式法則** `fderiv_comp_curve` 都**不需完備性**（只用導數的線性誤差界）；
 只有 **C¹ 判準** `fderiv_of_continuous_partials`（以及用它的 `fderiv_xy`）因為用了均值定理而依賴完備性。
 
+## 14. 級數（`Minilib/Series.lean`）
+
+**無新增公理。** 收斂判別都經由單調收斂定理，因此依賴完備性；
+`exp` 以 `Classical.choose` 從收斂性取出和（用到 Lean 標準的 `Classical.choice`）。
+
 ## 已知可再緊縮處
 
 - 環的 `right_distrib` 可由 `left_distrib`＋`mul_comm` 導出（僅在交換環中）；
