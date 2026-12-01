@@ -108,6 +108,21 @@ P1.5–P1.7 的存款使原 P2 兩項提前可證。執行順序 4 → 5 → 3 �
 - [x] **7. Archimedean 性質**（`archimedean`：`∀ x, ∃ n, x < natCast n`；
   完備性公理的第一次兌現——sup 論證＋`not_forall`/`not_imp` 反證）
 
+## P1.10：基礎設施與招牌定理批次（當前批次）
+
+- [x] **1. 自然數冪**：`npow`（Mul+One 層級）、`npow_zero/succ`、
+  `Monoid.pow_add`、`npow_one`、`CommRing.npow_two`
+- [x] **2. 中點**：`midpoint`、`subP_midpoint_left/right`；
+  前置：`inv_half_add_half`（有序域專屬——特徵 2 場域反例）、
+  `inv_natCast_pair`、`natCast_one`、`sub_add_distrib`、`sub_add_right`、
+  `sub_self_add`、`sub_mul_self`
+- [x] **4. sup 刻劃**：`sub_lt_self`、`exists_lt_of_sup`
+- [x] **3. 期望值與 Markov**：`expectation`、`markov`；前置：
+  `listSum_filter_le`、`mem_setFilter_iff`、`listSum_ge_mul_const`、
+  `le_div_iff_mul_le`
+- [ ] **6.（下一批）n-ary 全機率公式**（list 版）
+- [ ] **5.（下一批）√2 的存在性**（完備性第二次兌現，單獨一批）
+
 ## P2：大塊數學（依需求啟動，交辦外部）
 
 - [ ] ε-δ 極限與導數（`Calculus`）

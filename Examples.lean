@@ -241,7 +241,7 @@ end Examples.Calculus
 
 namespace Examples.Geometry
 
-open Minilib Point Ring
+open Minilib Point Ring Field
 
 /-- 距離平方的對稱性。 -/
 example : distSq (0, 0) (1, 1) = distSq (1, 1) (0, 0) := distSq_comm _ _
@@ -283,6 +283,10 @@ example (u w : Point) :
 /-- 縮放不破壞共線性。 -/
 example (c : Real) (p q r : Point) (h : collinear p q r) :
     collinear (scale c p) (scale c q) (scale c r) := collinear_scale c p q r h
+
+/-- 中點的差向量是半個差向量。 -/
+example (p q : Point) : subP p (midpoint p q) = scale (inv 2) (subP p q) :=
+  subP_midpoint_left p q
 
 /-- 庫存定理：零向量在左邊的外積為零。 -/
 example (u : Point) : cross zero u = 0 := cross_zero_left u
@@ -400,9 +404,21 @@ example (Ω : Type) [ProbSpace Ω] (s : Set Ω) : P s ≤ 1 := p_le_one s
 /-- Archimedean 性質：每個實數小於某個自然數的嵌入。 -/
 example (x : Real) : ∃ n : Nat, x < natCast n := archimedean x
 
+/-- 上確界刻劃：sup 與上界差 ε 內必有集合元素。 -/
+example (s : Set Real) (L ε : Real) (hε : 0 < ε)
+    (hne : ∃ x, x ∈ s) (hbd : ∃ b, ∀ x ∈ s, x ≤ b)
+    (hL : (∀ x ∈ s, x ≤ L) ∧ (∀ b, (∀ x ∈ s, x ≤ b) → L ≤ b)) :
+    ∃ x, x ∈ s ∧ L - ε < x := exists_lt_of_sup hε hne hbd hL
+
 /-- 均勻分佈：命中樣本點的事件機率嚴格為正。 -/
 example (xs : List Nat) (h : xs ≠ []) (s : Set Nat)
     (hs : ∃ x, x ∈ xs ∧ s x) : 0 < uniform xs s := uniform_pos h hs
+
+/-- Markov 不等式。 -/
+example (xs : List Nat) (h : xs ≠ []) (f : Nat → Real)
+    (hpos : ∀ x ∈ xs, (0 : Real) ≤ f x) (c : Real) (hc : 0 < c) :
+    uniform xs (fun x => c ≤ f x) ≤ expectation xs f / c :=
+  markov xs h f hpos c hc
 
 end Examples.ProbStat
 

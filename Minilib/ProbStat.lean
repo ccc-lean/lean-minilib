@@ -402,7 +402,7 @@ theorem independent_iff_cond (s t : Set Ω) (ht : P t ≠ 0) :
 
 end Independent
 
-/-! ## 有限統計 -/
+/-! ## 有限統計 -//-! ## 有限統計 -/
 
 section Stats
 
@@ -646,5 +646,123 @@ theorem variance_eq (xs : List Real) (hne : xs ≠ []) :
   rfl
 
 end Stats
+
+/-! ## 期望值與 Markov 不等式 -/
+
+section Expectation
+
+open Set Ring CommRing Field LinearOrderedField
+
+variable {α : Type}
+
+/-- 逐點不超過則過濾後的總和不超過全部總和（需非負）。 -/
+theorem listSum_filter_le (s : Set α) (xs : List α) (f : α → Real)
+    (hpos : ∀ x ∈ xs, 0 ≤ f x) :
+    listSum ((setFilter s xs).map f) ≤ listSum (xs.map f) := by
+  induction xs with
+  | nil => exact le_refl _
+  | cons y ys ih =>
+    cases em (s y) with
+    | inl hsy =>
+      rw [setFilter_cons, ite_eq_left hsy, List.map_cons, List.map_cons]
+      refine add_le_add (le_refl _) ?_
+      exact ih fun z hz => hpos z (List.Mem.tail _ hz)
+    | inr hnsy =>
+      rw [setFilter_cons, ite_eq_right hnsy, List.map_cons]
+      have h2 := ih fun z hz => hpos z (List.Mem.tail _ hz)
+      refine le_trans _ _ _ h2 ?_
+      exact le_add_of_nonneg_left (hpos y (List.Mem.head ys))
+
+/-- 過濾列表中的元素都滿足條件且屬於原列表。 -/
+theorem mem_setFilter_iff {s : Set α} {xs : List α} {x : α}
+    (h : x ∈ setFilter s xs) : x ∈ xs ∧ s x := by
+  induction xs with
+  | nil => cases h
+  | cons y ys ih =>
+    cases em (s y) with
+    | inl hsy =>
+      rw [setFilter_cons, ite_eq_left hsy] at h
+      cases h with
+      | head => exact ⟨List.Mem.head _, hsy⟩
+      | tail _ h' =>
+        have h2 := ih h'
+        exact ⟨List.Mem.tail _ h2.left, h2.right⟩
+    | inr hnsy =>
+      rw [setFilter_cons, ite_eq_right hnsy] at h
+      have h2 := ih h
+      exact ⟨List.Mem.tail _ h2.left, h2.right⟩
+
+/-- 列表元素皆 ≥ c 時，總和 ≥ 長度 × c。 -/
+theorem listSum_ge_mul_const (c : Real) {ys : List Real}
+    (h : ∀ x ∈ ys, c ≤ x) : natCast ys.length * c ≤ listSum ys := by
+  induction ys with
+  | nil =>
+    show (0 : Real) * c ≤ listSum ([] : List Real)
+    rw [Ring.zero_mul]
+    exact le_refl _
+  | cons x ys ih =>
+    show natCast (ys.length + 1) * c ≤ x + listSum ys
+    rw [natCast_add, natCast_one, Ring.right_distrib, one_mul, Ring.add_comm]
+    exact add_le_add (h x (List.Mem.head ys)) (ih fun z hz => h z (List.Mem.tail _ hz))
+
+/-- 除法轉乘法：`a ≤ b / c ↔ a · c ≤ b`（`c > 0`）。 -/
+theorem le_div_iff_mul_le {c : Real} (hc : 0 < c) {a b : Real} :
+    a ≤ b / c ↔ a * c ≤ b := by
+  rw [Field.div_eq_mul_inv]
+  constructor
+  · intro h
+    have h2 : a * c ≤ b * inv c * c := mul_le_mul_right h (le_of_lt hc)
+    rw [mul_assoc, inv_mul_cancel c (Ne.symm hc.right), mul_one] at h2
+    exact h2
+  · intro h
+    have h2 : a * c * inv c ≤ b * inv c :=
+      mul_le_mul_right h (le_of_lt (inv_pos hc))
+    rw [mul_assoc, mul_inv_cancel c (Ne.symm hc.right), mul_one] at h2
+    exact h2
+
+/-- 期望值：均勻模型上隨機變數的平均。 -/
+noncomputable def expectation (xs : List α) (f : α → Real) : Real :=
+  mean (xs.map f)
+
+/-- **Markov 不等式**（均勻模型）：非負隨機變數超過門檻 `c` 的
+    樣本點比例不超過 `E[f] / c`。 -/
+theorem markov (xs : List α) (hne : xs ≠ []) (f : α → Real)
+    (hpos : ∀ x ∈ xs, 0 ≤ f x) (c : Real) (hc : 0 < c) :
+    uniform xs (fun x => c ≤ f x) ≤ expectation xs f / c := by
+  have hexp : expectation xs f
+      = listSum (xs.map f) * inv (natCast xs.length : Real) := by
+    show listSum (xs.map f) / natCast (xs.map f).length
+        = listSum (xs.map f) * inv (natCast xs.length : Real)
+    rw [Field.div_eq_mul_inv, List.length_map]
+  rw [le_div_iff_mul_le hc]
+  have huniform : uniform xs (fun x => c ≤ f x)
+      = natCast (setFilter (fun x => c ≤ f x) xs).length
+        * inv (natCast xs.length : Real) := rfl
+  have h1 : natCast (setFilter (fun x => c ≤ f x) xs).length
+        * inv (natCast xs.length) * c
+      = natCast (setFilter (fun x => c ≤ f x) xs).length * c
+        * inv (natCast xs.length) := by
+    rw [mul_assoc, CommRing.mul_comm (inv (natCast xs.length)) c, ← mul_assoc]
+  have hcount : natCast ((setFilter (fun x => c ≤ f x) xs).map f).length * c
+      ≤ listSum ((setFilter (fun x => c ≤ f x) xs).map f) := by
+    refine listSum_ge_mul_const c fun x hx => ?_
+    have hx2 := List.mem_map.mp hx
+    cases hx2 with
+    | intro z hz =>
+      rw [← hz.right]
+      exact (mem_setFilter_iff hz.left).right
+  rw [List.length_map] at hcount
+  have hall : listSum ((setFilter (fun x => c ≤ f x) xs).map f)
+      ≤ listSum (xs.map f) :=
+    listSum_filter_le (fun x => c ≤ f x) xs f hpos
+  rw [huniform, h1]
+  refine le_trans _ _ _ (mul_le_mul_right hcount
+    (le_of_lt (inv_pos (natCast_pos _ (list_length_pos hne))))) ?_
+  refine le_trans _ _ _ (mul_le_mul_right hall
+    (le_of_lt (inv_pos (natCast_pos _ (list_length_pos hne))))) ?_
+  rw [← hexp.symm]
+  exact le_refl (listSum (xs.map f) * inv (natCast xs.length : Real))
+
+end Expectation
 
 end Minilib

@@ -204,6 +204,17 @@ theorem inv_le_inv {a b : F} (ha : 0 < a) (h : a ≤ b) : inv b ≤ inv a := by
   exact h2
 
 
+/-- The sum of two halves equals one（有序域專屬：特徵不為 2）。 -/
+theorem inv_half_add_half :
+    inv ((1 + 1 : F)) + inv ((1 + 1 : F)) = (1 : F) := by
+  have hpos : (0 : F) < (1 + 1 : F) :=
+    lt_of_lt_of_le zero_lt_one (le_add_of_nonneg_left zero_le_one)
+  have hne : (1 + 1 : F) ≠ 0 := Ne.symm hpos.right
+  have hc : inv ((1 + 1 : F)) * (1 + 1 : F)
+      = inv (1 + 1 : F) + inv (1 + 1 : F) := by
+    rw [left_distrib, mul_one]
+  rw [← hc, mul_comm, mul_inv_cancel (1 + 1 : F) hne]
+
 /-- 平方非負。 -/
 theorem sq_nonneg (a : F) : 0 ≤ a * a := by
   cases le_total 0 a with
@@ -311,6 +322,21 @@ theorem natCast_inj {m n : Nat} (h : natCast m = natCast n) : m = n := by
     | inl hlt => exact absurd h.symm (natCast_lt_natCast hlt).right
     | inr hle => exact Nat.le_antisymm hle hge
 
+/-- `natCast 1 = 1`。 -/
+theorem natCast_one : natCast 1 = 1 := by
+  show natCast 0 + 1 = 1
+  rw [show natCast 0 = (0 : Real) from rfl, zero_add]
+
+open LinearOrderedField Field in
+/-- 兩半之和為一（`natCast` 形式，供幾何中點使用）。 -/
+theorem inv_natCast_pair : inv (natCast 2) + inv (natCast 2) = 1 := by
+  have h2 : natCast 2 = 1 + 1 := by
+    show natCast (1 + 1) = One.one + One.one
+    rw [natCast_add, natCast_one]
+    rfl
+  rw [h2]
+  exact inv_half_add_half
+
 end NatCast
 
 
@@ -392,5 +418,51 @@ theorem archimedean (x : Real) : ∃ n : Nat, x < natCast n := by
             | inr hne' => exact ⟨n + 1, ⟨hge, hne'⟩⟩
 
 end Archimedean
+
+/-! ## 上確界的刻劃 -/
+
+section SupLemma
+
+open LinearOrderedField Ring
+
+variable {F : Type} [LinearOrderedField F]
+
+/-- 減去正數嚴格變小。 -/
+theorem sub_lt_self {a ε : F} (hε : 0 < ε) : a - ε < a := by
+  have h1 : a - ε ≤ (a - ε) + ε := le_add_of_nonneg_right hε.left
+  rw [Ring.sub_add_cancel] at h1
+  refine ⟨h1, ?_⟩
+  intro heq
+  have h3 : a = a + ε :=
+    calc a = (a - ε) + ε := (Ring.sub_add_cancel a ε).symm
+      _ = a + ε := by rw [heq]
+  have h2 : a + 0 = a + ε := by
+    rw [add_zero]
+    exact h3
+  rw [add_comm a 0, add_comm a ε] at h2
+  exact hε.right (add_right_cancel _ _ _ h2)
+
+end SupLemma
+
+/-- **上確界刻劃**：若 `L` 是非空有上界集合 `s` 的最小上界，則對任意
+    `ε > 0` 存在 `x ∈ s` 使 `L − ε < x`（ε-δ 時代的地基）。 -/
+theorem exists_lt_of_sup {s : Set Real} {L ε : Real} (hε : 0 < ε)
+    (_hne : ∃ x, x ∈ s) (_hbd : ∃ b, ∀ x ∈ s, x ≤ b)
+    (hL : (∀ x ∈ s, x ≤ L) ∧ (∀ b, (∀ x ∈ s, x ≤ b) → L ≤ b)) :
+    ∃ x, x ∈ s ∧ L - ε < x := by
+  refine by_contra fun hcon => ?_
+  have hub : ∀ x ∈ s, x ≤ L - ε := by
+    intro x hx
+    cases LinearOrderedField.le_total (L - ε) x with
+    | inl hle =>
+      cases em (x = L - ε) with
+      | inl heq => rw [heq]; exact LinearOrderedField.le_refl _
+      | inr hne =>
+        exact absurd (⟨x, hx, ⟨hle, Ne.symm hne⟩⟩ : ∃ x, x ∈ s ∧ L - ε < x) hcon
+    | inr hge => exact hge
+  have hcon2 : L ≤ L - ε := hL.right (L - ε) hub
+  exact (sub_lt_self hε).right
+    (LinearOrderedField.le_antisymm _ _ hcon2 (sub_lt_self hε).left).symm
+
 
 end Minilib

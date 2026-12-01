@@ -20,7 +20,8 @@
 分層架構與路線圖見 [`doc/architecture.md`](doc/architecture.md)，
 各層公理清單見 [`doc/axioms.md`](doc/axioms.md)，
 已證明定理總覽見 [`doc/theorems.md`](doc/theorems.md)，
-設計想法與證明方法的開發者指南見 [`doc/dev-guide.md`](doc/dev-guide.md)。
+設計想法與證明方法的開發者指南見 [`doc/dev-guide.md`](doc/dev-guide.md)，
+逐層設計導向的教程見 [`doc/tutorial.md`](doc/tutorial.md)。
 
 ## 使用
 

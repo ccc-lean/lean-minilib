@@ -24,6 +24,18 @@ scoped instance {R : Type} [Zero R] : OfNat R 0 := ⟨Zero.zero⟩
 /-- 有單位元的型別可寫 `1`。 -/
 scoped instance {R : Type} [One R] : OfNat R 1 := ⟨One.one⟩
 
+/-! ## 自然數冪 -/
+
+/-- 自然數冪：給定乘法與單位元即可定義（適用所有乘法結構）。 -/
+def npow {R : Type} [Mul R] [One R] (a : R) : Nat → R
+  | 0 => One.one
+  | n + 1 => npow a n * a
+
+theorem npow_zero {R : Type} [Mul R] [One R] (a : R) : npow a 0 = One.one := rfl
+
+theorem npow_succ {R : Type} [Mul R] [One R] (a : R) (n : Nat) :
+    npow a (n + 1) = npow a n * a := rfl
+
 /-! ## 么半群 -/
 
 class Monoid (G : Type) extends Mul G where
@@ -38,7 +50,25 @@ namespace Monoid
 
 variable {G : Type} [Monoid G]
 
-/-- 左單位元唯一性。 -/
+/-- 么半群給出 `One` 實例（供 `npow` 使用）。 -/
+instance : One G := ⟨one⟩
+
+/-- 冪與加法相容：`a^(m+n) = a^m · a^n`。 -/
+theorem pow_add (a : G) (m n : Nat) : npow a (m + n) = npow a m * npow a n := by
+  induction n with
+  | zero =>
+    rw [npow_zero]
+    show npow a m = npow a m * one
+    rw [mul_one]
+  | succ n ih =>
+    have he : m + (n + 1) = m + n + 1 := by omega
+    rw [he, npow_succ, ih, npow_succ, mul_assoc]
+
+/-- `a^1 = a`。 -/
+theorem npow_one (a : G) : npow a 1 = a := by
+  show one * a = a
+  exact one_mul a
+
 theorem one_unique (e : G) (h1 : ∀ a, e * a = a) : e = one :=
   calc e = e * one := (mul_one e).symm
     _ = one := h1 one
@@ -260,6 +290,24 @@ variable {R : Type} [CommRing R]
 theorem mul_left_comm (a b c : R) : a * (b * c) = b * (a * c) := by
   rw [← mul_assoc, mul_comm a b, mul_assoc]
 
+/-- 減去和的分配：`a - (b + c) = (a - b) - c`。 -/
+theorem sub_add_distrib (a b c : R) : a - (b + c) = (a - b) - c := by
+  rw [sub_eq_add_neg, neg_add, ← add_assoc a (-b) (-c), sub_eq_add_neg (a - b) c]
+  rfl
+
+/-- 減去自身加上某數的差。 -/
+theorem sub_self_add (a b : R) : a - (a + b) = -b := by
+  rw [sub_eq_add_neg, neg_add, ← add_assoc a (-a) (-b), add_right_neg, zero_add]
+
+/-- 和減去某數。 -/
+theorem sub_add_right (a b c : R) : (a + b) - c = a + (b - c) := by
+  rw [sub_eq_add_neg (a + b) c, sub_eq_add_neg b c, ← add_assoc]
+
+/-- 「兩半合一」時，減去一半等於另一半。 -/
+theorem sub_mul_self {c : R} (h : c + c = 1) (x : R) : x - x * c = x * c := by
+  refine (eq_sub_of_add_eq (a := x * c) (b := x * c) (c := x) ?_).symm
+  rw [← left_distrib, h, mul_one]
+
 theorem sq_mul (a x : R) : sq (a * x) = a * a * sq x := by
   show a * x * (a * x) = a * a * (x * x)
   rw [mul_assoc a x (a * x), ← mul_assoc x a x, mul_comm x a, mul_assoc a x x,
@@ -289,6 +337,11 @@ theorem pair_neg_pair (x : R) : (x + x) + ((-x) + (-x)) = 0 := by
 theorem add_add_swap (a b c d : R) : (a + b) + (c + d) = (a + c) + (b + d) := by
   rw [add_assoc a b (c + d), ← add_assoc b c d, add_comm b c,
     add_assoc c b d, ← add_assoc a c (b + d)]
+
+/-- `a² = a^2`。 -/
+theorem npow_two (a : R) : npow a 2 = sq a := by
+  show (1 * a) * a = a * a
+  rw [one_mul]
 
 end CommRing
 

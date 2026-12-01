@@ -122,7 +122,101 @@ instance : HasSubset (Set α) where
   Subset s t := ∀ ⦃a⦄, a ∈ s → a ∈ t
 ```
 
-### 2.2 運算全是定義
+### 2.2 為什麼不會有羅素悖論
+
+把集合定義成謂詞，人們自然會擔心：**會不會造出羅素悖論**
+（那個「所有不屬於自己的集合所成的集合」）？
+
+答案是**不會**，而且擋下它的不是任何公理，而是 Lean 的型別系統本身。
+以下是四道獨立的防線，每一道都可實測。
+
+**防線一：`Membership` 實例的兩端用同一個索引。**
+實例是 `Membership α (Set α)`，元素型與容器型被綁在**同一個** `α` 上。
+所以要寫 `s ∈ s`（其中 `s : Set α`），需要一個
+`Membership (Set α) (Set α)` 的實例，而現有實例只提供 `Membership α (Set α)`。
+型別檢查直接失敗：
+
+```lean
+example (s : Set Nat) : s ∉ s := by
+  intro h
+  exact h h
+-- error: failed to synthesize instance of type class
+--   Membership (Set Nat) (Set Nat)
+```
+
+注意這個錯誤的意義：它**不是**「命題為假」，而是「這句話不合法」。
+羅素悖論要求 `R ∈ R` 是一句**合法**的句子；在本庫它連句子都不是。
+
+**防線二：`Set` 不是冪等的。**
+`Set` 是 `abbrev`，展開就是 `α → Prop`，所以
+
+$$
+\mathrm{Set}(\mathrm{Set}\,\alpha) \;=\; (\alpha \to \mathrm{Prop}) \to \mathrm{Prop}
+\;\ne\; \alpha \to \mathrm{Prop} \;=\; \mathrm{Set}\,\alpha
+$$
+
+「所有集合的集合」住在**高一層**的型別裡，因此無法反過來把自己包含進去。
+這正是 ZF 中「類」與「集合」分層的效果，但這裡是**免費**的——
+不需要任何公理。
+
+這個分層是**可觀察**的：`s : Set Nat` 可以是 `S : Set (Set Nat)` 的元素
+（因為成員關係就是函數套用 `S s`），但 `S ∈ S` 不合法：
+
+```lean
+example (s : Set Nat) (S : Set (Set Nat)) : s ∈ S ↔ S s := Iff.rfl   -- 合法
+example (S : Set (Set Nat)) : S ∉ S := by
+  intro h
+  exact h h
+-- error: failed to synthesize instance of type class
+--   Membership (Set (Set Nat)) (Set (Set Nat))
+```
+
+換句話說，你可以把集合放進「集合的集合」，但那個「集合的集合」
+放不進自己。
+
+**防線三：kernel 的正性檢查。**
+真正的羅素悖論需要一個自指的資料型別
+（`U` 的元素是 `U → Prop`）。Lean 直接拒絕：
+
+```lean
+inductive U where
+  | mk : (U → Prop) → U
+-- error: (kernel) arg #1 of 'U.mk' has a non positive occurrence
+--   of the datatypes being declared
+```
+
+**防線四：宇宙分層與 `Prop` 的非自套用性。**
+
+宇宙是分層的，所以「所有型別的集合」住在**更高一層**：
+
+```lean
+#check Set (Type 0)   -- Set (Type 0) : Type 1
+```
+
+`Set (Type 0)` 的型別是 `Type 1`，不是 `Type 0`，
+所以它不是 `Type 0` 的成員——「萬有集合」裝不進自己。
+這正是用宇宙層級防止 Girard 悖論 / type-in-type 的機制。
+
+另外，`Prop` 是非消去性的（impredicative），所以 `∀ A : Prop, A` 是 `Prop`；
+但 `Prop → Prop` 本身**不是** `Prop`，命題因此不能自我套用：
+
+```lean
+example : Prop := ∀ A : Prop, A   -- OK
+example : Prop := Prop → Prop     -- error: Type mismatch
+```
+
+這擋掉了「在命題層做對角化」的變體（那會是 Girard 悖論一類的問題）。
+
+**綜合起來**：羅素悖論的根源是「一個可以包含自己的全集」。
+本庫的 `Set` 沒有這種東西——`Set α` 只是 `α` 上的謂詞，
+而 `α` 是使用者給定的一個**具體**型別，不是「所有型別」。
+全集有，但住在別的層；自指型別則被 kernel 擋在門外。
+
+順帶一提，這也說明為什麼 `Set` 層**不需要**任何公理：
+`Set.ext` 用到的 `propext` 與 `Quot.sound` 是 Lean core 的內建定理／公理，
+不是本庫引入的。
+
+### 2.3 運算全是定義
 
 ```lean
 def empty : Set α := fun _ => False
@@ -140,7 +234,7 @@ def preimage (f : α → β) (t : Set β) : Set α := fun a => f a ∈ t
 映像的記號是 $`f[s]`$ ，原像是 $`f^{-1}[t]`$ 。
 這些定義透過 `Union`、`Inter`、`SDiff`、`EmptyCollection` 實例獲得中綴記號。
 
-### 2.3 外延性與零成本定理
+### 2.4 外延性與零成本定理
 
 ```lean
 theorem ext {s t : Set α} (h : ∀ a, a ∈ s ↔ a ∈ t) : s = t := by
@@ -185,7 +279,7 @@ $$
 s \cap s = s
 $$
 
-### 2.4 代數律
+### 2.5 代數律
 
 集合層提供完整的布林代數：冪等律、單位律、吸收律、交換律、結合律、
 分配律、雙重否定律。
@@ -211,7 +305,7 @@ $$
 (t \cup u) \cap s = (t \cap s) \cup (u \cap s)
 $$
 
-### 2.5 唯一需要經典邏輯的地方
+### 2.6 唯一需要經典邏輯的地方
 
 集合層雖然零公理，但其中一部分恆等式隱含依賴排中律（下一章的 `em`）：
 `compl_inter`、`compl_compl`、`union_compl` 與 `eq_union_diff`。
@@ -228,7 +322,7 @@ $$
 注意不是全部：`compl_union` 與 `inter_compl_self` 只需直覺主義即可證。
 這是刻意留下的**唯一的邏輯接縫**，`Set.lean` 因此 `import Minilib.Logic`。
 
-### 2.6 映像與原像
+### 2.7 映像與原像
 
 ```lean
 theorem image_union (f : α → β) (s t : Set α) :

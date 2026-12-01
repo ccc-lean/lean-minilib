@@ -18,7 +18,7 @@ def Point := Real × Real
 
 namespace Point
 
-open Ring CommRing LinearOrderedField
+open Ring CommRing LinearOrderedField Field
 
 /-- 平方。 -/
 noncomputable def sq (x : Real) : Real := x * x
@@ -102,7 +102,14 @@ theorem collinear_left (p q : Point) : collinear p q p := by
   simp only [collinear, h]
   exact cross_zero_right (subP q p)
 
-/-- 共線的退化情形：`(p, q, q)`。 -/
+/-- 退化共線：`(p, p, q)`。 -/
+theorem collinear_self (p q : Point) : collinear p p q := by
+  have h : subP p p = zero := by
+    simp only [subP, sub_self]
+    rfl
+  simp only [collinear, h]
+  exact cross_zero_left (subP q p)
+
 theorem collinear_right (p q : Point) : collinear p q q := by
   simp only [collinear, subP]
   exact cross_self (subP q p)
@@ -314,13 +321,26 @@ theorem collinear_scale (c : Real) (p q r : Point) (h : collinear p q r) :
   rw [subP_scale, subP_scale, cross_scale_left, cross_scale_right, h,
     Ring.mul_zero, Ring.mul_zero]
 
-/-- 共線的自反退化情形：`(p, p, q)` 共線。 -/
-theorem collinear_self (p q : Point) : collinear p p q := by
-  have h : subP p p = zero := by
-    simp only [subP, sub_self]
-    rfl
-  simp only [collinear, h]
-  exact cross_zero_left (subP q p)
+/-! ## 中點 -/
+
+/-- 中點。 -/
+noncomputable def midpoint (p q : Point) : Point := scale (inv 2) (p + q)
+
+/-- 中點與起點的差向量是半個差向量。 -/
+theorem subP_midpoint_left (p q : Point) :
+    subP p (midpoint p q) = scale (inv 2) (subP p q) := by
+  cases p with
+  | mk p1 p2 =>
+    cases q with
+    | mk q1 q2 =>
+      show (p1 - inv 2 * (p1 + q1), p2 - inv 2 * (p2 + q2))
+          = (inv 2 * (p1 - q1), inv 2 * (p2 - q2))
+      have hc : inv (2 : Real) + inv (2 : Real) = 1 := inv_natCast_pair
+      have hcomp : ∀ x y : Real, x - inv 2 * (x + y) = inv 2 * (x - y) := by
+        intro x y
+        rw [left_distrib, CommRing.sub_add_distrib, CommRing.mul_comm (inv 2) x,
+          sub_mul_self hc x, CommRing.mul_comm x (inv 2), mul_sub]
+      rw [hcomp, hcomp]
 
 end Point
 

@@ -79,7 +79,8 @@
 | 平方 | **`sq_nonneg`**（平方非負） |
 | 嵌入（代數） | `natCast_add`、`natCast_mul` |
 | 嵌入（序） | `natCast_nonneg`、`natCast_pos`、**`natCast_le_natCast`**、`natCast_lt_natCast`、**`natCast_inj`** |
-| 完備性 | `completeness`（公理：非空有上界集合有最小上界）、**`archimedean`**（Archimedean 性質：`∀ x, ∃ n, x < natCast n`——完備性的第一次兌現） |
+| 完備性 | `completeness`（公理：非空有上界集合有最小上界）、**`archimedean`**（Archimedean 性質）、**`exists_lt_of_sup`**（sup 刻劃：sup 與上界差 ε 內必有元素）、`sub_lt_self` |
+| 冪 | `npow`、`npow_zero/succ`、`Monoid.pow_add`、`npow_one`、`CommRing.npow_two` |
 
 ---
 
@@ -94,6 +95,7 @@
 | 外積 | `cross_zero_left/right`、`cross_self`、`cross_neg_left/right` |
 | 內積 | `dot_comm`、`dot_zero_left/right`、`dot_neg_right`、`dot_pneg_left/right/both`、**`dot_add_left`**、**`dot_add_right`**、`dot_add_pneg_self` |
 | 共線（退化） | `collinear_self`、`collinear_left`、`collinear_right` |
+| 中點 | **`midpoint`**、`subP_midpoint_left/right`（差向量為半差向量） |
 | 招牌 | **`pythagoras`**：`dot (p−q) (r−q) = 0 → distSq p r = distSq p q + distSq q r`、**`parallelogram`**（平行四邊形定律） |
 | 縮放 | `scale`、`dot_scale_left/right`、`cross_comm`、`cross_scale_left/right`、`subP_scale`、`distSq_scale`、`collinear_scale`（縮放不破壞共線） |
 
@@ -114,6 +116,7 @@
 | 招牌 | **`bayes`**（`P(s\|t) = P(t\|s)·P(s)/P(t)`）、**`p_total`**（全機率公式，二分割） |
 | 均勻模型 | `setFilter`＋計數引理（`length_setFilter_union`、`setFilter_ne_nil_of_mem`）、`uniform`、`uniform_empty/full`、`uniform_pos`、**`uniformProbSpace`**（公理的具體模型） |
 | 有限統計 | `listSum`、`listSum_append`、`listSum_nonneg`、`listSum_mono`、**`listSum_eq_zero`**、`listSum_congr`、`listSum_add_map`、`listSum_map_mul_neg_left/right`、`listSum_map_id`、`mean`、`mean_congr`、`mean_add_map`、`mean_neg_map`、`mean_nonneg`、`mean_mono`、`mean_map_const`、`variance`、**`variance_nonneg`**、**`variance_eq`**（E[X²]−E[X]²）、`listSum_map_const` |
+| 期望值 | `expectation`、**`markov`**（Markov 不等式：`P{x | c ≤ f x} ≤ E[f]/c`）、`listSum_filter_le`、`mem_setFilter_iff`、`listSum_ge_mul_const`、`le_div_iff_mul_le` |
 
 ---
 
