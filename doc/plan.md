@@ -1,0 +1,169 @@
+# minilib 重新規劃（2026-12，v0.24 之後）
+
+這份文件盤點專案目前的狀況，找出問題，再排出接下來的工作順序。
+[`roadmap.md`](roadmap.md) 保留歷史紀錄與細項清單；**方向以本文件為準**。
+
+---
+
+## 1. 現況盤點（v0.24 實測）
+
+| 指標 | 數值 | 備註 |
+|---|---|---|
+| 函式庫行數 | 約 5,000 行（8 個模組） | `Calculus.lean` 一檔 2,317 行，佔 **45%** |
+| 定理數 | 約 410 條 | `#print axioms` 抽查無 `sorryAx` |
+| 公理 | 4 條（`em`、`Real`、有序域、完備性）＋類別欄位 | 一直守住，是本庫最大的資產 |
+| 編譯產物 `.olean` | **3.6 MB** | README 宣稱「小於 1 MB」**已經不成立** |
+| 最長證明 | `EVT` 183 行、`sqrt2_exists` 173 行、`continuousOn_bddAbove` 133 行 | 都是手寫 `rw` 長鏈 |
+| 測試 | `Examples.lean` 編譯成功即通過；CI 只跑 `lake build Examples` | 沒有自動化的公理稽核 |
+
+### 做得好的地方（要保留）
+
+- **公理透明**：4 條公理，每層的公理都寫在檔頭與 `axioms.md`。
+- **分層清楚**：上層只依賴下層，`Polynomial` 只依賴 `Algebra`。
+- **招牌定理有份量**：Bayes、畢氏、√2、IVT／EVT／MVT、複數域、因式定理。
+- **文件多**：教程、開發者指南、問答都有。
+
+### 問題（依嚴重程度排序）
+
+1. **信任機制靠人工。** 「零 `sorry`、只用 4 條公理」只靠人眼看
+   `#print axioms` 的輸出，CI 沒有把關。這是本庫的核心承諾，必須自動化。
+2. **文件與事實不符。**
+   - 「編譯產物 < 1 MB」不成立（實測 3.6 MB），README、dev-guide、教程、architecture 都這樣寫。
+   - `architecture.md` 仍把 Calculus／Geometry／ProbStat 標為「🚧 骨架（待補）」。
+   - `axioms.md` 說「條件機率、Bayes 等為待補定理」；`dev-guide.md` 說「尚無具體實例」。
+   - `lakefile.toml` 版本仍是 `0.1.0`，`Main.lean` 的訊息停在 v0.2。
+3. **`Calculus.lean` 太大，名稱也不對題。** 裡面其實有四塊：
+   泛型有序域引理（不需 `Real`）、實數公理與 √2、ε-δ 極限／導數／連續（泛型）、
+   實分析大定理（需要完備性）。全部擠在一個檔裡，看不出
+   「哪些定理真正用到完備性」——而這正是公理透明最該讓讀者看見的事。
+4. **證明工程成本高。** 沒有 `ring`／`linarith`，長證明都是手寫 `rw` 鏈。
+   v0.24 的 `ring_ac` 已經證明「小型正規化 tactic」很有效（複數域的環公理每條只要一行），
+   但舊證明還沒用上，`ring_ac` 也還不會消去 `x + -x`。
+5. **有重複定義。** `Point.sq` 與 `Ring.sq` 重複，`Point.sq_eq_zero` 與 `Field.sq_eq_zero` 重複。
+6. **「極小」沒有量化的界線。** 沒有行數或產物大小的預算，只能靠自律。
+7. **`roadmap.md` 混合了歷史與計畫**（228 行），未來方向被歷史紀錄淹沒。
+
+---
+
+## 2. 原則（重申並量化）
+
+1. **公理透明是第一優先**，而且要由 CI 自動把關，不靠人工。
+2. **極小要有預算**：
+
+   | 預算 | 上限 | 現況 |
+   |---|---|---|
+   | 函式庫總行數 | 8,000 行 | 約 5,000 |
+   | 單一檔案 | 1,000 行 | Calculus 2,317 ✗ |
+   | 單一證明 | 120 行 | 6 條超過 ✗ |
+   | 公理 | 4 條＋類別欄位，**不再增加** | ✓ |
+
+3. **先整理，再擴充。** 新數學只在「工程整頓」完成後才加。
+4. **擴充的標準**：簡單 × 重要 × **與既有層接軌**（優先選能把兩層接起來的定理）。
+
+---
+
+## 3. 階段規劃
+
+```mermaid
+flowchart LR
+  A["A 信任與文件<br/>v0.25"] --> B["B 拆分 Calculus<br/>v0.26"]
+  B --> C["C 證明壓縮<br/>v0.27"]
+  C --> D["D 數學擴充<br/>v0.28+"]
+  A --> E["E 文件體系<br/>（並行）"]
+```
+
+### 階段 A：信任與文件修正（v0.25，最優先）
+
+工作量小，但直接關係到本庫的承諾。
+
+- [ ] **自動公理稽核**：新增 `AxiomAudit.lean`（或 `scripts/audit.sh`），
+  對 `Minilib` 的**每一條**定理跑 `#print axioms`，只要出現
+  `sorryAx` 或白名單以外的公理就讓 CI 失敗。
+  白名單：`propext`、`Quot.sound`、`Classical.choice`、`Minilib.em`、`Minilib.Real`、
+  `Minilib.instLinearOrderedFieldReal`、`Minilib.completeness`。
+- [ ] **CI 改成 `lake build`**（建全部目標，不只 `Examples`），並加上預算檢查
+  （行數、`.olean` 大小）。超過預算時先警告，不擋 merge。
+- [ ] **修正不實文件**：把 `.olean` 大小改成實測值（或改寫成「數 MB」），
+  更新 `architecture.md` 的現況欄、`axioms.md` 與 `dev-guide.md` 的過時句子、
+  `lakefile.toml` 版本號、`Main.lean` 訊息。
+- [ ] **消除重複**：`Geometry` 改用 `Ring.sq`、`Field.sq_eq_zero`，刪掉 `Point.sq*`。
+
+**完成標準**：CI 綠燈且包含公理稽核；`grep` 不到「待補／🚧／< 1 MB」這類過時說法。
+
+### 階段 B：拆分 `Calculus.lean`（v0.26）
+
+純搬移，不改任何定理敘述；靠階段 A 的稽核確認拆分前後每條定理的公理依賴完全相同。
+
+```mermaid
+flowchart TD
+  Algebra --> Order["Order.lean<br/>泛型有序域：序引理、abs、min/max、half<br/>（零公理）"]
+  Order --> Real["Real.lean<br/>Real 公理、natCast、Archimedean、√2"]
+  Order --> Limits["Limits.lean<br/>TendsTo、導數、連續（泛型 F）"]
+  Real --> RA["RealAnalysis.lean<br/>IVT、EVT、Fermat、Rolle、MVT<br/>（唯一用到 completeness 的地方）"]
+  Limits --> RA
+```
+
+- [ ] `Minilib/Calculus.lean` 保留為**匯入彙總檔**（import 上面四個），既有使用者不受影響。
+- [ ] 每個新檔頭寫明「本檔新增哪些公理、哪些定理用到完備性」。
+- [ ] `ProbStat.lean`（864 行）可視情況拆成 `Prob.lean`＋`Stats.lean`，不急。
+
+**完成標準**：每個檔案 ≤ 1,000 行；拆分前後公理稽核輸出逐行相同。
+
+### 階段 C：證明工程與壓縮（v0.27）
+
+- [ ] **強化 `ring_ac`**：試著加入消去規則（如 `a + (-a + b) = b`），
+  讓它在交換律有序改寫下能消掉 `x + -x`。做不到時，改寫成
+  `ring_ac_cancel t` 的形式：自動補上 `t + -t` 後再消去。
+- [ ] **小型序 tactic**（選做）：把常用的
+  `add_nonneg`／`mul_nonneg`／`sq_nonneg` 鏈包成 `nonneg` 巨集（極簡版 `positivity`）。
+- [ ] **重寫最長的 6 個證明**（`EVT`、`sqrt2_exists`、`continuousOn_bddAbove`、
+  `rolle`、`IVT`、`fermat`），目標是全部 ≤ 120 行，`Calculus` 系列總行數減少 20% 以上。
+  拆出可重用的引理，而不是硬壓行數。
+
+**完成標準**：沒有證明超過 120 行；新增的 tactic 寫進 `dev-guide.md`。
+
+### 階段 D：數學擴充（v0.28 起，依「簡單 × 重要 × 接軌」排序）
+
+| 順序 | 項目 | 為什麼重要 | 接起哪些層 | 估計行數 |
+|---|---|---|---|---|
+| D1 | **非負實數開方** `sqrt`（把 `sqrt2_exists` 一般化成 `∀ a ≥ 0, ∃! r ≥ 0, r² = a`） | 解鎖距離、模長、求根公式 | Real → Geometry、Complex | 150 |
+| D2 | `Complex.abs`、`Geometry.dist`、三角不等式 | 「距離平方」的權宜之計終於可以升級 | Complex、Geometry | 120 |
+| D3 | **多項式 ↔ 微積分橋接**：`continuousAt_eval`、形式導數 `derivPoly` 與 `HasDerivAt (eval p)` | 多項式第一次和分析接軌；所有多項式都可微 | Polynomial → Limits | 120 |
+| D4 | **奇次實多項式必有實根**（D3＋IVT） | 招牌定理，而且直接消費 IVT | Polynomial、RealAnalysis | 100 |
+| D5 | 多項式第二波：真次數（去掉尾端 0）、**域上 n 次多項式至多 n 個根** | 補齊多項式的基本面 | Polynomial、Algebra | 150 |
+| D6 | 二次方程求根公式（實係數，判別式 ≥ 0；複數版用 D1） | 教學價值高 | D1、Complex、Polynomial | 80 |
+| D7 | 數列極限與**單調收斂定理**（由完備性） | 級數、`exp` 的前置；分析基本功 | RealAnalysis | 200 |
+
+合計約 900 行，加上階段 C 省下的行數，總量仍在 8,000 行預算內。
+
+**繼續暫緩**：Riemann 積分與 FTC（工作量遠超預算）、代數基本定理 FTA、測度論。
+D7 完成後再重新評估 FTC。
+
+### 階段 E：文件體系（與 A–D 並行）
+
+- [ ] `roadmap.md` 拆成 **`changelog.md`**（版本歷史）與精簡的 `roadmap.md`（只放未來工作）。
+- [ ] `theorems.md` **由原始碼自動產生**：用腳本從 `theorem` 名稱與 docstring 產生，
+  避免人工清單和程式碼脫節（清單寫「約 180 條」，實際約 410 條）。
+- [ ] `tutorial.md` 補上「複數與多項式」一章，每章附 Lean ↔ TeX 對照。
+- [ ] `prompts.md`、`tools.md` 是內部筆記，移到 `doc/notes/` 或併入 `dev-guide.md`。
+
+---
+
+## 4. 衡量指標
+
+每個版本發布時在 `changelog.md` 記錄：
+
+| 指標 | 目標方向 |
+|---|---|
+| 公理稽核（CI） | 永遠綠燈 |
+| 總行數 ／ 最大檔案 ／ 最長證明 | 不超過預算 |
+| `.olean` 總大小 | 記錄趨勢，避免暴增 |
+| 招牌定理數 | 只增不減 |
+| 文件過時句子數（grep 待補／🚧） | 0 |
+
+---
+
+## 5. 建議的下一步
+
+先做 **階段 A**：工作量小（約半天），而且一做完，往後每一次擴充都有 CI 自動驗證，
+不再需要人工檢查 `#print axioms`。
