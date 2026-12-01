@@ -29,9 +29,9 @@
 | 16 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
 | 17 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
 | 18 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 69 |
-| 19 | [`Minilib.Complex`](../Minilib/Complex.lean) | 73 |
+| 19 | [`Minilib.Complex`](../Minilib/Complex.lean) | 77 |
 
-統計：定理 623、定義 85、類別 8、結構 1、實例 20、公理 4。
+統計：定理 626、定義 86、類別 8、結構 1、實例 20、公理 4。
 
 ---
 
@@ -1292,3 +1292,12 @@
 | `Complex.imSign_mul_abs` | 定理 | `sign(b)·\|b\| = b`。 |
 | **`Complex.csqrt_mul_self`** | 定理 | **`√z · √z = z`**。 |
 | **`Complex.quadratic_has_root`** | 定理 | **每個複係數二次方程都有根**（`a ≠ 0`）：`x = (−b + √(b² − 4ac)) / (2a)`。 |
+
+### 實係數多項式的共軛根
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Complex.conj_zero` | 定理 |  |
+| `Complex.realPoly` | 定義 | 實係數多項式（係數經 `ofReal` 嵌入）。 |
+| **`Complex.eval_conj`** | 定理 | **`p(z̄) = conj(p(z))`**（係數為實數）。 |
+| **`Complex.conj_root`** | 定理 | **實係數多項式的根成對出現**：`p(z) = 0` ⇒ `p(z̄) = 0`。 |

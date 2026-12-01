@@ -8,6 +8,7 @@
 - 共軛 `conj`、模平方 `normSq`（避開開方，同 `Geometry` 的 `distSq`）。
 - 招牌結果：`I * I = -1`、`z * conj z = normSq z`、`normSq` 乘法性、
   `conj` 是域自同構（保加、保乘、對合）。
+- **實係數多項式的複數根成對**：`p(z̄) = conj(p(z))`，所以 `z` 是根 ⇒ `z̄` 也是根（`conj_root`）。
 - 模長 `abs z = √(normSq z)`（v0.28，用 `Sqrt`）：乘法性 `abs_mul`、三角不等式 `abs_add`。
 
 參考 Mathlib `Mathlib/Data/Complex/Basic.lean`，大幅簡化：
@@ -15,6 +16,7 @@
 -/
 
 import Minilib.Sqrt
+import Minilib.Polynomial
 
 set_option autoImplicit false
 
@@ -341,6 +343,28 @@ theorem quadratic_has_root {a b c : Complex} (ha : a ≠ 0) :
     (Ne.symm one_add_one_pos.right) (congrArg Complex.re h)
   exact ⟨_, (Field.quadratic_eq_zero_iff rfl h2 ha
     (csqrt_mul_self (b * b - (1 + 1) * (1 + 1) * a * c)).symm).mpr (Or.inl rfl)⟩
+
+/-! ## 實係數多項式的共軛根 -/
+
+theorem conj_zero : conj 0 = 0 := ext rfl (by show -(0 : Real) = 0; exact neg_zero)
+
+/-- 實係數多項式（係數經 `ofReal` 嵌入）。 -/
+noncomputable def realPoly (p : List Real) : Poly Complex := p.map ofReal
+
+/-- **`p(z̄) = conj(p(z))`**（係數為實數）。 -/
+theorem eval_conj (p : List Real) (z : Complex) :
+    Poly.eval (realPoly p) (conj z) = conj (Poly.eval (realPoly p) z) := by
+  induction p with
+  | nil => exact conj_zero.symm
+  | cons a p ih =>
+    show ofReal a + conj z * Poly.eval (realPoly p) (conj z)
+      = conj (ofReal a + z * Poly.eval (realPoly p) z)
+    rw [ih, conj_add, conj_mul, conj_ofReal]
+
+/-- **實係數多項式的根成對出現**：`p(z) = 0` ⇒ `p(z̄) = 0`。 -/
+theorem conj_root {p : List Real} {z : Complex} (h : Poly.eval (realPoly p) z = 0) :
+    Poly.eval (realPoly p) (conj z) = 0 := by
+  rw [eval_conj, h, conj_zero]
 
 end Complex
 

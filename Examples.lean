@@ -643,6 +643,10 @@ example (z w : Complex) : Complex.abs (z + w) ≤ Complex.abs z + Complex.abs w 
 /-- **複數平方根**：`√z · √z = z`（每個複數都有平方根）。 -/
 example (z : Complex) : csqrt z * csqrt z = z := csqrt_mul_self z
 
+/-- **實係數多項式的根成對出現**：`z` 是根 ⇒ `z̄` 也是根。 -/
+example (p : List Minilib.Real) (z : Complex) (h : Poly.eval (realPoly p) z = 0) :
+    Poly.eval (realPoly p) (conj z) = 0 := conj_root h
+
 /-- **每個複係數二次方程都有根**。 -/
 example (a b c : Complex) (ha : a ≠ 0) : ∃ x, a * x * x + b * x + c = 0 :=
   quadratic_has_root ha
@@ -859,4 +863,5 @@ end Examples.FDeriv
 #print axioms Minilib.Fn.cantor
 #print axioms Minilib.NumberTheory.exists_prime_gt
 #print axioms Minilib.LinearOrderedField.deriv_div
+#print axioms Minilib.Complex.conj_root
 #print axioms Minilib.Real.sqrt_two_irrational
