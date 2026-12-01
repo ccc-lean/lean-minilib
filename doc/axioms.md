@@ -131,6 +131,10 @@ kernel 已保證，不需額外公理。
 `continuousAt_seq`（連續 ⇒ 保持數列收斂）對任意有序域成立；反方向 `continuousAt_of_seq`
 用 `seq_inv_nat` 與 `Classical.choose`，因此依賴完備性。
 
+## 12. 向量微積分（`Minilib/VectorCalculus.lean`）
+
+**無新增公理。** 曲線導數逐分量重用一維 `HasDerivAt`，不需完備性。
+
 ## 已知可再緊縮處
 
 - 環的 `right_distrib` 可由 `left_distrib`＋`mul_comm` 導出（僅在交換環中）；

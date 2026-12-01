@@ -1,4 +1,4 @@
 import Minilib
 
 def main : IO Unit :=
-  IO.println "minilib v0.35: logic, set, algebra, polynomial, calculus, sqrt, sequence, polycalculus, geometry, probstat, complex"
+  IO.println "minilib v0.36: logic, set, algebra, polynomial, calculus, sqrt, sequence, polycalculus, geometry, vectorcalculus, probstat, complex"

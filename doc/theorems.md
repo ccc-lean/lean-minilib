@@ -23,10 +23,11 @@
 | 10 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 14 |
 | 11 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
 | 12 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 57 |
-| 13 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 69 |
-| 14 | [`Minilib.Complex`](../Minilib/Complex.lean) | 66 |
+| 13 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 9 |
+| 14 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 69 |
+| 15 | [`Minilib.Complex`](../Minilib/Complex.lean) | 66 |
 
-統計：定理 489、定義 65、類別 7、結構 1、實例 18、公理 4。
+統計：定理 497、定義 66、類別 7、結構 1、實例 18、公理 4。
 
 ---
 
@@ -770,7 +771,28 @@
 
 ---
 
-## 13. Minilib.ProbStat
+## 13. Minilib.VectorCalculus
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Point.deriv_eq` | 定理 | 導數值可改寫成相等的式子。 |
+
+### 平面曲線
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Point.HasCurveDeriv` | 定義 | 曲線 `γ` 在 `t` 的速度向量為 `v`：兩個分量各自可微。 |
+| `Point.curve_const` | 定理 | 常數曲線速度為零。 |
+| `Point.curve_line` | 定理 | 直線 `s ↦ p + s·v` 的速度是 `v`。 |
+| `Point.curve_add` | 定理 | 速度對加法線性。 |
+| `Point.curve_scale` | 定理 | 速度對常數縮放線性。 |
+| **`Point.curve_dot`** | 定理 | **內積的乘積法則**：`(γ·η)' = γ'·η + γ·η'`。 |
+| `Point.deriv_unique` | 定理 | 導數唯一。 |
+| **`Point.tangent_perp_radius`** | 定理 | **圓上的切向量垂直於半徑**：若 `\|γ(s)\|²` 恆為常數，則 `γ(t) · γ'(t) = 0`。 |
+
+---
+
+## 14. Minilib.ProbStat
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -881,7 +903,7 @@
 
 ---
 
-## 14. Minilib.Complex
+## 15. Minilib.Complex
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

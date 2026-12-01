@@ -686,6 +686,23 @@ example (f : Minilib.Real → Minilib.Real) (a : Minilib.Real) :
 
 end Examples.Sequence
 
+/-! ## 11. 向量微積分（`Minilib.VectorCalculus`） -/
+
+namespace Examples.VectorCalculus
+
+open Minilib Point
+
+/-- 直線 `s ↦ p + s·v` 的速度是 `v`。 -/
+example (p v : Point) (t : Minilib.Real) : HasCurveDeriv (fun s => p + scale s v) t v :=
+  curve_line p v t
+
+/-- **圓上的切向量垂直於半徑**。 -/
+example (γ : Minilib.Real → Point) (t R : Minilib.Real) (v : Point)
+    (hR : ∀ s, dot (γ s) (γ s) = R) (hγ : HasCurveDeriv γ t v) : dot (γ t) v = 0 :=
+  tangent_perp_radius hR hγ
+
+end Examples.VectorCalculus
+
 /-! ## 11. 公理稽核
 
 編譯時的 `#print axioms` 輸出可確認每個結果依賴哪些公理。
@@ -723,3 +740,4 @@ end Examples.Sequence
 #print axioms Minilib.Real.quadratic_formula
 #print axioms Minilib.RealAnalysis.monotone_convergence
 #print axioms Minilib.RealAnalysis.continuousAt_iff_seq
+#print axioms Minilib.Point.tangent_perp_radius

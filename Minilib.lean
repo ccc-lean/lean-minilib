@@ -9,5 +9,6 @@ import Minilib.Sqrt
 import Minilib.Sequence
 import Minilib.PolyCalculus
 import Minilib.Geometry
+import Minilib.VectorCalculus
 import Minilib.ProbStat
 import Minilib.Complex
