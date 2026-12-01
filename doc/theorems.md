@@ -155,6 +155,17 @@
 
 ---
 
+## 9. 平方根（`Minilib/Sqrt.lean`）
+
+| 分類 | 定理 |
+|---|---|
+| 平方比較（泛型） | `mul_self_le_mul_self`、`le_of_mul_self_le`、**`eq_of_mul_self_eq`**、`mul_mul_self`、**`lagrange`**（二維 Lagrange 恆等式）、`cauchy_schwarz_sq` |
+| 平方根 | **`exists_sqrt`**（由 IVT）、`sqrt`、`sqrt_nonneg`、**`mul_self_sqrt`**、**`sqrt_eq_of`**（唯一性）、`sqrt_mul_self`、`sqrt_mul_self_eq_abs`、`sqrt_zero/one`、`sqrt_mul`、`sqrt_le_sqrt`、`eq_zero_of_sqrt_eq_zero`、`mul_self_sqrt_two` |
+| 不等式 | **`cauchy_schwarz`**、**`sqrt_add_le`**（Minkowski） |
+| 應用 | `Complex.abs`、`abs_nonneg`、`mul_self_abs`、`abs_eq_zero`、`abs_zero`、`abs_I`、`abs_ofReal`、`abs_conj`、**`abs_mul`**、**`abs_add`**；`Point.dist`、`dist_nonneg`、`mul_self_dist`、`dist_self`、`dist_comm`、`dist_eq_zero_iff`、**`dist_triangle`** |
+
+---
+
 ## 統計數據
 
 - 八層、約 **180 個**定義與定理、零 `sorry`。

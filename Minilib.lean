@@ -5,6 +5,7 @@ import Minilib.Set
 import Minilib.Algebra
 import Minilib.Polynomial
 import Minilib.Calculus
+import Minilib.Sqrt
 import Minilib.Geometry
 import Minilib.ProbStat
 import Minilib.Complex

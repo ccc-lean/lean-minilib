@@ -137,8 +137,8 @@ flowchart TD
 
 | 順序 | 項目 | 為什麼重要 | 接起哪些層 | 估計行數 |
 |---|---|---|---|---|
-| D1 | **非負實數開方** `sqrt`（把 `sqrt2_exists` 一般化成 `∀ a ≥ 0, ∃! r ≥ 0, r² = a`） | 解鎖距離、模長、求根公式 | Real → Geometry、Complex | 150 |
-| D2 | `Complex.abs`、`Geometry.dist`、三角不等式 | 「距離平方」的權宜之計終於可以升級 | Complex、Geometry | 120 |
+| D1 ✅ v0.28 | **非負實數開方** `sqrt`（把 `sqrt2_exists` 一般化成 `∀ a ≥ 0, ∃! r ≥ 0, r² = a`） | 解鎖距離、模長、求根公式 | Real → Geometry、Complex | 150 |
+| D2 ✅ v0.28 | `Complex.abs`、`Geometry.dist`、三角不等式 | 「距離平方」的權宜之計終於可以升級 | Complex、Geometry | 120 |
 | D3 | **多項式 ↔ 微積分橋接**：`continuousAt_eval`、形式導數 `derivPoly` 與 `HasDerivAt (eval p)` | 多項式第一次和分析接軌；所有多項式都可微 | Polynomial → Limits | 120 |
 | D4 | **奇次實多項式必有實根**（D3＋IVT） | 招牌定理，而且直接消費 IVT | Polynomial、RealAnalysis | 100 |
 | D5 | 多項式第二波：真次數（去掉尾端 0）、**域上 n 次多項式至多 n 個根** | 補齊多項式的基本面 | Polynomial、Algebra | 150 |
@@ -176,4 +176,4 @@ D7 完成後再重新評估 FTC。
 
 ## 5. 下一步
 
-階段 A、B、C 已完成（v0.25–v0.27）；接著做 **階段 D**：數學擴充，從 D1 開方開始。
+階段 A、B、C 已完成（v0.25–v0.27），D1–D2 完成（v0.28）；接著做 **D3–D4**：多項式與微積分接軌。

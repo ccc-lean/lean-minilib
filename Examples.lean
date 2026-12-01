@@ -603,9 +603,37 @@ example (x : Complex) :
 example (p q : Poly Complex) (x : Complex) :
     Poly.eval (Poly.mul p q) x = Poly.eval p x * Poly.eval q x := Poly.eval_mul p q x
 
+/-- 模長乘法性與三角不等式。 -/
+example (z w : Complex) : Complex.abs (z * w) = Complex.abs z * Complex.abs w := abs_mul z w
+example (z w : Complex) : Complex.abs (z + w) ≤ Complex.abs z + Complex.abs w := abs_add z w
+
 end Examples.Complex
 
-/-! ## 8. 公理稽核
+/-! ## 8. 平方根與距離（`Minilib.Sqrt`） -/
+
+namespace Examples.Sqrt
+
+open Minilib Real
+
+/-- 平方根：`√a · √a = a`，且非負平方根唯一。 -/
+example (a : Minilib.Real) (ha : 0 ≤ a) : sqrt a * sqrt a = a := mul_self_sqrt ha
+example : sqrt 2 * sqrt 2 = 2 := mul_self_sqrt_two
+
+/-- `√(ab) = √a √b`。 -/
+example (a b : Minilib.Real) (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    sqrt (a * b) = sqrt a * sqrt b := sqrt_mul ha hb
+
+/-- Cauchy–Schwarz（二維）。 -/
+example (a b c d : Minilib.Real) :
+    a * c + b * d ≤ sqrt (a * a + b * b) * sqrt (c * c + d * d) := cauchy_schwarz a b c d
+
+/-- 平面距離的三角不等式。 -/
+example (p q r : Point) : Point.dist p r ≤ Point.dist p q + Point.dist q r :=
+  Point.dist_triangle p q r
+
+end Examples.Sqrt
+
+/-! ## 9. 公理稽核
 
 編譯時的 `#print axioms` 輸出可確認每個結果依賴哪些公理。
 -/
@@ -636,3 +664,4 @@ end Examples.Complex
 #print axioms Minilib.RealAnalysis.rolle
 #print axioms Minilib.RealAnalysis.MVT
 #print axioms Minilib.ProbSpace.p_compl
+#print axioms Minilib.Real.sqrt_add_le

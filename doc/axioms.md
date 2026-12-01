@@ -111,6 +111,13 @@ kernel 已保證，不需額外公理。
 （`z · conj z = |z|²`）、`normSq_nonneg`、`normSq_eq_zero`、`normSq_pos`、
 **`normSq_mul`**（`|zw|² = |z|²|w|²`）。
 
+## 9. 平方根（`Minilib/Sqrt.lean`）
+
+**無新增公理。** 平方根的存在性由中間值定理 IVT 得到，所以
+`sqrt` 及其後的 `Complex.abs`、`Point.dist`、三角不等式**依賴完備性**；
+`Complex`、`Geometry` 其餘不涉及開方的定理仍只依賴 `Real` 與有序域（公理稽核可逐條確認）。
+`sqrt` 以 `Classical.choose` 取定，另用到 `Classical.choice`（Lean 標準公理）。
+
 ## 已知可再緊縮處
 
 - 環的 `right_distrib` 可由 `left_distrib`＋`mul_comm` 導出（僅在交換環中）；

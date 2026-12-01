@@ -8,12 +8,13 @@
 - 共軛 `conj`、模平方 `normSq`（避開開方，同 `Geometry` 的 `distSq`）。
 - 招牌結果：`I * I = -1`、`z * conj z = normSq z`、`normSq` 乘法性、
   `conj` 是域自同構（保加、保乘、對合）。
+- 模長 `abs z = √(normSq z)`（v0.28，用 `Sqrt`）：乘法性 `abs_mul`、三角不等式 `abs_add`。
 
 參考 Mathlib `Mathlib/Data/Complex/Basic.lean`，大幅簡化：
-不做拓撲、不做 `abs`（需開方）、不做 `ℂ` 上的序。
+不做拓撲、不做 `ℂ` 上的序。
 -/
 
-import Minilib.Real
+import Minilib.Sqrt
 
 set_option autoImplicit false
 
@@ -207,6 +208,42 @@ theorem normSq_mul (z w : Complex) : normSq (z * w) = normSq z * normSq w := by
 /-- 非零複數的模平方為正。 -/
 theorem normSq_pos {z : Complex} (hz : z ≠ 0) : 0 < normSq z :=
   ⟨normSq_nonneg z, fun h => normSq_ne_zero hz h.symm⟩
+
+/-! ## 模長 -/
+
+/-- 模長 `|z| = √(re² + im²)`。 -/
+noncomputable def abs (z : Complex) : Real := Real.sqrt (normSq z)
+
+theorem abs_nonneg (z : Complex) : 0 ≤ abs z := Real.sqrt_nonneg _
+
+/-- `|z|² = normSq z`。 -/
+theorem mul_self_abs (z : Complex) : abs z * abs z = normSq z :=
+  Real.mul_self_sqrt (normSq_nonneg z)
+
+theorem abs_eq_zero {z : Complex} (h : abs z = 0) : z = 0 :=
+  normSq_eq_zero (Real.eq_zero_of_sqrt_eq_zero (normSq_nonneg z) h)
+
+theorem abs_zero : abs 0 = 0 := by
+  show Real.sqrt (0 * 0 + 0 * 0) = 0
+  rw [mul_zero, add_zero, Real.sqrt_zero]
+
+theorem abs_I : abs I = 1 := by
+  unfold abs; rw [normSq_I, Real.sqrt_one]
+
+/-- 實數的複數模長就是實數絕對值。 -/
+theorem abs_ofReal (r : Real) : abs (ofReal r) = LinearOrderedField.abs r := by
+  unfold abs; rw [normSq_ofReal, Real.sqrt_mul_self_eq_abs]
+
+theorem abs_conj (z : Complex) : abs (conj z) = abs z := by
+  unfold abs; rw [normSq_conj]
+
+/-- **模長乘法性**：`|zw| = |z||w|`。 -/
+theorem abs_mul (z w : Complex) : abs (z * w) = abs z * abs w := by
+  unfold abs; rw [normSq_mul, Real.sqrt_mul (normSq_nonneg z) (normSq_nonneg w)]
+
+/-- **三角不等式**：`|z + w| ≤ |z| + |w|`（Minkowski 不等式）。 -/
+theorem abs_add (z w : Complex) : abs (z + w) ≤ abs z + abs w :=
+  Real.sqrt_add_le z.re z.im w.re w.im
 
 end Complex
 

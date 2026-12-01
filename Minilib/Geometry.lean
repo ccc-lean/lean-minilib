@@ -4,10 +4,11 @@
 座標化平面幾何：點定義為 `Point := Real × Real`，全部依賴微積分層的
 實數公理，本層零公理。
 
-距離以「距離平方」表示（避免引進開方）。
+距離先以「距離平方」`distSq` 表示（多數定理不需開方）；
+v0.28 起另有真正的距離 `dist = √distSq` 與三角不等式（用 `Sqrt`）。
 -/
 
-import Minilib.Real
+import Minilib.Sqrt
 
 set_option autoImplicit false
 
@@ -365,6 +366,38 @@ theorem subP_midpoint_left (p q : Point) :
         rw [left_distrib, CommRing.sub_add_distrib, CommRing.mul_comm (inv 2) x,
           sub_mul_self hc x, CommRing.mul_comm x (inv 2), mul_sub]
       rw [hcomp, hcomp]
+
+/-! ## 距離（開方） -/
+
+/-- 兩點距離 `√distSq`。 -/
+noncomputable def dist (p q : Point) : Real := Real.sqrt (distSq p q)
+
+theorem dist_nonneg (p q : Point) : 0 ≤ dist p q := Real.sqrt_nonneg _
+
+/-- `dist² = distSq`。 -/
+theorem mul_self_dist (p q : Point) : dist p q * dist p q = distSq p q :=
+  Real.mul_self_sqrt (distSq_nonneg p q)
+
+theorem dist_self (p : Point) : dist p p = 0 := by
+  unfold dist; rw [distSq_self, Real.sqrt_zero]
+
+theorem dist_comm (p q : Point) : dist p q = dist q p := by
+  unfold dist; rw [distSq_comm]
+
+theorem dist_eq_zero_iff (p q : Point) : dist p q = 0 ↔ p = q := by
+  constructor
+  · intro h
+    exact (distSq_eq_zero_iff p q).mp
+      (Real.eq_zero_of_sqrt_eq_zero (distSq_nonneg p q) h)
+  · intro h; rw [h]; exact dist_self q
+
+/-- **三角不等式**：`dist p r ≤ dist p q + dist q r`。 -/
+theorem dist_triangle (p q r : Point) : dist p r ≤ dist p q + dist q r := by
+  have h1 : p.1 - r.1 = (p.1 - q.1) + (q.1 - r.1) := (sub_add_sub_cancel _ _ _).symm
+  have h2 : p.2 - r.2 = (p.2 - q.2) + (q.2 - r.2) := (sub_add_sub_cancel _ _ _).symm
+  unfold dist distSq
+  rw [h1, h2]
+  exact Real.sqrt_add_le _ _ _ _
 
 end Point
 
