@@ -785,6 +785,40 @@ theorem le_div_iff_mul_le {c : Real} (hc : 0 < c) {a b : Real} :
 noncomputable def expectation (xs : List α) (f : α → Real) : Real :=
   mean (xs.map f)
 
+/-- 和的總和（任意樣本型別）。 -/
+theorem listSum_map_add (xs : List α) (f g : α → Real) :
+    listSum (xs.map fun x => f x + g x) = listSum (xs.map f) + listSum (xs.map g) := by
+  induction xs with
+  | nil => show (0 : Real) = 0 + 0; rw [Ring.add_zero]
+  | cons x xs ih =>
+    show f x + g x + listSum (xs.map fun x => f x + g x)
+      = f x + listSum (xs.map f) + (g x + listSum (xs.map g))
+    rw [ih]; ring_ac
+
+/-- 常數倍的總和（任意樣本型別）。 -/
+theorem listSum_map_const_mul (xs : List α) (c : Real) (f : α → Real) :
+    listSum (xs.map fun x => c * f x) = c * listSum (xs.map f) := by
+  induction xs with
+  | nil => show (0 : Real) = c * 0; rw [Ring.mul_zero]
+  | cons x xs ih =>
+    show c * f x + listSum (xs.map fun x => c * f x) = c * (f x + listSum (xs.map f))
+    rw [ih, Ring.left_distrib]
+
+/-- **期望值的線性性（加法）**：`E[f + g] = E[f] + E[g]`。 -/
+theorem expectation_add (xs : List α) (f g : α → Real) :
+    expectation xs (fun x => f x + g x) = expectation xs f + expectation xs g := by
+  show listSum (xs.map fun x => f x + g x) * inv (natCast (xs.map fun x => f x + g x).length)
+    = listSum (xs.map f) * inv (natCast (xs.map f).length)
+      + listSum (xs.map g) * inv (natCast (xs.map g).length)
+  rw [List.length_map, List.length_map, List.length_map, listSum_map_add, Ring.right_distrib]
+
+/-- **期望值的線性性（常數倍）**：`E[c·f] = c·E[f]`。 -/
+theorem expectation_const_mul (xs : List α) (c : Real) (f : α → Real) :
+    expectation xs (fun x => c * f x) = c * expectation xs f := by
+  show listSum (xs.map fun x => c * f x) * inv (natCast (xs.map fun x => c * f x).length)
+    = c * (listSum (xs.map f) * inv (natCast (xs.map f).length))
+  rw [List.length_map, List.length_map, listSum_map_const_mul, Ring.mul_assoc]
+
 /-- **Markov 不等式**（均勻模型）：非負隨機變數超過門檻 `c` 的
     樣本點比例不超過 `E[f] / c`。 -/
 theorem markov (xs : List α) (hne : xs ≠ []) (f : α → Real)

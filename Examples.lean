@@ -220,6 +220,10 @@ example {R : Type} [CommRing R] (a b : R) : (a + b) * (a - b) = a * a - b * b :=
 example {R : Type} [CommRing R] (a b : R) (n : Nat) :
     npow (a + b) n = Binomial.sumRange (Binomial.term a b n) (n + 1) := Binomial.binomial a b n
 
+/-- **等比數列求和**：`(1 − r)·Σ_{k<n} rᵏ = 1 − rⁿ`。 -/
+example {R : Type} [CommRing R] (r : R) (n : Nat) :
+    (1 - r) * Binomial.sumRange (fun k => npow r k) n = 1 - npow r n := Binomial.geom_sum r n
+
 /-- Pascal 三角形：`C(4, 2) = 6`。 -/
 example : Binomial.choose 4 2 = 6 := rfl
 
@@ -469,6 +473,10 @@ example (u : Point) : cross u zero = 0 := by
   simp only [cross, zero]
   rw [mul_zero, mul_zero, sub_self]
 
+/-- **餘弦定理（向量形式）**。 -/
+example (p q r : Point) :
+    distSq p r = distSq p q + distSq r q - 2 * dot (subP p q) (subP r q) := law_of_cosines p q r
+
 end Examples.Geometry
 
 /-! ## 6. 機率（`Minilib.ProbStat`） -/
@@ -601,6 +609,11 @@ example (xs : List Real) (h : xs ≠ []) (c : Real) (hc : 0 < c) :
 /-- 平均數平移不變性。 -/
 example (xs : List Real) (h : xs ≠ []) (c : Real) :
     mean (xs.map fun x => x + c) = mean xs + c := mean_add_const h c
+
+/-- **期望值的線性性**。 -/
+example (xs : List Nat) (f g : Nat → Minilib.Real) :
+    expectation xs (fun x => f x + g x) = expectation xs f + expectation xs g :=
+  expectation_add xs f g
 
 end Examples.ProbStat
 
@@ -768,6 +781,10 @@ example (x : Minilib.Real) : HasSum (expTerm x) (exp x) := hasSum_exp x
 example : exp 0 = 1 := exp_zero
 example (x : Minilib.Real) (hx : 0 ≤ x) : 1 + x ≤ exp x := one_add_le_exp hx
 
+/-- **等差數列求和**（Gauss）：`2·(0 + 1 + ⋯ + n) = n(n + 1)`。 -/
+example (n : Nat) :
+    2 * partialSum (fun k => natCast k) (n + 1) = natCast n * (natCast n + 1) := gauss_sum n
+
 end Examples.Series
 
 /-! ## 11. 向量微積分（`Minilib.VectorCalculus`） -/
@@ -872,4 +889,5 @@ end Examples.FDeriv
 #print axioms Minilib.LinearOrderedField.deriv_div
 #print axioms Minilib.Complex.conj_root
 #print axioms Minilib.Binomial.binomial
+#print axioms Minilib.Point.law_of_cosines
 #print axioms Minilib.Real.sqrt_two_irrational

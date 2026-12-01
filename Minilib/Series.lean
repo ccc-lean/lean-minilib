@@ -3,7 +3,7 @@
 
 實數**級數**與指數函數 `exp`。**本層零公理**。
 
-- 部分和 `partialSum`、級數和 `HasSum u S`（部分和收斂到 `S`）。
+- 部分和 `partialSum`、級數和 `HasSum u S`（部分和收斂到 `S`）；**等差數列求和** `gauss_sum`。
 - 收斂判別：非負且部分和有界 ⇒ 收斂；**比較判別法**；**絕對收斂 ⇒ 收斂**（拆成正部與負部）；
   **比值判別法（1/2 版）**：從某項起 `2·uₙ₊₁ ≤ uₙ`（以不變量 `Sₙ + 2uₙ` 遞減證明，不需幾何級數）。
 - **`exp x = Σ xⁿ/n!`**：收斂、`exp 0 = 1`、`x ≥ 0` 時 `exp x ≥ 1 + x`。
@@ -159,6 +159,21 @@ theorem hasSum_of_ratio_half {u : Nat → Real} (h0 : ∀ n, 0 ≤ u n) (N : Nat
   | inr hn =>
     obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hn
     exact le_trans _ _ _ (le_add_of_nonneg_right (add_nonneg (h0 _) (h0 _))) (hinv k)
+
+/-- **等差數列求和（Gauss）**：`2·(0 + 1 + ⋯ + n) = n(n + 1)`。 -/
+theorem gauss_sum (n : Nat) :
+    2 * partialSum (fun k => natCast k) (n + 1) = natCast n * (natCast n + 1) := by
+  induction n with
+  | zero =>
+    show 2 * ((0 : Real) + natCast 0) = natCast 0 * (natCast 0 + 1)
+    show 2 * ((0 : Real) + 0) = (0 : Real) * (0 + 1)
+    rw [zero_add, mul_zero, zero_mul]
+  | succ n ih =>
+    show 2 * (partialSum (fun k => natCast k) (n + 1) + natCast (n + 1))
+      = natCast (n + 1) * (natCast (n + 1) + 1)
+    rw [left_distrib, ih]
+    show natCast n * (natCast n + 1) + 2 * (natCast n + 1) = (natCast n + 1) * (natCast n + 1 + 1)
+    rw [two_eq]; ring_ac
 
 /-! ## 指數函數 `exp` -/
 

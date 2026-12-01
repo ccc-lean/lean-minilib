@@ -6,6 +6,7 @@
 - `choose n k`：Pascal 遞迴定義；`k > n` 時為 `0`。
 - `nsmul m x = x + ⋯ + x`（`m` 個）：把自然數係數乘到環元素上，不需要「自然數嵌入任意環」。
 - `sumRange f n = f 0 + ⋯ + f (n − 1)`：有限和與其平移、線性性。
+- **等比數列求和**（`geom_sum`）：`(1 − r)·Σ_{k<n} rᵏ = 1 − rⁿ`。
 - **二項式定理**（`binomial`）：`(a + b)ⁿ = Σ_{k=0}^{n} C(n, k)·aᵏ·bⁿ⁻ᵏ`。
 -/
 
@@ -114,6 +115,15 @@ theorem sumRange_congr {f g : Nat → R} {n : Nat} (h : ∀ k, k < n → f k = g
   | succ n ih =>
     show sumRange f n + f n = sumRange g n + g n
     rw [ih (fun k hk => h k (by omega)), h n (Nat.lt_succ_self n)]
+
+/-- **等比數列求和**（無除法形式，任意交換環）：`(1 − r)·Σ_{k<n} rᵏ = 1 − rⁿ`。 -/
+theorem geom_sum (r : R) (n : Nat) :
+    (1 - r) * sumRange (fun k => npow r k) n = 1 - npow r n := by
+  induction n with
+  | zero => show (1 - r) * 0 = 1 - One.one; rw [mul_zero, show (One.one : R) = 1 from rfl, sub_self]
+  | succ n ih =>
+    rw [sumRange_succ, left_distrib, ih, npow_succ]
+    ring_ac_cancel (npow r n)
 
 /-! ## 二項式定理 -/
 

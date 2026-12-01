@@ -242,6 +242,23 @@ theorem parallelogram (u w : Point) :
     CommRing.add_add_left (dot u u) (dot u w + dot u w)
       (-(dot u w) + -(dot u w)),
     CommRing.pair_neg_pair (dot u w), Ring.add_zero]
+/-- 一維的餘弦定理恆等式：`(x − z)² = (x − y)² + (z − y)² − 2(x − y)(z − y)`。 -/
+theorem sq_sub_sub (x y z : Real) :
+    sq (x - z) = sq (x - y) + sq (z - y) - 2 * ((x - y) * (z - y)) := by
+  simp only [sq]
+  rw [two_eq]
+  ring_ac_cancel_left (x * y + x * y + y * y + y * y + z * y + z * y)
+
+/-- **餘弦定理（向量形式）**：`|p − r|² = |p − q|² + |r − q|² − 2 (p − q)·(r − q)`。
+    `(p − q)·(r − q) = 0` 時就是畢氏定理。 -/
+theorem law_of_cosines (p q r : Point) :
+    distSq p r = distSq p q + distSq r q - 2 * dot (subP p q) (subP r q) := by
+  show sq (p.1 - r.1) + sq (p.2 - r.2)
+    = sq (p.1 - q.1) + sq (p.2 - q.2) + (sq (r.1 - q.1) + sq (r.2 - q.2))
+      - 2 * ((p.1 - q.1) * (r.1 - q.1) + (p.2 - q.2) * (r.2 - q.2))
+  rw [sq_sub_sub p.1 q.1 r.1, sq_sub_sub p.2 q.2 r.2]
+  ring_ac
+
 /-- **逆畢氏定理**：距離平方相加則兩向量垂直。 -/
 theorem pythagoras_converse (p q r : Point)
     (h : distSq p r = distSq p q + distSq q r) :

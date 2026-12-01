@@ -17,22 +17,22 @@
 | 4 | [`Minilib.Function`](../Minilib/Function.lean) | 17 |
 | 5 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 82 |
 | 6 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
-| 7 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 19 |
+| 7 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 20 |
 | 8 | [`Minilib.Order`](../Minilib/Order.lean) | 88 |
 | 9 | [`Minilib.Real`](../Minilib/Real.lean) | 26 |
 | 10 | [`Minilib.Limits`](../Minilib/Limits.lean) | 51 |
 | 11 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 17 |
 | 12 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 26 |
 | 13 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 15 |
-| 14 | [`Minilib.Series`](../Minilib/Series.lean) | 24 |
+| 14 | [`Minilib.Series`](../Minilib/Series.lean) | 25 |
 | 15 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
-| 16 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 57 |
+| 16 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 59 |
 | 17 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
 | 18 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
-| 19 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 69 |
+| 19 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 73 |
 | 20 | [`Minilib.Complex`](../Minilib/Complex.lean) | 77 |
 
-統計：定理 641、定義 90、類別 8、結構 1、實例 20、公理 4。
+統計：定理 649、定義 90、類別 8、結構 1、實例 20、公理 4。
 
 ---
 
@@ -465,6 +465,7 @@
 | `Binomial.sumRange_add` | 定理 |  |
 | `Binomial.mul_sumRange` | 定理 |  |
 | `Binomial.sumRange_congr` | 定理 |  |
+| **`Binomial.geom_sum`** | 定理 | **等比數列求和**（無除法形式，任意交換環）：`(1 − r)·Σ_{k<n} rᵏ = 1 − rⁿ`。 |
 
 ### 二項式定理
 
@@ -873,6 +874,7 @@
 | **`Series.hasSum_of_le`** | 定理 | **比較判別法**：`0 ≤ uₙ ≤ vₙ` 且 `Σ vₙ = T` ⇒ `Σ uₙ` 收斂，和 `≤ T`。 |
 | **`Series.hasSum_of_abs`** | 定理 | **絕對收斂 ⇒ 收斂**：`Σ \|uₙ\|` 收斂 ⇒ `Σ uₙ` 收斂。 拆成正部 `max uₙ 0` 與負部 `max (−uₙ) 0`，兩者都被 `\|uₙ\|` 控制。 |
 | **`Series.hasSum_of_ratio_half`** | 定理 | **比值判別法（1/2 版）**：非負項，且從第 `N` 項起 `2·uₙ₊₁ ≤ uₙ` ⇒ 收斂。 不變量：`Sₙ + 2uₙ` 從 `N` 起遞減，所以部分和以 `S_N + 2u_N` 為上界。 |
+| **`Series.gauss_sum`** | 定理 | **等差數列求和（Gauss）**：`2·(0 + 1 + ⋯ + n) = n(n + 1)`。 |
 
 ### 指數函數 `exp`
 
@@ -968,6 +970,8 @@
 | `Point.dot_add_self` | 定理 | 展開式：`\|u+w\|² = \|u\|² + 2(u·w) + \|w\|²`（不使用字面值 2）。 |
 | `Point.dot_sub_self` | 定理 | 展開式：`\|u−w\|² = \|u\|² − 2(u·w) + \|w\|²`（不使用字面值 2）。 |
 | `Point.parallelogram` | 定理 | 平行四邊形定律：`\|u+w\|² + \|u−w\|² = 2\|u\|² + 2\|w\|²`。 |
+| `Point.sq_sub_sub` | 定理 | 一維的餘弦定理恆等式：`(x − z)² = (x − y)² + (z − y)² − 2(x − y)(z − y)`。 |
+| **`Point.law_of_cosines`** | 定理 | **餘弦定理（向量形式）**：`\|p − r\|² = \|p − q\|² + \|r − q\|² − 2 (p − q)·(r − q)`。 `(p − q)·(r − q) = 0` 時就是畢氏定理。 |
 | **`Point.pythagoras_converse`** | 定理 | **逆畢氏定理**：距離平方相加則兩向量垂直。 |
 | `Point.scale` | 定義 | 純量乘法（逐分量）。 |
 | `Point.dot_scale_left` | 定理 | 內積對左純量。 |
@@ -1213,6 +1217,10 @@
 | `Stats.listSum_ge_mul_const` | 定理 | 列表元素皆 ≥ c 時，總和 ≥ 長度 × c。 |
 | `Stats.le_div_iff_mul_le` | 定理 | 除法轉乘法：`a ≤ b / c ↔ a · c ≤ b`（`c > 0`）。 |
 | `Stats.expectation` | 定義 | 期望值：均勻模型上隨機變數的平均。 |
+| `Stats.listSum_map_add` | 定理 | 和的總和（任意樣本型別）。 |
+| `Stats.listSum_map_const_mul` | 定理 | 常數倍的總和（任意樣本型別）。 |
+| **`Stats.expectation_add`** | 定理 | **期望值的線性性（加法）**：`E[f + g] = E[f] + E[g]`。 |
+| **`Stats.expectation_const_mul`** | 定理 | **期望值的線性性（常數倍）**：`E[c·f] = c·E[f]`。 |
 | **`Stats.markov`** | 定理 | **Markov 不等式**（均勻模型）：非負隨機變數超過門檻 `c` 的 樣本點比例不超過 `E[f] / c`。 |
 
 ### 平均數平移與 Chebyshev
