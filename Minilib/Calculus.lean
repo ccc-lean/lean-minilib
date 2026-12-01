@@ -831,6 +831,12 @@ theorem abs_neg (x : F) : abs (-x) = abs x := by
   | inr hx =>
     rw [abs_of_nonpos hx, abs_of_nonneg (neg_nonneg hx)]
 
+/-- 若 `x ≤ y`，則 `|x − y| = y − x`。 -/
+theorem abs_sub_of_le {x y : F} (h : x ≤ y) : abs (x - y) = y - x := by
+  have h1 : x - y = -(y - x) := by
+    rw [Ring.neg_sub, Ring.sub_eq_add_neg, Ring.add_comm]
+  rw [h1, abs_neg, abs_of_nonneg (sub_nonneg h)]
+
 /-- 絕對值非負。 -/
 theorem abs_nonneg (x : F) : 0 ≤ abs x := by
   cases le_total 0 x with
@@ -1433,5 +1439,126 @@ theorem continuousAt_of_deriv {f : F → F} {a f' : F}
   deriv_continuous hf
 
 end LinearOrderedField
+
+/-! ## 中間值定理（Real，第 6 步） -/
+
+namespace RealAnalysis
+
+open LinearOrderedField Ring CommRing Field
+
+/-- **中間值定理**：`f` 在 `[a,b]` 連續、`f a ≤ c ≤ f b`，則存在 `x ∈ [a,b]` 使 `f x = c`。 -/
+theorem IVT {f : Real → Real} {a b c : Real}
+    (hab : a ≤ b) (hcont : ContinuousOn f a b)
+    (hfa : f a ≤ c) (hfc : c ≤ f b) :
+    ∃ x, a ≤ x ∧ x ≤ b ∧ f x = c := by
+  let S : Set Real := fun x => a ≤ x ∧ x ≤ b ∧ f x ≤ c
+  have hSne : ∃ x, x ∈ S := ⟨a, le_refl a, hab, hfa⟩
+  have hSbd : ∃ B, ∀ x ∈ S, x ≤ B := ⟨b, fun x hx => hx.right.left⟩
+  cases completeness S hSne hSbd with
+  | intro s hs =>
+    have hSA : a ≤ s := hs.left a ⟨le_refl a, hab, hfa⟩
+    have hSB : s ≤ b := hs.right b (fun x hx => hx.right.left)
+    have hfsle : f s ≤ c := by
+      refine by_contra fun hnot => ?_
+      have hcfs : c < f s := by
+        have hle : c ≤ f s := by
+          cases le_total (f s) c with
+          | inl h => exact absurd h hnot
+          | inr h => exact h
+        refine ⟨hle, ?_⟩
+        intro hceq
+        exact hnot (by rw [hceq]; exact le_refl (f s))
+      have hcsT : TendsTo f s (f s) := hcont s hSA hSB
+      cases hcsT (f s - c) (sub_pos hcfs) with
+      | intro δ hδ =>
+        cases exists_lt_of_sup hδ.left hSne hSbd hs with
+        | intro x hx =>
+          have hxS : x ∈ S := hx.left
+          have hxlt : s - δ < x := hx.right
+          have hfx : f x ≤ c := hxS.right.right
+          have hxs : x ≤ s := hs.left x hxS
+          have hxne : x ≠ s := by
+            intro heq
+            have hfsx : f s = f x := by rw [heq]
+            exact lt_irrefl c (lt_of_lt_of_le hcfs (by rw [hfsx]; exact hfx))
+          have hxd : abs (x - s) < δ := by
+            rw [abs_sub_of_le hxs]
+            have h1 := add_lt_add_right hxlt δ
+            rw [Ring.sub_add_cancel] at h1
+            have h2 := add_lt_add_right h1 (-x)
+            rw [Ring.add_assoc, Ring.add_comm δ (-x), ← Ring.add_assoc,
+              Ring.add_right_neg, Ring.zero_add] at h2
+            rwa [← Ring.sub_eq_add_neg] at h2
+          have hlt2 := hδ.right x hxne hxd
+          have hle1 : f s - c ≤ f s - f x := by
+            have hh := add_le_add_left (neg_le_neg hfx) (f s)
+            rwa [← Ring.sub_eq_add_neg, ← Ring.sub_eq_add_neg] at hh
+          have hle2 : f s - f x ≤ abs (f x - f s) := by
+            have heq : f s - f x = -(f x - f s) := by
+              rw [Ring.neg_sub, Ring.sub_eq_add_neg, Ring.add_comm]
+            rw [heq]
+            exact neg_le_abs_self (f x - f s)
+          exact lt_irrefl (f s - c)
+            (lt_of_le_of_lt hle1 (lt_of_le_of_lt hle2 hlt2))
+    have hcfsle : c ≤ f s := by
+      refine by_contra fun hnot => ?_
+      have hfsc : f s < c := by
+        have hle : f s ≤ c := by
+          cases le_total (f s) c with
+          | inl h => exact h
+          | inr h => exact absurd h hnot
+        refine ⟨hle, ?_⟩
+        intro hceq
+        exact hnot (by rw [hceq]; exact le_refl c)
+      have hcsT : TendsTo f s (f s) := hcont s hSA hSB
+      cases hcsT (c - f s) (sub_pos hfsc) with
+      | intro δ hδ =>
+        cases em (s = b) with
+        | inl hsb =>
+          have hcle : c ≤ f s := by
+            rw [← hsb] at hfc
+            exact hfc
+          exact lt_irrefl c (lt_of_le_of_lt hcle hfsc)
+        | inr hne =>
+          have hsltb : s < b := ⟨hSB, hne⟩
+          have hdpos : 0 < min (b - s) δ := lt_min (sub_pos hsltb) hδ.left
+          let x : Real := s + half (min (b - s) δ)
+          have hsx : s < x := by
+            dsimp [x]
+            have hh := add_lt_add_left (half_pos hdpos) s
+            rwa [Ring.add_zero] at hh
+          have hxne : x ≠ s := by
+            intro h
+            exact lt_irrefl s (by rwa [h] at hsx)
+          have hxbound : x ≤ b := by
+            dsimp [x]
+            have h1 := add_lt_add_left (half_lt_self hdpos) s
+            have h2 := add_le_add_left (min_le_left (b - s) δ) s
+            have h3 : s + (b - s) = b := by
+              rw [Ring.add_comm s (b - s), Ring.sub_add_cancel]
+            have h2' : s + min (b - s) δ ≤ b := by rwa [h3] at h2
+            exact le_of_lt (lt_of_lt_of_le h1 h2')
+          have hxd : abs (x - s) < δ := by
+            have hxsub : x - s = half (min (b - s) δ) := by
+              dsimp [x]
+              apply Ring.add_right_cancel (a := s)
+              rw [Ring.sub_add_cancel, Ring.add_comm (half (min (b - s) δ)) s]
+            rw [hxsub, abs_of_nonneg (le_of_lt (half_pos hdpos))]
+            exact lt_of_lt_of_le (half_lt_self hdpos) (min_le_right (b - s) δ)
+          have hlt2 := hδ.right x hxne hxd
+          have h1 : f x - f s < c - f s :=
+            lt_of_le_of_lt (le_abs_self (f x - f s)) hlt2
+          have hfxc : f x ≤ c := by
+            have hh := add_lt_add_right h1 (f s)
+            have hx' : (f x - f s) + f s = f x := Ring.sub_add_cancel (f x) (f s)
+            have hc' : (c - f s) + f s = c := Ring.sub_add_cancel c (f s)
+            rw [hx', hc'] at hh
+            exact le_of_lt hh
+          have hxS : x ∈ S :=
+            ⟨le_trans a s x hSA (le_of_lt hsx), hxbound, hfxc⟩
+          exact lt_irrefl s (lt_of_lt_of_le hsx (hs.left x hxS))
+    exact ⟨s, hSA, hSB, le_antisymm (f s) c hfsle hcfsle⟩
+
+end RealAnalysis
 
 end Minilib

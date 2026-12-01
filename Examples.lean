@@ -321,6 +321,12 @@ example (f g : Real → Real) (a : Real)
 example (f : Real → Real) (a f' : Real) (hf : HasDerivAt f a f') :
     ContinuousAt f a := continuousAt_of_deriv hf
 
+/-- 中間值定理。 -/
+example (f : Real → Real) (a b c : Real)
+    (hab : a ≤ b) (hcont : ContinuousOn f a b)
+    (hfa : f a ≤ c) (hfc : c ≤ f b) :
+    ∃ x, a ≤ x ∧ x ≤ b ∧ f x = c := RealAnalysis.IVT hab hcont hfa hfc
+
 end Examples.Calculus
 
 /-! ## 5. 幾何（`Minilib.Geometry`） -/
@@ -542,4 +548,5 @@ end Examples.ProbStat
 #print axioms Minilib.LinearOrderedField.deriv_comp
 #print axioms Minilib.LinearOrderedField.continuousAt_comp
 #print axioms Minilib.LinearOrderedField.continuousAt_of_deriv
+#print axioms Minilib.RealAnalysis.IVT
 #print axioms Minilib.ProbSpace.p_compl

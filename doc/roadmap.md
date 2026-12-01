@@ -24,6 +24,7 @@
 | v0.18 | P2 第 3 步：`lim_neg`／`lim_sub`、可微⇒連續（`deriv_continuous`）、`deriv_mul`／`deriv_neg`／`deriv_sub`／`deriv_const_mul` |
 | v0.19 | P2 第 4 步：鏈式法則——`TendsTo_comp`、`div_mul_div_cancel`、`deriv_comp` |
 | v0.20 | P3 第 5 步：連續性基礎——`ContinuousAt`／`ContinuousOn`、const/id/add/neg/sub/mul/const_mul/comp、可微⇒連續 |
+| v0.21 | P3 第 6 步：**中間值定理**（`IVT`，sup＋完備性） |
 
 ## 規劃
 
@@ -188,10 +189,11 @@ P1.5–P1.7 的存款使原 P2 兩項提前可證。執行順序 4 → 5 → 3 �
   - [x] **第 5 步：連續性基礎**（v0.20）：`ContinuousAt`／`ContinuousOn`、
     `continuousAt_const`／`id`／`add`／`neg`／`sub`／`mul`／`const_mul`／`comp`、
     `continuousAt_of_deriv`
-  - [ ] **第 6 步：EVT 與 IVT**：有界閉區間取極值、中間值定理（用 `completeness`）
+  - [x] **第 6 步：IVT**（v0.21）：中間值定理（`RealAnalysis.IVT`，sup＋`completeness`）
+  - [ ] **第 6b 步：EVT**：有界閉區間取極值；需先證「連續 ⇒ 在 `[a,b]` 有界」
   - [ ] **第 7 步：Rolle 與 MVT**：以 EVT＋Fermat 引理證均值定理，
     解鎖多項式實根
-- [ ] **`Complex` 與多項式層**（**第 6–7 步完成後的下一優先**；FTC 之前）：以 `Real × Real`
+- [ ] **`Complex` 與多項式層**（**第 6b–7 步完成後的下一優先**；FTC 之前）：以 `Real × Real`
       建 `Complex`、複數算術／共軛／模、多項式環與次數；為 FTA 鋪路。
 - [ ] **Riemann 積分與 FTC**（暫緩，**先不做**）：分割／上下和、Darboux 可積、
       連續 ⇒ 可積（均勻連續、Heine–Cantor）、變上限積分、`FTC` 兩部分。
