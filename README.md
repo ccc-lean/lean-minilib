@@ -8,7 +8,7 @@
 
 **核心承諾：公理透明。** 整個函式庫只有 4 條公理（排中律 `em`、實數 `Real`、
 有序域結構、Dedekind 完備性）加上代數／機率類別的欄位；
-CI 會對**每一條**定理做公理稽核，出現 `sorry` 或其他公理就失敗。
+CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` 或其他公理就失敗。
 
 ## 模組
 
@@ -97,7 +97,7 @@ lake env lean scripts/AxiomAudit.lean
 
 - `lake build` 建置函式庫與 `Examples.lean`。`Examples.lean` 逐模組示範用法，
   同時是迴歸測試：編譯通過，所有範例就都成立。
-- `scripts/AxiomAudit.lean` 對全部定理做公理稽核。
+- `scripts/AxiomAudit.lean` 對全部定理、定義與實例做公理稽核。
 - `scripts/budget.sh` 檢查極小化預算（總行數、單檔行數、單一證明長度）。
 - `scripts/gen_theorems.py` 從原始碼產生 `doc/theorems.md`（`--check` 檢查是否同步）。
 

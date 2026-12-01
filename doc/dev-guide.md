@@ -252,7 +252,7 @@ instance : Monoid Two where
    #print axioms Minilib.你的定理
    ```
    確認依賴的公理與該層檔頭宣告一致。CI 也會用 `scripts/AxiomAudit.lean`
-   檢查全部定理，出現 `sorryAx` 或白名單外公理就失敗。
+   檢查全部定理、定義與實例，出現 `sorryAx` 或白名單外公理就失敗。
 4. **在 `Examples.lean` 加一個具體實例**：這既是使用說明，
    也是迴歸測試——`lake build` 通過即代表新定理可用且敘述合理。
 5. **更新定理總覽**：執行 `python3 scripts/gen_theorems.py` 重新產生 `doc/theorems.md`

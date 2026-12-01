@@ -1,7 +1,7 @@
 /-
 # 公理稽核（CI 用）
 
-對 `Minilib` 命名空間下**每一個**常數計算公理依賴；
+對 `Minilib` 命名空間下**每一個**常數（定理、定義、實例、結構、公理）計算公理依賴；
 出現 `sorryAx` 或白名單以外的公理即報錯（CI 失敗）。
 
 執行：`lake env lean scripts/AxiomAudit.lean`
@@ -18,19 +18,20 @@ def allowedAxioms : List Name :=
 
 #eval show CommandElabM Unit from do
   let env ← getEnv
-  let mut total := 0
+  let mut thms := 0
+  let mut others := 0
   let mut bad : Array (Name × Name) := #[]
   let mut usesCompleteness : Array Name := #[]
-  for (name, info) in env.constants.map₁.toList do
+  -- map₁：匯入的常數；map₂：本檔新增的常數（供測試用）
+  for (name, info) in env.constants.map₁.toList ++ env.constants.map₂.toList do
     unless (`Minilib).isPrefixOf name && !name.isInternal do continue
-    unless info matches .thmInfo _ do continue
-    total := total + 1
+    if info matches .thmInfo _ then thms := thms + 1 else others := others + 1
     let axs ← liftCoreM <| collectAxioms name
     for a in axs do
       unless allowedAxioms.contains a do bad := bad.push (name, a)
     if axs.contains `Minilib.completeness then
       usesCompleteness := usesCompleteness.push name
-  logInfo m!"公理稽核：檢查 {total} 條定理；用到完備性的有 {usesCompleteness.size} 條"
+  logInfo m!"公理稽核：檢查 {thms} 條定理＋{others} 個定義／實例／結構；用到完備性的有 {usesCompleteness.size} 個"
   let names := (usesCompleteness.map toString).qsort (· < ·)
   logInfo m!"用到完備性：{names.toList}"
   if bad.isEmpty then

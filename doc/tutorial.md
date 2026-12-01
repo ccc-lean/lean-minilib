@@ -1611,7 +1611,7 @@ $$
 其餘結果則沿用較低層已公開的依賴。
 
 CI 中的 `scripts/AxiomAudit.lean` 會批次執行這類稽核，
-檢查全部定理所依賴的公理是否都屬於已核准清單。
+檢查全部定理、定義與實例所依賴的公理是否都屬於已核准清單。
 因此新增模組即使沒有自己的 `axiom` 宣告，也不能意外引入未揭露的公理。
 
 ---
@@ -1623,7 +1623,7 @@ CI 中的 `scripts/AxiomAudit.lean` 會批次執行這類稽核，
 | 目標 | 達成方式 | 驗證方式 |
 |---|---|---|
 | 極小編譯產物 | 只依賴 Lean core | 約 5,500 行、`.olean` 約 4.6 MB（`scripts/budget.sh`） |
-| 公理透明 | 公理集中於每層檔頭與 `axioms.md` | `#print axioms`；CI 以 `scripts/AxiomAudit.lean` 稽核全部定理 |
+| 公理透明 | 公理集中於每層檔頭與 `axioms.md` | `#print axioms`；CI 以 `scripts/AxiomAudit.lean` 稽核全部定理與定義 |
 | 分層可選載入 | `Set` 與 `Geometry` 零公理 | 看 `import` 行 |
 | 教學可用性 | 每個模組都有可執行範例 | `lake build` |
 | 公理相對一致 | 提供 `uniformProbSpace` 模型 | 編譯 `ProbSpace` 實例 |

@@ -77,7 +77,7 @@ flowchart LR
 工作量小，但直接關係到本庫的承諾。
 
 - [x] **自動公理稽核**：`scripts/AxiomAudit.lean`，
-  對 `Minilib` 的**每一條**定理跑 `#print axioms`，只要出現
+  對 `Minilib` 的**每一條**定理跑 `#print axioms`（v0.33 起也含定義與實例），只要出現
   `sorryAx` 或白名單以外的公理就讓 CI 失敗。
   白名單：`propext`、`Quot.sound`、`Classical.choice`、`Minilib.em`、`Minilib.Real`、
   `Minilib.instLinearOrderedFieldReal`、`Minilib.completeness`。
