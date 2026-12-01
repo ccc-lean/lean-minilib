@@ -20,6 +20,7 @@
 | v0.14（未 commit） | P2 第 0 步：ε-δ 基礎設施——`abs`/`min`/`half`、`abs_le` 樞紐、`abs_triangle`、序搬移引理；公理稽核 |
 | v0.15（未 commit） | P2 第 1 步：ε-δ 極限——`TendsTo`、`lim_const`、`lim_add`、`TendsTo_congr`、`lim_unique` |
 | v0.16（未 commit） | P2 第 2 步：導數——`HasDerivAt`、`deriv_const`、`deriv_id`、`deriv_add` |
+| v0.17（未 commit） | P2 第二波：`lim_mul`——`mul_nonpos_*`、`abs_mul`、局部有界估計 |
 
 ## 規劃
 
@@ -159,7 +160,7 @@ P1.5–P1.7 的存款使原 P2 兩項提前可證。執行順序 4 → 5 → 3 �
 
 - [ ] ε-δ 極限與導數（`Calculus`）
       —— 設計與風險評估見 [`limits-design.md`](limits-design.md)
-      —— 第一波（第 0–2 步）已完成；第二波 `lim_mul`／乘法與鏈式法則刻意緩做
+      —— 第一波（第 0–2 步）已完成；第二波 `lim_mul` 已補（v0.17），鏈式法則仍緩做
   - [x] **第 0 步：基礎設施**（v0.14，引理清單凍結並全數完成）：
     `abs`/`min`/`half` 定義＋`abs_of_nonneg`、`abs_of_nonpos`、`abs_nonneg`、
     `abs_le`、`abs_triangle`、`min_le_left`、`min_le_right`、`lt_min`、
@@ -168,8 +169,8 @@ P1.5–P1.7 的存款使原 P2 兩項提前可證。執行順序 4 → 5 → 3 �
   - [x] **第 1 步：極限**（v0.15）：`TendsTo`、`lim_const`、`lim_add`、
     `TendsTo_congr`、`lim_lt_lim_false`、`lim_unique`
   - [x] **第 2 步：導數**（v0.16）：`HasDerivAt`、`deriv_const`、`deriv_id`、`deriv_add`
-- [ ] 畢氏定理（`Geometry`；`sq` 展開引理已於 P1.5-2 備妥）
-- [ ] 條件機率與 Bayes（`ProbStat`）
+- [x] 畢氏定理（`Geometry`；已於 P1.8 提前完成 `pythagoras`）
+- [x] 條件機率與 Bayes（`ProbStat`；已於 P1.8 提前完成 `bayes`、`p_total`）
 - [ ] ~~有限統計：平均數、變異數~~（已提前至 P1.5-4）
 
 ## 不做（守住極小化）

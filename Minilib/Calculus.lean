@@ -875,6 +875,54 @@ theorem abs_triangle (a b : F) : abs (a + b) ≤ abs a + abs b := by
       rwa [Ring.neg_neg] at hh
   · exact add_le_add (le_abs_self a) (le_abs_self b)
 
+/-- 非正乘非負為非正。 -/
+theorem mul_nonpos_left {a b : F} (ha : a ≤ 0) (hb : 0 ≤ b) : a * b ≤ 0 := by
+  have h1 : 0 ≤ -a := neg_nonneg ha
+  have h2 : 0 ≤ -a * b := mul_nonneg h1 hb
+  rw [Ring.neg_mul] at h2
+  have h3 := add_le_add_right h2 (a * b)
+  rw [Ring.zero_add, Ring.add_left_neg] at h3
+  exact h3
+
+/-- 非負乘非正為非正。 -/
+theorem mul_nonpos_right {a b : F} (ha : 0 ≤ a) (hb : b ≤ 0) : a * b ≤ 0 := by
+  rw [CommRing.mul_comm a b]
+  exact mul_nonpos_left hb ha
+
+/-- 非正乘非正為非負。 -/
+theorem mul_nonneg_of_nonpos {a b : F} (ha : a ≤ 0) (hb : b ≤ 0) : 0 ≤ a * b := by
+  have h1 : 0 ≤ -a := neg_nonneg ha
+  have h2 : 0 ≤ -b := neg_nonneg hb
+  have h3 : 0 ≤ (-a) * (-b) := mul_nonneg h1 h2
+  have heq : (-a) * (-b) = a * b := by
+    rw [Ring.neg_mul, Ring.mul_neg, Ring.neg_neg]
+  rwa [heq] at h3
+
+/-- 絕對值與乘法相容。 -/
+theorem abs_mul (a b : F) : abs (a * b) = abs a * abs b := by
+  cases le_total 0 a with
+  | inl ha =>
+    cases le_total 0 b with
+    | inl hb =>
+      rw [abs_of_nonneg ha, abs_of_nonneg hb, abs_of_nonneg (mul_nonneg ha hb)]
+    | inr hb =>
+      rw [abs_of_nonneg ha, abs_of_nonpos hb, abs_of_nonpos (mul_nonpos_right ha hb),
+        Ring.mul_neg]
+  | inr ha =>
+    cases le_total 0 b with
+    | inl hb =>
+      rw [abs_of_nonpos ha, abs_of_nonneg hb, abs_of_nonpos (mul_nonpos_left ha hb),
+        Ring.neg_mul]
+    | inr hb =>
+      rw [abs_of_nonpos ha, abs_of_nonpos hb,
+        abs_of_nonneg (mul_nonneg_of_nonpos ha hb)]
+      rw [Ring.neg_mul, Ring.mul_neg, Ring.neg_neg]
+
+/-- 左側嚴格乘單調。 -/
+theorem mul_lt_mul_left {a b c : F} (h : a < b) (hc : 0 < c) : c * a < c * b := by
+  rw [CommRing.mul_comm c a, CommRing.mul_comm c b]
+  exact mul_lt_mul_right h hc
+
 /-! ### `min` 與 ε/2 -/
 
 /-- 兩數的較小者。 -/
@@ -982,6 +1030,81 @@ theorem lim_add {f g : F → F} {a L M : F}
         rw [CommRing.add_sub_add]
         exact abs_triangle (f x - L) (g x - M)
       exact lt_of_le_of_lt htri hsum
+
+/-- 極限對乘法封閉（局部有界＋兩個 ε/2）。 -/
+theorem lim_mul {f g : F → F} {a L M : F}
+    (hf : TendsTo f a L) (hg : TendsTo g a M) :
+    TendsTo (fun x => f x * g x) a (L * M) := by
+  intro ε hε
+  have hKpos : 0 < abs M + 1 := lt_of_le_of_lt (abs_nonneg M) (lt_add_one (abs M))
+  have hK'pos : 0 < abs L + 1 := lt_of_le_of_lt (abs_nonneg L) (lt_add_one (abs L))
+  have hεf : 0 < half ε / (abs M + 1) := div_pos (half_pos hε) hKpos
+  have hεg : 0 < half ε / (abs L + 1) := div_pos (half_pos hε) hK'pos
+  cases hf (half ε / (abs M + 1)) hεf with
+  | intro δ1 h1 =>
+    cases hg (half ε / (abs L + 1)) hεg with
+    | intro δ2 h2 =>
+      cases hg 1 zero_lt_one with
+      | intro δ0 h0 =>
+        refine ⟨min δ0 (min δ1 δ2),
+          lt_min h0.left (lt_min h1.left h2.left), ?_⟩
+        intro x hx hd
+        have hd0 : abs (x - a) < δ0 :=
+          lt_of_lt_of_le hd (min_le_left δ0 (min δ1 δ2))
+        have hd12 : abs (x - a) < min δ1 δ2 :=
+          lt_of_lt_of_le hd (min_le_right δ0 (min δ1 δ2))
+        have hd1 : abs (x - a) < δ1 :=
+          lt_of_lt_of_le hd12 (min_le_left δ1 δ2)
+        have hd2 : abs (x - a) < δ2 :=
+          lt_of_lt_of_le hd12 (min_le_right δ1 δ2)
+        have hgM1 : abs (g x - M) < 1 := h0.right x hx hd0
+        have hfx : abs (f x - L) < half ε / (abs M + 1) := h1.right x hx hd1
+        have hgx : abs (g x - M) < half ε / (abs L + 1) := h2.right x hx hd2
+        have hgK : abs (g x) ≤ abs M + 1 := by
+          have htri : abs (g x) ≤ abs (g x - M) + abs M := by
+            calc abs (g x) = abs ((g x - M) + M) :=
+                  congrArg abs (Ring.sub_add_cancel (g x) M).symm
+              _ ≤ abs (g x - M) + abs M := abs_triangle _ _
+          have hlt : abs (g x - M) + abs M < 1 + abs M :=
+            add_lt_add_right hgM1 (abs M)
+          have hh := lt_of_le_of_lt htri hlt
+          rw [Ring.add_comm 1 (abs M)] at hh
+          exact le_of_lt hh
+        have hterm1 : abs (f x - L) * abs (g x) < half ε := by
+          have hle : abs (f x - L) * abs (g x) ≤
+              abs (f x - L) * (abs M + 1) :=
+            mul_le_mul_left hgK (abs (f x - L)) (abs_nonneg (f x - L))
+          have hlt : abs (f x - L) * (abs M + 1) <
+              (half ε / (abs M + 1)) * (abs M + 1) :=
+            mul_lt_mul_right hfx hKpos
+          have hh := lt_of_le_of_lt hle hlt
+          rwa [div_mul_cancel (half ε) (abs M + 1) (Ne.symm hKpos.right)] at hh
+        have hterm2 : abs L * abs (g x - M) < half ε := by
+          have hLK : abs L ≤ abs L + 1 := le_add_of_nonneg_right zero_le_one
+          have hle : abs L * abs (g x - M) ≤
+              (abs L + 1) * abs (g x - M) :=
+            mul_le_mul_right hLK (abs_nonneg (g x - M))
+          have hlt : (abs L + 1) * abs (g x - M) <
+              (abs L + 1) * (half ε / (abs L + 1)) :=
+            mul_lt_mul_left hgx hK'pos
+          have hh := lt_of_le_of_lt hle hlt
+          rwa [CommRing.mul_comm (abs L + 1) (half ε / (abs L + 1)),
+            div_mul_cancel (half ε) (abs L + 1) (Ne.symm hK'pos.right)] at hh
+        have hdecomp : f x * g x - L * M =
+            (f x - L) * g x + L * (g x - M) := by
+          rw [Ring.sub_mul, Ring.mul_sub, Ring.sub_add_sub_cancel]
+        have htri : abs (f x * g x - L * M) ≤
+            abs (f x - L) * abs (g x) + abs L * abs (g x - M) := by
+          calc abs (f x * g x - L * M)
+              = abs ((f x - L) * g x + L * (g x - M)) := by rw [hdecomp]
+            _ ≤ abs ((f x - L) * g x) + abs (L * (g x - M)) :=
+                abs_triangle _ _
+            _ = abs (f x - L) * abs (g x) + abs L * abs (g x - M) := by
+                rw [abs_mul, abs_mul]
+        have hsum : abs (f x - L) * abs (g x) + abs L * abs (g x - M) < ε := by
+          have hh := add_lt_add_of_lt_of_le hterm1 (le_of_lt hterm2)
+          rwa [half_add] at hh
+        exact lt_of_le_of_lt htri hsum
 
 /-- 極限的函數替換（在 `a` 之外相等）。 -/
 theorem TendsTo_congr {f g : F → F} {a L : F}

@@ -274,6 +274,11 @@ theorem sq_sub (a b : R) : sq (a - b) = sq a + -(b * a) + (-(a * b) + sq b) := b
 theorem mul_sub (a b c : R) : a * (b - c) = a * b - a * c := by
   rw [sub_eq_add_neg b c, left_distrib, mul_neg, sub_eq_add_neg (a * b) (a * c)]
 
+/-- `(a - b) * c = a * c - b * c`。 -/
+theorem sub_mul (a b c : R) : (a - b) * c = a * c - b * c := by
+  rw [sub_eq_add_neg a b, right_distrib, neg_mul, ← sub_eq_add_neg (a * c) (b * c)]
+
+
 
 @[simp] theorem sub_self (a : R) : a - a = 0 := add_right_neg a
 

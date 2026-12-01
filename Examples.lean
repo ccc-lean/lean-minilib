@@ -266,6 +266,11 @@ example (f g : Real → Real) (a L M : Real)
 example (f : Real → Real) (a L M : Real)
     (hL : TendsTo f a L) (hM : TendsTo f a M) : L = M := lim_unique hL hM
 
+/-- 極限對乘法封閉。 -/
+example (f g : Real → Real) (a L M : Real)
+    (hf : TendsTo f a L) (hg : TendsTo g a M) :
+    TendsTo (fun x => f x * g x) a (L * M) := lim_mul hf hg
+
 /-- 常函數的導數為零。 -/
 example (c a : Real) : HasDerivAt (fun _ => c) a 0 := deriv_const c a
 
@@ -488,6 +493,8 @@ end Examples.ProbStat
 #print axioms Minilib.sqrt2_exists
 #print axioms Minilib.LinearOrderedField.abs_triangle
 #print axioms Minilib.LinearOrderedField.lim_add
+#print axioms Minilib.LinearOrderedField.abs_mul
+#print axioms Minilib.LinearOrderedField.lim_mul
 #print axioms Minilib.LinearOrderedField.lim_unique
 #print axioms Minilib.LinearOrderedField.deriv_id
 #print axioms Minilib.LinearOrderedField.deriv_add
