@@ -203,5 +203,5 @@ D7 完成後再重新評估 FTC。
 下一輪候選（需重新評估，依「簡單 × 重要 × 接軌」）：
 - **級數與 `exp`**：有了單調收斂定理，可定義正項級數與 `exp` 的冪級數（需要 Cauchy 列或比較判別法）。
 - **Riemann 積分與 FTC**：仍是最大的一塊；可先做「連續 ⇒ 均勻連續」（Heine–Cantor）評估成本。
-- **複數開方與複係數二次方程**：用實數 `sqrt` 的公式構造。
+- ~~**複數開方與複係數二次方程**~~：✅ v0.40（`csqrt`、`Field.quadratic_eq_zero_iff`、`quadratic_has_root`）。
 - **`nonneg` 小巨集**（極簡 `positivity`）：階段 C 暫緩的選做項目。

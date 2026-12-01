@@ -607,6 +607,13 @@ example (p q : Poly Complex) (x : Complex) :
 example (z w : Complex) : Complex.abs (z * w) = Complex.abs z * Complex.abs w := abs_mul z w
 example (z w : Complex) : Complex.abs (z + w) ≤ Complex.abs z + Complex.abs w := abs_add z w
 
+/-- **複數平方根**：`√z · √z = z`（每個複數都有平方根）。 -/
+example (z : Complex) : csqrt z * csqrt z = z := csqrt_mul_self z
+
+/-- **每個複係數二次方程都有根**。 -/
+example (a b c : Complex) (ha : a ≠ 0) : ∃ x, a * x * x + b * x + c = 0 :=
+  quadratic_has_root ha
+
 end Examples.Complex
 
 /-! ## 8. 平方根與距離（`Minilib.Sqrt`） -/
@@ -778,3 +785,4 @@ end Examples.FDeriv
 #print axioms Minilib.Point.schwarz
 #print axioms Minilib.Point.fderiv_comp_curve
 #print axioms Minilib.Point.fderiv_of_continuous_partials
+#print axioms Minilib.Complex.quadratic_has_root

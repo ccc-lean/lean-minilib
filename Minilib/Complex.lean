@@ -245,6 +245,103 @@ theorem abs_mul (z w : Complex) : abs (z * w) = abs z * abs w := by
 theorem abs_add (z w : Complex) : abs (z + w) ≤ abs z + abs w :=
   Real.sqrt_add_le z.re z.im w.re w.im
 
+/-! ## 複數平方根與二次方程 -/
+
+/-- 實部不超過模長：`|re z| ≤ |z|`。 -/
+theorem abs_re_le (z : Complex) : LinearOrderedField.abs z.re ≤ abs z := by
+  refine LinearOrderedField.le_of_mul_self_le (abs_nonneg z) ?_
+  rw [← LinearOrderedField.abs_mul, abs_of_nonneg (sq_nonneg z.re), mul_self_abs]
+  exact le_add_of_nonneg_right (sq_nonneg z.im)
+
+section CSqrt
+
+attribute [local instance] Classical.propDecidable
+
+/-- 虛部的符號（`im ≥ 0` 取 `1`，否則 `−1`）。 -/
+noncomputable def imSign (z : Complex) : Real := if 0 ≤ z.im then 1 else -1
+
+/-- **複數平方根**：`√z = √((|z| + a)/2) + i·sign(b)·√((|z| − a)/2)`（`z = a + bi`）。 -/
+noncomputable def csqrt (z : Complex) : Complex :=
+  ⟨Real.sqrt (half (abs z + z.re)), imSign z * Real.sqrt (half (abs z - z.re))⟩
+
+theorem imSign_mul_self (z : Complex) : imSign z * imSign z = 1 := by
+  unfold imSign
+  split
+  · exact mul_one 1
+  · rw [neg_mul, mul_neg, neg_neg, mul_one]
+
+/-- `sign(b)·|b| = b`。 -/
+theorem imSign_mul_abs (z : Complex) : imSign z * LinearOrderedField.abs z.im = z.im := by
+  unfold imSign
+  split
+  · next h => rw [one_mul, abs_of_nonneg h]
+  · next h =>
+    rw [abs_of_nonpos (le_of_lt (lt_of_not_ge h)), neg_mul, one_mul, neg_neg]
+
+/-- **`√z · √z = z`**。 -/
+theorem csqrt_mul_self (z : Complex) : csqrt z * csqrt z = z := by
+  have hk : (1 + 1 : Real) * Field.inv (1 + 1) = 1 :=
+    Field.mul_inv_cancel _ (Ne.symm one_add_one_pos.right)
+  have hk0 : (0 : Real) ≤ Field.inv (1 + 1) := le_of_lt (inv_pos one_add_one_pos)
+  have hre := abs_re_le z
+  have hP : 0 ≤ abs z + z.re := by
+    have h := add_le_add_right (le_trans _ _ _ (neg_le_abs_self z.re) hre) z.re
+    rwa [add_left_neg] at h
+  have hM : 0 ≤ abs z - z.re := sub_nonneg (le_trans _ _ _ (le_abs_self z.re) hre)
+  have hPh : 0 ≤ half (abs z + z.re) := mul_nonneg hP hk0
+  have hMh : 0 ≤ half (abs z - z.re) := mul_nonneg hM hk0
+  apply ext
+  · -- 實部：u² − w² = a
+    show Real.sqrt (half (abs z + z.re)) * Real.sqrt (half (abs z + z.re))
+        - imSign z * Real.sqrt (half (abs z - z.re))
+          * (imSign z * Real.sqrt (half (abs z - z.re))) = z.re
+    have e : imSign z * Real.sqrt (half (abs z - z.re))
+          * (imSign z * Real.sqrt (half (abs z - z.re)))
+        = (imSign z * imSign z) * (Real.sqrt (half (abs z - z.re))
+          * Real.sqrt (half (abs z - z.re))) := by ring_ac
+    rw [e, imSign_mul_self, one_mul, Real.mul_self_sqrt hPh, Real.mul_self_sqrt hMh]
+    calc half (abs z + z.re) - half (abs z - z.re)
+        = z.re * ((1 + 1) * Field.inv (1 + 1)) := by
+          show (abs z + z.re) * Field.inv (1 + 1) - (abs z - z.re) * Field.inv (1 + 1) = _
+          ring_ac_cancel (abs z * Field.inv (1 + 1))
+      _ = z.re := by rw [hk, mul_one]
+  · -- 虛部：2·sign(b)·u·w = b
+    show Real.sqrt (half (abs z + z.re)) * (imSign z * Real.sqrt (half (abs z - z.re)))
+        + imSign z * Real.sqrt (half (abs z - z.re)) * Real.sqrt (half (abs z + z.re)) = z.im
+    have hprod : half (abs z + z.re) * half (abs z - z.re)
+        = (z.im * Field.inv (1 + 1)) * (z.im * Field.inv (1 + 1)) := by
+      have hA : abs z * abs z = z.re * z.re + z.im * z.im := mul_self_abs z
+      calc half (abs z + z.re) * half (abs z - z.re)
+          = (abs z * abs z - z.re * z.re) * (Field.inv (1 + 1) * Field.inv (1 + 1)) := by
+            show (abs z + z.re) * Field.inv (1 + 1) * ((abs z - z.re) * Field.inv (1 + 1)) = _
+            ring_ac_cancel (abs z * z.re * Field.inv (1 + 1) * Field.inv (1 + 1))
+        _ = _ := by
+            rw [hA]
+            have e : z.re * z.re + z.im * z.im - z.re * z.re = z.im * z.im := by
+              ring_ac_cancel (z.re * z.re)
+            rw [e]; ring_ac
+    have huw : Real.sqrt (half (abs z + z.re)) * Real.sqrt (half (abs z - z.re))
+        = LinearOrderedField.abs z.im * Field.inv (1 + 1) := by
+      rw [← Real.sqrt_mul hPh hMh, hprod, Real.sqrt_mul_self_eq_abs,
+        LinearOrderedField.abs_mul, abs_of_nonneg hk0]
+    calc Real.sqrt (half (abs z + z.re)) * (imSign z * Real.sqrt (half (abs z - z.re)))
+          + imSign z * Real.sqrt (half (abs z - z.re)) * Real.sqrt (half (abs z + z.re))
+        = imSign z * (Real.sqrt (half (abs z + z.re)) * Real.sqrt (half (abs z - z.re)))
+          * (1 + 1) := by ring_ac
+      _ = imSign z * LinearOrderedField.abs z.im * ((1 + 1) * Field.inv (1 + 1)) := by
+          rw [huw]; ring_ac
+      _ = z.im := by rw [hk, mul_one, imSign_mul_abs]
+
+end CSqrt
+
+/-- **每個複係數二次方程都有根**（`a ≠ 0`）：`x = (−b + √(b² − 4ac)) / (2a)`。 -/
+theorem quadratic_has_root {a b c : Complex} (ha : a ≠ 0) :
+    ∃ x, a * x * x + b * x + c = 0 := by
+  have h2 : (1 + 1 : Complex) ≠ 0 := fun h =>
+    (Ne.symm one_add_one_pos.right) (congrArg Complex.re h)
+  exact ⟨_, (Field.quadratic_eq_zero_iff rfl h2 ha
+    (csqrt_mul_self (b * b - (1 + 1) * (1 + 1) * a * c)).symm).mpr (Or.inl rfl)⟩
+
 end Complex
 
 end Minilib

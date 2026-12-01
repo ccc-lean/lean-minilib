@@ -110,7 +110,8 @@ kernel 已保證，不需額外公理。
 定理：**`I_mul_I`**（`i² = −1`）、`re_add_im`、`ofReal_add/mul/neg/inj`、
 `conj_conj`、`conj_add`、**`conj_mul`**、`conj_eq_self`、**`mul_conj`**
 （`z · conj z = |z|²`）、`normSq_nonneg`、`normSq_eq_zero`、`normSq_pos`、
-**`normSq_mul`**（`|zw|² = |z|²|w|²`）。
+**`normSq_mul`**（`|zw|² = |z|²|w|²`）；
+複數平方根 `csqrt`（實數 `sqrt` 的公式構造）與 **`quadratic_has_root`**（複係數二次方程有根）。
 
 ## 9. 平方根（`Minilib/Sqrt.lean`）
 

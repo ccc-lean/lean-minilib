@@ -573,6 +573,12 @@ theorem max_lt {a b c : F} (ha : a < c) (hb : b < c) : max a b < c := by
   | inl h => rw [ite_eq_left h]; exact hb
   | inr h => rw [ite_eq_right h]; exact ha
 
+/-- `¬ a ≤ b` ⇒ `b < a`。 -/
+theorem lt_of_not_ge {a b : F} (h : ¬ a ≤ b) : b < a := by
+  cases le_total a b with
+  | inl hab => exact absurd hab h
+  | inr hba => exact ⟨hba, fun e => h (by rw [e]; exact le_refl a)⟩
+
 /-- `a ≤ c`、`b ≤ c` ⇒ `max a b ≤ c`。 -/
 theorem max_le {a b c : F} (ha : a ≤ c) (hb : b ≤ c) : max a b ≤ c := by
   show (if a ≤ b then b else a) ≤ c

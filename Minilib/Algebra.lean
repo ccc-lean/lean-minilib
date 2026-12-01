@@ -486,6 +486,71 @@ theorem mul_div_mul (a b c : F) : a * b / c = a / c * b := by
 theorem mul_div_assoc (a b c : F) : a * b / c = a * (b / c) := by
   rw [div_eq_mul_inv, div_eq_mul_inv, mul_assoc]
 
+/-! ## 二次方程（任意域） -/
+
+/-- `y² = s²` ⇒ `y = s ∨ y = −s`（域沒有零因子）。 -/
+theorem eq_or_eq_neg_of_mul_self_eq {y s : F} (h : y * y = s * s) : y = s ∨ y = -s := by
+  have h0 : (y - s) * (y + s) = 0 := by rw [CommRing.mul_sub_mul_add, h, sub_self]
+  cases mul_eq_zero _ _ h0 with
+  | inl h1 => exact Or.inl (sub_eq_zero h1)
+  | inr h1 =>
+    refine Or.inr ?_
+    have h2 : y = s + y + -s := by ring_ac_cancel_left s
+    rw [h2, add_comm s y, h1, zero_add]
+
+/-- 配方（`t` 代表 `2`）：`t²a(ax² + bx + c) = (tax + b)² − (b² − t²ac)`。 -/
+theorem complete_square {t : F} (ht : t = 1 + 1) (a b c x : F) :
+    t * t * a * (a * x * x + b * x + c)
+      = (t * a * x + b) * (t * a * x + b) - (b * b - t * t * a * c) := by
+  rw [ht]; ring_ac_cancel_left (b * b)
+
+/-- **二次方程求根公式（任意域）**：`t = 1 + 1 ≠ 0`、`a ≠ 0`，且 `s² = b² − t²ac`（判別式）時，
+    `ax² + bx + c = 0 ⇔ x = (−b + s)/(ta) ∨ x = (−b − s)/(ta)`。
+    `t` 是「2」：實數上取字面值 `2`，其他域取 `1 + 1`。 -/
+theorem quadratic_eq_zero_iff {t a b c s x : F} (ht : t = 1 + 1) (h2 : t ≠ 0) (ha : a ≠ 0)
+    (hs : b * b - t * t * a * c = s * s) :
+    a * x * x + b * x + c = 0 ↔ x = (-b + s) / (t * a) ∨ x = (-b - s) / (t * a) := by
+  have h2a : t * a ≠ 0 := fun h => by
+    cases mul_eq_zero _ _ h with
+    | inl h' => exact h2 h'
+    | inr h' => exact ha h'
+  have h4a : t * t * a ≠ 0 := fun h => by
+    rw [mul_assoc] at h
+    cases mul_eq_zero _ _ h with
+    | inl h' => exact h2 h'
+    | inr h' => exact h2a h'
+  have hdiv : ∀ y, y / (t * a) * (t * a) = y := fun y => by
+    rw [div_eq_mul_inv, mul_assoc, inv_mul_cancel _ h2a, mul_one]
+  -- `x = (y − b)/(ta)` ⇔ `tax + b = y`
+  have hsolve : ∀ y, x = (y - b) / (t * a) ↔ t * a * x + b = y := by
+    intro y
+    constructor
+    · intro hx
+      rw [hx, mul_comm, hdiv, sub_add_cancel]
+    · intro hy
+      apply mul_left_cancel (t * a) h2a
+      rw [mul_comm (t * a) ((y - b) / (t * a)), hdiv, ← hy, add_sub_cancel]
+  have e1 : -b + s = s - b := by ring_ac
+  have e2 : -b - s = -s - b := by ring_ac
+  rw [e1, e2, hsolve, hsolve]
+  constructor
+  · intro hq
+    apply eq_or_eq_neg_of_mul_self_eq
+    have h := complete_square ht a b c x
+    rw [hq, mul_zero] at h
+    rw [← hs]
+    exact sub_eq_zero h.symm
+  · intro hy
+    have hsq : (t * a * x + b) * (t * a * x + b) = b * b - t * t * a * c := by
+      cases hy with
+      | inl h => rw [h, hs]
+      | inr h => rw [h, neg_mul, mul_neg, neg_neg, hs]
+    have h := complete_square ht a b c x
+    rw [hsq, sub_self] at h
+    cases mul_eq_zero _ _ h with
+    | inl h' => exact absurd h' h4a
+    | inr h' => exact h'
+
 end Field
 
 end Minilib

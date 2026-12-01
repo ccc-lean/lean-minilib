@@ -13,22 +13,22 @@
 |---|---|---|
 | 1 | [`Minilib.Logic`](../Minilib/Logic.lean) | 22 |
 | 2 | [`Minilib.Set`](../Minilib/Set.lean) | 65 |
-| 3 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 79 |
+| 3 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 82 |
 | 4 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
-| 5 | [`Minilib.Order`](../Minilib/Order.lean) | 80 |
+| 5 | [`Minilib.Order`](../Minilib/Order.lean) | 81 |
 | 6 | [`Minilib.Real`](../Minilib/Real.lean) | 26 |
 | 7 | [`Minilib.Limits`](../Minilib/Limits.lean) | 45 |
 | 8 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 7 |
-| 9 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 24 |
+| 9 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 23 |
 | 10 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 14 |
 | 11 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
 | 12 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 57 |
 | 13 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 32 |
 | 14 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
 | 15 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 69 |
-| 16 | [`Minilib.Complex`](../Minilib/Complex.lean) | 66 |
+| 16 | [`Minilib.Complex`](../Minilib/Complex.lean) | 73 |
 
-統計：定理 547、定義 75、類別 8、結構 1、實例 20、公理 4。
+統計：定理 555、定義 77、類別 8、結構 1、實例 20、公理 4。
 
 ---
 
@@ -311,6 +311,14 @@
 | `Field.mul_div_mul` | 定理 | `a * b / c = a / c * b`。 |
 | `Field.mul_div_assoc` | 定理 | `a * b / c = a * (b / c)`。 |
 
+### 二次方程（任意域）
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Field.eq_or_eq_neg_of_mul_self_eq` | 定理 | `y² = s²` ⇒ `y = s ∨ y = −s`（域沒有零因子）。 |
+| `Field.complete_square` | 定理 | 配方（`t` 代表 `2`）：`t²a(ax² + bx + c) = (tax + b)² − (b² − t²ac)`。 |
+| **`Field.quadratic_eq_zero_iff`** | 定理 | **二次方程求根公式（任意域）**：`t = 1 + 1 ≠ 0`、`a ≠ 0`，且 `s² = b² − t²ac`（判別式）時， `ax² + bx + c = 0 ⇔ x = (−b + s)/(ta) ∨ x = (−b − s)/(ta)`。 `t` 是「2」：實數上取字面值 `2`，其他域取 `1 + 1`。 |
+
 ---
 
 ## 4. Minilib.Polynomial
@@ -453,6 +461,7 @@
 | `LinearOrderedField.le_max_left` | 定理 | `a ≤ max a b`。 |
 | `LinearOrderedField.le_max_right` | 定理 | `b ≤ max a b`。 |
 | `LinearOrderedField.max_lt` | 定理 | 兩數皆小於 `c` 則其較大者小於 `c`。 |
+| `LinearOrderedField.lt_of_not_ge` | 定理 | `¬ a ≤ b` ⇒ `b < a`。 |
 | `LinearOrderedField.max_le` | 定理 | `a ≤ c`、`b ≤ c` ⇒ `max a b ≤ c`。 |
 | `LinearOrderedField.max_eq_left` | 定理 | `b ≤ a` ⇒ `max a b = a`。 |
 | `LinearOrderedField.max_eq_right` | 定理 | `a ≤ b` ⇒ `max a b = b`。 |
@@ -651,9 +660,8 @@
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
-| `Real.eq_or_eq_neg_of_mul_self_eq` | 定理 | `y² = s²` ⇒ `y = s ∨ y = −s`。 |
 | `Real.complete_square` | 定理 | 配方：`4a(ax² + bx + c) = (2ax + b)² − (b² − 4ac)`。 |
-| **`Real.quadratic_formula`** | 定理 | **二次方程求根公式**：`a ≠ 0`、`D = b² − 4ac ≥ 0` 時， `ax² + bx + c = 0 ⇔ x = (−b + √D)/(2a) ∨ x = (−b − √D)/(2a)`。 |
+| **`Real.quadratic_formula`** | 定理 | **二次方程求根公式**：`a ≠ 0`、`D = b² − 4ac ≥ 0` 時， `ax² + bx + c = 0 ⇔ x = (−b + √D)/(2a) ∨ x = (−b − √D)/(2a)`。 由任意域的 `Field.quadratic_eq_zero_iff` 取 `s = √D` 得到。 |
 
 ---
 
@@ -1118,3 +1126,15 @@
 | `Complex.abs_conj` | 定理 |  |
 | **`Complex.abs_mul`** | 定理 | **模長乘法性**：`\|zw\| = \|z\|\|w\|`。 |
 | **`Complex.abs_add`** | 定理 | **三角不等式**：`\|z + w\| ≤ \|z\| + \|w\|`（Minkowski 不等式）。 |
+
+### 複數平方根與二次方程
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Complex.abs_re_le` | 定理 | 實部不超過模長：`\|re z\| ≤ \|z\|`。 |
+| `Complex.imSign` | 定義 | 虛部的符號（`im ≥ 0` 取 `1`，否則 `−1`）。 |
+| **`Complex.csqrt`** | 定義 | **複數平方根**：`√z = √((\|z\| + a)/2) + i·sign(b)·√((\|z\| − a)/2)`（`z = a + bi`）。 |
+| `Complex.imSign_mul_self` | 定理 |  |
+| `Complex.imSign_mul_abs` | 定理 | `sign(b)·\|b\| = b`。 |
+| **`Complex.csqrt_mul_self`** | 定理 | **`√z · √z = z`**。 |
+| **`Complex.quadratic_has_root`** | 定理 | **每個複係數二次方程都有根**（`a ≠ 0`）：`x = (−b + √(b² − 4ac)) / (2a)`。 |

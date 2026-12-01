@@ -350,7 +350,9 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `Real.mul_self_sqrt` | `Real.mul_self_sqrt` | 同名 |
 | `Real.sqrt_mul_self` | `Real.sqrt_mul_self` | 同名 |
 | `Real.cauchy_schwarz` | `real_inner_le_norm` | Mathlib 對任意實內積空間 |
-| `Real.quadratic_formula` | `quadratic_eq_zero_iff` | Mathlib 要求給出 `s` 使 `discrim = s * s` |
+| `Field.quadratic_eq_zero_iff` | `quadratic_eq_zero_iff` | 同樣要求給出 `s` 使判別式 `= s * s`；本庫以參數 `t = 1 + 1` 代表 2 |
+| `Real.quadratic_formula` | `quadratic_eq_zero_iff` | 實數特例，`s = √D` |
+| `Complex.csqrt` | `Complex.cpow` 取 `1/2` | Mathlib 經由複數指數；本庫用實數開方的公式直接構造 |
 | `Complex.I_mul_I` | `Complex.I_mul_I` | 同名 |
 | `Complex.normSq_mul` | `Complex.normSq_mul` | 同名 |
 | `Poly.eval_mul` | `Polynomial.eval_mul` | Mathlib 的多項式是正規化的有限支撐函數 |
