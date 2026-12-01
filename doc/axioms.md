@@ -166,8 +166,8 @@ kernel 已保證，不需額外公理。
 
 ## 15. 初等數論（`Minilib/NumberTheory.lean`）
 
-**無新增公理**，只依賴 Lean core 的 `Nat`。`no_sqrt_two`（`p² = 2q²` 無正整數解）
-由無窮遞降證明；實數版 `Real.sqrt_two_irrational` 在 `Sqrt`。
+**無新增公理**，只依賴 Lean core 的 `Nat`。`no_sqrt_prime`（`x² = p·y²` 無正整數解，`p` 質數）
+由 Euclid 引理與無窮遞降證明（`no_sqrt_two` 是特例）；實數版 `Real.sqrt_prime_irrational` 在 `Sqrt`。
 質數 `Prime`、階乘 `fact`、`exists_prime_dvd`、**`exists_prime_gt`（質數無限多）**；整除沿用 Lean core。
 
 ## 已知可再緊縮處

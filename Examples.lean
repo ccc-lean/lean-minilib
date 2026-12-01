@@ -740,6 +740,12 @@ example (a b : Minilib.Real) (ha : 0 ≤ a) (hb : 0 ≤ b) : 2 * sqrt (a * b) �
 /-- 算術核心：`p² = 2q²` 沒有正整數解。 -/
 example (p q : Nat) (hq : q ≠ 0) : p * p ≠ 2 * q * q := NumberTheory.no_sqrt_two p q hq
 
+/-- **Euclid 引理**；**對每個質數 `p`，√p 是無理數**。 -/
+example (p a b : Nat) (hp : NumberTheory.Prime p) (h : p ∣ a * b) : p ∣ a ∨ p ∣ b :=
+  NumberTheory.euclid_lemma hp h
+example (p x y : Nat) (hp : NumberTheory.Prime p) (hy : y ≠ 0) :
+    natCast x * Field.inv (natCast y) ≠ sqrt (natCast p) := sqrt_prime_irrational hp x y hy
+
 /-- **質數有無限多個**（Euclid）；每個 `n ≥ 2` 都有質因數。 -/
 example (n : Nat) : ∃ p, n < p ∧ NumberTheory.Prime p := NumberTheory.exists_prime_gt n
 example (n : Nat) (h : 2 ≤ n) : ∃ p, NumberTheory.Prime p ∧ p ∣ n := NumberTheory.exists_prime_dvd n h

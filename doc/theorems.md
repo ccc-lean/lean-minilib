@@ -12,7 +12,7 @@
 | # | 模組 | 宣告數 |
 |---|---|---|
 | 1 | [`Minilib.Logic`](../Minilib/Logic.lean) | 22 |
-| 2 | [`Minilib.NumberTheory`](../Minilib/NumberTheory.lean) | 9 |
+| 2 | [`Minilib.NumberTheory`](../Minilib/NumberTheory.lean) | 10 |
 | 3 | [`Minilib.Set`](../Minilib/Set.lean) | 65 |
 | 4 | [`Minilib.Function`](../Minilib/Function.lean) | 17 |
 | 5 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 83 |
@@ -23,7 +23,7 @@
 | 10 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
 | 11 | [`Minilib.Limits`](../Minilib/Limits.lean) | 51 |
 | 12 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 21 |
-| 13 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 26 |
+| 13 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 27 |
 | 14 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 15 |
 | 15 | [`Minilib.Series`](../Minilib/Series.lean) | 25 |
 | 16 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
@@ -33,7 +33,7 @@
 | 20 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 73 |
 | 21 | [`Minilib.Complex`](../Minilib/Complex.lean) | 77 |
 
-統計：定理 694、定義 100、類別 8、結構 1、實例 22、公理 4。
+統計：定理 696、定義 100、類別 8、結構 1、實例 22、公理 4。
 
 ---
 
@@ -100,12 +100,6 @@
 
 ## 2. Minilib.NumberTheory
 
-| 名稱 | 種類 | 說明 |
-|---|---|---|
-| `NumberTheory.even_of_sq_even` | 定理 | 平方是偶數 ⇒ 本身是偶數。 |
-| `NumberTheory.lt_two_mul_self` | 定理 | `X > 0` ⇒ `X < 2X`（把 `q·q` 當成一個數處理，避開非線性）。 |
-| **`NumberTheory.no_sqrt_two`** | 定理 | **`p² = 2q²` 沒有 `q ≠ 0` 的自然數解**（無窮遞降）： `p` 必為偶數 `2k`，於是 `q² = 2k²` 是更小的解。 |
-
 ### 質數有無限多個
 
 | 名稱 | 種類 | 說明 |
@@ -116,6 +110,15 @@
 | `NumberTheory.dvd_fact` | 定理 | `1 ≤ m ≤ n` ⇒ `m ∣ n!`。 |
 | **`NumberTheory.exists_prime_dvd`** | 定理 | **每個 `n ≥ 2` 都有質因數**（強歸納：`n` 不是質數就取一個真因數）。 |
 | **`NumberTheory.exists_prime_gt`** | 定理 | **質數有無限多個**（Euclid）：對每個 `n` 都有比 `n` 大的質數。 取 `n! + 1` 的質因數 `p`；若 `p ≤ n` 則 `p ∣ n!`，於是 `p ∣ 1`，矛盾。 |
+
+### Euclid 引理與 √p 的無理性
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.prime_two` | 定理 | `2` 是質數。 |
+| **`NumberTheory.euclid_lemma`** | 定理 | **Euclid 引理**：質數 `p` 整除 `ab` ⇒ `p ∣ a` 或 `p ∣ b`。 `gcd(p, a)` 整除 `p`，只能是 `1`（互質，用 core 的 `Coprime.dvd_of_dvd_mul_left`）或 `p`。 |
+| **`NumberTheory.no_sqrt_prime`** | 定理 | **`x² = p·y²` 沒有 `y ≠ 0` 的自然數解**（`p` 質數；無窮遞降）： 由 Euclid 引理 `p ∣ x`，寫成 `x = pk`，得 `y² = p·k²` 是更小的解。 |
+| **`NumberTheory.no_sqrt_two`** | 定理 | **`p² = 2q²` 沒有 `q ≠ 0` 的自然數解**（`no_sqrt_prime` 取 `p = 2`）。 |
 
 ---
 
@@ -903,6 +906,7 @@
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
+| **`Real.sqrt_prime_irrational`** | 定理 | **√p 是無理數**（`p` 質數）：對任何自然數 `x, y`（`y ≠ 0`），`x/y ≠ √p`。 |
 | **`Real.sqrt_two_irrational`** | 定理 | **√2 是無理數**：對任何自然數 `p, q`（`q ≠ 0`），`p/q ≠ √2`。 |
 | `Real.le_of_sub_nonneg` | 定理 | `0 ≤ a − b` ⇒ `b ≤ a`。 |
 | **`Real.am_gm`** | 定理 | **算幾不等式**：`a, b ≥ 0` ⇒ `2√(ab) ≤ a + b`（由 `(√a − √b)² ≥ 0`）。 |

@@ -8,7 +8,8 @@
 - `sqrt a` 以 `Classical.choose` 取定，`a < 0` 時定為 `0`。
 - 唯一性靠「非負數平方相等則相等」（`eq_of_mul_self_eq`）。
 - Minkowski 不等式 `sqrt_add_le` 同時給出 `Complex.abs_add` 與 `Geometry.dist_triangle`。
-- **√2 是無理數**（`sqrt_two_irrational`，由 `NumberTheory.no_sqrt_two`）、
+- **對每個質數 `p`，√p 是無理數**（`sqrt_prime_irrational`，由 `NumberTheory.no_sqrt_prime`；
+  √2 是特例 `sqrt_two_irrational`）、
   **算幾不等式** `2√(ab) ≤ a + b`（`am_gm`）。
 - **二次方程求根公式**（`quadratic_formula`）：判別式 `D ≥ 0` 時，
   `ax² + bx + c = 0 ⇔ x = (−b ± √D) / (2a)`（任意域版本 `Field.quadratic_eq_zero_iff` 的實數特例）。
@@ -196,30 +197,35 @@ theorem quadratic_formula {a b c x : Real} (ha : a ≠ 0)
 
 /-! ## √2 是無理數、算幾不等式 -/
 
-/-- **√2 是無理數**：對任何自然數 `p, q`（`q ≠ 0`），`p/q ≠ √2`。 -/
-theorem sqrt_two_irrational (p q : Nat) (hq : q ≠ 0) :
-    natCast p * Field.inv (natCast q) ≠ sqrt 2 := by
+/-- **√p 是無理數**（`p` 質數）：對任何自然數 `x, y`（`y ≠ 0`），`x/y ≠ √p`。 -/
+theorem sqrt_prime_irrational {p : Nat} (hp : NumberTheory.Prime p) (x y : Nat) (hy : y ≠ 0) :
+    natCast x * Field.inv (natCast y) ≠ sqrt (natCast p) := by
   intro h
-  have hqpos : (0 : Real) < natCast q := natCast_pos q (Nat.pos_of_ne_zero hq)
-  have hw : Field.inv (natCast q) * natCast q = 1 := Field.inv_mul_cancel _ (Ne.symm hqpos.right)
-  have hsq : natCast p * Field.inv (natCast q) * (natCast p * Field.inv (natCast q)) = 2 := by
-    rw [h]; exact mul_self_sqrt_two
-  -- 兩邊乘 `q²`：`p² = 2q²`
-  have hreal : natCast p * natCast p = 2 * natCast q * natCast q := by
-    calc natCast p * natCast p
-        = natCast p * Field.inv (natCast q) * (natCast p * Field.inv (natCast q))
-          * (natCast q * natCast q) := by
-          have e : natCast p * Field.inv (natCast q) * (natCast p * Field.inv (natCast q))
-                * (natCast q * natCast q)
-              = natCast p * natCast p * ((Field.inv (natCast q) * natCast q)
-                * (Field.inv (natCast q) * natCast q)) := by ring_ac
+  have hypos : (0 : Real) < natCast y := natCast_pos y (Nat.pos_of_ne_zero hy)
+  have hw : Field.inv (natCast y) * natCast y = 1 := Field.inv_mul_cancel _ (Ne.symm hypos.right)
+  have hsq : natCast x * Field.inv (natCast y) * (natCast x * Field.inv (natCast y)) = natCast p := by
+    rw [h]; exact mul_self_sqrt (natCast_nonneg p)
+  -- 兩邊乘 `y²`：`x² = p·y²`
+  have hreal : natCast x * natCast x = natCast p * natCast y * natCast y := by
+    calc natCast x * natCast x
+        = natCast x * Field.inv (natCast y) * (natCast x * Field.inv (natCast y))
+          * (natCast y * natCast y) := by
+          have e : natCast x * Field.inv (natCast y) * (natCast x * Field.inv (natCast y))
+                * (natCast y * natCast y)
+              = natCast x * natCast x * ((Field.inv (natCast y) * natCast y)
+                * (Field.inv (natCast y) * natCast y)) := by ring_ac
           rw [e, hw, mul_one, mul_one]
-      _ = 2 * natCast q * natCast q := by rw [hsq, mul_assoc]
-  have hnat : p * p = 2 * q * q := by
+      _ = natCast p * natCast y * natCast y := by rw [hsq, mul_assoc]
+  have hnat : x * x = p * y * y := by
     apply natCast_inj
     rw [natCast_mul, natCast_mul, natCast_mul]
     exact hreal
-  exact NumberTheory.no_sqrt_two p q hq hnat
+  exact NumberTheory.no_sqrt_prime hp x y hy hnat
+
+/-- **√2 是無理數**：對任何自然數 `p, q`（`q ≠ 0`），`p/q ≠ √2`。 -/
+theorem sqrt_two_irrational (p q : Nat) (hq : q ≠ 0) :
+    natCast p * Field.inv (natCast q) ≠ sqrt 2 :=
+  sqrt_prime_irrational NumberTheory.prime_two p q hq
 
 /-- `0 ≤ a − b` ⇒ `b ≤ a`。 -/
 theorem le_of_sub_nonneg {a b : Real} (h : 0 ≤ a - b) : b ≤ a := by

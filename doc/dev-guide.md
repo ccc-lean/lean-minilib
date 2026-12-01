@@ -373,6 +373,8 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `RealAnalysis.seq_inv_nat` | `tendsto_one_div_add_atTop_nhds_zero_nat` | |
 | `Real.mul_self_sqrt` | `Real.mul_self_sqrt` | 同名 |
 | `Real.sqrt_two_irrational` | `irrational_sqrt_two` | Mathlib 用 `Irrational` 謂詞 |
+| `NumberTheory.euclid_lemma` | `Nat.Prime.dvd_mul` | |
+| `Real.sqrt_prime_irrational` | `Nat.Prime.irrational_sqrt` | |
 | `Real.am_gm` | `two_mul_le_add_sq` | Mathlib 版本是 `2ab ≤ a² + b²` |
 | `Real.sqrt_mul_self` | `Real.sqrt_mul_self` | 同名 |
 | `Real.cauchy_schwarz` | `real_inner_le_norm` | Mathlib 對任意實內積空間 |
