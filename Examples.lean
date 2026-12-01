@@ -235,6 +235,25 @@ example : ∃ L : Real,
         ∃ b : Real, ∀ x ∈ Set.singleton 1, x ≤ b)
   exact ⟨L, hmem, hbdd 1 fun x hx => by rw [hx]; exact le_refl 1, hmem 1 rfl⟩
 
+/-- √2 的存在性（完備性第二次兌現）。 -/
+example : ∃ L : Real, Ring.sq L = 2 := sqrt2_exists
+
+/-- 三角不等式 `|a+b| ≤ |a|+|b|`。 -/
+example (a b : Real) : abs (a + b) ≤ abs a + abs b := abs_triangle a b
+
+/-- `|x| ≤ y ↔ -y ≤ x ∧ x ≤ y`（ε-δ 樞紐）。 -/
+example (x y : Real) : abs x ≤ y ↔ -y ≤ x ∧ x ≤ y := abs_le
+
+/-- `min` 的界與 `lt_min`。 -/
+example (a b : Real) : min a b ≤ a ∧ min a b ≤ b := ⟨min_le_left a b, min_le_right a b⟩
+
+example (a b c : Real) (hb : a < b) (hc : a < c) : a < min b c := lt_min hb hc
+
+/-- ε/2 彈藥：`half ε + half ε = ε` 且 `half ε < ε`。 -/
+example (ε : Real) : half ε + half ε = ε := half_add ε
+
+example (ε : Real) (h : 0 < ε) : half ε < ε := half_lt_self h
+
 end Examples.Calculus
 
 /-! ## 5. 幾何（`Minilib.Geometry`） -/
@@ -443,4 +462,6 @@ end Examples.ProbStat
 #print axioms Minilib.em
 #print axioms Minilib.Ring.mul_zero
 #print axioms Minilib.LinearOrderedField.sq_nonneg
+#print axioms Minilib.sqrt2_exists
+#print axioms Minilib.LinearOrderedField.abs_triangle
 #print axioms Minilib.ProbSpace.p_compl

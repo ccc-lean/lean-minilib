@@ -758,4 +758,190 @@ theorem sqrt2_exists : ∃ L : Real, sq L = 2 := by
 
 end SqrtTwo
 
+/-! ## ε-δ 基礎設施（第 0 步）
+
+只用有序域公理：`abs`、`min`、`half` 與序搬移引理。
+`abs_le` 是樞紐（把 `<` 化約成序），三角不等式由它導出。 -/
+
+namespace LinearOrderedField
+
+open Ring CommRing Field
+
+variable {F : Type} [LinearOrderedField F]
+
+attribute [local instance] Classical.propDecidable
+
+/-! ### 嚴格序搬移 -/
+
+/-- 嚴格序的傳遞。 -/
+theorem lt_trans {a b c : F} (hab : a < b) (hbc : b < c) : a < c :=
+  ⟨le_trans _ _ _ hab.left hbc.left, fun heq =>
+    have hba : b ≤ a := by rw [heq]; exact hbc.left
+    lt_irrefl a (lt_of_lt_of_le hab hba)⟩
+
+/-- 由右加法的不等式還原。 -/
+theorem le_of_add_le_add_right {a b c : F} (h : a + c ≤ b + c) : a ≤ b := by
+  refine by_contra fun hnab => ?_
+  cases le_total a b with
+  | inl hle => exact hnab hle
+  | inr hba =>
+    have hne : b ≠ a := fun hba' => hnab (by rw [hba']; exact le_refl a)
+    have hlt : b < a := ⟨hba, hne⟩
+    have h1 : b + c < a + c := add_lt_add_right hlt c
+    exact lt_irrefl (b + c) (lt_of_lt_of_le h1 h)
+
+/-! ### 絕對值 -/
+
+/-- 絕對值（以 `ite` 定義，非可計算）。 -/
+noncomputable def abs (x : F) : F := if 0 ≤ x then x else -x
+
+/-- 相反數反序。 -/
+theorem neg_le_neg {a b : F} (h : a ≤ b) : -b ≤ -a := by
+  have h1 : -b + a ≤ -b + b := add_le_add_left h (-b)
+  rw [Ring.add_left_neg] at h1
+  have h2 : (-b + a) + (-a) ≤ 0 + (-a) := add_le_add_right h1 (-a)
+  rw [Ring.add_assoc, Ring.add_right_neg, Ring.add_zero, Ring.zero_add] at h2
+  exact h2
+
+/-- 非負數的相反數非正。 -/
+theorem neg_nonpos {a : F} (h : 0 ≤ a) : -a ≤ 0 := by
+  have hh := neg_le_neg h
+  rwa [Ring.neg_zero] at hh
+
+/-- 非負時的絕對值。 -/
+theorem abs_of_nonneg {x : F} (h : 0 ≤ x) : abs x = x := by
+  show (if 0 ≤ x then x else -x) = x
+  rw [ite_eq_left h]
+
+/-- 非正時的絕對值。 -/
+theorem abs_of_nonpos {x : F} (h : x ≤ 0) : abs x = -x := by
+  show (if 0 ≤ x then x else -x) = -x
+  cases em (0 ≤ x) with
+  | inl hpos =>
+    have hx0 : x = 0 := le_antisymm _ _ h hpos
+    rw [ite_eq_left hpos, hx0, Ring.neg_zero]
+  | inr hneg => rw [ite_eq_right hneg]
+
+/-- 絕對值非負。 -/
+theorem abs_nonneg (x : F) : 0 ≤ abs x := by
+  cases le_total 0 x with
+  | inl hpos => rw [abs_of_nonneg hpos]; exact hpos
+  | inr hx0 => rw [abs_of_nonpos hx0]; exact neg_nonneg hx0
+
+/-- `x ≤ |x|`。 -/
+theorem le_abs_self (x : F) : x ≤ abs x := by
+  cases le_total 0 x with
+  | inl hpos => rw [abs_of_nonneg hpos]; exact le_refl x
+  | inr hx0 =>
+    rw [abs_of_nonpos hx0]
+    exact le_trans _ _ _ hx0 (neg_nonneg hx0)
+
+/-- `-x ≤ |x|`。 -/
+theorem neg_le_abs_self (x : F) : -x ≤ abs x := by
+  cases le_total 0 x with
+  | inl hpos =>
+    rw [abs_of_nonneg hpos]
+    exact le_trans _ _ _ (neg_nonpos hpos) hpos
+  | inr hx0 => rw [abs_of_nonpos hx0]; exact le_refl (-x)
+
+/-- **樞紐引理**：`|x| ≤ y ↔ -y ≤ x ∧ x ≤ y`。 -/
+theorem abs_le {x y : F} : abs x ≤ y ↔ -y ≤ x ∧ x ≤ y := by
+  constructor
+  · intro h
+    refine ⟨?_, ?_⟩
+    · have h1 : -y ≤ -(abs x) := neg_le_neg h
+      have h2 : -(abs x) ≤ x := by
+        have hh := neg_le_neg (neg_le_abs_self x)
+        rwa [Ring.neg_neg] at hh
+      exact le_trans _ _ _ h1 h2
+    · exact le_trans _ _ _ (le_abs_self x) h
+  · intro h
+    cases le_total 0 x with
+    | inl hpos => rw [abs_of_nonneg hpos]; exact h.right
+    | inr hx0 =>
+      rw [abs_of_nonpos hx0]
+      have hh := neg_le_neg h.left
+      rwa [Ring.neg_neg] at hh
+
+/-- 三角不等式。 -/
+theorem abs_triangle (a b : F) : abs (a + b) ≤ abs a + abs b := by
+  refine abs_le.mpr ⟨?_, ?_⟩
+  · rw [Ring.neg_add]
+    refine add_le_add ?_ ?_
+    · have hh := neg_le_neg (neg_le_abs_self a)
+      rwa [Ring.neg_neg] at hh
+    · have hh := neg_le_neg (neg_le_abs_self b)
+      rwa [Ring.neg_neg] at hh
+  · exact add_le_add (le_abs_self a) (le_abs_self b)
+
+/-! ### `min` 與 ε/2 -/
+
+/-- 兩數的較小者。 -/
+noncomputable def min (a b : F) : F := if a ≤ b then a else b
+
+/-- `min a b ≤ a`。 -/
+theorem min_le_left (a b : F) : min a b ≤ a := by
+  show (if a ≤ b then a else b) ≤ a
+  cases em (a ≤ b) with
+  | inl h => rw [ite_eq_left h]; exact le_refl a
+  | inr h =>
+    rw [ite_eq_right h]
+    cases le_total a b with
+    | inl hle => exact absurd hle h
+    | inr hba => exact hba
+
+/-- `min a b ≤ b`。 -/
+theorem min_le_right (a b : F) : min a b ≤ b := by
+  show (if a ≤ b then a else b) ≤ b
+  cases em (a ≤ b) with
+  | inl h => rw [ite_eq_left h]; exact h
+  | inr h => rw [ite_eq_right h]; exact le_refl b
+
+/-- 小於兩數則小於其較小者。 -/
+theorem lt_min {a b c : F} (hb : a < b) (hc : a < c) : a < min b c := by
+  show a < (if b ≤ c then b else c)
+  cases em (b ≤ c) with
+  | inl h => rw [ite_eq_left h]; exact hb
+  | inr h => rw [ite_eq_right h]; exact hc
+
+/-- `0 < 1 + 1`。 -/
+theorem one_add_one_pos : (0 : F) < 1 + 1 :=
+  lt_of_lt_of_le zero_lt_one (le_add_of_nonneg_right zero_le_one)
+
+/-- 一半（`ε * inv (1+1)`，避免字面值 `2`）。 -/
+noncomputable def half (ε : F) : F := ε * inv (1 + 1)
+
+/-- 一半為正。 -/
+theorem half_pos {ε : F} (h : 0 < ε) : 0 < half ε := by
+  show 0 < ε * inv (1 + 1)
+  exact mul_pos h (inv_pos one_add_one_pos)
+
+/-- 兩半相加為原數。 -/
+theorem half_add (ε : F) : half ε + half ε = ε := by
+  show ε * inv (1 + 1) + ε * inv (1 + 1) = ε
+  rw [← Ring.left_distrib, inv_half_add_half, Ring.mul_one]
+
+/-- `inv (1+1) < 1`。 -/
+theorem inv_two_lt_one : inv (1 + 1 : F) < 1 := by
+  refine ⟨?_, ?_⟩
+  · have h : inv (1 + 1 : F) ≤ inv (1 : F) :=
+      inv_le_inv zero_lt_one (le_add_of_nonneg_right zero_le_one)
+    rwa [inv_one] at h
+  · intro heq
+    have hm : inv (1 + 1 : F) * (1 + 1) = 1 :=
+      inv_mul_cancel (1 + 1) (Ne.symm one_add_one_pos.right)
+    rw [heq, Ring.one_mul] at hm
+    have hc : (1 : F) + 1 = 1 + 0 := by rw [hm, Ring.add_zero]
+    exact Ring.zero_ne_one (Ring.add_left_cancel 1 1 0 hc).symm
+
+/-- 一半嚴格小於原數。 -/
+theorem half_lt_self {ε : F} (h : 0 < ε) : half ε < ε := by
+  have hmul : inv (1 + 1) * ε < 1 * ε := mul_lt_mul_right inv_two_lt_one h
+  rw [Ring.one_mul] at hmul
+  show ε * inv (1 + 1) < ε
+  rw [mul_comm ε (inv (1 + 1))]
+  exact hmul
+
+end LinearOrderedField
+
 end Minilib
