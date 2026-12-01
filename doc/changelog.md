@@ -47,3 +47,4 @@
 | v0.40 | **二次方程對任意域**：`Field.quadratic_eq_zero_iff`（`t = 1 + 1` 代表 2）、`eq_or_eq_neg_of_mul_self_eq`、`complete_square` 移到 `Algebra`，實數版 `quadratic_formula` 改為一行引用；**複數平方根** `csqrt`（`csqrt_mul_self`）與 **`quadratic_has_root`**（複係數二次方程必有根）；`Order` 新增 `lt_of_not_ge` |
 | v0.41 | **區間歸納原理** `interval_induction`（上確界延拓抽成一條定理，`bound_extend` 改由它推出）；**Heine–Cantor** `heine_cantor`（閉區間上連續 ⇒ 均勻連續 `UniformContinuousOn`）；`Order` 新增 `abs_sub_lt_of_lt` |
 | v0.42 | **`Series`** 新模組——部分和、`HasSum`、`lim_le_of_le`／`le_lim_of_mono`、非負有界 ⇒ 收斂、**比較判別法**、**絕對收斂 ⇒ 收斂**（正負部）、**比值判別法（1/2 版，不變量 `Sₙ + 2uₙ`）**；**`exp x = Σ xⁿ/n!`** 對所有實數收斂、`exp 0 = 1`、`x ≥ 0` 時 `1 + x ≤ exp x` |
+| v0.42.1 | 評估 `nonneg` 巨集：全庫只有 15 行非負引理鏈且都很短，**決定不做**（記入 roadmap） |

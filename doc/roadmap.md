@@ -124,7 +124,7 @@ flowchart TD
   違反極小原則），**決定不做**。改為 `ring_ac_cancel t`／`ring_ac_cancel_left t`：
   由使用者指出要消去的項，巨集自動補上 `t + -t` 再 `ring_ac`。
   已用在 `Complex.normSq_mul`、`Complex` 的 `mul_inv_cancel`、`Poly.eval_eq_divLin`。
-- [ ] **小型序 tactic**（選做，暫緩）：`nonneg` 巨集（極簡版 `positivity`）。
+- [x] **小型序 tactic**：評估後決定不做（見 §5）。
 - [x] **重寫超標證明**：實測只有 3 條超過 120 行（v0.24 時目測的 6 條是粗估）。
   - `continuousOn_bddAbove`（132 行）與 `EVT`（182 行）重複同一段 sup 延拓論證 →
     抽出 **`bound_extend`**（有界延拓原理），兩者各剩約 10 與 30 行。
@@ -204,4 +204,4 @@ D7 完成後再重新評估 FTC。
 - **級數與 `exp`**：基本部分 ✅ v0.42（`Series`：比較、絕對收斂、比值判別法、`exp` 收斂、`exp 0 = 1`、`1 + x ≤ exp x`）。待評估：`exp(x+y) = exp x · exp y`（級數乘積）、`exp' = exp`（逐項微分）。
 - **Riemann 積分與 FTC**：仍是最大的一塊。前置的 Heine–Cantor 已於 v0.41 完成（約 130 行，加上共用的 `interval_induction` 約 40 行），比預估的 150–250 行少。
 - ~~**複數開方與複係數二次方程**~~：✅ v0.40（`csqrt`、`Field.quadratic_eq_zero_iff`、`quadratic_has_root`）。
-- **`nonneg` 小巨集**（極簡 `positivity`）：階段 C 暫緩的選做項目。
+- ~~**`nonneg` 小巨集**~~：**決定不做**（v0.42 後實測）。全庫只有 15 行串接兩個以上非負引理，且都是一行的短式（如 `add_nonneg (sq_nonneg a) (sq_nonneg b)`）；巨集省下的字很少，卻多一個讀者看不到內部的 tactic，不利可讀性。
