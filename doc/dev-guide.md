@@ -355,6 +355,7 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `Poly.deriv_eval` | `Polynomial.hasDerivAt` | |
 | `Point.pythagoras` | `EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two` | Mathlib 用角度敘述 |
 | `Point.parallelogram` | `parallelogram_law` | Mathlib 對內積空間 |
+| `Point.schwarz` | `second_derivative_symmetric` | Mathlib 對一般賦範空間的二階 Fréchet 導數 |
 | `ProbSpace.bayes` | `ProbabilityTheory.cond_eq_inv_mul_cond_mul` | Mathlib 用測度 |
 | `Stats.markov` | `MeasureTheory.mul_meas_ge_le_integral` | |
 | `Stats.chebyshev` | `ProbabilityTheory.meas_ge_le_variance_div_sq` | |

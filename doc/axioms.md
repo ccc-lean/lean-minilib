@@ -133,7 +133,8 @@ kernel 已保證，不需額外公理。
 
 ## 12. 向量微積分（`Minilib/VectorCalculus.lean`）
 
-**無新增公理。** 曲線導數逐分量重用一維 `HasDerivAt`，不需完備性。
+**無新增公理。** 曲線導數與偏導數都重用一維 `HasDerivAt`，不需完備性；
+`schwarz`、`curl_grad` 用了兩次均值定理 MVT，因此依賴完備性。
 
 ## 已知可再緊縮處
 

@@ -701,6 +701,19 @@ example (γ : Minilib.Real → Point) (t R : Minilib.Real) (v : Point)
     (hR : ∀ s, dot (γ s) (γ s) = R) (hγ : HasCurveDeriv γ t v) : dot (γ t) v = 0 :=
   tangent_perp_radius hR hγ
 
+/-- `∇(xy) = (y, x)`；旋轉場 `(−y, x)` 的旋度是 2。 -/
+example (p : Point) : HasGrad (fun q => q.1 * q.2) p (p.2, p.1) := grad_xy p
+example (p : Point) : HasCurl (fun q => (-q.2, q.1)) p (1 + 1) := curl_rot p
+
+/-- **Schwarz 定理**：混合偏導可交換。 -/
+example (f fx fy fxy fyx : Point → Minilib.Real) (p : Point) (r : Minilib.Real) (hr : 0 < r)
+    (hfx : ∀ q, InBox p r q → HasPartialX f q (fx q))
+    (hfy : ∀ q, InBox p r q → HasPartialY f q (fy q))
+    (hfxy : ∀ q, InBox p r q → HasPartialY fx q (fxy q))
+    (hfyx : ∀ q, InBox p r q → HasPartialX fy q (fyx q))
+    (hc1 : ContinuousAt2 fxy p) (hc2 : ContinuousAt2 fyx p) : fxy p = fyx p :=
+  schwarz hr hfx hfy hfxy hfyx hc1 hc2
+
 end Examples.VectorCalculus
 
 /-! ## 11. 公理稽核
@@ -741,3 +754,4 @@ end Examples.VectorCalculus
 #print axioms Minilib.RealAnalysis.monotone_convergence
 #print axioms Minilib.RealAnalysis.continuousAt_iff_seq
 #print axioms Minilib.Point.tangent_perp_radius
+#print axioms Minilib.Point.schwarz

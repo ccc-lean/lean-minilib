@@ -23,11 +23,11 @@
 | 10 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 14 |
 | 11 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
 | 12 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 57 |
-| 13 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 9 |
+| 13 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
 | 14 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 69 |
 | 15 | [`Minilib.Complex`](../Minilib/Complex.lean) | 66 |
 
-統計：定理 497、定義 66、類別 7、結構 1、實例 18、公理 4。
+統計：定理 511、定義 74、類別 7、結構 1、實例 18、公理 4。
 
 ---
 
@@ -789,6 +789,38 @@
 | **`Point.curve_dot`** | 定理 | **內積的乘積法則**：`(γ·η)' = γ'·η + γ·η'`。 |
 | `Point.deriv_unique` | 定理 | 導數唯一。 |
 | **`Point.tangent_perp_radius`** | 定理 | **圓上的切向量垂直於半徑**：若 `\|γ(s)\|²` 恆為常數，則 `γ(t) · γ'(t) = 0`。 |
+
+### 偏導數、梯度、散度、旋度
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Point.HasPartialX` | 定義 | 對 `x` 的偏導數：固定 `y = p.2`。 |
+| `Point.HasPartialY` | 定義 | 對 `y` 的偏導數：固定 `x = p.1`。 |
+| `Point.HasGrad` | 定義 | 梯度 `∇f(p) = (∂f/∂x, ∂f/∂y)`。 |
+| `Point.HasDiv` | 定義 | 散度 `div F = ∂F₁/∂x + ∂F₂/∂y`。 |
+| `Point.HasCurl` | 定義 | 二維旋度（純量）`curl F = ∂F₂/∂x − ∂F₁/∂y`。 |
+| `Point.grad_fst` | 定理 | 座標函數 `x` 的梯度是 `(1, 0)`。 |
+| `Point.grad_snd` | 定理 | 座標函數 `y` 的梯度是 `(0, 1)`。 |
+| `Point.grad_add` | 定理 | 梯度對加法線性。 |
+| `Point.grad_mul` | 定理 | 梯度的乘積法則：`∇(fg) = g·∇f + f·∇g`。 |
+| `Point.grad_xy` | 定理 | 例：`∇(xy) = (y, x)`。 |
+| `Point.div_id` | 定理 | 例：恆等場 `F(q) = q` 的散度是 `2`。 |
+| `Point.curl_rot` | 定理 | 例：旋轉場 `F(x, y) = (−y, x)` 的旋度是 `2`。 |
+
+### Schwarz 定理（混合偏導可交換）
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Point.mvt_mul` | 定理 | 均值定理的乘法形式：`g(b) − g(a) = g'(c)·(b − a)`。 |
+| `Point.abs_sub_le_of_mem` | 定理 | `c ≤ x ≤ c + h ⇒ \|x − c\| ≤ h`。 |
+| `Point.InBox` | 定義 | 點 `q` 落在以 `p` 為中心、半寬 `r` 的開方框內。 |
+| `Point.secondDiff` | 定義 | 二階差分 `Δ(h) = f(x+h, y+h) − f(x+h, y) − (f(x, y+h) − f(x, y))`。 |
+| `Point.secondDiff_xy` | 定理 | 先對 `x` 再對 `y` 用兩次均值定理：`Δ(h) = f_xy(ξ, η)·h·h`。 |
+| `Point.secondDiff_yx` | 定理 | 先對 `y` 再對 `x`：`Δ(h) = f_yx(ξ, η)·h·h`。 |
+| `Point.ContinuousAt2` | 定義 | 在 `p` 連續（方框鄰域版本，避免開方）。 |
+| `Point.eq_of_abs_sub_lt` | 定理 | 任意小則相等：`∀ ε > 0, \|a − b\| < ε ⇒ a = b`。 |
+| **`Point.schwarz`** | 定理 | **Schwarz 定理**：若 `f_x, f_y, f_xy, f_yx` 在 `p` 的方框鄰域內存在， 且 `f_xy`、`f_yx` 在 `p` 連續，則 `f_xy(p) = f_yx(p)`。 |
+| **`Point.curl_grad`** | 定理 | **梯度場的旋度為零**：`F = ∇f` 且混合偏導滿足 Schwarz 定理的條件，則 `curl F = 0`。 |
 
 ---
 
