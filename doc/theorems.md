@@ -81,6 +81,11 @@
 | 嵌入（序） | `natCast_nonneg`、`natCast_pos`、**`natCast_le_natCast`**、`natCast_lt_natCast`、**`natCast_inj`** |
 | 完備性 | `completeness`（公理：非空有上界集合有最小上界）、**`archimedean`**（Archimedean 性質）、**`exists_lt_of_sup`**（sup 刻劃：sup 與上界差 ε 內必有元素）、`sub_lt_self` |
 | 冪 | `npow`、`npow_zero/succ`、`Monoid.pow_add`、`npow_one`、`CommRing.npow_two` |
+| 絕對值 | `abs`、`abs_of_nonneg/nonpos`、`abs_le`、`abs_triangle`、`abs_mul`、`abs_sub_of_le` |
+| 極限 | **`TendsTo`**、`lim_const`、**`lim_add`**、**`lim_mul`**、`lim_sub`、`lim_neg`、`lim_unique`、**`TendsTo_comp`**、`TendsTo_eventually_pos` |
+| 導數 | **`HasDerivAt`**、`deriv_const/id/add/mul/neg/sub/const_mul`、**`deriv_comp`**（鏈式法則）、**`deriv_continuous`** |
+| 連續 | **`ContinuousAt`**、`ContinuousOn`、`continuousAt_const/id/add/neg/sub/mul/const_mul/comp`、`continuousAt_of_deriv` |
+| 極值與均值 | **`continuousOn_bddAbove`**、**`EVT`**、**`EVT_min`**、**`fermat`**、**`IVT`**、**`rolle`**、**`MVT`** |
 
 ---
 
@@ -132,5 +137,6 @@
   - `pythagoras`：`[Real, instLinearOrderedFieldReal]`
   - `bayes`：`[propext, Real, instLinearOrderedFieldReal, Quot.sound]`
   - `Group.mul_left_cancel`、`Ring.mul_zero`、`LinearOrderedField.sq_nonneg`：**零公理**
-- 尚未完成（見 [`roadmap.md`](roadmap.md)）：ε-δ 極限與導數（設計見
-  [`limits-design.md`](limits-design.md)）。
+- 已完成 P2 第 1–4 步與 P3 第 5–7 步：ε-δ 極限、導數（含鏈式法則）、
+  連續性、EVT／IVT、Fermat 引理、Rolle 定理與均值定理（MVT）。
+  後續為 `Complex` 與多項式層（見 [`roadmap.md`](roadmap.md)）。

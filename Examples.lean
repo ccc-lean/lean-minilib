@@ -321,11 +321,41 @@ example (f g : Real → Real) (a : Real)
 example (f : Real → Real) (a f' : Real) (hf : HasDerivAt f a f') :
     ContinuousAt f a := continuousAt_of_deriv hf
 
+/-- 連續函數在閉區間上有上界。 -/
+example (f : Real → Real) (a b : Real) (hab : a ≤ b) (hcont : ContinuousOn f a b) :
+    ∃ B, ∀ x, a ≤ x → x ≤ b → f x ≤ B :=
+  RealAnalysis.continuousOn_bddAbove hab hcont
+
+/-- 極值定理：連續函數在閉區間上取得最大值。 -/
+example (f : Real → Real) (a b : Real) (hab : a ≤ b) (hcont : ContinuousOn f a b) :
+    ∃ x, a ≤ x ∧ x ≤ b ∧ ∀ y, a ≤ y → y ≤ b → f y ≤ f x :=
+  RealAnalysis.EVT hab hcont
+
+/-- 極值定理：連續函數在閉區間上取得最小值。 -/
+example (f : Real → Real) (a b : Real) (hab : a ≤ b) (hcont : ContinuousOn f a b) :
+    ∃ x, a ≤ x ∧ x ≤ b ∧ ∀ y, a ≤ y → y ≤ b → f x ≤ f y :=
+  RealAnalysis.EVT_min hab hcont
+
 /-- 中間值定理。 -/
 example (f : Real → Real) (a b c : Real)
     (hab : a ≤ b) (hcont : ContinuousOn f a b)
     (hfa : f a ≤ c) (hfc : c ≤ f b) :
     ∃ x, a ≤ x ∧ x ≤ b ∧ f x = c := RealAnalysis.IVT hab hcont hfa hfc
+
+/-- Rolle 定理。 -/
+example (g g' : Real → Real) (a b : Real) (hab : a < b)
+    (hcont : ContinuousOn g a b)
+    (hdiff : ∀ x, a < x → x < b → HasDerivAt g x (g' x))
+    (hend : g a = g b) :
+    ∃ c, a < c ∧ c < b ∧ g' c = 0 :=
+  RealAnalysis.rolle hab hcont hdiff hend
+
+/-- 均值定理（MVT）。 -/
+example (f f' : Real → Real) (a b : Real) (hab : a < b)
+    (hcont : ContinuousOn f a b)
+    (hdiff : ∀ x, a < x → x < b → HasDerivAt f x (f' x)) :
+    ∃ c, a < c ∧ c < b ∧ f' c = (f b - f a) / (b - a) :=
+  RealAnalysis.MVT hab hcont hdiff
 
 end Examples.Calculus
 
@@ -548,5 +578,11 @@ end Examples.ProbStat
 #print axioms Minilib.LinearOrderedField.deriv_comp
 #print axioms Minilib.LinearOrderedField.continuousAt_comp
 #print axioms Minilib.LinearOrderedField.continuousAt_of_deriv
+#print axioms Minilib.RealAnalysis.continuousOn_bddAbove
+#print axioms Minilib.RealAnalysis.EVT
+#print axioms Minilib.RealAnalysis.EVT_min
 #print axioms Minilib.RealAnalysis.IVT
+#print axioms Minilib.LinearOrderedField.fermat
+#print axioms Minilib.RealAnalysis.rolle
+#print axioms Minilib.RealAnalysis.MVT
 #print axioms Minilib.ProbSpace.p_compl
