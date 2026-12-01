@@ -18,6 +18,8 @@
 | v0.11（未 commit） | P1.11：**逆畢氏定理**、**Chebyshev 不等式**、平均數平移不變性、n-ary 全機率公式、eq_zero_of_add_self |
 | v0.13（未 commit） | P1.10-5：**√2 的存在性**（`sqrt2_exists`，完備性第二次兌現）、有序域除法與序輔助引理 |
 | v0.14（未 commit） | P2 第 0 步：ε-δ 基礎設施——`abs`/`min`/`half`、`abs_le` 樞紐、`abs_triangle`、序搬移引理；公理稽核 |
+| v0.15（未 commit） | P2 第 1 步：ε-δ 極限——`TendsTo`、`lim_const`、`lim_add`、`TendsTo_congr`、`lim_unique` |
+| v0.16（未 commit） | P2 第 2 步：導數——`HasDerivAt`、`deriv_const`、`deriv_id`、`deriv_add` |
 
 ## 規劃
 
@@ -157,13 +159,15 @@ P1.5–P1.7 的存款使原 P2 兩項提前可證。執行順序 4 → 5 → 3 �
 
 - [ ] ε-δ 極限與導數（`Calculus`）
       —— 設計與風險評估見 [`limits-design.md`](limits-design.md)
+      —— 第一波（第 0–2 步）已完成；第二波 `lim_mul`／乘法與鏈式法則刻意緩做
   - [x] **第 0 步：基礎設施**（v0.14，引理清單凍結並全數完成）：
     `abs`/`min`/`half` 定義＋`abs_of_nonneg`、`abs_of_nonpos`、`abs_nonneg`、
     `abs_le`、`abs_triangle`、`min_le_left`、`min_le_right`、`lt_min`、
     `half_pos`、`half_add`、`half_lt_self`、`add_lt_add_left`、
     `lt_of_lt_of_le`、`lt_trans`、`le_of_add_le_add_right`
-  - [ ] **第 1 步**：`TendsTo`（`lim_const`、`lim_add`、`lim_unique`、`TendsTo_congr`）
-  - [ ] **第 2 步**：`HasDerivAt` 與 `deriv_const`/`deriv_id`/`deriv_add`
+  - [x] **第 1 步：極限**（v0.15）：`TendsTo`、`lim_const`、`lim_add`、
+    `TendsTo_congr`、`lim_lt_lim_false`、`lim_unique`
+  - [x] **第 2 步：導數**（v0.16）：`HasDerivAt`、`deriv_const`、`deriv_id`、`deriv_add`
 - [ ] 畢氏定理（`Geometry`；`sq` 展開引理已於 P1.5-2 備妥）
 - [ ] 條件機率與 Bayes（`ProbStat`）
 - [ ] ~~有限統計：平均數、變異數~~（已提前至 P1.5-4）

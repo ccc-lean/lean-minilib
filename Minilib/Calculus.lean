@@ -264,6 +264,7 @@ theorem sq_nonneg (a : F) : 0 ≤ a * a := by
     rw [mul_zero, ← heq] at h2
     exact h2
 
+
 end LinearOrderedField
 
 /-! ## 嵌入的基本性質 -/
@@ -942,6 +943,155 @@ theorem half_lt_self {ε : F} (h : 0 < ε) : half ε < ε := by
   rw [mul_comm ε (inv (1 + 1))]
   exact hmul
 
+/-! ### 極限（第 1 步） -/
+
+/-- ε-δ 極限：`f x → L` 當 `x → a`。 -/
+def TendsTo (f : F → F) (a L : F) : Prop :=
+  ∀ ε, 0 < ε → ∃ δ, 0 < δ ∧ ∀ x, x ≠ a → abs (x - a) < δ → abs (f x - L) < ε
+
+/-- 常函數的極限。 -/
+theorem lim_const (c a : F) : TendsTo (fun _ => c) a c := by
+  intro ε hε
+  refine ⟨1, zero_lt_one, ?_⟩
+  intro x _ _
+  show abs (c - c) < ε
+  rw [Ring.sub_self, abs_of_nonneg (le_refl 0)]
+  exact hε
+
+/-- 極限對加法封閉（ε/2 與 `min`）。 -/
+theorem lim_add {f g : F → F} {a L M : F}
+    (hf : TendsTo f a L) (hg : TendsTo g a M) :
+    TendsTo (fun x => f x + g x) a (L + M) := by
+  intro ε hε
+  have hh : 0 < half ε := half_pos hε
+  cases hf (half ε) hh with
+  | intro δ1 h1 =>
+    cases hg (half ε) hh with
+    | intro δ2 h2 =>
+      refine ⟨min δ1 δ2, lt_min h1.left h2.left, ?_⟩
+      intro x hx hd
+      have hd1 : abs (x - a) < δ1 := lt_of_lt_of_le hd (min_le_left δ1 δ2)
+      have hd2 : abs (x - a) < δ2 := lt_of_lt_of_le hd (min_le_right δ1 δ2)
+      have hfε : abs (f x - L) < half ε := h1.right x hx hd1
+      have hgε : abs (g x - M) < half ε := h2.right x hx hd2
+      have hsum : abs (f x - L) + abs (g x - M) < half ε + half ε :=
+        add_lt_add_of_lt_of_le hfε (le_of_lt hgε)
+      rw [half_add] at hsum
+      have htri : abs (f x + g x - (L + M)) ≤
+          abs (f x - L) + abs (g x - M) := by
+        rw [CommRing.add_sub_add]
+        exact abs_triangle (f x - L) (g x - M)
+      exact lt_of_le_of_lt htri hsum
+
+/-- 極限的函數替換（在 `a` 之外相等）。 -/
+theorem TendsTo_congr {f g : F → F} {a L : F}
+    (h : ∀ x, x ≠ a → f x = g x) (hf : TendsTo f a L) :
+    TendsTo g a L := by
+  intro ε hε
+  cases hf ε hε with
+  | intro δ hδ =>
+    refine ⟨δ, hδ.left, ?_⟩
+    intro x hx hd
+    have hx' := hδ.right x hx hd
+    rwa [h x hx] at hx'
+
+/-- 若 `L < M`，則 `f` 不可能同時趨近 `L` 與 `M`。 -/
+theorem lim_lt_lim_false {f : F → F} {a L M : F}
+    (hLM : L < M) (hL : TendsTo f a L) (hM : TendsTo f a M) : False := by
+  have hd : 0 < M - L := sub_pos hLM
+  let ε : F := half (M - L)
+  have hε : 0 < ε := half_pos hd
+  have hεε : ε + ε = M - L := half_add (M - L)
+  cases hL ε hε with
+  | intro δ1 h1 =>
+    cases hM ε hε with
+    | intro δ2 h2 =>
+      let δ : F := min δ1 δ2
+      have hδpos : 0 < δ := lt_min h1.left h2.left
+      have hδhalf : 0 < half δ := half_pos hδpos
+      let x : F := a + half δ
+      have hxne : x ≠ a := by
+        intro heq
+        have hh : a + half δ = a + 0 := by
+          rw [show a + half δ = a from heq, Ring.add_zero]
+        have hc : half δ = 0 := Ring.add_left_cancel a (half δ) 0 hh
+        exact absurd hc (Ne.symm hδhalf.right)
+      have hxa : x - a = half δ := by
+        show (a + half δ) - a = half δ
+        apply Ring.add_right_cancel (a := a)
+        rw [Ring.sub_add_cancel, Ring.add_comm (half δ) a]
+      have hxabs : abs (x - a) = half δ := by
+        rw [hxa, abs_of_nonneg (le_of_lt hδhalf)]
+      have hd1 : abs (x - a) < δ1 := by
+        rw [hxabs]
+        exact lt_of_lt_of_le (half_lt_self hδpos) (min_le_left δ1 δ2)
+      have hd2 : abs (x - a) < δ2 := by
+        rw [hxabs]
+        exact lt_of_lt_of_le (half_lt_self hδpos) (min_le_right δ1 δ2)
+      have hLx : abs (f x - L) < ε := h1.right x hxne hd1
+      have hMx : abs (f x - M) < ε := h2.right x hxne hd2
+      have hupper0 : f x - L < ε :=
+        lt_of_le_of_lt (le_abs_self (f x - L)) hLx
+      have hupper : f x < L + ε := by
+        have hh := add_lt_add_right hupper0 L
+        rwa [Ring.sub_add_cancel, Ring.add_comm ε L] at hh
+      have hMbound := abs_le.mp (le_of_lt hMx)
+      have hlower : M - ε ≤ f x := by
+        have hh := add_le_add_left hMbound.left M
+        rw [Ring.add_comm M (f x - M), Ring.sub_add_cancel] at hh
+        rwa [← Ring.sub_eq_add_neg] at hh
+      have hLMeq : (L + ε) + ε = M := by
+        rw [Ring.add_assoc L ε ε, hεε, Ring.add_comm L (M - L), Ring.sub_add_cancel]
+      have hmid : L + ε = M - ε := by
+        rw [← hLMeq, Ring.add_sub_cancel]
+      have hcontra : M - ε < M - ε :=
+        lt_of_le_of_lt hlower (by rw [hmid] at hupper; exact hupper)
+      exact lt_irrefl (M - ε) hcontra
+
+/-- 極限唯一。 -/
+theorem lim_unique {f : F → F} {a L M : F}
+    (hL : TendsTo f a L) (hM : TendsTo f a M) : L = M := by
+  cases le_total L M with
+  | inl hle =>
+    cases em (L = M) with
+    | inl heq => exact heq
+    | inr hne => exact False.elim (lim_lt_lim_false ⟨hle, hne⟩ hL hM)
+  | inr hle =>
+    cases em (M = L) with
+    | inl heq => exact heq.symm
+    | inr hne => exact False.elim (lim_lt_lim_false ⟨hle, hne⟩ hM hL)
+
+/-! ### 導數（第 2 步） -/
+
+/-- `f` 在 `a` 的導數為 `f'`（差商的 ε-δ 極限）。 -/
+def HasDerivAt (f : F → F) (a f' : F) : Prop :=
+  TendsTo (fun x => (f x - f a) / (x - a)) a f'
+
+/-- 常函數導數為零。 -/
+theorem deriv_const (c a : F) : HasDerivAt (fun _ => c) a 0 := by
+  unfold HasDerivAt
+  apply TendsTo_congr (f := fun _ => (0 : F)) ?_ (lim_const 0 a)
+  intro x _
+  rw [Ring.sub_self, Field.div_eq_mul_inv, Ring.zero_mul]
+
+/-- 恆等函數導數為一。 -/
+theorem deriv_id (a : F) : HasDerivAt (fun x => x) a 1 := by
+  unfold HasDerivAt
+  apply TendsTo_congr (f := fun _ => (1 : F)) ?_ (lim_const 1 a)
+  intro x hx
+  exact (Field.div_self (x - a)
+    (by intro h; exact hx (Ring.sub_eq_zero h))).symm
+
+/-- 導數對加法封閉。 -/
+theorem deriv_add {f g : F → F} {a f' g' : F}
+    (hf : HasDerivAt f a f') (hg : HasDerivAt g a g') :
+    HasDerivAt (fun x => f x + g x) a (f' + g') := by
+  unfold HasDerivAt at *
+  apply TendsTo_congr
+    (f := fun x => (f x - f a) / (x - a) + (g x - g a) / (x - a)) ?_
+    (lim_add hf hg)
+  intro x _
+  rw [CommRing.add_sub_add, Field.div_add_distrib]
 end LinearOrderedField
 
 end Minilib

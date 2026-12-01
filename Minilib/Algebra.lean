@@ -210,6 +210,10 @@ theorem neg_add (a b : R) : -(a + b) = -a + -b := by
 theorem sub_zero (a : R) : a - 0 = a := by
   rw [sub_eq_add_neg, neg_zero, add_zero]
 
+/-- `(a + b) - b = a`。 -/
+theorem add_sub_cancel (a b : R) : a + b - b = a := by
+  rw [sub_eq_add_neg, add_assoc, add_right_neg, add_zero]
+
 theorem sub_add_cancel (a b : R) : (a - b) + b = a := by
   rw [sub_eq_add_neg, add_assoc, add_left_neg, add_zero]
 
@@ -337,6 +341,10 @@ theorem pair_neg_pair (x : R) : (x + x) + ((-x) + (-x)) = 0 := by
 theorem add_add_swap (a b c d : R) : (a + b) + (c + d) = (a + c) + (b + d) := by
   rw [add_assoc a b (c + d), ← add_assoc b c d, add_comm b c,
     add_assoc c b d, ← add_assoc a c (b + d)]
+
+/-- `(a + b) - (c + d) = (a - c) + (b - d)`。 -/
+theorem add_sub_add (a b c d : R) : (a + b) - (c + d) = (a - c) + (b - d) := by
+  rw [sub_eq_add_neg, neg_add, sub_eq_add_neg a c, sub_eq_add_neg b d, add_add_swap]
 
 /-- `a² = a^2`。 -/
 theorem npow_two (a : R) : npow a 2 = sq a := by

@@ -254,6 +254,29 @@ example (ε : Real) : half ε + half ε = ε := half_add ε
 
 example (ε : Real) (h : 0 < ε) : half ε < ε := half_lt_self h
 
+/-- ε-δ 極限：常函數。 -/
+example (c a : Real) : TendsTo (fun _ => c) a c := lim_const c a
+
+/-- ε-δ 極限對加法封閉。 -/
+example (f g : Real → Real) (a L M : Real)
+    (hf : TendsTo f a L) (hg : TendsTo g a M) :
+    TendsTo (fun x => f x + g x) a (L + M) := lim_add hf hg
+
+/-- 極限唯一。 -/
+example (f : Real → Real) (a L M : Real)
+    (hL : TendsTo f a L) (hM : TendsTo f a M) : L = M := lim_unique hL hM
+
+/-- 常函數的導數為零。 -/
+example (c a : Real) : HasDerivAt (fun _ => c) a 0 := deriv_const c a
+
+/-- 恆等函數的導數為一。 -/
+example (a : Real) : HasDerivAt (fun x => x) a 1 := deriv_id a
+
+/-- 導數對加法封閉。 -/
+example (f g : Real → Real) (a f' g' : Real)
+    (hf : HasDerivAt f a f') (hg : HasDerivAt g a g') :
+    HasDerivAt (fun x => f x + g x) a (f' + g') := deriv_add hf hg
+
 end Examples.Calculus
 
 /-! ## 5. 幾何（`Minilib.Geometry`） -/
@@ -464,4 +487,8 @@ end Examples.ProbStat
 #print axioms Minilib.LinearOrderedField.sq_nonneg
 #print axioms Minilib.sqrt2_exists
 #print axioms Minilib.LinearOrderedField.abs_triangle
+#print axioms Minilib.LinearOrderedField.lim_add
+#print axioms Minilib.LinearOrderedField.lim_unique
+#print axioms Minilib.LinearOrderedField.deriv_id
+#print axioms Minilib.LinearOrderedField.deriv_add
 #print axioms Minilib.ProbSpace.p_compl
