@@ -254,6 +254,43 @@ theorem parallelogram (u w : Point) :
     CommRing.add_add_left (dot u u) (dot u w + dot u w)
       (-(dot u w) + -(dot u w)),
     CommRing.pair_neg_pair (dot u w), Ring.add_zero]
+/-- **逆畢氏定理**：距離平方相加則兩向量垂直。 -/
+theorem pythagoras_converse (p q r : Point)
+    (h : distSq p r = distSq p q + distSq q r) :
+    dot (subP p q) (subP r q) = 0 := by
+  have hcomp : subP p r = subP p q + pneg (subP r q) := by
+    show (p.1 - r.1, p.2 - r.2)
+        = ((p.1 - q.1) - (r.1 - q.1), (p.2 - q.2) - (r.2 - q.2))
+    rw [sub_sub_sub_cancel_right, sub_sub_sub_cancel_right]
+  rw [distSq_comm q r, distSq_eq_dot_self r q] at h
+  have h1 : distSq p r
+      = dot (subP p q) (subP p q)
+        + (-(dot (subP p q) (subP r q)) + -(dot (subP p q) (subP r q)))
+        + dot (subP r q) (subP r q) := by
+    rw [distSq_eq_dot_self p r, hcomp, dot_sub_self]
+  rw [distSq_eq_dot_self p q] at h
+  rw [h] at h1
+  have h2 : (dot (subP p q) (subP p q) + 0) + dot (subP r q) (subP r q)
+      = dot (subP p q) (subP p q) + dot (subP r q) (subP r q) := by
+    rw [add_assoc, zero_add]
+  rw [← h2] at h1
+  have h3 := add_right_cancel _ _ _ h1
+  have h4 := Ring.add_left_cancel (dot (subP p q) (subP p q)) _ _ h3
+  have hXX : dot (subP p q) (subP r q) + dot (subP p q) (subP r q) = 0 := by
+    have hXN : dot (subP p q) (subP r q)
+        = -(dot (subP p q) (subP r q)) := by
+      calc dot (subP p q) (subP r q)
+          = dot (subP p q) (subP r q) + (-(dot (subP p q) (subP r q))
+            + -(dot (subP p q) (subP r q))) := by
+              rw [← h4, Ring.add_zero]
+        _ = (dot (subP p q) (subP r q) + -(dot (subP p q) (subP r q)))
+            + -(dot (subP p q) (subP r q)) := (add_assoc (dot (subP p q) (subP r q)) (-(dot (subP p q) (subP r q))) (-(dot (subP p q) (subP r q)))).symm
+        _ = 0 + -(dot (subP p q) (subP r q)) := by
+              rw [Ring.add_right_neg]
+        _ = -(dot (subP p q) (subP r q)) := zero_add _
+    rw [hXN]
+    exact h4.symm
+  exact eq_zero_of_add_self hXX
 
 /-- 純量乘法（逐分量）。 -/
 noncomputable def scale (c : Real) (u : Point) : Point := (c * u.1, c * u.2)

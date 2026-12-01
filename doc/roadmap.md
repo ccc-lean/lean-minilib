@@ -1,4 +1,23 @@
-# minilib 待辦事項
+# minilib 路線圖與版本歷史
+
+## 版本歷史
+
+| 版本 | 內容 |
+|---|---|
+| v0.1 | 專案骨架：lakefile + Minilib.Basic |
+| v0.2 | 六層首批：Logic（排中律）、Set（謂詞集合）、Algebra（群/環/域）、Calculus（實數公理）骨架、Geometry（座標點）、ProbStat（機率公理）；Examples 測試檔 |
+| v0.2.1 | doc/ 重組：architecture.md、dev-guide.md |
+| v0.3 | natCast 與 Real 字面值（2..9）、均勻分佈模型 uniformProbSpace、@[simp]、autoImplicit off、GitHub Actions CI |
+| v0.4 | P1.5：sq 展開引理、distSq_eq_zero_iff、p_mono/p_union/p_compl_union、Set 補強、有限統計（mean/variance） |
+| v0.5 | P1.6：p_diff、Set 對稱補齊、natCast_mul、dot 基礎、CI badge |
+| v0.6 | P1.7：natCast 完全保序（le/lt/inj）、命題分配律補齊、dot/distSq 存款、統計單調性 |
+| v0.7 | P1.8：**Bayes 定理**、**畢氏定理**、條件機率、Set 恆等式、inv_le_inv、variance_eq 前置、doc/theorems.md |
+| v0.8 | P1.9：**平行四邊形定律**、機率獨立性、縮放與共線（collinear_scale）、均勻模型正性 |
+| v0.9 | 變異數計算公式 variance_eq（E[X²]−E[X]²）、**Archimedean 性質**（完備性第一次兌現） |
+| v0.10 | P1.10：自然數冪 npow、**中點**、**sup 刻劃**（exists_lt_of_sup）、**期望值與 Markov 不等式**（統計層與機率層接軌） |
+| v0.11（未 commit） | P1.11：**逆畢氏定理**、**Chebyshev 不等式**、平均數平移不變性、n-ary 全機率公式、eq_zero_of_add_self |
+
+## 規劃
 
 原則：**極小化優先，但「誠信與工程」的投資不省**。
 排序 = 簡單 × 重要。大塊數學（ε-δ、畢氏、Bayes）排在工程基礎之後。
@@ -120,7 +139,8 @@ P1.5–P1.7 的存款使原 P2 兩項提前可證。執行順序 4 → 5 → 3 �
 - [x] **3. 期望值與 Markov**：`expectation`、`markov`；前置：
   `listSum_filter_le`、`mem_setFilter_iff`、`listSum_ge_mul_const`、
   `le_div_iff_mul_le`
-- [ ] **6.（下一批）n-ary 全機率公式**（list 版）
+- [x] **6. n-ary 全機率公式**：`PairwiseDisjoint`、`p_total_list`（相對形式）、
+  `p_total_list_univ`、`mem_foldr_union`、`Set.inter_empty`
 - [ ] **5.（下一批）√2 的存在性**（完備性第二次兌現，單獨一批）
 
 ## P2：大塊數學（依需求啟動，交辦外部）

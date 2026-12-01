@@ -288,6 +288,10 @@ example (c : Real) (p q r : Point) (h : collinear p q r) :
 example (p q : Point) : subP p (midpoint p q) = scale (inv 2) (subP p q) :=
   subP_midpoint_left p q
 
+/-- 逆畢氏定理。 -/
+example (p q r : Point) (h : distSq p r = distSq p q + distSq q r) :
+    dot (subP p q) (subP r q) = 0 := pythagoras_converse p q r h
+
 /-- 庫存定理：零向量在左邊的外積為零。 -/
 example (u : Point) : cross zero u = 0 := cross_zero_left u
 
@@ -419,6 +423,15 @@ example (xs : List Nat) (h : xs ≠ []) (f : Nat → Real)
     (hpos : ∀ x ∈ xs, (0 : Real) ≤ f x) (c : Real) (hc : 0 < c) :
     uniform xs (fun x => c ≤ f x) ≤ expectation xs f / c :=
   markov xs h f hpos c hc
+
+/-- Chebyshev 不等式（平方形式）。 -/
+example (xs : List Real) (h : xs ≠ []) (c : Real) (hc : 0 < c) :
+    uniform xs (fun x => c ≤ Ring.sq (x - mean xs)) ≤ variance xs / c :=
+  chebyshev xs h c hc
+
+/-- 平均數平移不變性。 -/
+example (xs : List Real) (h : xs ≠ []) (c : Real) :
+    mean (xs.map fun x => x + c) = mean xs + c := mean_add_const h c
 
 end Examples.ProbStat
 

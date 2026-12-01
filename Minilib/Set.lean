@@ -140,6 +140,10 @@ theorem union_self (s : Set α) : s ∪ s = s :=
 theorem inter_univ (s : Set α) : s ∩ univ = s :=
   ext fun _a => ⟨fun h => h.left, fun h => ⟨h, trivial⟩⟩
 
+/-- 單位律（交空集）。 -/
+theorem inter_empty (s : Set α) : s ∩ ∅ = ∅ :=
+  ext fun _a => ⟨fun h => absurd h.right (not_mem_empty _), fun h => absurd h (not_mem_empty _)⟩
+
 /-- 單位律（聯空集）。 -/
 theorem union_empty (s : Set α) : s ∪ ∅ = s :=
   ext fun _a =>

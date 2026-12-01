@@ -96,7 +96,8 @@
 | 內積 | `dot_comm`、`dot_zero_left/right`、`dot_neg_right`、`dot_pneg_left/right/both`、**`dot_add_left`**、**`dot_add_right`**、`dot_add_pneg_self` |
 | 共線（退化） | `collinear_self`、`collinear_left`、`collinear_right` |
 | 中點 | **`midpoint`**、`subP_midpoint_left/right`（差向量為半差向量） |
-| 招牌 | **`pythagoras`**：`dot (p−q) (r−q) = 0 → distSq p r = distSq p q + distSq q r`、**`parallelogram`**（平行四邊形定律） |
+| 序（補） | `eq_zero_of_add_self`（兩倍為零則為零） |
+| 招牌 | **`pythagoras`**、**`pythagoras_converse`**（逆畢氏：距離平方相加 ⇔ 垂直）、**`parallelogram`**（平行四邊形定律） |
 | 縮放 | `scale`、`dot_scale_left/right`、`cross_comm`、`cross_scale_left/right`、`subP_scale`、`distSq_scale`、`collinear_scale`（縮放不破壞共線） |
 
 ---
@@ -107,13 +108,13 @@
 
 | 分類 | 定理 |
 |---|---|
-| 基本公式 | **`p_compl`**（`P sᶜ = 1 − P s`）、`p_add_compl`、**`p_le_one`** |
+| 基本公式 | **`p_compl`**（`P sᶜ = 1 − P s`）、`p_add_compl`、**`p_le_one`**、`mean_add_const`（平均數平移不變性） |
 | 單調 | `p_mono`、`p_inter_le_left/right`、`p_diff_le` |
 | 容斥 | **`p_union`**（`P(s∪t) = P s + P t − P(s∩t)`）、`p_compl_union` |
 | 差集 | `p_diff`（`P(s\t) = P s − P(s∩t)`） |
 | 條件機率 | **`p_cond`**（定義 `P(s∩t)/P t`）、`p_cond_le_one`、`p_cond_self`、`p_cond_add`（可加性） |
 | 獨立性 | `Independent`（定義 `P(s∩t) = P s·P t`）、`independent_symm`、`independent_compl_left/right`、**`independent_iff_cond`** |
-| 招牌 | **`bayes`**（`P(s\|t) = P(t\|s)·P(s)/P(t)`）、**`p_total`**（全機率公式，二分割） |
+| 招牌 | **`bayes`**（`P(s\|t) = P(t\|s)·P(s)/P(t)`）、**`p_total`**（全機率公式，二分割）、**`p_total_list_univ`**（n-ary 版）、**`chebyshev`**（Chebyshev 不等式） |
 | 均勻模型 | `setFilter`＋計數引理（`length_setFilter_union`、`setFilter_ne_nil_of_mem`）、`uniform`、`uniform_empty/full`、`uniform_pos`、**`uniformProbSpace`**（公理的具體模型） |
 | 有限統計 | `listSum`、`listSum_append`、`listSum_nonneg`、`listSum_mono`、**`listSum_eq_zero`**、`listSum_congr`、`listSum_add_map`、`listSum_map_mul_neg_left/right`、`listSum_map_id`、`mean`、`mean_congr`、`mean_add_map`、`mean_neg_map`、`mean_nonneg`、`mean_mono`、`mean_map_const`、`variance`、**`variance_nonneg`**、**`variance_eq`**（E[X²]−E[X]²）、`listSum_map_const` |
 | 期望值 | `expectation`、**`markov`**（Markov 不等式：`P{x | c ≤ f x} ≤ E[f]/c`）、`listSum_filter_le`、`mem_setFilter_iff`、`listSum_ge_mul_const`、`le_div_iff_mul_le` |
@@ -131,5 +132,5 @@
   - `pythagoras`：`[Real, instLinearOrderedFieldReal]`
   - `bayes`：`[propext, Real, instLinearOrderedFieldReal, Quot.sound]`
   - `Group.mul_left_cancel`、`Ring.mul_zero`、`LinearOrderedField.sq_nonneg`：**零公理**
-- 尚未完成（見 [`todo.md`](todo.md)）：ε-δ 極限與導數（設計見
+- 尚未完成（見 [`roadmap.md`](roadmap.md)）：ε-δ 極限與導數（設計見
   [`limits-design.md`](limits-design.md)）。

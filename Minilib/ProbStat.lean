@@ -647,7 +647,68 @@ theorem variance_eq (xs : List Real) (hne : xs ≠ []) :
 
 end Stats
 
-/-! ## 期望值與 Markov 不等式 -/
+/-! ## n-ary 全機率公式 -/
+
+section Nary
+
+open Set Ring CommRing Field LinearOrderedField ProbSpace
+
+variable {Ω : Type} [ProbSpace Ω]
+
+/-- 事件列表兩兩不相交。 -/
+def PairwiseDisjoint : List (Set Ω) → Prop
+  | [] => True
+  | t :: ts' => (∀ s' ∈ ts', Disjoint t s') ∧ PairwiseDisjoint ts'
+
+/-- 屬於列表聯集則屬於列表中某個集合。 -/
+theorem mem_foldr_union {α : Type} (a : α) (ts : List (Set α))
+    (h : a ∈ ts.foldr (· ∪ ·) ∅) : ∃ t, t ∈ ts ∧ a ∈ t := by
+  induction ts with
+  | nil => exact absurd h (not_mem_empty a)
+  | cons t ts ih =>
+    cases em (a ∈ t) with
+    | inl hm => exact ⟨t, List.Mem.head _, hm⟩
+    | inr hnm =>
+      have h2 : a ∈ ts.foldr (· ∪ ·) ∅ :=
+        (mem_union.mp h).resolve_left hnm
+      cases ih h2 with
+      | intro t' ht' => exact ⟨t', List.Mem.tail _ ht'.left, ht'.right⟩
+
+/-- **n-ary 全機率公式**（相對形式）：事件列表兩兩不相交時，
+    交集的機率等於機率的列表總和。 -/
+theorem p_total_list (s : Set Ω) (ts : List (Set Ω)) (hdisj : PairwiseDisjoint ts) :
+    P (s ∩ ts.foldr (· ∪ ·) ∅) = listSum (ts.map fun t => P (s ∩ t)) := by
+  induction ts with
+  | nil =>
+    show P (s ∩ ∅) = listSum []
+    rw [inter_empty, p_empty]
+    rfl
+  | cons t ts ih =>
+    have hdisj2 : (∀ s' ∈ ts, Disjoint t s') ∧ PairwiseDisjoint ts := hdisj
+    have hd : Disjoint (s ∩ t) (s ∩ (ts.foldr (· ∪ ·) ∅)) := by
+      intro a hpair
+      have h1 : a ∈ s ∧ a ∈ t := hpair.left
+      have h2 : a ∈ s ∧ a ∈ ts.foldr (· ∪ ·) ∅ := hpair.right
+      cases mem_foldr_union a ts h2.right with
+      | intro t' ht' =>
+        have hd' : Set.Disjoint t t' := hdisj2.left t' ht'.left
+        exact hd' a ⟨h1.right, ht'.right⟩
+    rw [List.foldr_cons, inter_distrib_left,
+      ← p_add (s ∩ t) (s ∩ (ts.foldr (· ∪ ·) ∅)) hd, ih hdisj2.right,
+      List.map_cons, listSum]
+
+/-- **n-ary 全機率公式**：事件列表兩兩不相交且聯集為全集時，
+    `P s = Σ P (s ∩ tᵢ)`。 -/
+theorem p_total_list_univ (s : Set Ω) (ts : List (Set Ω))
+    (hdisj : PairwiseDisjoint ts) (hcov : ts.foldr (· ∪ ·) ∅ = univ) :
+    P s = listSum (ts.map fun t => P (s ∩ t)) := by
+  have h1 : P s = P (s ∩ univ) := by rw [inter_univ]
+  rw [h1, ← hcov]
+  exact p_total_list s ts hdisj
+
+end Nary
+
+/-! ## 期望值與 Markov 不等式 -//-! ## 期望值與 Markov 不等式 -/
 
 section Expectation
 
@@ -762,6 +823,41 @@ theorem markov (xs : List α) (hne : xs ≠ []) (f : α → Real)
     (le_of_lt (inv_pos (natCast_pos _ (list_length_pos hne))))) ?_
   rw [← hexp.symm]
   exact le_refl (listSum (xs.map f) * inv (natCast xs.length : Real))
+
+
+/-! ## 平均數平移與 Chebyshev -/
+
+section Chebyshev
+
+open Set Ring CommRing Field LinearOrderedField
+
+/-- 平均數平移不變性：`mean (map (·+c) xs) = mean xs + c`。 -/
+theorem mean_add_const {xs : List Real} (hne : xs ≠ []) (c : Real) :
+    mean (xs.map fun x => x + c) = mean xs + c := by
+  have hexp : ∀ ys : List Real, ys ≠ [] →
+      mean ys = listSum ys * inv (natCast ys.length : Real) := by
+    intro ys _
+    show listSum ys / natCast ys.length
+        = listSum ys * inv (natCast ys.length : Real)
+    rw [Field.div_eq_mul_inv]
+  have hne' : (xs.map fun x => x + c) ≠ [] := by
+    cases xs with
+    | nil => exact absurd rfl hne
+    | cons x xs => exact List.cons_ne_nil _ _
+  rw [hexp _ hne', hexp xs hne, listSum_add_map, listSum_map_id, listSum_map_const]
+  simp only [List.length_map]
+  rw [right_distrib, mul_comm (natCast xs.length) c, mul_assoc,
+    mul_inv_cancel (natCast xs.length)
+      (Ne.symm (natCast_pos _ (list_length_pos hne)).right), mul_one]
+
+/-- **Chebyshev 不等式**（平方形式）：`c > 0` 時，偏離平均平方超過 `c`
+    的樣本點比例不超過 `variance xs / c`。 -/
+theorem chebyshev (xs : List Real) (hne : xs ≠ []) (c : Real) (hc : 0 < c) :
+    uniform xs (fun x => c ≤ Ring.sq (x - mean xs)) ≤ variance xs / c :=
+  markov xs hne (fun x => Ring.sq (x - mean xs))
+    (fun x (_ : x ∈ xs) => sq_nonneg (x - mean xs)) c hc
+
+end Chebyshev
 
 end Expectation
 

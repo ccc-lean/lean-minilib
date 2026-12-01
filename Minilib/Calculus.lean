@@ -204,6 +204,23 @@ theorem inv_le_inv {a b : F} (ha : 0 < a) (h : a ≤ b) : inv b ≤ inv a := by
   exact h2
 
 
+/-- 兩倍為零則為零（有序域版）。 -/
+theorem eq_zero_of_add_self {a : F} (h : a + a = 0) : a = 0 := by
+  have ha : a = -a :=
+    calc a = a + 0 := (add_zero a).symm
+      _ = a + (a + -a) := by rw [add_right_neg]
+      _ = (a + a) + -a := (add_assoc a a (-a)).symm
+      _ = 0 + -a := by rw [h]
+      _ = -a := zero_add _
+  have h0 : 0 ≤ a := by
+    cases le_total 0 a with
+    | inl hle => exact hle
+    | inr hge => rw [ha]; exact neg_nonneg hge
+  have h2 : a ≤ 0 := by
+    have h3 : 0 + a ≤ a + a := add_le_add_right h0 a
+    rwa [zero_add, h] at h3
+  exact le_antisymm _ _ h2 h0
+
 /-- The sum of two halves equals one（有序域專屬：特徵不為 2）。 -/
 theorem inv_half_add_half :
     inv ((1 + 1 : F)) + inv ((1 + 1 : F)) = (1 : F) := by
