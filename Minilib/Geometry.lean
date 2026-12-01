@@ -20,9 +20,6 @@ namespace Point
 
 open Ring CommRing LinearOrderedField Field
 
-/-- 平方。 -/
-noncomputable def sq (x : Real) : Real := x * x
-
 /-- 兩點距離的平方。 -/
 noncomputable def distSq (p q : Point) : Real :=
   sq (p.1 - q.1) + sq (p.2 - q.2)
@@ -41,16 +38,6 @@ def collinear (p q r : Point) : Prop := cross (subP q p) (subP r p) = 0
 
 /-- 原點向量。 -/
 noncomputable def zero : Point := (0, 0)
-
-theorem sq_neg (x : Real) : sq (-x) = sq x := by
-  simp only [sq]
-  rw [mul_neg, neg_mul, neg_neg]
-
-/-- 平方為零則該數為零。 -/
-theorem sq_eq_zero {x : Real} (h : sq x = 0) : x = 0 := by
-  cases Field.mul_eq_zero x x h with
-  | inl h0 => exact h0
-  | inr h0 => exact h0
 
 /-- 距離平方的自反性：`distSq p p = 0`。 -/
 theorem distSq_self (p : Point) : distSq p p = 0 := by

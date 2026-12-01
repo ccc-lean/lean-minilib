@@ -1,0 +1,31 @@
+# minilib 版本歷史
+
+每版一個 commit；方向與待辦見 [`roadmap.md`](roadmap.md)。
+
+| 版本 | 內容 |
+|---|---|
+| v0.1 | 專案骨架：lakefile + Minilib.Basic |
+| v0.2 | 六層首批：Logic（排中律）、Set（謂詞集合）、Algebra（群/環/域）、Calculus（實數公理）骨架、Geometry（座標點）、ProbStat（機率公理）；Examples 測試檔 |
+| v0.2.1 | doc/ 重組：architecture.md、dev-guide.md |
+| v0.3 | natCast 與 Real 字面值（2..9）、均勻分佈模型 uniformProbSpace、@[simp]、autoImplicit off、GitHub Actions CI |
+| v0.4 | P1.5：sq 展開引理、distSq_eq_zero_iff、p_mono/p_union/p_compl_union、Set 補強、有限統計（mean/variance） |
+| v0.5 | P1.6：p_diff、Set 對稱補齊、natCast_mul、dot 基礎、CI badge |
+| v0.6 | P1.7：natCast 完全保序（le/lt/inj）、命題分配律補齊、dot/distSq 存款、統計單調性 |
+| v0.7 | P1.8：**Bayes 定理**、**畢氏定理**、條件機率、Set 恆等式、inv_le_inv、variance_eq 前置、doc/theorems.md |
+| v0.8 | P1.9：**平行四邊形定律**、機率獨立性、縮放與共線（collinear_scale）、均勻模型正性 |
+| v0.9 | 變異數計算公式 variance_eq（E[X²]−E[X]²）、**Archimedean 性質**（完備性第一次兌現） |
+| v0.10 | P1.10：自然數冪 npow、**中點**、**sup 刻劃**（exists_lt_of_sup）、**期望值與 Markov 不等式**（統計層與機率層接軌） |
+| v0.11 | P1.11：**逆畢氏定理**、**Chebyshev 不等式**、平均數平移不變性、n-ary 全機率公式、eq_zero_of_add_self |
+| v0.13 | P1.10-5：**√2 的存在性**（`sqrt2_exists`，完備性第二次兌現）、有序域除法與序輔助引理 |
+| v0.14 | P2 第 0 步：ε-δ 基礎設施——`abs`/`min`/`half`、`abs_le` 樞紐、`abs_triangle`、序搬移引理；公理稽核 |
+| v0.15 | P2 第 1 步：ε-δ 極限——`TendsTo`、`lim_const`、`lim_add`、`TendsTo_congr`、`lim_unique` |
+| v0.16 | P2 第 2 步：導數——`HasDerivAt`、`deriv_const`、`deriv_id`、`deriv_add` |
+| v0.17 | P2 第二波：`lim_mul`——`mul_nonpos_*`、`abs_mul`、局部有界估計 |
+| v0.18 | P2 第 3 步：`lim_neg`／`lim_sub`、可微⇒連續（`deriv_continuous`）、`deriv_mul`／`deriv_neg`／`deriv_sub`／`deriv_const_mul` |
+| v0.19 | P2 第 4 步：鏈式法則——`TendsTo_comp`、`div_mul_div_cancel`、`deriv_comp` |
+| v0.20 | P3 第 5 步：連續性基礎——`ContinuousAt`／`ContinuousOn`、const/id/add/neg/sub/mul/const_mul/comp、可微⇒連續 |
+| v0.21 | P3 第 6 步：**中間值定理**（`IVT`，sup＋完備性） |
+| v0.22 | P3 第 6b 步：**連續⇒有界**、**EVT**（上／下確界可達）；`max`、局部有界／正間隙 |
+| v0.23 | P3 第 7 步：**Fermat 引理**、**Rolle 定理**、**均值定理 MVT** |
+| v0.24 | P3 第 8 步：**`Complex` 是域**、共軛、模平方乘法性；多項式層（**求值同態**、**因式定理**）；`ring_ac` 迷你正規化 tactic |
+| v0.25 | 階段 A：**CI 公理稽核**（`scripts/AxiomAudit.lean`，全部定理）、極小化預算（`scripts/budget.sh`）、CI 改建全部目標；刪除重複的 `Point.sq*`；文件整併（刪 `architecture`／`limits-design`／`prompts`／`tools`，路線圖與歷史分離） |

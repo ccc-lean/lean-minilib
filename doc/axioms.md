@@ -85,7 +85,7 @@ kernel 已保證，不需額外公理。
 有限統計：`listSum`、`mean`、`variance`，及 `variance_nonneg`、
 `mean_nonneg`（非負資料的平均非負）。
 **具體模型**：`uniformProbSpace`——非空列表上的均勻分佈滿足全部公理，
-故公理至少相對一致。條件機率、Bayes 等為待補定理。
+故公理至少相對一致。
 
 ## 7. 多項式（`Minilib/Polynomial.lean`）
 

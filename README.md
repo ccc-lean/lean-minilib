@@ -3,27 +3,51 @@
 [![CI](https://github.com/ccc-lean/lean-minilib/actions/workflows/ci.yml/badge.svg)](https://github.com/ccc-lean/lean-minilib/actions/workflows/ci.yml)
 
 極小的 Lean 4 函式庫（「small mathlib」）：涵蓋邏輯、集合、代數、幾何、
-微積分、機率統計六大領域的基本公理與定理。**不依賴 Mathlib**，只用 Lean core，
-編譯產物小於 1 MB，適合教學、展示與離線驗證。
+微積分、機率統計、多項式與複數的基本公理與定理。**不依賴 Mathlib**，只用 Lean core，
+函式庫約 5,000 行，編譯產物（`.olean`）約 3.6 MB，適合教學、展示與離線驗證。
+
+**核心承諾：公理透明。** 整個函式庫只有 4 條公理（排中律 `em`、實數 `Real`、
+有序域結構、Dedekind 完備性）加上代數／機率類別的欄位；
+CI 會對**每一條**定理做公理稽核，出現 `sorry` 或其他公理就失敗。
 
 ## 模組
 
-| 模組 | 內容 | 公理數 |
+| 模組 | 內容 | 新增公理 |
 |---|---|---|
 | `Minilib.Logic` | 命題邏輯、量詞邏輯、Peano 包裝 | 1（排中律 `em`） |
 | `Minilib.Set` | 謂詞式集合 `α → Prop`：併、交、補、差、映像、原像 | 0 |
-| `Minilib.Algebra` | 群、環、交換環、域與基本定理 | 類別欄位 |
-| `Minilib.Calculus` | 公理化實數（有序域＋Dedekind 完備性）、序引理、平方非負 | 3 |
-| `Minilib.Geometry` | 座標點、距離平方、外積、共線 | 0 |
-| `Minilib.ProbStat` | 機率空間公理、補集公式 | 類別欄位 |
+| `Minilib.Algebra` | 群、環、交換環、域；`ring_ac` 迷你正規化 tactic | 類別欄位 |
 | `Minilib.Polynomial` | 係數串列多項式、求值同態、因式定理 | 0 |
-| `Minilib.Complex` | 複數 `⟨re, im⟩`：域結構、共軛、模平方 | 0 |
+| `Minilib.Calculus` | 公理化實數、序引理、√2、ε-δ 極限與導數、連續、IVT／EVT／Rolle／MVT | 3 |
+| `Minilib.Geometry` | 座標點、距離平方、內外積、共線、畢氏定理、平行四邊形定律 | 0 |
+| `Minilib.ProbStat` | 機率空間公理、Bayes、獨立性、均勻模型、期望值、Markov／Chebyshev | 類別欄位 |
+| `Minilib.Complex` | 複數域、共軛、模平方乘法性 | 0 |
 
-分層架構與路線圖見 [`doc/architecture.md`](doc/architecture.md)，
-各層公理清單見 [`doc/axioms.md`](doc/axioms.md)，
-已證明定理總覽見 [`doc/theorems.md`](doc/theorems.md)，
-設計想法與證明方法的開發者指南見 [`doc/dev-guide.md`](doc/dev-guide.md)，
-逐層設計導向的教程見 [`doc/tutorial.md`](doc/tutorial.md)。
+上層只依賴下層：
+
+```mermaid
+flowchart LR
+  Logic --> Set
+  Logic --> Algebra
+  Algebra --> Polynomial
+  Set --> Calculus
+  Algebra --> Calculus
+  Calculus --> Geometry
+  Calculus --> ProbStat
+  Calculus --> Complex
+```
+
+## 文件
+
+| 文件 | 內容 |
+|---|---|
+| [`doc/tutorial.md`](doc/tutorial.md) | 逐層設計導向的教程 |
+| [`doc/theorems.md`](doc/theorems.md) | 已證明定理總覽 |
+| [`doc/axioms.md`](doc/axioms.md) | 各層公理清單 |
+| [`doc/dev-guide.md`](doc/dev-guide.md) | 設計想法、證明方法、貢獻流程 |
+| [`doc/QA.md`](doc/QA.md) | 問答（外延性、羅素悖論…） |
+| [`doc/roadmap.md`](doc/roadmap.md) | 路線圖：現況、預算與階段規劃 |
+| [`doc/changelog.md`](doc/changelog.md) | 版本歷史 |
 
 ## 使用
 
@@ -34,22 +58,30 @@ import Minilib
 #print axioms Minilib.ProbSpace.p_compl
 ```
 
-## 範例與測試
+閱讀程式碼時，建議用 VS Code 安裝 Lean 4 擴充套件，打開 `Minilib/*.lean`，
+游標停在證明中的任一位置，Infoview 就會顯示當下的目標與變數：
 
-`Examples.lean` 逐模組示範用法（同時作為迴歸測試，編譯通過即所有範例成立）：
+![](doc/img/LeanInfoView.png)
 
-```sh
-lake build Examples
-```
+沒有安裝環境時，可以把單一檔案貼到 [live.lean-lang.org](https://live.lean-lang.org/) 試用。
 
-內容包含：邏輯具體實例、`Nat` 上的集合運算、二元素群與包裝整數的
-環實例撰寫、完備性公理套用於單元集、座標幾何、機率公理與補集公式，
-以及 `#print axioms` 公理稽核。
+## 建置與測試
 
-## 建置
-
-```sh
+```bash
 lake build
 ```
+
+```bash
+lake env lean scripts/AxiomAudit.lean
+```
+
+```bash
+./scripts/budget.sh
+```
+
+- `lake build` 建置函式庫與 `Examples.lean`。`Examples.lean` 逐模組示範用法，
+  同時是迴歸測試：編譯通過，所有範例就都成立。
+- `scripts/AxiomAudit.lean` 對全部定理做公理稽核。
+- `scripts/budget.sh` 檢查極小化預算（總行數、單檔行數、單一證明長度）。
 
 需求：Lean 4（見 `lean-toolchain`）。

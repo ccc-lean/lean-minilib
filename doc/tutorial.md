@@ -7,7 +7,7 @@
 方便對照閱讀：Lean 版是可編譯、可稽核的；TeX 版是教科書的傳統表述。
 
 - 使用說明見 [`../README.md`](../README.md)
-- 分層與路線圖見 [`architecture.md`](architecture.md)
+- 分層見 [README](../README.md#模組)，路線圖見 [`roadmap.md`](roadmap.md)
 - 公理清單見 [`axioms.md`](axioms.md)
 - 定理總覽見 [`theorems.md`](theorems.md)
 - 證明技巧與開發流程見 [`dev-guide.md`](dev-guide.md)
@@ -26,8 +26,8 @@ minilib 是一個極小的 Lean 4 函式庫，涵蓋邏輯、集合、代數、�
 微積分、機率統計六個領域。它有三條不可妥協的原則。
 
 **原則一：不依賴 Mathlib。**
-只用 Lean 4 core（kernel 加上 `Init`）。編譯產物不到 1 MB，
-可以被純前端（WASM）的 Lean 檢查器離線載入。
+只用 Lean 4 core（kernel 加上 `Init`）。整個函式庫約 5,000 行，
+編譯產物約 3.6 MB，規模小到可以考慮讓純前端（WASM）的 Lean 檢查器離線載入。
 代價是沒有 `ring`、`linarith`、`simp_arith` 等自動化 tactic，
 每一條定理都要手寫證明。
 
@@ -880,10 +880,12 @@ $`S = \{\iota(n) \mid \iota(n) \le x\}`$ ，由完備性得 $`\sup S = L`$ ；
 此處 `Logic` 層的 `not_forall` 與 `not_imp` 是拆解「 $`L`$ 不是上界」的必備工具。
 這說明為什麼邏輯層的量詞定律值得一開始就補齊。
 
-### 6.7 尚未完成：極限與導數
+### 6.7 後續：極限、導數與實分析定理
 
-`doc/limits-design.md` 記錄了 ε-δ 極限與導數的完整設計與風險評估：
-目標是**一條新公理都不加**，只靠有序域加上完備性完成。狀態仍是待辦。
+ε-δ 極限、導數（含鏈式法則）、連續性，以及 IVT、EVT、Rolle、MVT 都已完成，
+而且**一條新公理都沒加**。極限與導數在任何有序域都成立；
+只有 √2、IVT、EVT、MVT 這類定理用到完備性。
+設計取捨見 [`dev-guide.md`](dev-guide.md) §4，定理清單見 [`theorems.md`](theorems.md)。
 
 ---
 
@@ -1126,7 +1128,7 @@ $$
 
 | 目標 | 達成方式 | 驗證方式 |
 |---|---|---|
-| 極小編譯產物 | 只依賴 Lean core | `lake build` 產物小於 1 MB |
+| 極小編譯產物 | 只依賴 Lean core | `lake build` 產物約 3.6 MB |
 | 公理透明 | 公理集中於每層檔頭與 `axioms.md` | `#print axioms` 稽核 |
 | 分層可選載入 | `Set` 與 `Geometry` 零公理 | 看 `import` 行 |
 | 教學可用性 | 每個模組都有可執行範例 | `lake build Examples` |
@@ -1138,7 +1140,8 @@ $$
 幾何（含畢氏定理與平行四邊形定律）、機率（含 Bayes 與全機率公式）、
 有限統計（平均數與變異數）。
 
-待辦：ε-δ 極限與導數，`doc/limits-design.md` 已有完整設計與風險評估。
+之後又完成了 ε-δ 極限與導數、IVT／EVT／Rolle／MVT、複數域與多項式因式定理；
+待辦見 [`roadmap.md`](roadmap.md)。
 
 ### 8.3 給新貢獻者的三條實務提醒
 
