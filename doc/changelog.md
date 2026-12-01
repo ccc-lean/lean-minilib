@@ -32,3 +32,4 @@
 | v0.26 | 階段 B：`Calculus.lean`（2,317 行）拆成 **`Order`**（泛型序，零公理）、**`Real`**（三條公理）、**`Limits`**（ε-δ，泛型）、**`RealAnalysis`**（唯一用到完備性的分析定理）；`Calculus` 改為匯入彙總檔；`Geometry`／`ProbStat`／`Complex` 只匯入 `Real`；拆分前後公理依賴逐行相同 |
 | v0.27 | 階段 C：抽出 **`bound_extend`**（有界延拓原理），`continuousOn_bddAbove`／`EVT` 由 314 行降到約 40 行；`sqrt2_exists` 拆成兩步；`ring_ac_cancel`／`ring_ac_cancel_left`；`Order` 新增區間鄰近引理；所有證明 ≤ 120 行、總行數約 4,770 |
 | v0.28 | D1–D2：**`Sqrt`** 新模組——平方根（由 IVT 取得，`Classical.choose` 定義）、唯一性、`sqrt_mul`、保序；二維 **Lagrange 恆等式**、**Cauchy–Schwarz**、**Minkowski**；`Complex.abs`（**乘法性**、**三角不等式**）、`Point.dist`（**三角不等式**） |
+| v0.29 | D3–D4：**`PolyCalculus`** 新模組——多項式處處連續、形式導數 `derivPoly` 與 **`deriv_eval`**、無窮遠符號（Horner 歸納）、**奇次實多項式必有實根** `odd_degree_root`（IVT） |

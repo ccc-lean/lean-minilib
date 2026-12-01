@@ -118,6 +118,11 @@ kernel 已保證，不需額外公理。
 `Complex`、`Geometry` 其餘不涉及開方的定理仍只依賴 `Real` 與有序域（公理稽核可逐條確認）。
 `sqrt` 以 `Classical.choose` 取定，另用到 `Classical.choice`（Lean 標準公理）。
 
+## 10. 多項式與微積分（`Minilib/PolyCalculus.lean`）
+
+**無新增公理。** 連續、形式導數、無窮遠行為對任意有序域成立（不需完備性）；
+`odd_degree_root` 用到 IVT，因此依賴完備性。
+
 ## 已知可再緊縮處
 
 - 環的 `right_distrib` 可由 `left_distrib`＋`mul_comm` 導出（僅在交換環中）；

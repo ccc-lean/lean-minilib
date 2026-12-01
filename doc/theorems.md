@@ -166,6 +166,19 @@
 
 ---
 
+## 10. 多項式與微積分（`Minilib/PolyCalculus.lean`）
+
+多項式以 `q ++ [k]` 寫出首項係數 `k`，次數為 `q.length`。
+
+| 分類 | 定理 |
+|---|---|
+| 連續與導數 | **`continuousAt_eval`**、`derivPoly`（形式導數）、**`deriv_eval`** |
+| 無窮遠行為 | `PosAtTop`、`PosAtBot`、`NegAtBot`、`const_pos`、`step_atTop`、`step_pos_atBot`、`step_neg_atBot`、**`pos_atTop`**、**`atBot_parity`** |
+| 輔助 | `mul_le_of_le_div`、`le_mul_of_div_le`、`mul_le_mul_of_nonpos`、`smul_append`、`length_smul` |
+| 招牌 | `odd_degree_root_pos`、**`odd_degree_root`**（奇次實多項式必有實根） |
+
+---
+
 ## 統計數據
 
 - 八層、約 **180 個**定義與定理、零 `sorry`。

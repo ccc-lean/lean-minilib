@@ -633,7 +633,24 @@ example (p q r : Point) : Point.dist p r ≤ Point.dist p q + Point.dist q r :=
 
 end Examples.Sqrt
 
-/-! ## 9. 公理稽核
+/-! ## 9. 多項式與微積分（`Minilib.PolyCalculus`） -/
+
+namespace Examples.PolyCalculus
+
+open Minilib Poly
+
+/-- 多項式可微：`d/dx (x²) = 2x` 的形式導數版本。 -/
+example (a : Minilib.Real) :
+    LinearOrderedField.HasDerivAt (fun x => eval ([0, 0, 1] : Poly Minilib.Real) x) a
+      (eval (derivPoly ([0, 0, 1] : Poly Minilib.Real)) a) := deriv_eval _ a
+
+/-- **奇次實多項式必有實根**：`x³ − x − 1`（`q = [−1, −1, 0]`，首項 `1`）。 -/
+example : ∃ x, eval (([-1, -1, 0] : List Minilib.Real) ++ [1]) x = 0 :=
+  RealAnalysis.odd_degree_root _ (Ne.symm LinearOrderedField.zero_lt_one.right) (by decide)
+
+end Examples.PolyCalculus
+
+/-! ## 10. 公理稽核
 
 編譯時的 `#print axioms` 輸出可確認每個結果依賴哪些公理。
 -/
@@ -665,3 +682,4 @@ end Examples.Sqrt
 #print axioms Minilib.RealAnalysis.MVT
 #print axioms Minilib.ProbSpace.p_compl
 #print axioms Minilib.Real.sqrt_add_le
+#print axioms Minilib.RealAnalysis.odd_degree_root
