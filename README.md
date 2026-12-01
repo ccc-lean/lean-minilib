@@ -53,6 +53,20 @@ flowchart LR
 
 `Minilib.Calculus` 是匯入 `Order`、`Real`、`Limits`、`RealAnalysis` 的彙總檔。
 
+## 招牌定理
+
+| 領域 | 定理 |
+|---|---|
+| 代數 | 複數是域（`instance : Field Complex`）、`i² = −1`、`\|zw\| = \|z\|\|w\|` |
+| 多項式 | 求值是環同態、因式定理、`n` 次多項式至多 `n` 個根、**奇次實多項式必有實根** |
+| 實數 | Archimedean 性質、√2 存在、非負實數開方、**二次方程求根公式** |
+| 分析 | ε-δ 極限與導數（含鏈式法則）、**中間值定理**、**極值定理**、Rolle、**均值定理**、**單調收斂定理** |
+| 不等式 | 三角不等式、Cauchy–Schwarz、Minkowski、Markov、Chebyshev |
+| 幾何 | **畢氏定理**、平行四邊形定律、距離三角不等式 |
+| 機率 | **Bayes 定理**、全機率公式、獨立性、變異數公式 `E[X²] − E[X]²` |
+
+完整清單見 [`doc/theorems.md`](doc/theorems.md)（由原始碼自動產生）。
+
 ## 文件
 
 | 文件 | 內容 |
@@ -60,7 +74,7 @@ flowchart LR
 | [`doc/tutorial.md`](doc/tutorial.md) | 逐層設計導向的教程 |
 | [`doc/theorems.md`](doc/theorems.md) | 已證明定理總覽（由 `scripts/gen_theorems.py` 自動產生） |
 | [`doc/axioms.md`](doc/axioms.md) | 各層公理清單 |
-| [`doc/dev-guide.md`](doc/dev-guide.md) | 設計想法、證明方法、貢獻流程 |
+| [`doc/dev-guide.md`](doc/dev-guide.md) | 設計想法、證明方法、貢獻流程、命名慣例、Mathlib 對照 |
 | [`doc/QA.md`](doc/QA.md) | 問答（外延性、羅素悖論…） |
 | [`doc/roadmap.md`](doc/roadmap.md) | 路線圖：現況、預算與階段規劃 |
 | [`doc/changelog.md`](doc/changelog.md) | 版本歷史 |

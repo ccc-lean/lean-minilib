@@ -16,7 +16,7 @@
 | 3 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 79 |
 | 4 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
 | 5 | [`Minilib.Order`](../Minilib/Order.lean) | 77 |
-| 6 | [`Minilib.Real`](../Minilib/Real.lean) | 32 |
+| 6 | [`Minilib.Real`](../Minilib/Real.lean) | 26 |
 | 7 | [`Minilib.Limits`](../Minilib/Limits.lean) | 38 |
 | 8 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 7 |
 | 9 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 24 |
@@ -26,7 +26,7 @@
 | 13 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 69 |
 | 14 | [`Minilib.Complex`](../Minilib/Complex.lean) | 66 |
 
-統計：定理 484、定義 65、類別 7、結構 1、實例 25、公理 4。
+統計：定理 485、定義 65、類別 7、結構 1、實例 18、公理 4。
 
 ---
 
@@ -392,7 +392,7 @@
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
-| `sub_lt_self` | 定理 | 減去正數嚴格變小。 |
+| `LinearOrderedField.sub_lt_self` | 定理 | 減去正數嚴格變小。 |
 
 ### 序輔助引理（√2 前置）
 
@@ -480,45 +480,39 @@
 | 名稱 | 種類 | 說明 |
 |---|---|---|
 | `natCast` | 定義 | 自然數嵌入實數（遞迴定義，零新公理）。 |
-| `—` | 實例 | `2` 到 `9` 的字面值（`0`、`1` 由 `Zero`/`One` 實例提供）。 |
-| `—` | 實例 |  |
-| `—` | 實例 |  |
-| `—` | 實例 |  |
-| `—` | 實例 |  |
-| `—` | 實例 |  |
-| `—` | 實例 |  |
-| `—` | 實例 |  |
+| `—` | 實例 | 所有 `≥ 2` 的自然數字面值（`0`、`1` 由 `Zero`/`One` 實例提供）： `(n : Real)` 就是 `natCast n`，例如 `4 * a * c` 可直接書寫。 |
 | `completeness` | **公理** | Dedekind 完備性：非空且有上界的實數子集必有最小上界。 |
 
 ### 嵌入的基本性質
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
-| `natCast_nonneg` | 定理 | 嵌入非負。 |
-| `natCast_pos` | 定理 | 嵌入正實數。 |
-| `natCast_add` | 定理 | 嵌入與加法相容。 |
-| `natCast_mul` | 定理 | 嵌入與乘法相容。 |
-| `natCast_le_natCast` | 定理 | 嵌入保持 ≤。 |
-| `natCast_lt_natCast` | 定理 | 嵌入保持 <。 |
-| `natCast_inj` | 定理 | 嵌入單射。 |
-| `natCast_one` | 定理 | `natCast 1 = 1`。 |
-| `inv_natCast_pair` | 定理 | 兩半之和為一（`natCast` 形式，供幾何中點使用）。 |
-| **`archimedean`** | 定理 | **Archimedean 性質**：每個實數嚴格小於某個自然數的嵌入 （完備性公理的第一次兌現）。 |
-| **`exists_lt_of_sup`** | 定理 | **上確界刻劃**：若 `L` 是非空有上界集合 `s` 的最小上界，則對任意 `ε > 0` 存在 `x ∈ s` 使 `L − ε < x`（ε-δ 時代的地基）。 |
+| `Real.natCast_nonneg` | 定理 | 嵌入非負。 |
+| `Real.natCast_pos` | 定理 | 嵌入正實數。 |
+| `Real.natCast_add` | 定理 | 嵌入與加法相容。 |
+| `Real.natCast_mul` | 定理 | 嵌入與乘法相容。 |
+| `Real.natCast_le_natCast` | 定理 | 嵌入保持 ≤。 |
+| `Real.natCast_lt_natCast` | 定理 | 嵌入保持 <。 |
+| `Real.natCast_inj` | 定理 | 嵌入單射。 |
+| `Real.natCast_one` | 定理 | `natCast 1 = 1`。 |
+| `Real.inv_natCast_pair` | 定理 | 兩半之和為一（`natCast` 形式，供幾何中點使用）。 |
+| **`Real.archimedean`** | 定理 | **Archimedean 性質**：每個實數嚴格小於某個自然數的嵌入 （完備性公理的第一次兌現）。 |
+| **`Real.exists_lt_of_sup`** | 定理 | **上確界刻劃**：若 `L` 是非空有上界集合 `s` 的最小上界，則對任意 `ε > 0` 存在 `x ∈ s` 使 `L − ε < x`（ε-δ 時代的地基）。 |
 
 ### √2 的存在性
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
-| `two_eq` | 定理 | `2 = 1 + 1`。 |
-| `two_pos` | 定理 | `0 < 2`。 |
-| `mul_two` | 定理 | `a * 2 = a + a`。 |
-| `two_lt_two_mul_two` | 定理 | `2 < 2 * 2`。 |
-| `two_lt_sq_of_le` | 定理 | `2 ≤ y` 則 `2 < y²`。 |
-| `sqrtTwoSet` | 定義 | 集合 `{y \| 0 ≤ y ∧ y² < 2}`。 |
-| `sqrt2_not_lt` | 定理 | √2 第一步：`L = sup S` 時 `L² < 2` 不可能——取 `δ = (2 − L²)/5`， 則 `(L + δ)² < 2`，`L + δ ∈ S` 與 `L` 為上界矛盾。 |
-| `sqrt2_not_gt` | 定理 | √2 第二步：`L = sup S` 時 `L² > 2` 不可能——取 `η = (L² − 2)/(2L)`， 由 sup 刻劃得 `x ∈ S` 且 `L − η < x`，推出 `x² > 2` 矛盾。 |
-| **`sqrt2_exists`** | 定理 | **√2 的存在性**：存在實數 `L` 使 `L² = 2`（完備性第二次兌現）。 |
+| `Real.two_eq` | 定理 | `2 = 1 + 1`。 |
+| `Real.four_eq` | 定理 | `4 = 2 · 2`（字面值與乘法接軌的例子）。 |
+| `Real.two_pos` | 定理 | `0 < 2`。 |
+| `Real.mul_two` | 定理 | `a * 2 = a + a`。 |
+| `Real.two_lt_two_mul_two` | 定理 | `2 < 2 * 2`。 |
+| `Real.two_lt_sq_of_le` | 定理 | `2 ≤ y` 則 `2 < y²`。 |
+| `Real.sqrtTwoSet` | 定義 | 集合 `{y \| 0 ≤ y ∧ y² < 2}`。 |
+| `Real.sqrt2_not_lt` | 定理 | √2 第一步：`L = sup S` 時 `L² < 2` 不可能——取 `δ = (2 − L²)/5`， 則 `(L + δ)² < 2`，`L + δ ∈ S` 與 `L` 為上界矛盾。 |
+| `Real.sqrt2_not_gt` | 定理 | √2 第二步：`L = sup S` 時 `L² > 2` 不可能——取 `η = (L² − 2)/(2L)`， 由 sup 刻劃得 `x ∈ S` 且 `L − η < x`，推出 `x² > 2` 矛盾。 |
+| **`Real.sqrt2_exists`** | 定理 | **√2 的存在性**：存在實數 `L` 使 `L² = 2`（完備性第二次兌現）。 |
 
 ---
 
@@ -536,10 +530,10 @@
 | `LinearOrderedField.lim_id` | 定理 | 恆等函數的極限。 |
 | `LinearOrderedField.lim_sub` | 定理 | 極限對減法封閉。 |
 | `LinearOrderedField.lim_sub_id` | 定理 | `x → a` 時 `x - a → 0`。 |
-| `LinearOrderedField.TendsTo_comp` | 定理 | 極限合成：若 `h` 在 `b` 的值恰為 `L`，則 `h ∘ f → L`。 |
-| `LinearOrderedField.TendsTo_congr` | 定理 | 極限的函數替換（在 `a` 之外相等）。 |
+| `LinearOrderedField.tendsTo_comp` | 定理 | 極限合成：若 `h` 在 `b` 的值恰為 `L`，則 `h ∘ f → L`。 |
+| `LinearOrderedField.tendsTo_congr` | 定理 | 極限的函數替換（在 `a` 之外相等）。 |
 | `LinearOrderedField.lim_lt_lim_false` | 定理 | 若 `L < M`，則 `f` 不可能同時趨近 `L` 與 `M`。 |
-| **`LinearOrderedField.TendsTo_eventually_pos`** | 定理 | **正極限的最終正性**：若 `f → L > 0`，則在 `a` 附近 `f > 0`。 |
+| **`LinearOrderedField.tendsTo_eventually_pos`** | 定理 | **正極限的最終正性**：若 `f → L > 0`，則在 `a` 附近 `f > 0`。 |
 | `LinearOrderedField.lim_unique` | 定理 | 極限唯一。 |
 
 ### 導數（第 2 步）
@@ -799,82 +793,82 @@
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
-| `setFilter` | 定義 | 依集合過濾列表（用古典可判定性，故 `noncomputable`）。 |
-| `setFilter_cons` | 定理 |  |
-| `setFilter_empty` | 定理 | 過濾空集：什麼都留不下。 |
-| `length_setFilter_univ` | 定理 | 過濾全集：原列表不變。 |
-| `length_setFilter_union` | 定理 | 過濾不相交聯集：計數可加。 |
-| `list_length_pos` | 定理 | 非空列表長度為正。 |
-| `uniform` | 定義 | 非空列表上的均勻分佈：`P s = #{x ∈ xs \| s x} / xs.length`。 |
-| `uniform_empty` | 定理 |  |
-| `uniform_full` | 定理 |  |
-| `setFilter_ne_nil_of_mem` | 定理 | 支撐引理：`s` 命中列表中的元素，則過濾結果非空。 |
-| `uniform_pos` | 定理 | 均勻分佈：事件命中樣本點則機率嚴格為正。 |
-| **`uniformProbSpace`** | 定義 | **`ProbSpace` 公理的具體模型**：非空列表上的均勻分佈。 這證明五條公理至少是相對一致的。 |
+| `Stats.setFilter` | 定義 | 依集合過濾列表（用古典可判定性，故 `noncomputable`）。 |
+| `Stats.setFilter_cons` | 定理 |  |
+| `Stats.setFilter_empty` | 定理 | 過濾空集：什麼都留不下。 |
+| `Stats.length_setFilter_univ` | 定理 | 過濾全集：原列表不變。 |
+| `Stats.length_setFilter_union` | 定理 | 過濾不相交聯集：計數可加。 |
+| `Stats.list_length_pos` | 定理 | 非空列表長度為正。 |
+| `Stats.uniform` | 定義 | 非空列表上的均勻分佈：`P s = #{x ∈ xs \| s x} / xs.length`。 |
+| `Stats.uniform_empty` | 定理 |  |
+| `Stats.uniform_full` | 定理 |  |
+| `Stats.setFilter_ne_nil_of_mem` | 定理 | 支撐引理：`s` 命中列表中的元素，則過濾結果非空。 |
+| `Stats.uniform_pos` | 定理 | 均勻分佈：事件命中樣本點則機率嚴格為正。 |
+| **`Stats.uniformProbSpace`** | 定義 | **`ProbSpace` 公理的具體模型**：非空列表上的均勻分佈。 這證明五條公理至少是相對一致的。 |
 
 ### 獨立性
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
-| `Independent` | 定義 | 兩事件獨立：`P (s ∩ t) = P s · P t`。 |
-| `independent_symm` | 定理 | 獨立性對稱。 |
-| `independent_compl_left` | 定理 | 與補集事件獨立（左側）。 |
-| `independent_compl_right` | 定理 | 與補集事件獨立（右側）。 |
-| `independent_iff_cond` | 定理 | 獨立性與條件機率的等價。 |
+| `ProbSpace.Independent` | 定義 | 兩事件獨立：`P (s ∩ t) = P s · P t`。 |
+| `ProbSpace.independent_symm` | 定理 | 獨立性對稱。 |
+| `ProbSpace.independent_compl_left` | 定理 | 與補集事件獨立（左側）。 |
+| `ProbSpace.independent_compl_right` | 定理 | 與補集事件獨立（右側）。 |
+| `ProbSpace.independent_iff_cond` | 定理 | 獨立性與條件機率的等價。 |
 
-### 有限統計 -//-! ## 有限統計
+### 有限統計
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
-| `listSum` | 定義 | 列表的總和。 |
-| `listSum_append` | 定理 | 總和對串接可拆。 |
-| `listSum_nonneg` | 定理 | 全非負的列表，總和非負。 |
-| `listSum_map_id` | 定理 | 恆等映射不變總和。 |
-| `listSum_congr` | 定理 | 逐點相等的函數，總和相等。 |
-| `listSum_add_map` | 定理 | 總和對逐點加法分配。 |
-| `listSum_map_mul_right` | 定理 | 逐點右乘常數的總和。 |
-| `listSum_map_mul_neg_left` | 定理 | 逐點左乘取負的總和。 |
-| `listSum_map_mul_neg_right` | 定理 | 逐點右乘取負的總和。 |
-| `listSum_mono` | 定理 |  |
-| `listSum_eq_zero` | 定理 | 全非負且總和為零，則每項為零。 |
-| `mean` | 定義 | 平均數（總和除以長度；空列表定為 0）。 |
-| `mean_nonneg` | 定理 | 非負資料的平均數非負。 |
-| `mean_mono` | 定理 | 逐點不超過則平均數不超過（非空）。 |
-| `variance` | 定義 | 變異數：偏差平方的平均。 |
-| `listSum_map_const` | 定理 | 常數列表的總和＝長度 × 常數。 |
-| `mean_map_const` | 定理 | 非空常數列表的平均數就是該常數。 |
-| `variance_nonneg` | 定理 | 變異數非負。 |
-| `mean_congr` | 定理 | 逐點相等的函數，平均數相等。 |
-| `mean_add_map` | 定理 | 平均數對逐點加法分配（非空）。 |
-| `mean_neg_map` | 定理 | 逐點取負的平均數為平均數取負。 |
-| `variance_eq` | 定理 | 變異數的計算公式：`variance xs = mean (map sq xs) − mean xs²` （即 E[X²] − E[X]²）。 |
+| `Stats.listSum` | 定義 | 列表的總和。 |
+| `Stats.listSum_append` | 定理 | 總和對串接可拆。 |
+| `Stats.listSum_nonneg` | 定理 | 全非負的列表，總和非負。 |
+| `Stats.listSum_map_id` | 定理 | 恆等映射不變總和。 |
+| `Stats.listSum_congr` | 定理 | 逐點相等的函數，總和相等。 |
+| `Stats.listSum_add_map` | 定理 | 總和對逐點加法分配。 |
+| `Stats.listSum_map_mul_right` | 定理 | 逐點右乘常數的總和。 |
+| `Stats.listSum_map_mul_neg_left` | 定理 | 逐點左乘取負的總和。 |
+| `Stats.listSum_map_mul_neg_right` | 定理 | 逐點右乘取負的總和。 |
+| `Stats.listSum_mono` | 定理 |  |
+| `Stats.listSum_eq_zero` | 定理 | 全非負且總和為零，則每項為零。 |
+| `Stats.mean` | 定義 | 平均數（總和除以長度；空列表定為 0）。 |
+| `Stats.mean_nonneg` | 定理 | 非負資料的平均數非負。 |
+| `Stats.mean_mono` | 定理 | 逐點不超過則平均數不超過（非空）。 |
+| `Stats.variance` | 定義 | 變異數：偏差平方的平均。 |
+| `Stats.listSum_map_const` | 定理 | 常數列表的總和＝長度 × 常數。 |
+| `Stats.mean_map_const` | 定理 | 非空常數列表的平均數就是該常數。 |
+| `Stats.variance_nonneg` | 定理 | 變異數非負。 |
+| `Stats.mean_congr` | 定理 | 逐點相等的函數，平均數相等。 |
+| `Stats.mean_add_map` | 定理 | 平均數對逐點加法分配（非空）。 |
+| `Stats.mean_neg_map` | 定理 | 逐點取負的平均數為平均數取負。 |
+| `Stats.variance_eq` | 定理 | 變異數的計算公式：`variance xs = mean (map sq xs) − mean xs²` （即 E[X²] − E[X]²）。 |
 
 ### n-ary 全機率公式
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
-| `PairwiseDisjoint` | 定義 | 事件列表兩兩不相交。 |
-| `mem_foldr_union` | 定理 | 屬於列表聯集則屬於列表中某個集合。 |
-| **`p_total_list`** | 定理 | **n-ary 全機率公式**（相對形式）：事件列表兩兩不相交時， 交集的機率等於機率的列表總和。 |
-| **`p_total_list_univ`** | 定理 | **n-ary 全機率公式**：事件列表兩兩不相交且聯集為全集時， `P s = Σ P (s ∩ tᵢ)`。 |
+| `ProbSpace.PairwiseDisjoint` | 定義 | 事件列表兩兩不相交。 |
+| `ProbSpace.mem_foldr_union` | 定理 | 屬於列表聯集則屬於列表中某個集合。 |
+| **`ProbSpace.p_total_list`** | 定理 | **n-ary 全機率公式**（相對形式）：事件列表兩兩不相交時， 交集的機率等於機率的列表總和。 |
+| **`ProbSpace.p_total_list_univ`** | 定理 | **n-ary 全機率公式**：事件列表兩兩不相交且聯集為全集時， `P s = Σ P (s ∩ tᵢ)`。 |
 
-### 期望值與 Markov 不等式 -//-! ## 期望值與 Markov 不等式
+### 期望值與 Markov 不等式
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
-| `listSum_filter_le` | 定理 | 逐點不超過則過濾後的總和不超過全部總和（需非負）。 |
-| `mem_setFilter_iff` | 定理 | 過濾列表中的元素都滿足條件且屬於原列表。 |
-| `listSum_ge_mul_const` | 定理 | 列表元素皆 ≥ c 時，總和 ≥ 長度 × c。 |
-| `le_div_iff_mul_le` | 定理 | 除法轉乘法：`a ≤ b / c ↔ a · c ≤ b`（`c > 0`）。 |
-| `expectation` | 定義 | 期望值：均勻模型上隨機變數的平均。 |
-| **`markov`** | 定理 | **Markov 不等式**（均勻模型）：非負隨機變數超過門檻 `c` 的 樣本點比例不超過 `E[f] / c`。 |
+| `Stats.listSum_filter_le` | 定理 | 逐點不超過則過濾後的總和不超過全部總和（需非負）。 |
+| `Stats.mem_setFilter_iff` | 定理 | 過濾列表中的元素都滿足條件且屬於原列表。 |
+| `Stats.listSum_ge_mul_const` | 定理 | 列表元素皆 ≥ c 時，總和 ≥ 長度 × c。 |
+| `Stats.le_div_iff_mul_le` | 定理 | 除法轉乘法：`a ≤ b / c ↔ a · c ≤ b`（`c > 0`）。 |
+| `Stats.expectation` | 定義 | 期望值：均勻模型上隨機變數的平均。 |
+| **`Stats.markov`** | 定理 | **Markov 不等式**（均勻模型）：非負隨機變數超過門檻 `c` 的 樣本點比例不超過 `E[f] / c`。 |
 
 ### 平均數平移與 Chebyshev
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
-| `mean_add_const` | 定理 | 平均數平移不變性：`mean (map (·+c) xs) = mean xs + c`。 |
-| **`chebyshev`** | 定理 | **Chebyshev 不等式**（平方形式）：`c > 0` 時，偏離平均平方超過 `c` 的樣本點比例不超過 `variance xs / c`。 |
+| `Stats.mean_add_const` | 定理 | 平均數平移不變性：`mean (map (·+c) xs) = mean xs + c`。 |
+| **`Stats.chebyshev`** | 定理 | **Chebyshev 不等式**（平方形式）：`c > 0` 時，偏離平均平方超過 `c` 的樣本點比例不超過 `variance xs / c`。 |
 
 ---
 

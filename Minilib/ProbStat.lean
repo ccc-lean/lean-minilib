@@ -33,11 +33,11 @@ class ProbSpace (Ω : Type) where
 
 namespace ProbSpace
 
-open Ring LinearOrderedField Field
+open Ring LinearOrderedField Field Real
 
 variable {Ω : Type} [ProbSpace Ω]
 
-open Set
+open Set Real
 
 /-- 全集分解：`P s + P sᶜ = 1`。 -/
 theorem p_add_compl (s : Set Ω) : P s + P (compl s) = 1 := by
@@ -219,10 +219,10 @@ end ProbSpace
 
 /-! ## 均勻分佈：`ProbSpace` 公理的具體模型 -/
 
-section Uniform
+namespace Stats
 
 open scoped Classical
-open LinearOrderedField Ring Field
+open LinearOrderedField Ring Field Real
 
 variable {α : Type}
 
@@ -348,13 +348,13 @@ noncomputable def uniformProbSpace (xs : List α) (hne : xs ≠ []) :
       = natCast (setFilter (s ∪ t) xs).length * inv (natCast xs.length)
     rw [length_setFilter_union hd, natCast_add, Ring.right_distrib]
 
-end Uniform
+end Stats
 
 /-! ## 獨立性 -/
 
-section Independent
+namespace ProbSpace
 
-open Set Ring CommRing Field ProbSpace
+open Set Ring CommRing Field ProbSpace Real
 
 variable {Ω : Type} [ProbSpace Ω]
 
@@ -400,13 +400,13 @@ theorem independent_iff_cond (s t : Set Ω) (ht : P t ≠ 0) :
     rw [mul_assoc, inv_mul_cancel (P t) ht, mul_one] at h1
     exact h1
 
-end Independent
+end ProbSpace
 
-/-! ## 有限統計 -//-! ## 有限統計 -/
+/-! ## 有限統計 -/
 
-section Stats
+namespace Stats
 
-open LinearOrderedField Ring Field
+open LinearOrderedField Ring Field Real
 
 /-- 列表的總和。 -/
 noncomputable def listSum : List Real → Real
@@ -649,9 +649,9 @@ end Stats
 
 /-! ## n-ary 全機率公式 -/
 
-section Nary
+namespace ProbSpace
 
-open Set Ring CommRing Field LinearOrderedField ProbSpace
+open Set Ring CommRing Field LinearOrderedField ProbSpace Real Stats
 
 variable {Ω : Type} [ProbSpace Ω]
 
@@ -706,13 +706,13 @@ theorem p_total_list_univ (s : Set Ω) (ts : List (Set Ω))
   rw [h1, ← hcov]
   exact p_total_list s ts hdisj
 
-end Nary
+end ProbSpace
 
-/-! ## 期望值與 Markov 不等式 -//-! ## 期望值與 Markov 不等式 -/
+/-! ## 期望值與 Markov 不等式 -/
 
-section Expectation
+namespace Stats
 
-open Set Ring CommRing Field LinearOrderedField
+open Set Ring CommRing Field LinearOrderedField Real
 
 variable {α : Type}
 
@@ -829,7 +829,7 @@ theorem markov (xs : List α) (hne : xs ≠ []) (f : α → Real)
 
 section Chebyshev
 
-open Set Ring CommRing Field LinearOrderedField
+open Set Ring CommRing Field LinearOrderedField Real
 
 /-- 平均數平移不變性：`mean (map (·+c) xs) = mean xs + c`。 -/
 theorem mean_add_const {xs : List Real} (hne : xs ≠ []) (c : Real) :
@@ -859,6 +859,6 @@ theorem chebyshev (xs : List Real) (hne : xs ≠ []) (c : Real) (hc : 0 < c) :
 
 end Chebyshev
 
-end Expectation
+end Stats
 
 end Minilib

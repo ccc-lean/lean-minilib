@@ -169,7 +169,7 @@ theorem lim_sub_id (a : F) : TendsTo (fun x => x - a) a 0 := by
   simpa [Ring.sub_self] using h
 
 /-- 極限合成：若 `h` 在 `b` 的值恰為 `L`，則 `h ∘ f → L`。 -/
-theorem TendsTo_comp {f h : F → F} {a b L : F}
+theorem tendsTo_comp {f h : F → F} {a b L : F}
     (hf : TendsTo f a b) (hh : TendsTo h b L) (hval : h b = L) :
     TendsTo (fun x => h (f x)) a L := by
   intro ε hε
@@ -189,7 +189,7 @@ theorem TendsTo_comp {f h : F → F} {a b L : F}
         exact hδ.right (f x) hne hfy
 
 /-- 極限的函數替換（在 `a` 之外相等）。 -/
-theorem TendsTo_congr {f g : F → F} {a L : F}
+theorem tendsTo_congr {f g : F → F} {a L : F}
     (h : ∀ x, x ≠ a → f x = g x) (hf : TendsTo f a L) :
     TendsTo g a L := by
   intro ε hε
@@ -254,7 +254,7 @@ theorem lim_lt_lim_false {f : F → F} {a L M : F}
       exact lt_irrefl (M - ε) hcontra
 
 /-- **正極限的最終正性**：若 `f → L > 0`，則在 `a` 附近 `f > 0`。 -/
-theorem TendsTo_eventually_pos {f : F → F} {a L : F}
+theorem tendsTo_eventually_pos {f : F → F} {a L : F}
     (hL : 0 < L) (hf : TendsTo f a L) :
     ∃ δ, 0 < δ ∧ ∀ x, x ≠ a → abs (x - a) < δ → 0 < f x := by
   have hhalf : 0 < half L := half_pos hL
@@ -297,14 +297,14 @@ def HasDerivAt (f : F → F) (a f' : F) : Prop :=
 /-- 常函數導數為零。 -/
 theorem deriv_const (c a : F) : HasDerivAt (fun _ => c) a 0 := by
   unfold HasDerivAt
-  apply TendsTo_congr (f := fun _ => (0 : F)) ?_ (lim_const 0 a)
+  apply tendsTo_congr (f := fun _ => (0 : F)) ?_ (lim_const 0 a)
   intro x _
   rw [Ring.sub_self, Field.div_eq_mul_inv, Ring.zero_mul]
 
 /-- 恆等函數導數為一。 -/
 theorem deriv_id (a : F) : HasDerivAt (fun x => x) a 1 := by
   unfold HasDerivAt
-  apply TendsTo_congr (f := fun _ => (1 : F)) ?_ (lim_const 1 a)
+  apply tendsTo_congr (f := fun _ => (1 : F)) ?_ (lim_const 1 a)
   intro x hx
   exact (Field.div_self (x - a)
     (by intro h; exact hx (Ring.sub_eq_zero h))).symm
@@ -314,7 +314,7 @@ theorem deriv_add {f g : F → F} {a f' g' : F}
     (hf : HasDerivAt f a f') (hg : HasDerivAt g a g') :
     HasDerivAt (fun x => f x + g x) a (f' + g') := by
   unfold HasDerivAt at *
-  apply TendsTo_congr
+  apply tendsTo_congr
     (f := fun x => (f x - f a) / (x - a) + (g x - g a) / (x - a)) ?_
     (lim_add hf hg)
   intro x _
@@ -329,7 +329,7 @@ theorem deriv_continuous {f : F → F} {a f' : F} (hf : HasDerivAt f a f') :
     lim_add (lim_const (f a) a) (lim_mul hf (lim_sub_id a))
   have hval : f a + f' * 0 = f a := by rw [Ring.mul_zero, Ring.add_zero]
   rw [hval] at hlin
-  apply TendsTo_congr
+  apply tendsTo_congr
     (f := fun x => f a + ((f x - f a) / (x - a)) * (x - a)) ?_ hlin
   intro x hx
   have hxa : x - a ≠ 0 := fun h => hx (Ring.sub_eq_zero h)
@@ -345,7 +345,7 @@ theorem deriv_mul {f g : F → F} {a f' g' : F}
   have h2 : TendsTo (fun x => f a * ((g x - g a) / (x - a))) a (f a * g') :=
     lim_mul (lim_const (f a) a) hg
   have hsum := lim_add h1 h2
-  apply TendsTo_congr
+  apply tendsTo_congr
     (f := fun x => (f x - f a) / (x - a) * g x +
       f a * ((g x - g a) / (x - a))) ?_ hsum
   intro x _
@@ -359,7 +359,7 @@ theorem deriv_mul {f g : F → F} {a f' g' : F}
 /-- 導數對取負封閉。 -/
 theorem deriv_neg {f : F → F} {a f' : F} (hf : HasDerivAt f a f') :
     HasDerivAt (fun x => -f x) a (-f') := by
-  apply TendsTo_congr (f := fun x => -((f x - f a) / (x - a))) ?_
+  apply tendsTo_congr (f := fun x => -((f x - f a) / (x - a))) ?_
     (lim_neg hf)
   intro x _
   show -((f x - f a) / (x - a)) = (-f x - -f a) / (x - a)
@@ -391,13 +391,13 @@ theorem deriv_comp {f g : F → F} {a f' g' : F}
     dsimp [H]
     rw [ite_eq_left (Eq.refl (f a))]
   have hH : TendsTo H (f a) g' := by
-    apply TendsTo_congr (f := fun y => (g y - g (f a)) / (y - f a)) ?_ hg
+    apply tendsTo_congr (f := fun y => (g y - g (f a)) / (y - f a)) ?_ hg
     intro y hy
     dsimp [H]
     rw [ite_eq_right hy]
   have hcomp : TendsTo (fun x => H (f x)) a g' :=
-    TendsTo_comp (deriv_continuous hf) hH hHval
-  apply TendsTo_congr
+    tendsTo_comp (deriv_continuous hf) hH hHval
+  apply tendsTo_congr
     (f := fun x => H (f x) * ((f x - f a) / (x - a))) ?_
     (lim_mul hcomp hf)
   intro x hx
@@ -442,7 +442,7 @@ theorem fermat {f : F → F} {c f' : F}
   | inl hneg =>
     have hneg' : 0 < -f' := neg_pos_of_neg hneg
     have hqn : TendsTo (fun x => -q x) c (-f') := lim_neg hq
-    cases TendsTo_eventually_pos hneg' hqn with
+    cases tendsTo_eventually_pos hneg' hqn with
     | intro δ1 h1 =>
       let δ : F := min δ1 δ2
       have hδpos : 0 < δ := lt_min h1.left hδ2.left
@@ -489,7 +489,7 @@ theorem fermat {f : F → F} {c f' : F}
         rwa [Ring.zero_add, Ring.sub_add_cancel] at hh
       exact lt_irrefl (f c) (lt_of_lt_of_le hgt (hδ2.right x hxd2))
   | inr hpos =>
-    cases TendsTo_eventually_pos hpos hq with
+    cases tendsTo_eventually_pos hpos hq with
     | intro δ1 h1 =>
       let δ : F := min δ1 δ2
       have hδpos : 0 < δ := lt_min h1.left hδ2.left
@@ -606,7 +606,7 @@ theorem continuousAt_const_mul (c : F) {f : F → F} {a : F}
 theorem continuousAt_comp {f g : F → F} {a : F}
     (hf : ContinuousAt f a) (hg : ContinuousAt g (f a)) :
     ContinuousAt (fun x => g (f x)) a :=
-  TendsTo_comp hf hg rfl
+  tendsTo_comp hf hg rfl
 
 /-- 連續點的局部上界。 -/
 theorem continuousAt_local_bound {f : F → F} {x : F}

@@ -300,6 +300,60 @@ instance : Monoid Two where
 ## 6. 已知限制
 
 - `Real` 的字面值：`0`、`1` 由 `Zero`/`One` 實例提供（scoped），
-  `2` 到 `9` 由 `natCast` 提供（全域）；更大的數字待補。
-- 與 Mathlib 的命名對照表尚未建立；所有命名都在 `Minilib` 命名空間內，
-  共存不衝突。
+  `≥ 2` 的所有自然數由 `instance : OfNat Real (n + 2)`（即 `natCast`）提供，
+  例如可直接寫 `b * b - 4 * a * c`；`four_eq : (4 : Real) = 2 * 2` 示範字面值如何接上乘法。
+- 所有命名都在 `Minilib` 命名空間內，與 Mathlib 共存不衝突。
+
+## 7. 命名慣例
+
+| 位置 | 放什麼 | 例子 |
+|---|---|---|
+| `Minilib`（頂層） | 只放邏輯層定理，以及基本定義（`natCast`、`npow`、`Set`） | `em`、`dne`、`demorgan_and` |
+| 類別命名空間 | 對任何符合該結構的型別都成立的定理 | `Ring.neg_neg`、`Field.mul_eq_zero`、`LinearOrderedField.abs_triangle` |
+| `Real` | 只對實數成立的定理（用到嵌入、完備性） | `Real.archimedean`、`Real.sqrt2_exists`、`Real.sqrt_mul` |
+| `RealAnalysis` | 實分析大定理 | `RealAnalysis.IVT`、`RealAnalysis.monotone_convergence` |
+| 結構命名空間 | 某個具體結構的定理 | `Complex.abs_add`、`Point.dist_triangle`、`Poly.eval_mul` |
+| `ProbSpace`／`Stats` | 機率公理推得的定理／有限資料統計與均勻模型 | `ProbSpace.bayes`、`Stats.variance_eq`、`Stats.markov` |
+
+- 定理名用 `snake_case`，並沿用 Mathlib 的詞彙（`mul_comm`、`le_of_lt`、`_iff`、`_of_`）。
+- 定義與結構用 `UpperCamelCase`（`TendsTo`、`HasDerivAt`、`ProbSpace`）；
+  以定義開頭的定理名把它轉成 lowerCamel（`tendsTo_comp`，不是 `TendsTo_comp`）。
+- 大定理沿用通用縮寫（`IVT`、`EVT`、`MVT`）。
+- `Real.sqrt` 放在 `Real` 命名空間，因此可用點記法 `x.sqrt`（與 Mathlib 的 `Real.sqrt` 一致）。
+
+## 8. 與 Mathlib 的對照
+
+下表的 Mathlib 名稱都已在 Mathlib 原始碼中確認存在。
+Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例或簡化版。
+
+| minilib | Mathlib | 差異 |
+|---|---|---|
+| `em` | `Classical.em` | 本庫是公理；Mathlib 由選擇公理推出 |
+| `completeness` | `Real.exists_isLUB` | 本庫是公理；Mathlib 由構造實數證明 |
+| `Real.archimedean` | `exists_nat_gt` | Mathlib 對任何 Archimedean 有序體 |
+| `LinearOrderedField.lim_unique` | `tendsto_nhds_unique` | Mathlib 用濾子，對 Hausdorff 空間 |
+| `LinearOrderedField.deriv_mul` | `HasDerivAt.mul` | |
+| `LinearOrderedField.deriv_comp` | `HasDerivAt.comp` | |
+| `LinearOrderedField.fermat` | `IsLocalMax.hasDerivAt_eq_zero` | |
+| `RealAnalysis.IVT` | `intermediate_value_Icc` | |
+| `RealAnalysis.EVT` | `IsCompact.exists_isMaxOn` | Mathlib 對緊緻集 |
+| `RealAnalysis.rolle` | `exists_deriv_eq_zero` | |
+| `RealAnalysis.MVT` | `exists_deriv_eq_slope` | |
+| `RealAnalysis.monotone_convergence` | `tendsto_atTop_ciSup` | |
+| `RealAnalysis.seq_inv_nat` | `tendsto_one_div_add_atTop_nhds_zero_nat` | |
+| `Real.mul_self_sqrt` | `Real.mul_self_sqrt` | 同名 |
+| `Real.sqrt_mul_self` | `Real.sqrt_mul_self` | 同名 |
+| `Real.cauchy_schwarz` | `real_inner_le_norm` | Mathlib 對任意實內積空間 |
+| `Real.quadratic_formula` | `quadratic_eq_zero_iff` | Mathlib 要求給出 `s` 使 `discrim = s * s` |
+| `Complex.I_mul_I` | `Complex.I_mul_I` | 同名 |
+| `Complex.normSq_mul` | `Complex.normSq_mul` | 同名 |
+| `Poly.eval_mul` | `Polynomial.eval_mul` | Mathlib 的多項式是正規化的有限支撐函數 |
+| `Poly.factor_of_root` | `Polynomial.mul_divByMonic_eq_iff_isRoot` | |
+| `Poly.card_roots_le` | `Polynomial.card_roots'` | Mathlib 以重根計數的 multiset |
+| `Poly.continuousAt_eval` | `Polynomial.continuous` | |
+| `Poly.deriv_eval` | `Polynomial.hasDerivAt` | |
+| `Point.pythagoras` | `EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two` | Mathlib 用角度敘述 |
+| `Point.parallelogram` | `parallelogram_law` | Mathlib 對內積空間 |
+| `ProbSpace.bayes` | `ProbabilityTheory.cond_eq_inv_mul_cond_mul` | Mathlib 用測度 |
+| `Stats.markov` | `MeasureTheory.mul_meas_ge_le_integral` | |
+| `Stats.chebyshev` | `ProbabilityTheory.meas_ge_le_variance_div_sq` | |

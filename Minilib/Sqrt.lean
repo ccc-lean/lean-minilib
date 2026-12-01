@@ -20,7 +20,7 @@ namespace Minilib
 
 namespace LinearOrderedField
 
-open Ring CommRing Field
+open Ring CommRing Field Real
 
 variable {F : Type} [LinearOrderedField F]
 
@@ -67,7 +67,7 @@ end LinearOrderedField
 
 namespace Real
 
-open LinearOrderedField Ring CommRing Field RealAnalysis
+open LinearOrderedField Ring CommRing Field RealAnalysis Real
 
 attribute [local instance] Classical.propDecidable
 
@@ -186,24 +186,24 @@ theorem eq_or_eq_neg_of_mul_self_eq {y s : Real} (h : y * y = s * s) : y = s ∨
 
 /-- 配方：`4a(ax² + bx + c) = (2ax + b)² − (b² − 4ac)`。 -/
 theorem complete_square (a b c x : Real) :
-    2 * 2 * a * (a * x * x + b * x + c)
-      = (2 * a * x + b) * (2 * a * x + b) - (b * b - 2 * 2 * a * c) := by
-  rw [two_eq]; ring_ac_cancel_left (b * b)
+    4 * a * (a * x * x + b * x + c)
+      = (2 * a * x + b) * (2 * a * x + b) - (b * b - 4 * a * c) := by
+  rw [four_eq, two_eq]; ring_ac_cancel_left (b * b)
 
 /-- **二次方程求根公式**：`a ≠ 0`、`D = b² − 4ac ≥ 0` 時，
     `ax² + bx + c = 0 ⇔ x = (−b + √D)/(2a) ∨ x = (−b − √D)/(2a)`。 -/
 theorem quadratic_formula {a b c x : Real} (ha : a ≠ 0)
-    (hD : 0 ≤ b * b - 2 * 2 * a * c) :
+    (hD : 0 ≤ b * b - 4 * a * c) :
     a * x * x + b * x + c = 0 ↔
-      x = (-b + sqrt (b * b - 2 * 2 * a * c)) / (2 * a) ∨
-      x = (-b - sqrt (b * b - 2 * 2 * a * c)) / (2 * a) := by
+      x = (-b + sqrt (b * b - 4 * a * c)) / (2 * a) ∨
+      x = (-b - sqrt (b * b - 4 * a * c)) / (2 * a) := by
   have h2 : (2 : Real) ≠ 0 := Ne.symm two_pos.right
   have h2a : 2 * a ≠ 0 := fun h => by
     cases Field.mul_eq_zero _ _ h with
     | inl h' => exact h2 h'
     | inr h' => exact ha h'
-  have h4a : 2 * 2 * a ≠ 0 := fun h => by
-    rw [mul_assoc] at h
+  have h4a : 4 * a ≠ 0 := fun h => by
+    rw [four_eq, mul_assoc] at h
     cases Field.mul_eq_zero _ _ h with
     | inl h' => exact h2 h'
     | inr h' => exact h2a h'
@@ -217,9 +217,9 @@ theorem quadratic_formula {a b c x : Real} (ha : a ≠ 0)
       apply Field.mul_left_cancel (2 * a) h2a
       rw [mul_comm (2 * a) ((y - b) / (2 * a)), div_mul_cancel _ _ h2a, ← hy,
         Ring.add_sub_cancel]
-  have e1 : -b + sqrt (b * b - 2 * 2 * a * c) = sqrt (b * b - 2 * 2 * a * c) - b := by
+  have e1 : -b + sqrt (b * b - 4 * a * c) = sqrt (b * b - 4 * a * c) - b := by
     ring_ac
-  have e2 : -b - sqrt (b * b - 2 * 2 * a * c) = -sqrt (b * b - 2 * 2 * a * c) - b := by
+  have e2 : -b - sqrt (b * b - 4 * a * c) = -sqrt (b * b - 4 * a * c) - b := by
     ring_ac
   rw [e1, e2, hsolve, hsolve]
   constructor
@@ -230,7 +230,7 @@ theorem quadratic_formula {a b c x : Real} (ha : a ≠ 0)
     rw [mul_self_sqrt hD]
     exact sub_eq_zero h.symm
   · intro hy
-    have hsq : (2 * a * x + b) * (2 * a * x + b) = b * b - 2 * 2 * a * c := by
+    have hsq : (2 * a * x + b) * (2 * a * x + b) = b * b - 4 * a * c := by
       cases hy with
       | inl h => rw [h, mul_self_sqrt hD]
       | inr h => rw [h, neg_mul, mul_neg, neg_neg, mul_self_sqrt hD]

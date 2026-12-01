@@ -228,7 +228,7 @@ end LinearOrderedField
 
 /-! ## 上確界的刻劃 -/
 
-section SupLemma
+namespace LinearOrderedField
 
 open LinearOrderedField Ring
 
@@ -249,7 +249,7 @@ theorem sub_lt_self {a ε : F} (hε : 0 < ε) : a - ε < a := by
   rw [add_comm a 0, add_comm a ε] at h2
   exact hε.right (add_right_cancel _ _ _ h2)
 
-end SupLemma
+end LinearOrderedField
 
 /-! ## 序輔助引理（√2 前置） -/
 

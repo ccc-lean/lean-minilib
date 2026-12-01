@@ -19,7 +19,7 @@ def Point := Real × Real
 
 namespace Point
 
-open Ring CommRing LinearOrderedField Field
+open Ring CommRing LinearOrderedField Field Real
 
 /-- 兩點距離的平方。 -/
 noncomputable def distSq (p q : Point) : Real :=

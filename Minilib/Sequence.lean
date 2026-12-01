@@ -19,7 +19,7 @@ namespace Minilib
 
 namespace LinearOrderedField
 
-open Ring CommRing Field
+open Ring CommRing Field Real
 
 variable {F : Type} [LinearOrderedField F]
 
@@ -92,7 +92,7 @@ end LinearOrderedField
 
 namespace RealAnalysis
 
-open LinearOrderedField Ring CommRing Field
+open LinearOrderedField Ring CommRing Field Real
 
 /-- **`1/(n+1) → 0`**（Archimedean 性質）。 -/
 theorem seq_inv_nat : SeqTendsTo (fun n => inv (natCast n + 1)) 0 := by

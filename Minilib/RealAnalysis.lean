@@ -18,7 +18,7 @@ namespace Minilib
 
 namespace RealAnalysis
 
-open LinearOrderedField Ring CommRing Field
+open LinearOrderedField Ring CommRing Field Real
 
 /-- **有界延拓原理**：若 `[a,b]` 的每一點附近都有「好」的上界，
     而且好上界對 `max` 封閉，則整個 `[a,b]` 有一個好上界。

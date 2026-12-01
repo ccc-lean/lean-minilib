@@ -215,7 +215,7 @@ end Examples.Algebra
 
 namespace Examples.Calculus
 
-open Minilib LinearOrderedField
+open Minilib LinearOrderedField Real
 
 /-- 平方非負。 -/
 example (a : Real) : 0 ≤ a * a := sq_nonneg a
@@ -435,7 +435,7 @@ end Examples.Geometry
 
 namespace Examples.ProbStat
 
-open Minilib ProbSpace Set Ring
+open Minilib ProbSpace Set Ring Stats Real
 
 /-- 公理：空事件機率為零。 -/
 example (Ω : Type) [ProbSpace Ω] : P (∅ : Set Ω) = 0 := p_empty
@@ -632,10 +632,10 @@ example (p q r : Point) : Point.dist p r ≤ Point.dist p q + Point.dist q r :=
   Point.dist_triangle p q r
 
 /-- **二次方程求根公式**。 -/
-example (a b c x : Minilib.Real) (ha : a ≠ 0) (hD : 0 ≤ b * b - 2 * 2 * a * c) :
+example (a b c x : Minilib.Real) (ha : a ≠ 0) (hD : 0 ≤ b * b - 4 * a * c) :
     a * x * x + b * x + c = 0 ↔
-      x = (-b + sqrt (b * b - 2 * 2 * a * c)) / (2 * a) ∨
-      x = (-b - sqrt (b * b - 2 * 2 * a * c)) / (2 * a) := quadratic_formula ha hD
+      x = (-b + sqrt (b * b - 4 * a * c)) / (2 * a) ∨
+      x = (-b - sqrt (b * b - 4 * a * c)) / (2 * a) := quadratic_formula ha hD
 
 end Examples.Sqrt
 
@@ -665,7 +665,7 @@ end Examples.PolyCalculus
 
 namespace Examples.Sequence
 
-open Minilib LinearOrderedField RealAnalysis
+open Minilib LinearOrderedField RealAnalysis Real
 
 /-- `1/(n+1) → 0`。 -/
 example : SeqTendsTo (fun n => Field.inv (natCast n + 1)) 0 := seq_inv_nat
@@ -688,7 +688,7 @@ end Examples.Sequence
 #print axioms Minilib.em
 #print axioms Minilib.Ring.mul_zero
 #print axioms Minilib.LinearOrderedField.sq_nonneg
-#print axioms Minilib.sqrt2_exists
+#print axioms Minilib.Real.sqrt2_exists
 #print axioms Minilib.Complex.normSq_mul
 #print axioms Minilib.Poly.eval_eq_divLin
 #print axioms Minilib.LinearOrderedField.abs_triangle

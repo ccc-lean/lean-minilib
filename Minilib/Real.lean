@@ -33,27 +33,16 @@ noncomputable def natCast : Nat → Real
   | 0 => 0
   | n + 1 => natCast n + 1
 
-/-- `2` 到 `9` 的字面值（`0`、`1` 由 `Zero`/`One` 實例提供）。 -/
-noncomputable instance : OfNat Real 2 := ⟨natCast 2⟩
-
-noncomputable instance : OfNat Real 3 := ⟨natCast 3⟩
-
-noncomputable instance : OfNat Real 4 := ⟨natCast 4⟩
-
-noncomputable instance : OfNat Real 5 := ⟨natCast 5⟩
-
-noncomputable instance : OfNat Real 6 := ⟨natCast 6⟩
-
-noncomputable instance : OfNat Real 7 := ⟨natCast 7⟩
-
-noncomputable instance : OfNat Real 8 := ⟨natCast 8⟩
-
-noncomputable instance : OfNat Real 9 := ⟨natCast 9⟩
+/-- 所有 `≥ 2` 的自然數字面值（`0`、`1` 由 `Zero`/`One` 實例提供）：
+    `(n : Real)` 就是 `natCast n`，例如 `4 * a * c` 可直接書寫。 -/
+noncomputable instance (n : Nat) : OfNat Real (n + 2) := ⟨natCast (n + 2)⟩
 
 /-- Dedekind 完備性：非空且有上界的實數子集必有最小上界。 -/
 axiom completeness (s : Set Real) :
     (∃ x, x ∈ s) → (∃ b, ∀ x ∈ s, x ≤ b) →
     ∃ L, (∀ x ∈ s, x ≤ L) ∧ (∀ b, (∀ x ∈ s, x ≤ b) → L ≤ b)
+
+namespace Real
 
 /-! ## 嵌入的基本性質 -/
 
@@ -260,8 +249,8 @@ theorem exists_lt_of_sup {s : Set Real} {L ε : Real} (hε : 0 < ε)
         exact absurd (⟨x, hx, ⟨hle, Ne.symm hne⟩⟩ : ∃ x, x ∈ s ∧ L - ε < x) hcon
     | inr hge => exact hge
   have hcon2 : L ≤ L - ε := hL.right (L - ε) hub
-  exact (sub_lt_self hε).right
-    (LinearOrderedField.le_antisymm _ _ hcon2 (sub_lt_self hε).left).symm
+  exact (LinearOrderedField.sub_lt_self hε).right
+    (LinearOrderedField.le_antisymm _ _ hcon2 (LinearOrderedField.sub_lt_self hε).left).symm
 
 /-! ## √2 的存在性 -/
 
@@ -273,6 +262,11 @@ open LinearOrderedField Ring CommRing Field
 theorem two_eq : (2 : Real) = 1 + 1 := by
   show natCast (1 + 1) = (1 : Real) + 1
   rw [natCast_add, natCast_one]
+
+/-- `4 = 2 · 2`（字面值與乘法接軌的例子）。 -/
+theorem four_eq : (4 : Real) = 2 * 2 := by
+  show natCast (2 * 2) = natCast 2 * natCast 2
+  rw [natCast_mul]
 
 /-- `0 < 2`。 -/
 theorem two_pos : (0 : Real) < 2 := by
@@ -472,5 +466,7 @@ theorem sqrt2_exists : ∃ L : Real, sq L = 2 := by
     exact le_antisymm (sq L) 2 (le_of_not_lt hnotgt) (le_of_not_lt hnotlt)
 
 end SqrtTwo
+
+end Real
 
 end Minilib
