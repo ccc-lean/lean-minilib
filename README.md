@@ -23,6 +23,7 @@ CI 會對**每一條**定理做公理稽核，出現 `sorry` 或其他公理就�
 | `Minilib.Limits` | ε-δ 極限、導數（含鏈式法則）、連續（任意有序域） | 0 |
 | `Minilib.RealAnalysis` | 連續 ⇒ 有界、EVT、IVT、Rolle、MVT（用到完備性） | 0 |
 | `Minilib.PolyCalculus` | 多項式連續、形式導數與可微、無窮遠行為、**奇次實多項式必有實根** | 0 |
+| `Minilib.Sequence` | 數列極限、`1/(n+1) → 0`、**單調收斂定理** | 0 |
 | `Minilib.Sqrt` | 平方根（由 IVT）、Cauchy–Schwarz、Minkowski 三角不等式、二次方程求根公式 | 0 |
 | `Minilib.Geometry` | 座標點、距離（平方）、內外積、共線、畢氏定理、平行四邊形定律、三角不等式 | 0 |
 | `Minilib.ProbStat` | 機率空間公理、Bayes、獨立性、均勻模型、期望值、Markov／Chebyshev | 類別欄位 |
@@ -42,6 +43,7 @@ flowchart LR
   Real --> RealAnalysis
   Limits --> RealAnalysis
   RealAnalysis --> Sqrt
+  Real --> Sequence
   Polynomial --> PolyCalculus
   RealAnalysis --> PolyCalculus
   Sqrt --> Geometry

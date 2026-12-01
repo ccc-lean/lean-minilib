@@ -124,6 +124,11 @@ kernel 已保證，不需額外公理。
 **無新增公理。** 連續、形式導數、無窮遠行為對任意有序域成立（不需完備性）；
 `odd_degree_root` 用到 IVT，因此依賴完備性。
 
+## 11. 數列（`Minilib/Sequence.lean`）
+
+**無新增公理。** 數列極限的代數（`seq_add`、`seq_neg`、`seq_unique`）對任意有序域成立；
+`seq_inv_nat` 用 Archimedean 性質、`monotone_convergence` 用上確界，兩者依賴完備性。
+
 ## 已知可再緊縮處
 
 - 環的 `right_distrib` 可由 `left_distrib`＋`mul_comm` 導出（僅在交換環中）；

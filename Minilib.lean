@@ -6,6 +6,7 @@ import Minilib.Algebra
 import Minilib.Polynomial
 import Minilib.Calculus
 import Minilib.Sqrt
+import Minilib.Sequence
 import Minilib.PolyCalculus
 import Minilib.Geometry
 import Minilib.ProbStat

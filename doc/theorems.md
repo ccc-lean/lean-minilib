@@ -181,6 +181,15 @@
 
 ---
 
+## 11. 數列（`Minilib/Sequence.lean`）
+
+| 分類 | 定理 |
+|---|---|
+| 定義與代數 | **`SeqTendsTo`**、`seq_const`、`seq_add`、`seq_neg`、`seq_lt_false`、**`seq_unique`**、`mono_le` |
+| 招牌 | **`seq_inv_nat`**（`1/(n+1) → 0`）、**`monotone_convergence`**（單調收斂定理）、`antitone_convergence` |
+
+---
+
 ## 統計數據
 
 - 八層、約 **180 個**定義與定理、零 `sorry`。

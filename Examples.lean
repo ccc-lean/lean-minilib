@@ -661,7 +661,26 @@ example (q : List Complex) (k : Complex) (hk : k ≠ 0) (rs : List Complex) (hnd
 
 end Examples.PolyCalculus
 
-/-! ## 10. 公理稽核
+/-! ## 10. 數列（`Minilib.Sequence`） -/
+
+namespace Examples.Sequence
+
+open Minilib LinearOrderedField RealAnalysis
+
+/-- `1/(n+1) → 0`。 -/
+example : SeqTendsTo (fun n => Field.inv (natCast n + 1)) 0 := seq_inv_nat
+
+/-- **單調收斂定理**。 -/
+example (u : Nat → Minilib.Real) (hmono : ∀ n, u n ≤ u (n + 1)) (hbd : ∃ B, ∀ n, u n ≤ B) :
+    ∃ L, SeqTendsTo u L ∧ ∀ n, u n ≤ L := monotone_convergence hmono hbd
+
+/-- 數列極限唯一。 -/
+example (u : Nat → Minilib.Real) (L M : Minilib.Real) (hL : SeqTendsTo u L)
+    (hM : SeqTendsTo u M) : L = M := seq_unique hL hM
+
+end Examples.Sequence
+
+/-! ## 11. 公理稽核
 
 編譯時的 `#print axioms` 輸出可確認每個結果依賴哪些公理。
 -/
@@ -696,3 +715,4 @@ end Examples.PolyCalculus
 #print axioms Minilib.RealAnalysis.odd_degree_root
 #print axioms Minilib.Poly.card_roots_le
 #print axioms Minilib.Real.quadratic_formula
+#print axioms Minilib.RealAnalysis.monotone_convergence
