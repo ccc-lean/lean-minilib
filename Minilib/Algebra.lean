@@ -431,6 +431,22 @@ theorem div_self (a : F) (ha : a ≠ 0) : a / a = 1 := mul_inv_cancel a ha
 theorem div_add_distrib (a b c : F) : (a + b) / c = a / c + b / c := by
   rw [div_eq_mul_inv, div_eq_mul_inv, div_eq_mul_inv, right_distrib]
 
+/-- 差商相消：`(a / b) * (b / c) = a / c`（`b ≠ 0`）。 -/
+theorem div_mul_div_cancel (a b c : F) (hb : b ≠ 0) :
+    (a / b) * (b / c) = a / c := by
+  rw [div_eq_mul_inv, div_eq_mul_inv, div_eq_mul_inv,
+    mul_assoc a (inv b) (b * inv c), ← mul_assoc (inv b) b (inv c),
+    inv_mul_cancel b hb, one_mul]
+
+/-- `a * b / c = a / c * b`。 -/
+theorem mul_div_mul (a b c : F) : a * b / c = a / c * b := by
+  rw [div_eq_mul_inv, div_eq_mul_inv, mul_assoc, mul_comm b (inv c),
+    ← mul_assoc]
+
+/-- `a * b / c = a * (b / c)`。 -/
+theorem mul_div_assoc (a b c : F) : a * b / c = a * (b / c) := by
+  rw [div_eq_mul_inv, div_eq_mul_inv, mul_assoc]
+
 end Field
 
 end Minilib

@@ -15,12 +15,15 @@
 | v0.8 | P1.9：**平行四邊形定律**、機率獨立性、縮放與共線（collinear_scale）、均勻模型正性 |
 | v0.9 | 變異數計算公式 variance_eq（E[X²]−E[X]²）、**Archimedean 性質**（完備性第一次兌現） |
 | v0.10 | P1.10：自然數冪 npow、**中點**、**sup 刻劃**（exists_lt_of_sup）、**期望值與 Markov 不等式**（統計層與機率層接軌） |
-| v0.11（未 commit） | P1.11：**逆畢氏定理**、**Chebyshev 不等式**、平均數平移不變性、n-ary 全機率公式、eq_zero_of_add_self |
-| v0.13（未 commit） | P1.10-5：**√2 的存在性**（`sqrt2_exists`，完備性第二次兌現）、有序域除法與序輔助引理 |
-| v0.14（未 commit） | P2 第 0 步：ε-δ 基礎設施——`abs`/`min`/`half`、`abs_le` 樞紐、`abs_triangle`、序搬移引理；公理稽核 |
-| v0.15（未 commit） | P2 第 1 步：ε-δ 極限——`TendsTo`、`lim_const`、`lim_add`、`TendsTo_congr`、`lim_unique` |
-| v0.16（未 commit） | P2 第 2 步：導數——`HasDerivAt`、`deriv_const`、`deriv_id`、`deriv_add` |
-| v0.17（未 commit） | P2 第二波：`lim_mul`——`mul_nonpos_*`、`abs_mul`、局部有界估計 |
+| v0.11 | P1.11：**逆畢氏定理**、**Chebyshev 不等式**、平均數平移不變性、n-ary 全機率公式、eq_zero_of_add_self |
+| v0.13 | P1.10-5：**√2 的存在性**（`sqrt2_exists`，完備性第二次兌現）、有序域除法與序輔助引理 |
+| v0.14 | P2 第 0 步：ε-δ 基礎設施——`abs`/`min`/`half`、`abs_le` 樞紐、`abs_triangle`、序搬移引理；公理稽核 |
+| v0.15 | P2 第 1 步：ε-δ 極限——`TendsTo`、`lim_const`、`lim_add`、`TendsTo_congr`、`lim_unique` |
+| v0.16 | P2 第 2 步：導數——`HasDerivAt`、`deriv_const`、`deriv_id`、`deriv_add` |
+| v0.17 | P2 第二波：`lim_mul`——`mul_nonpos_*`、`abs_mul`、局部有界估計 |
+| v0.18 | P2 第 3 步：`lim_neg`／`lim_sub`、可微⇒連續（`deriv_continuous`）、`deriv_mul`／`deriv_neg`／`deriv_sub`／`deriv_const_mul` |
+| v0.19 | P2 第 4 步：鏈式法則——`TendsTo_comp`、`div_mul_div_cancel`、`deriv_comp` |
+| v0.20 | P3 第 5 步：連續性基礎——`ContinuousAt`／`ContinuousOn`、const/id/add/neg/sub/mul/const_mul/comp、可微⇒連續 |
 
 ## 規劃
 
@@ -160,7 +163,7 @@ P1.5–P1.7 的存款使原 P2 兩項提前可證。執行順序 4 → 5 → 3 �
 
 - [ ] ε-δ 極限與導數（`Calculus`）
       —— 設計與風險評估見 [`limits-design.md`](limits-design.md)
-      —— 第一波（第 0–2 步）已完成；第二波 `lim_mul` 已補（v0.17），鏈式法則仍緩做
+      —— 第 0–4 步與 `lim_mul`（v0.19）已完成
   - [x] **第 0 步：基礎設施**（v0.14，引理清單凍結並全數完成）：
     `abs`/`min`/`half` 定義＋`abs_of_nonneg`、`abs_of_nonpos`、`abs_nonneg`、
     `abs_le`、`abs_triangle`、`min_le_left`、`min_le_right`、`lt_min`、
@@ -169,9 +172,32 @@ P1.5–P1.7 的存款使原 P2 兩項提前可證。執行順序 4 → 5 → 3 �
   - [x] **第 1 步：極限**（v0.15）：`TendsTo`、`lim_const`、`lim_add`、
     `TendsTo_congr`、`lim_lt_lim_false`、`lim_unique`
   - [x] **第 2 步：導數**（v0.16）：`HasDerivAt`、`deriv_const`、`deriv_id`、`deriv_add`
+  - [x] **第 2.5 步：乘法極限**（v0.17）：`abs_mul`、`mul_nonpos_*`、`lim_mul`（局部有界）
+  - [x] **第 3 步：導數代數與連續**（v0.18）：
+    `lim_neg`／`lim_sub`／`lim_id`／`lim_sub_id`、可微 ⇒ 連續
+    （`deriv_continuous`）、`deriv_mul`、`deriv_neg`、`deriv_sub`、`deriv_const_mul`
+  - [x] **第 4 步：鏈式法則**（v0.19）：`TendsTo_comp`（極限合成）、
+    `Field.div_mul_div_cancel`、`deriv_comp`（`(g ∘ f)' = g'(f a) · f'(a)`）
 - [x] 畢氏定理（`Geometry`；已於 P1.8 提前完成 `pythagoras`）
 - [x] 條件機率與 Bayes（`ProbStat`；已於 P1.8 提前完成 `bayes`、`p_total`）
 - [ ] ~~有限統計：平均數、變異數~~（已提前至 P1.5-4）
+
+## P3：單變數分析進階與代數擴充（P2 第 4 步之後）
+
+- [ ] **連續性與極值／中間值**（~300–500 行）：
+  - [x] **第 5 步：連續性基礎**（v0.20）：`ContinuousAt`／`ContinuousOn`、
+    `continuousAt_const`／`id`／`add`／`neg`／`sub`／`mul`／`const_mul`／`comp`、
+    `continuousAt_of_deriv`
+  - [ ] **第 6 步：EVT 與 IVT**：有界閉區間取極值、中間值定理（用 `completeness`）
+  - [ ] **第 7 步：Rolle 與 MVT**：以 EVT＋Fermat 引理證均值定理，
+    解鎖多項式實根
+- [ ] **`Complex` 與多項式層**（**第 6–7 步完成後的下一優先**；FTC 之前）：以 `Real × Real`
+      建 `Complex`、複數算術／共軛／模、多項式環與次數；為 FTA 鋪路。
+- [ ] **Riemann 積分與 FTC**（暫緩，**先不做**）：分割／上下和、Darboux 可積、
+      連續 ⇒ 可積（均勻連續、Heine–Cantor）、變上限積分、`FTC` 兩部分。
+      公理足夠，但工作量遠大於現有全部；待 `Complex`／多項式層完成後再評估。
+- [ ] ~~代數基本定理（FTA）~~（暫緩）：需 `Complex`、多項式環／次數／根，
+      再走 IVT＋實封閉或複分析（Liouville）；與「極小庫」定位衝突。
 
 ## 不做（守住極小化）
 

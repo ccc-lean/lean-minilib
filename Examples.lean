@@ -282,6 +282,45 @@ example (f g : Real → Real) (a f' g' : Real)
     (hf : HasDerivAt f a f') (hg : HasDerivAt g a g') :
     HasDerivAt (fun x => f x + g x) a (f' + g') := deriv_add hf hg
 
+/-- 可微 ⇒ 連續。 -/
+example (f : Real → Real) (a f' : Real) (hf : HasDerivAt f a f') :
+    TendsTo f a (f a) := deriv_continuous hf
+
+/-- 導數乘法法則。 -/
+example (f g : Real → Real) (a f' g' : Real)
+    (hf : HasDerivAt f a f') (hg : HasDerivAt g a g') :
+    HasDerivAt (fun x => f x * g x) a (f' * g a + f a * g') :=
+  deriv_mul hf hg
+
+/-- 導數對減法封閉。 -/
+example (f g : Real → Real) (a f' g' : Real)
+    (hf : HasDerivAt f a f') (hg : HasDerivAt g a g') :
+    HasDerivAt (fun x => f x - g x) a (f' - g') := deriv_sub hf hg
+
+/-- 導數常數倍法則。 -/
+example (c : Real) (f : Real → Real) (a f' : Real)
+    (hf : HasDerivAt f a f') :
+    HasDerivAt (fun x => c * f x) a (c * f') := deriv_const_mul c hf
+
+/-- 鏈式法則。 -/
+example (f g : Real → Real) (a f' g' : Real)
+    (hf : HasDerivAt f a f') (hg : HasDerivAt g (f a) g') :
+    HasDerivAt (fun x => g (f x)) a (g' * f') := deriv_comp hf hg
+
+/-- 連續對乘法封閉。 -/
+example (f g : Real → Real) (a : Real)
+    (hf : ContinuousAt f a) (hg : ContinuousAt g a) :
+    ContinuousAt (fun x => f x * g x) a := continuousAt_mul hf hg
+
+/-- 連續的合成。 -/
+example (f g : Real → Real) (a : Real)
+    (hf : ContinuousAt f a) (hg : ContinuousAt g (f a)) :
+    ContinuousAt (fun x => g (f x)) a := continuousAt_comp hf hg
+
+/-- 可微 ⇒ 連續。 -/
+example (f : Real → Real) (a f' : Real) (hf : HasDerivAt f a f') :
+    ContinuousAt f a := continuousAt_of_deriv hf
+
 end Examples.Calculus
 
 /-! ## 5. 幾何（`Minilib.Geometry`） -/
@@ -498,4 +537,9 @@ end Examples.ProbStat
 #print axioms Minilib.LinearOrderedField.lim_unique
 #print axioms Minilib.LinearOrderedField.deriv_id
 #print axioms Minilib.LinearOrderedField.deriv_add
+#print axioms Minilib.LinearOrderedField.deriv_continuous
+#print axioms Minilib.LinearOrderedField.deriv_mul
+#print axioms Minilib.LinearOrderedField.deriv_comp
+#print axioms Minilib.LinearOrderedField.continuousAt_comp
+#print axioms Minilib.LinearOrderedField.continuousAt_of_deriv
 #print axioms Minilib.ProbSpace.p_compl

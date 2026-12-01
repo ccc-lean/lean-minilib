@@ -823,6 +823,14 @@ theorem abs_of_nonpos {x : F} (h : x ≤ 0) : abs x = -x := by
     rw [ite_eq_left hpos, hx0, Ring.neg_zero]
   | inr hneg => rw [ite_eq_right hneg]
 
+/-- `|−x| = |x|`。 -/
+theorem abs_neg (x : F) : abs (-x) = abs x := by
+  cases le_total 0 x with
+  | inl hx =>
+    rw [abs_of_nonneg hx, abs_of_nonpos (neg_nonpos hx), Ring.neg_neg]
+  | inr hx =>
+    rw [abs_of_nonpos hx, abs_of_nonneg (neg_nonneg hx)]
+
 /-- 絕對值非負。 -/
 theorem abs_nonneg (x : F) : 0 ≤ abs x := by
   cases le_total 0 x with
@@ -1031,6 +1039,20 @@ theorem lim_add {f g : F → F} {a L M : F}
         exact abs_triangle (f x - L) (g x - M)
       exact lt_of_le_of_lt htri hsum
 
+/-- 極限對取負封閉。 -/
+theorem lim_neg {f : F → F} {a L : F} (hf : TendsTo f a L) :
+    TendsTo (fun x => -f x) a (-L) := by
+  intro ε hε
+  cases hf ε hε with
+  | intro δ hδ =>
+    refine ⟨δ, hδ.left, ?_⟩
+    intro x hx hd
+    have hx' := hδ.right x hx hd
+    have heq : -f x - -L = -(f x - L) := by
+      rw [Ring.neg_sub, Ring.sub_eq_add_neg, Ring.neg_neg]
+    rw [heq, abs_neg]
+    exact hx'
+
 /-- 極限對乘法封閉（局部有界＋兩個 ε/2）。 -/
 theorem lim_mul {f g : F → F} {a L M : F}
     (hf : TendsTo f a L) (hg : TendsTo g a M) :
@@ -1105,6 +1127,43 @@ theorem lim_mul {f g : F → F} {a L M : F}
           have hh := add_lt_add_of_lt_of_le hterm1 (le_of_lt hterm2)
           rwa [half_add] at hh
         exact lt_of_le_of_lt htri hsum
+
+/-- 恆等函數的極限。 -/
+theorem lim_id (a : F) : TendsTo (fun x => x) a a := by
+  intro ε hε
+  exact ⟨ε, hε, fun x _ h => h⟩
+
+/-- 極限對減法封閉。 -/
+theorem lim_sub {f g : F → F} {a L M : F}
+    (hf : TendsTo f a L) (hg : TendsTo g a M) :
+    TendsTo (fun x => f x - g x) a (L - M) := by
+  have h := lim_add hf (lim_neg hg)
+  simpa [Ring.sub_eq_add_neg] using h
+
+/-- `x → a` 時 `x - a → 0`。 -/
+theorem lim_sub_id (a : F) : TendsTo (fun x => x - a) a 0 := by
+  have h := lim_sub (lim_id a) (lim_const a a)
+  simpa [Ring.sub_self] using h
+
+/-- 極限合成：若 `h` 在 `b` 的值恰為 `L`，則 `h ∘ f → L`。 -/
+theorem TendsTo_comp {f h : F → F} {a b L : F}
+    (hf : TendsTo f a b) (hh : TendsTo h b L) (hval : h b = L) :
+    TendsTo (fun x => h (f x)) a L := by
+  intro ε hε
+  cases hh ε hε with
+  | intro δ hδ =>
+    cases hf δ hδ.left with
+    | intro η hη =>
+      refine ⟨η, hη.left, ?_⟩
+      intro x hx hxd
+      have hfy : abs (f x - b) < δ := hη.right x hx hxd
+      cases em (f x = b) with
+      | inl heq =>
+        change abs (h (f x) - L) < ε
+        rw [heq, hval, Ring.sub_self, abs_of_nonneg (le_refl 0)]
+        exact hε
+      | inr hne =>
+        exact hδ.right (f x) hne hfy
 
 /-- 極限的函數替換（在 `a` 之外相等）。 -/
 theorem TendsTo_congr {f g : F → F} {a L : F}
@@ -1215,6 +1274,164 @@ theorem deriv_add {f g : F → F} {a f' g' : F}
     (lim_add hf hg)
   intro x _
   rw [CommRing.add_sub_add, Field.div_add_distrib]
+
+/-- 可微 ⇒ 連續。 -/
+theorem deriv_continuous {f : F → F} {a f' : F} (hf : HasDerivAt f a f') :
+    TendsTo f a (f a) := by
+  have hlin : TendsTo
+      (fun x => f a + ((f x - f a) / (x - a)) * (x - a)) a
+      (f a + f' * 0) :=
+    lim_add (lim_const (f a) a) (lim_mul hf (lim_sub_id a))
+  have hval : f a + f' * 0 = f a := by rw [Ring.mul_zero, Ring.add_zero]
+  rw [hval] at hlin
+  apply TendsTo_congr
+    (f := fun x => f a + ((f x - f a) / (x - a)) * (x - a)) ?_ hlin
+  intro x hx
+  have hxa : x - a ≠ 0 := fun h => hx (Ring.sub_eq_zero h)
+  rw [div_mul_cancel (f x - f a) (x - a) hxa]
+  rw [Ring.add_comm (f a) (f x - f a), Ring.sub_add_cancel]
+
+/-- 導數的乘法法則。 -/
+theorem deriv_mul {f g : F → F} {a f' g' : F}
+    (hf : HasDerivAt f a f') (hg : HasDerivAt g a g') :
+    HasDerivAt (fun x => f x * g x) a (f' * g a + f a * g') := by
+  have h1 : TendsTo (fun x => (f x - f a) / (x - a) * g x) a (f' * g a) :=
+    lim_mul hf (deriv_continuous hg)
+  have h2 : TendsTo (fun x => f a * ((g x - g a) / (x - a))) a (f a * g') :=
+    lim_mul (lim_const (f a) a) hg
+  have hsum := lim_add h1 h2
+  apply TendsTo_congr
+    (f := fun x => (f x - f a) / (x - a) * g x +
+      f a * ((g x - g a) / (x - a))) ?_ hsum
+  intro x _
+  show (f x - f a) / (x - a) * g x + f a * ((g x - g a) / (x - a))
+      = (f x * g x - f a * g a) / (x - a)
+  have heq : f x * g x - f a * g a =
+      (f x - f a) * g x + f a * (g x - g a) := by
+    rw [Ring.sub_mul, Ring.mul_sub, Ring.sub_add_sub_cancel]
+  rw [heq, Field.div_add_distrib, Field.mul_div_mul, Field.mul_div_assoc]
+
+/-- 導數對取負封閉。 -/
+theorem deriv_neg {f : F → F} {a f' : F} (hf : HasDerivAt f a f') :
+    HasDerivAt (fun x => -f x) a (-f') := by
+  apply TendsTo_congr (f := fun x => -((f x - f a) / (x - a))) ?_
+    (lim_neg hf)
+  intro x _
+  show -((f x - f a) / (x - a)) = (-f x - -f a) / (x - a)
+  have heq : -f x - -f a = -(f x - f a) := by
+    rw [Ring.neg_sub, Ring.sub_eq_add_neg, Ring.neg_neg]
+  rw [heq, Field.div_eq_mul_inv (f x - f a) (x - a),
+    Field.div_eq_mul_inv (-(f x - f a)) (x - a), Ring.neg_mul]
+
+/-- 導數對減法封閉。 -/
+theorem deriv_sub {f g : F → F} {a f' g' : F}
+    (hf : HasDerivAt f a f') (hg : HasDerivAt g a g') :
+    HasDerivAt (fun x => f x - g x) a (f' - g') :=
+  deriv_add hf (deriv_neg hg)
+
+/-- 常數倍法則。 -/
+theorem deriv_const_mul (c : F) {f : F → F} {a f' : F}
+    (hf : HasDerivAt f a f') :
+    HasDerivAt (fun x => c * f x) a (c * f') := by
+  simpa [Ring.zero_mul, Ring.zero_add] using
+    (deriv_mul (deriv_const c a) hf)
+
+/-- 鏈式法則：`(g ∘ f)' = g'(f a) · f'(a)`。 -/
+theorem deriv_comp {f g : F → F} {a f' g' : F}
+    (hf : HasDerivAt f a f') (hg : HasDerivAt g (f a) g') :
+    HasDerivAt (fun x => g (f x)) a (g' * f') := by
+  let H : F → F := fun y =>
+    if y = f a then g' else (g y - g (f a)) / (y - f a)
+  have hHval : H (f a) = g' := by
+    dsimp [H]
+    rw [ite_eq_left (Eq.refl (f a))]
+  have hH : TendsTo H (f a) g' := by
+    apply TendsTo_congr (f := fun y => (g y - g (f a)) / (y - f a)) ?_ hg
+    intro y hy
+    dsimp [H]
+    rw [ite_eq_right hy]
+  have hcomp : TendsTo (fun x => H (f x)) a g' :=
+    TendsTo_comp (deriv_continuous hf) hH hHval
+  apply TendsTo_congr
+    (f := fun x => H (f x) * ((f x - f a) / (x - a))) ?_
+    (lim_mul hcomp hf)
+  intro x hx
+  show H (f x) * ((f x - f a) / (x - a)) =
+      (g (f x) - g (f a)) / (x - a)
+  cases em (f x = f a) with
+  | inl heq =>
+    rw [heq]
+    dsimp [H]
+    rw [ite_eq_left (Eq.refl (f a))]
+    have h0 : (f a - f a) / (x - a) = 0 := by
+      rw [Ring.sub_self, Field.div_eq_mul_inv, Ring.zero_mul]
+    have h1 : (g (f a) - g (f a)) / (x - a) = 0 := by
+      rw [Ring.sub_self, Field.div_eq_mul_inv, Ring.zero_mul]
+    rw [h0, h1, Ring.mul_zero]
+  | inr hne =>
+    dsimp [H]
+    rw [ite_eq_right hne]
+    exact Field.div_mul_div_cancel (g (f x) - g (f a))
+      (f x - f a) (x - a) (fun h => hne (Ring.sub_eq_zero h))
+
+/-! ### 連續性（第 5 步） -/
+
+/-- 函數在 `a` 連續。 -/
+def ContinuousAt (f : F → F) (a : F) : Prop :=
+  TendsTo f a (f a)
+
+/-- 函數在閉區間 `[a, b]` 上連續。 -/
+def ContinuousOn (f : F → F) (a b : F) : Prop :=
+  ∀ x, a ≤ x → x ≤ b → ContinuousAt f x
+
+/-- 常函數連續。 -/
+theorem continuousAt_const (c a : F) : ContinuousAt (fun _ => c) a :=
+  lim_const c a
+
+/-- 恆等函數連續。 -/
+theorem continuousAt_id (a : F) : ContinuousAt (fun x => x) a :=
+  lim_id a
+
+/-- 連續對加法封閉。 -/
+theorem continuousAt_add {f g : F → F} {a : F}
+    (hf : ContinuousAt f a) (hg : ContinuousAt g a) :
+    ContinuousAt (fun x => f x + g x) a :=
+  lim_add hf hg
+
+/-- 連續對取負封閉。 -/
+theorem continuousAt_neg {f : F → F} {a : F} (hf : ContinuousAt f a) :
+    ContinuousAt (fun x => -f x) a :=
+  lim_neg hf
+
+/-- 連續對減法封閉。 -/
+theorem continuousAt_sub {f g : F → F} {a : F}
+    (hf : ContinuousAt f a) (hg : ContinuousAt g a) :
+    ContinuousAt (fun x => f x - g x) a :=
+  lim_sub hf hg
+
+/-- 連續對乘法封閉。 -/
+theorem continuousAt_mul {f g : F → F} {a : F}
+    (hf : ContinuousAt f a) (hg : ContinuousAt g a) :
+    ContinuousAt (fun x => f x * g x) a :=
+  lim_mul hf hg
+
+/-- 連續的常數倍。 -/
+theorem continuousAt_const_mul (c : F) {f : F → F} {a : F}
+    (hf : ContinuousAt f a) :
+    ContinuousAt (fun x => c * f x) a :=
+  lim_mul (lim_const c a) hf
+
+/-- 連續的合成。 -/
+theorem continuousAt_comp {f g : F → F} {a : F}
+    (hf : ContinuousAt f a) (hg : ContinuousAt g (f a)) :
+    ContinuousAt (fun x => g (f x)) a :=
+  TendsTo_comp hf hg rfl
+
+/-- 可微 ⇒ 連續。 -/
+theorem continuousAt_of_deriv {f : F → F} {a f' : F}
+    (hf : HasDerivAt f a f') : ContinuousAt f a :=
+  deriv_continuous hf
+
 end LinearOrderedField
 
 end Minilib
