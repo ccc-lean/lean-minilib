@@ -62,9 +62,10 @@
 
 ---
 
-## 4. 微積分（`Minilib/Calculus.lean`）
+## 4. 微積分（`Order`／`Real`／`Limits`／`RealAnalysis`）
 
-公理：`Real : Type`、`instLinearOrderedFieldReal`（線性有序域）、
+序、絕對值 → `Order`；嵌入、完備性、√2 → `Real`；極限、導數、連續 → `Limits`；
+極值與均值 → `RealAnalysis`。公理（全在 `Real`）：`Real : Type`、`instLinearOrderedFieldReal`（線性有序域）、
 `completeness`（Dedekind 完備性）。
 
 定義：`natCast : ℕ → ℝ`、字面值 `OfNat Real 2..9`、序 `<`。

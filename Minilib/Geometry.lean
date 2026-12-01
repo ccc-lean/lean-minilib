@@ -7,7 +7,7 @@
 距離以「距離平方」表示（避免引進開方）。
 -/
 
-import Minilib.Calculus
+import Minilib.Real
 
 set_option autoImplicit false
 

@@ -92,7 +92,7 @@ flowchart LR
 
 **完成標準**：CI 綠燈且包含公理稽核；`grep` 不到「待補／🚧／< 1 MB」這類過時說法。
 
-### 階段 B：拆分 `Calculus.lean`（v0.26）
+### 階段 B：拆分 `Calculus.lean`（v0.26，✅ 完成）
 
 純搬移，不改任何定理敘述；靠階段 A 的稽核確認拆分前後每條定理的公理依賴完全相同。
 
@@ -105,9 +105,12 @@ flowchart TD
   Limits --> RA
 ```
 
-- [ ] `Minilib/Calculus.lean` 保留為**匯入彙總檔**（import 上面四個），既有使用者不受影響。
-- [ ] 每個新檔頭寫明「本檔新增哪些公理、哪些定理用到完備性」。
-- [ ] `ProbStat.lean`（864 行）可視情況拆成 `Prob.lean`＋`Stats.lean`，不急。
+- [x] `Minilib/Calculus.lean` 保留為**匯入彙總檔**（import 上面四個），既有使用者不受影響。
+- [x] 每個新檔頭寫明「本檔新增哪些公理、哪些定理用到完備性」。
+- [ ] `ProbStat.lean`（864 行）可視情況拆成 `Prob.lean`＋`Stats.lean`，不急（未超預算，暫不拆）。
+- [x] `Geometry`／`ProbStat`／`Complex` 改為只匯入 `Minilib.Real`（它們都不需要極限）。
+
+實測：拆分前後 464 條定理的公理依賴逐行相同；最大檔案 864 行（`ProbStat`）。
 
 **完成標準**：每個檔案 ≤ 1,000 行；拆分前後公理稽核輸出逐行相同。
 
@@ -167,4 +170,4 @@ D7 完成後再重新評估 FTC。
 
 ## 5. 下一步
 
-階段 A 已完成（v0.25）；接著做 **階段 B**：拆分 `Calculus.lean`。
+階段 A、B 已完成（v0.25、v0.26）；接著做 **階段 C**：證明壓縮。

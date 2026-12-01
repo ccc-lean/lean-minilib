@@ -29,3 +29,4 @@
 | v0.23 | P3 第 7 步：**Fermat 引理**、**Rolle 定理**、**均值定理 MVT** |
 | v0.24 | P3 第 8 步：**`Complex` 是域**、共軛、模平方乘法性；多項式層（**求值同態**、**因式定理**）；`ring_ac` 迷你正規化 tactic |
 | v0.25 | 階段 A：**CI 公理稽核**（`scripts/AxiomAudit.lean`，全部定理）、極小化預算（`scripts/budget.sh`）、CI 改建全部目標；刪除重複的 `Point.sq*`；文件整併（刪 `architecture`／`limits-design`／`prompts`／`tools`，路線圖與歷史分離） |
+| v0.26 | 階段 B：`Calculus.lean`（2,317 行）拆成 **`Order`**（泛型序，零公理）、**`Real`**（三條公理）、**`Limits`**（ε-δ，泛型）、**`RealAnalysis`**（唯一用到完備性的分析定理）；`Calculus` 改為匯入彙總檔；`Geometry`／`ProbStat`／`Complex` 只匯入 `Real`；拆分前後公理依賴逐行相同 |

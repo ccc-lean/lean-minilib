@@ -36,9 +36,11 @@ kernel 已保證，不需額外公理。
 - `mul_comm`：乘法交換
 - `mul_inv_cancel`：`a ≠ 0 → a * a⁻¹ = 1`
 
-## 4. 微積分（`Minilib/Calculus.lean`）
+## 4. 微積分（`Order`／`Real`／`Limits`／`RealAnalysis`）
 
-實數**直接公理化**，不從有理數構造：
+微積分層分成四個檔案（`Minilib/Calculus.lean` 只是匯入彙總）。
+**三條公理全部在 `Minilib/Real.lean`**；`Order`（序公理就是類別欄位）、
+`Limits`、`RealAnalysis` 都不新增公理。實數**直接公理化**，不從有理數構造：
 
 | 公理 | 敘述 |
 |---|---|

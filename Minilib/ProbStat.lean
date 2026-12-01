@@ -14,7 +14,7 @@
 -/
 
 import Minilib.Set
-import Minilib.Calculus
+import Minilib.Real
 
 set_option autoImplicit false
 

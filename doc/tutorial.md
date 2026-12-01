@@ -49,7 +49,7 @@ flowchart LR
   Logic["Logic<br/>公理：em"] --> Set["Set<br/>公理：無"]
   Logic --> Algebra["Algebra<br/>公理：類別欄位"]
   Set --> Algebra
-  Set --> Calc["Calculus<br/>公理：Real, 有序域, 完備性"]
+  Set --> Calc["Calculus（Order／Real／Limits／RealAnalysis）<br/>公理：Real, 有序域, 完備性"]
   Algebra --> Calc
   Calc --> Geo["Geometry<br/>公理：無"]
   Set --> Prob["ProbStat<br/>公理：類別欄位"]
@@ -738,7 +738,7 @@ $$
 
 ## 6. 微積分（Calculus）
 
-檔案 `Minilib/Calculus.lean`　公理：**三條**
+檔案 `Minilib/Order.lean`、`Real.lean`、`Limits.lean`、`RealAnalysis.lean`（v0.26 由 `Calculus.lean` 拆出）　公理：**三條**（全在 `Real.lean`）
 
 ### 6.1 最大的一個設計決定：實數直接公理化
 
@@ -1145,7 +1145,7 @@ $$
 
 ### 8.3 給新貢獻者的三條實務提醒
 
-1. **選對層**：只用序與域公理就放 `Calculus`，只用環公理就放 `Algebra`。
+1. **選對層**：只用環公理就放 `Algebra`，只用序與域公理就放 `Order`／`Limits`，用到完備性才放 `Real`／`RealAnalysis`。
    上層定理不得在下層重複。
 2. **寫完即稽核**：用 `#print axioms Minilib.你的定理` 確認依賴的公理
    與該層檔頭宣告一致。

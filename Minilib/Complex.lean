@@ -13,7 +13,7 @@
 不做拓撲、不做 `abs`（需開方）、不做 `ℂ` 上的序。
 -/
 
-import Minilib.Calculus
+import Minilib.Real
 
 set_option autoImplicit false
 

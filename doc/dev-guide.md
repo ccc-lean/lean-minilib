@@ -242,7 +242,8 @@ instance : Monoid Two where
 
 ## 3. 加入新定理的工作流
 
-1. **選對層**：只用序與域公理 → `Calculus`；只用環公理 → `Algebra`。
+1. **選對層**：只用環公理 → `Algebra`；只用序與域公理 → `Order`（極限類 → `Limits`）；
+   用到完備性 → `Real` 或 `RealAnalysis`。
    上層定理不得在下層重複。
 2. **先查引理再動手**：本庫引理少，但 `Algebra.lean` 的
    `neg_*`/`sub_*` 系列已覆蓋大部分負號搬移。

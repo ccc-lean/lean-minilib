@@ -18,7 +18,10 @@ CI 會對**每一條**定理做公理稽核，出現 `sorry` 或其他公理就�
 | `Minilib.Set` | 謂詞式集合 `α → Prop`：併、交、補、差、映像、原像 | 0 |
 | `Minilib.Algebra` | 群、環、交換環、域；`ring_ac` 迷你正規化 tactic | 類別欄位 |
 | `Minilib.Polynomial` | 係數串列多項式、求值同態、因式定理 | 0 |
-| `Minilib.Calculus` | 公理化實數、序引理、√2、ε-δ 極限與導數、連續、IVT／EVT／Rolle／MVT | 3 |
+| `Minilib.Order` | 泛型線性有序域、序引理、`abs`／`min`／`max` | 類別欄位 |
+| `Minilib.Real` | 公理化實數、自然數嵌入、Archimedean、√2 | 3 |
+| `Minilib.Limits` | ε-δ 極限、導數（含鏈式法則）、連續（任意有序域） | 0 |
+| `Minilib.RealAnalysis` | 連續 ⇒ 有界、EVT、IVT、Rolle、MVT（用到完備性） | 0 |
 | `Minilib.Geometry` | 座標點、距離平方、內外積、共線、畢氏定理、平行四邊形定律 | 0 |
 | `Minilib.ProbStat` | 機率空間公理、Bayes、獨立性、均勻模型、期望值、Markov／Chebyshev | 類別欄位 |
 | `Minilib.Complex` | 複數域、共軛、模平方乘法性 | 0 |
@@ -30,12 +33,18 @@ flowchart LR
   Logic --> Set
   Logic --> Algebra
   Algebra --> Polynomial
-  Set --> Calculus
-  Algebra --> Calculus
-  Calculus --> Geometry
-  Calculus --> ProbStat
-  Calculus --> Complex
+  Algebra --> Order
+  Order --> Real
+  Set --> Real
+  Order --> Limits
+  Real --> RealAnalysis
+  Limits --> RealAnalysis
+  Real --> Geometry
+  Real --> ProbStat
+  Real --> Complex
 ```
+
+`Minilib.Calculus` 是匯入 `Order`、`Real`、`Limits`、`RealAnalysis` 的彙總檔。
 
 ## 文件
 
