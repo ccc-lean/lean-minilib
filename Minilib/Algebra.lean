@@ -499,6 +499,19 @@ theorem div_eq_div_of_mul_eq {a b c d : F} (hb : b ≠ 0) (hd : d ≠ 0) (h : a 
     rw [this, mul_inv_cancel b hb, mul_one]
   rw [e1, e2, h]
 
+/-- `a·b = 1` ⇒ `a⁻¹ = b`。 -/
+theorem inv_eq_of_mul_eq_one {a b : F} (h : a * b = 1) : inv a = b := by
+  have ha : a ≠ 0 := fun h0 => zero_ne_one (by rw [← h, h0, zero_mul])
+  calc inv a = inv a * (a * b) := by rw [h, mul_one]
+    _ = b := by rw [← mul_assoc, inv_mul_cancel a ha, one_mul]
+
+/-- `x/y = (y/x)⁻¹`（`x, y ≠ 0`）。 -/
+theorem div_eq_inv_div {x y : F} (hx : x ≠ 0) (hy : y ≠ 0) : x / y = inv (y / x) := by
+  refine (inv_eq_of_mul_eq_one ?_).symm
+  rw [div_eq_mul_inv, div_eq_mul_inv]
+  have e : y * inv x * (x * inv y) = (y * inv y) * (x * inv x) := by ring_ac
+  rw [e, mul_inv_cancel y hy, mul_inv_cancel x hx, one_mul]
+
 /-! ## 二次方程（任意域） -/
 
 /-- `y² = s²` ⇒ `y = s ∨ y = −s`（域沒有零因子）。 -/

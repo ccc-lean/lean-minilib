@@ -355,6 +355,7 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `LinearOrderedField.deriv_comp` | `HasDerivAt.comp` | |
 | `LinearOrderedField.deriv_inv` | `HasDerivAt.inv` | |
 | `LinearOrderedField.deriv_div` | `HasDerivAt.div` | |
+| `LinearOrderedField.deriv_inverse` | `HasDerivAt.of_local_left_inverse` | Mathlib 只要求在 `f a` 附近是反函數 |
 | `LinearOrderedField.fermat` | `IsLocalMax.hasDerivAt_eq_zero` | |
 | `RealAnalysis.IVT` | `intermediate_value_Icc` | |
 | `RealAnalysis.EVT` | `IsCompact.exists_isMaxOn` | Mathlib 對緊緻集 |

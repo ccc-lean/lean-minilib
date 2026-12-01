@@ -15,14 +15,14 @@
 | 2 | [`Minilib.NumberTheory`](../Minilib/NumberTheory.lean) | 19 |
 | 3 | [`Minilib.Set`](../Minilib/Set.lean) | 65 |
 | 4 | [`Minilib.Function`](../Minilib/Function.lean) | 17 |
-| 5 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 83 |
+| 5 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 85 |
 | 6 | [`Minilib.GroupHom`](../Minilib/GroupHom.lean) | 10 |
 | 7 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
 | 8 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 20 |
 | 9 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 48 |
 | 10 | [`Minilib.Order`](../Minilib/Order.lean) | 95 |
 | 11 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
-| 12 | [`Minilib.Limits`](../Minilib/Limits.lean) | 51 |
+| 12 | [`Minilib.Limits`](../Minilib/Limits.lean) | 52 |
 | 13 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 21 |
 | 14 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 27 |
 | 15 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 26 |
@@ -34,7 +34,7 @@
 | 21 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 73 |
 | 22 | [`Minilib.Complex`](../Minilib/Complex.lean) | 78 |
 
-統計：定理 739、定義 108、類別 8、結構 1、實例 23、公理 4。
+統計：定理 742、定義 108、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -399,6 +399,8 @@
 | `Field.mul_div_mul` | 定理 | `a * b / c = a / c * b`。 |
 | `Field.mul_div_assoc` | 定理 | `a * b / c = a * (b / c)`。 |
 | `Field.div_eq_div_of_mul_eq` | 定理 | 交叉相乘：`a·d = c·b`（`b, d ≠ 0`）⇒ `a/b = c/d`。 |
+| `Field.inv_eq_of_mul_eq_one` | 定理 | `a·b = 1` ⇒ `a⁻¹ = b`。 |
+| `Field.div_eq_inv_div` | 定理 | `x/y = (y/x)⁻¹`（`x, y ≠ 0`）。 |
 
 ### 二次方程（任意域）
 
@@ -852,6 +854,7 @@
 | `LinearOrderedField.continuousAt_local_bound` | 定理 | 連續點的局部上界。 |
 | **`LinearOrderedField.continuousAt_gap`** | 定理 | **局部正間隙**：若 `f x < M` 且 `f` 在 `x` 連續，則在 `x` 附近 `f` 被某個嚴格小於 `M` 的常數 `C` 控制。 |
 | `LinearOrderedField.continuousAt_of_deriv` | 定理 | 可微 ⇒ 連續。 |
+| **`LinearOrderedField.deriv_inverse`** | 定理 | **反函數的導數**：`g` 是 `f` 的右反函數（`f(g y) = y`）、`g(f a) = a`、`g` 在 `f a` 連續、 `f'(a) ≠ 0` ⇒ `g'(f a) = 1/f'(a)`。 差商 `(g y − a)/(y − f a)` 等於 `f` 的差商在 `g y` 處的倒數；由 `f(g y) = y` 可知 `y ≠ f a ⇒ g y ≠ a`，所以不必另設單射。 |
 
 ---
 

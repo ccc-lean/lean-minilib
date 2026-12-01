@@ -441,6 +441,11 @@ example (f g : Minilib.Real → Minilib.Real) (a f' g' : Minilib.Real) (hf : Has
     HasDerivAt (fun x => f x / g x) a ((f' * g a - f a * g') * (Field.inv (g a) * Field.inv (g a))) :=
   deriv_div hf hg ha
 
+/-- **反函數的導數**：`g'(f a) = 1/f'(a)`。 -/
+example (f g : Minilib.Real → Minilib.Real) (a f' : Minilib.Real) (hf : HasDerivAt f a f') (hf' : f' ≠ 0)
+    (hfg : ∀ y, f (g y) = y) (hga : g (f a) = a) (hgc : ContinuousAt g (f a)) :
+    HasDerivAt g (f a) (Field.inv f') := deriv_inverse hf hf' hfg hga hgc
+
 /-- **夾擠定理**。 -/
 example (f g h : Minilib.Real → Minilib.Real) (a L : Minilib.Real)
     (hfg : ∀ x, x ≠ a → f x ≤ g x) (hgh : ∀ x, x ≠ a → g x ≤ h x)
@@ -970,4 +975,5 @@ end Examples.FDeriv
 #print axioms Minilib.RealAnalysis.cauchy_iff
 #print axioms Minilib.Series.harmonic_diverges
 #print axioms Minilib.GroupHom.injective_iff_ker
+#print axioms Minilib.LinearOrderedField.deriv_inverse
 #print axioms Minilib.Real.sqrt_two_irrational
