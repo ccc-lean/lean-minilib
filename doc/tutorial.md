@@ -26,8 +26,8 @@ minilib 是一個極小的 Lean 4 函式庫，涵蓋邏輯、集合、代數、�
 微積分、機率統計六個領域。它有三條不可妥協的原則。
 
 **原則一：不依賴 Mathlib。**
-只用 Lean 4 core（kernel 加上 `Init`）。整個函式庫約 5,000 行，
-編譯產物約 3.6 MB，規模小到可以考慮讓純前端（WASM）的 Lean 檢查器離線載入。
+只用 Lean 4 core（kernel 加上 `Init`）。整個函式庫約 5,500 行，
+編譯產物約 4.6 MB，規模小到可以考慮讓純前端（WASM）的 Lean 檢查器離線載入。
 代價是沒有 `ring`、`linarith`、`simp_arith` 等自動化 tactic，
 每一條定理都要手寫證明。
 
@@ -1122,28 +1122,522 @@ $$
 
 ---
 
-## 8. 結論（Conclusion）
+## 8. 擴充：多項式、複數、平方根與數列
 
-### 8.1 這套設計換來了什麼
+### 8.1 多項式：係數串列、Horner 求值與因式定理
+
+代數層回答了「環與域有哪些運算律」，但尚未處理有限長代數式的求值與根。
+本庫刻意不引入正規化多項式或商同餘，而是把多項式直接表示成係數串列：
+低次項在前，尾端的零則保留。
+
+```lean
+/-- 多項式：係數串列，低次在前。 -/
+abbrev Poly (R : Type) := List R
+
+namespace Poly
+
+open Ring CommRing
+
+variable {R : Type} [CommRing R]
+
+/-- 求值（Horner）：`eval (a :: p) x = a + x · eval p x`。 -/
+def eval : Poly R → R → R
+  | [], _ => 0
+  | a :: p, x => a + x * eval p x
+```
+
+$$
+(a_0,a_1,\ldots,a_n)
+\;\longleftrightarrow\;
+a_0+a_1x+\cdots+a_nx^n
+$$
+
+這個取捨很直接：不做正規化，就不必證明「刪掉尾端零後仍代表同一多項式」，
+所有運算都可以立刻定義在串列上。代價是尾端零不會自動消失，
+`natDegree` 因而只是長度減一所得的形式次數上界；
+使用上則以對所有 $`x`$ 的求值相等來描述同一多項式。
+
+固定 $`x`$ 後，求值把多項式運算送到交換環 $`R`$ 中。
+`eval_add`、`eval_smul` 與 `eval_mul` 共同說明求值保持環同態。
+
+```lean
+/-- **求值保乘法**：`(p·q)(x) = p(x)·q(x)`。 -/
+theorem eval_mul (p q : Poly R) (x : R) : eval (mul p q) x = eval p x * eval q x := by
+  induction p with
+  | nil => simp only [mul, eval_nil, zero_mul]
+  | cons a p ih =>
+    show eval (add (smul a q) ((0 : R) :: mul p q)) x = _
+    simp only [eval_add, eval_smul, eval_cons, ih]; ring_ac
+```
+
+$$
+\begin{aligned}
+\operatorname{eval}(p+q,x)
+  &=\operatorname{eval}(p,x)+\operatorname{eval}(q,x),\\
+\operatorname{eval}(cp,x)
+  &=c\,\operatorname{eval}(p,x),\\
+\operatorname{eval}(pq,x)
+  &=\operatorname{eval}(p,x)\operatorname{eval}(q,x).
+\end{aligned}
+$$
+
+因式定理則以「綜合除法」實作。`divLin p a` 是 $`p`$ 除以 $`x-a`$ 所得的商；
+其遞迴形式仍然只操作串列，不需要多項式的長除法資料結構。
+
+```lean
+/-- 綜合除法：`p` 除以 `x − a` 的商。 -/
+def divLin : Poly R → R → Poly R
+  | [], _ => []
+  | [_], _ => []
+  | _ :: b :: p, a => eval (b :: p : Poly R) a :: divLin (b :: p) a
+
+/-- **因式定理（餘式形式）**：`p(x) = (x − a)·q(x) + p(a)`。 -/
+theorem eval_eq_divLin (p : Poly R) (a x : R) :
+    eval p x = (x - a) * eval (divLin p a) x + eval p a
+
+/-- **因式定理**：`p(a) = 0` 則 `x − a` 整除 `p`。 -/
+theorem factor_of_root {p : Poly R} {a : R} (h : eval p a = 0) :
+    ∀ x, eval p x = (x - a) * eval (divLin p a) x
+
+/-- **根的個數**：域上 `p = q ++ [k]`（`k ≠ 0`，次數 `n = q.length`）
+    的相異根至多 `n` 個。用因式定理逐一除去 `x − r`。 -/
+theorem card_roots_le {F : Type} [Field F] (n : Nat) :
+    ∀ (q : List F) (k : F), q.length = n → k ≠ 0 →
+    ∀ rs : List F, rs.Nodup → (∀ r ∈ rs, eval (q ++ [k]) r = 0) → rs.length ≤ n
+```
+
+因式定理先給出帶餘式的恆等式：
+
+$$
+p(x)=(x-a)q(x)+p(a),
+\qquad q=\operatorname{divLin}(p,a).
+$$
+
+若 $`p(a)=0`$ ，餘式消失，因此
+
+$$
+p(a)=0
+\quad\Longrightarrow\quad
+p(x)=(x-a)q(x).
+$$
+
+`card_roots_le` 的證明則反覆使用這條結果：從相異根中選出一個 $`r`$，
+以 $`x-r`$ 除掉它，再利用域的無零因子性質處理其餘根。
+在 $`n`$ 次多項式上，歸納得到
+
+$$
+\left|\{r\in F\mid p(r)=0\}\right|\le n.
+$$
+
+這也說明 `q ++ [k]` 的用途：當 $`k\ne0`$ 時，$`k`$ 是真正的首項係數，
+多項式的真次數就是 `q.length`；無須另建一套正規化次數資料結構。
+
+### 8.2 複數：把每個域公理拆成兩個實數恆等式
+
+幾何章已把平面點表示成實數有序對；複數章則進一步要求
+實部與虛部能進行四則運算。若直接用兩個有序對，常數與運算會變得笨重；
+`structure Complex` 因而保留具名欄位。
+
+```lean
+/-- 複數：實部與虛部。 -/
+structure Complex where
+  re : Real
+  im : Real
+```
+
+複數成為域的關鍵，是把每個環公理拆成實部、虛部兩個等式。
+`ring_ac` 來自 `Algebra` 層：它展開分配律，再用交換律與結合律把兩邊排成同一個單項式和；
+它不是 Mathlib 的 `ring` tactic，**不會自動消去** `t + -t`。
+`ring_ac_cancel t` 則由使用者指出展開後會互相抵消的項 `t`，
+巨集在另一邊補上 `t + -t` 再交給 `ring_ac`，例如證明倒數的虛部為零時使用它。
+
+```lean
+noncomputable instance : Field Complex where
+  add_assoc a b c := ext (by simp only [add_re]; ring_ac) (by simp only [add_im]; ring_ac)
+  add_comm a b := ext (by simp only [add_re]; ring_ac) (by simp only [add_im]; ring_ac)
+  add_zero a := ext (add_zero a.re) (add_zero a.im)
+  add_left_neg a := ext (add_left_neg a.re) (add_left_neg a.im)
+  mul_assoc a b c := ext (by simp only [mul_re, mul_im]; ring_ac)
+    (by simp only [mul_re, mul_im]; ring_ac)
+  one_mul a := ext (by simp only [mul_re, one_re, one_im]; ring_ac)
+    (by simp only [mul_im, one_re, one_im]; ring_ac)
+  mul_one a := ext (by simp only [mul_re, one_re, one_im]; ring_ac)
+    (by simp only [mul_im, one_re, one_im]; ring_ac)
+  left_distrib a b c := ext (by simp only [mul_re, add_re, add_im]; ring_ac)
+    (by simp only [mul_im, add_re, add_im]; ring_ac)
+  right_distrib a b c := ext (by simp only [mul_re, add_re, add_im]; ring_ac)
+    (by simp only [mul_im, add_re, add_im]; ring_ac)
+  zero_ne_one h := zero_ne_one (congrArg Complex.re h)
+  mul_comm a b := ext (by simp only [mul_re]; ring_ac) (by simp only [mul_im]; ring_ac)
+  inv := inv
+  mul_inv_cancel z hz := by
+    have hn := Field.mul_inv_cancel (normSq z) (normSq_ne_zero hz)
+    apply ext
+    · show z.re * (z.re * Field.inv (normSq z)) - z.im * (-z.im * Field.inv (normSq z)) = 1
+      rw [← hn]; simp only [normSq]; ring_ac
+    · show z.re * (-z.im * Field.inv (normSq z)) + z.im * (z.re * Field.inv (normSq z)) = 0
+      ring_ac_cancel (z.re * z.im * Field.inv (normSq z))
+```
+
+這個例子也展示了兩種代數 tactic 的分工：`ring_ac` 負責把等式變形到相同形狀，
+`ring_ac_cancel` 只負責補上需要抵消的那一對項。
+
+令 $`z=a+bi`$ 。虛數單位與共軛是另外兩個最重要的定義。
+`conj` 保持加法與乘法，並且作用兩次回到原數。
+
+```lean
+/-- **`i² = −1`**。 -/
+theorem I_mul_I : I * I = -1 :=
+  ext (by simp only [mul_re, I_re, I_im, neg_re, one_re]; ring_ac)
+    (by simp only [mul_im, I_re, I_im, neg_im, one_im]; ring_ac)
+
+/-- 共軛 `conj (a + bi) = a − bi`。 -/
+noncomputable def conj (z : Complex) : Complex := ⟨z.re, -z.im⟩
+
+/-- 共軛保乘法。 -/
+theorem conj_mul (z w : Complex) : conj (z * w) = conj z * conj w :=
+  ext (by simp only [conj_re, mul_re, conj_im]; ring_ac)
+    (by simp only [conj_im, mul_im, conj_re]; ring_ac)
+
+/-- **`z · conj z = |z|²`**。 -/
+theorem mul_conj (z : Complex) : z * conj z = ofReal (normSq z) := by
+  apply ext
+  · simp only [mul_re, conj_re, conj_im, ofReal_re, normSq]; ring_ac
+  · show z.re * -z.im + z.im * z.re = 0
+    rw [mul_neg, mul_comm z.im, add_left_neg]
+
+/-- **模平方乘法性**：`|zw|² = |z|²|w|²`（Brahmagupta–Fibonacci 恆等式）。 -/
+theorem normSq_mul (z w : Complex) : normSq (z * w) = normSq z * normSq w := by
+  simp only [normSq, mul_re, mul_im]
+  ring_ac_cancel (z.re * z.im * w.re * w.im + z.re * z.im * w.re * w.im)
+```
+
+因此有以下恆等式：
+
+$$
+i^2=-1,\qquad
+\overline{z+w}=\bar z+\bar w,\qquad
+\overline{zw}=\bar z\,\bar w,\qquad
+\overline{\bar z}=z.
+$$
+
+模平方 $`\lvert z\rvert^2=\operatorname{re}(z)^2+\operatorname{im}(z)^2`$ 同時滿足
+
+$$
+z\bar z=\lvert z\rvert^2,
+\qquad
+\lvert zw\rvert^2=\lvert z\rvert^2\lvert w\rvert^2.
+$$
+
+### 8.3 平方根：從中間值定理取得存在性
+
+平方根模組沒有重做 √2 那樣的上確界論證；
+它直接複用實分析層的中間值定理。對非負 $`a`$ ，考慮連續函數
+$`x\mapsto x^2`$ 在區間 $`[0,a+1]`$ 上的值，即可得到平方根的存在性。
+
+```lean
+/-- **平方根存在**：`0 ≤ a ⇒ ∃ r ≥ 0, r² = a`（IVT 用在 `x ↦ x²`、`[0, a+1]`）。 -/
+theorem exists_sqrt {a : Real} (ha : 0 ≤ a) : ∃ r, 0 ≤ r ∧ r * r = a := by
+  have h1 : (1 : Real) ≤ a + 1 := le_add_of_nonneg_left ha
+  have hb : (0 : Real) ≤ a + 1 := le_trans _ _ _ zero_le_one h1
+  have hfb : a ≤ (a + 1) * (a + 1) := by
+    have h := mul_le_mul_left h1 (a + 1) hb
+    rw [mul_one] at h
+    exact le_trans _ _ _ (le_add_of_nonneg_right zero_le_one) h
+  obtain ⟨r, hr0, _, hr⟩ := IVT (f := fun x => x * x) hb
+    (fun x _ _ => continuousAt_mul (continuousAt_id x) (continuousAt_id x))
+    (by show (0 : Real) * 0 ≤ a; rw [mul_zero]; exact ha) hfb
+  exact ⟨r, hr0, hr⟩
+```
+
+`sqrt` 使用 `Classical.choose` 選定上述存在性證明提供的非負根；
+負數則約定其值為零。這是 `noncomputable` 的原因，也是本庫不追求
+可執行實數運算的又一例證。
+
+```lean
+/-- 平方根（`a < 0` 時為 `0`）。 -/
+noncomputable def sqrt (a : Real) : Real :=
+  if h : 0 ≤ a then Classical.choose (exists_sqrt h) else 0
+
+/-- **唯一性**：非負的 `r` 滿足 `r² = a` 就是 `√a`。 -/
+theorem sqrt_eq_of {a r : Real} (hr : 0 ≤ r) (h : r * r = a) : sqrt a = r := by
+  have ha : 0 ≤ a := by rw [← h]; exact sq_nonneg r
+  exact eq_of_mul_self_eq (sqrt_nonneg a) hr (by rw [mul_self_sqrt ha, h])
+```
+
+唯一性來自「非負數的平方相等則數相等」，所以平方根不需要另加一條公理。
+
+平方根也讓本庫能證明 Cauchy–Schwarz 與 Minkowski 不等式。
+前者來自二維 Lagrange 恆等式，後者則把兩個平方比較轉回非負數的平方比較。
+
+```lean
+/-- **Cauchy–Schwarz**：`ac + bd ≤ √(a²+b²) · √(c²+d²)`。 -/
+theorem cauchy_schwarz (a b c d : Real) :
+    a * c + b * d ≤ sqrt (a * a + b * b) * sqrt (c * c + d * d) := by
+  have hA : 0 ≤ a * a + b * b := add_nonneg (sq_nonneg a) (sq_nonneg b)
+  have hC : 0 ≤ c * c + d * d := add_nonneg (sq_nonneg c) (sq_nonneg d)
+  refine le_of_mul_self_le (mul_nonneg (sqrt_nonneg _) (sqrt_nonneg _)) ?_
+  rw [mul_mul_self, mul_self_sqrt hA, mul_self_sqrt hC]
+  exact cauchy_schwarz_sq a b c d
+
+/-- **Minkowski（三角）不等式**：
+    `√((a+c)² + (b+d)²) ≤ √(a²+b²) + √(c²+d²)`。 -/
+theorem sqrt_add_le (a b c d : Real) :
+    sqrt ((a + c) * (a + c) + (b + d) * (b + d))
+      ≤ sqrt (a * a + b * b) + sqrt (c * c + d * d)
+```
+
+$$
+ac+bd\le \sqrt{a^2+b^2}\sqrt{c^2+d^2},
+$$
+
+$$
+\sqrt{(a+c)^2+(b+d)^2}
+\le
+\sqrt{a^2+b^2}+\sqrt{c^2+d^2}.
+$$
+
+`sqrt_add_le` 的左側正是複數模長平方的平方根，因此直接推出
+`Complex.abs_add`；套回平面點的歐氏距離定義，也就得到
+`Point.dist_triangle`。
+
+```lean
+/-- **三角不等式**：`|z + w| ≤ |z| + |w|`（Minkowski 不等式）。 -/
+theorem abs_add (z w : Complex) : abs (z + w) ≤ abs z + abs w :=
+  Real.sqrt_add_le z.re z.im w.re w.im
+```
+
+$$
+\lvert z+w\rvert\le \lvert z\rvert+\lvert w\rvert,
+\qquad
+d(p,r)\le d(p,q)+d(q,r).
+\]
+
+最後，配方把一般二次方程化為兩個平方根。當 $`a\ne0`$ 且判別式非負時：
+
+```lean
+/-- **二次方程求根公式**：`a ≠ 0`、`D = b² − 4ac ≥ 0` 時，
+    `ax² + bx + c = 0 ⇔ x = (−b + √D)/(2a) ∨ x = (−b − √D)/(2a)`。 -/
+theorem quadratic_formula {a b c x : Real} (ha : a ≠ 0)
+    (hD : 0 ≤ b * b - 2 * 2 * a * c) :
+    a * x * x + b * x + c = 0 ↔
+      x = (-b + sqrt (b * b - 2 * 2 * a * c)) / (2 * a) ∨
+      x = (-b - sqrt (b * b - 2 * 2 * a * c)) / (2 * a)
+```
+
+$$
+ax^2+bx+c=0
+\iff
+x=\frac{-b+\sqrt{b^2-4ac}}{2a}
+\;\lor\;
+x=\frac{-b-\sqrt{b^2-4ac}}{2a}.
+$$
+
+### 8.4 多項式遇上微積分：連續、導數與無窮遠符號
+
+多項式求值是有限個多項式運算的複合，因此其連續性與可微性可以逐項歸納。
+這部分只使用任意有序域的代數與極限，不需要實數的完備性。
+
+```lean
+/-- **多項式處處連續**。 -/
+theorem continuousAt_eval (p : Poly F) (a : F) : ContinuousAt (fun x => eval p x) a := by
+  induction p with
+  | nil => exact continuousAt_const 0 a
+  | cons c p ih =>
+    show ContinuousAt (fun x => c + x * eval p x) a
+    exact continuousAt_add (continuousAt_const c a) (continuousAt_mul (continuousAt_id a) ih)
+
+/-- 形式導數：`(c + x·q)' = q + x·q'`。 -/
+def derivPoly {R : Type} [CommRing R] : Poly R → Poly R
+  | [] => []
+  | _ :: p => add p ((0 : R) :: derivPoly p)
+
+/-- **多項式可微**，導數就是形式導數的值。 -/
+theorem deriv_eval (p : Poly F) (a : F) :
+    HasDerivAt (fun x => eval p x) a (eval (derivPoly p) a) := by
+  induction p with
+  | nil => exact deriv_const 0 a
+  | cons c p ih =>
+    have h := deriv_add (deriv_const c a) (deriv_mul (deriv_id a) ih)
+    have he : 0 + (1 * eval p a + a * eval (derivPoly p) a) = eval (derivPoly (c :: p)) a := by
+      show _ = eval (add p ((0 : F) :: derivPoly p)) a
+      rw [eval_add, eval_cons]; ring_ac
+    rw [he] at h
+    exact h
+```
+
+接下來是首項係數控制兩端行為的問題。Horner 形式使證明可以逐層進行：
+若尾端多項式在+∞ 端最終為正，那麼
+$`c+x\,g(x)`$ 也在+∞ 端最終為正；對−∞ 端，
+乘上負的 $`x`$ 會使符號翻轉。
+
+```lean
+/-- Horner 一步保持 `+∞` 端為正：`g` 最終為正 ⇒ `c + x·g` 最終 `≥ 1`。 -/
+theorem step_atTop {g : F → F} (c : F) (hg : PosAtTop g) :
+    PosAtTop (fun x => c + x * g x)
+
+/-- **首項係數為正 ⇒ `x → +∞` 時最終為正**。 -/
+theorem pos_atTop (q : List F) {k : F} (hk : 0 < k) :
+    PosAtTop (fun x => eval (q ++ [k]) x)
+
+/-- **`x → −∞` 時的符號由次數奇偶決定**（首項係數為正）。 -/
+theorem atBot_parity (q : List F) {k : F} (hk : 0 < k) :
+    (q.length % 2 = 0 → PosAtBot (fun x => eval (q ++ [k]) x)) ∧
+    (q.length % 2 = 1 → NegAtBot (fun x => eval (q ++ [k]) x))
+
+/-- **奇次實多項式必有實根**：`p = q ++ [k]`、`k ≠ 0`、次數 `q.length` 為奇數。 -/
+theorem odd_degree_root (q : List Real) {k : Real} (hk : k ≠ 0)
+    (hodd : q.length % 2 = 1) : ∃ x, eval (q ++ [k]) x = 0
+```
+
+若首項係數 $`k>0`$ 且真次數為 $`n`$ ，則：
+
+$$
+n\text{ 為偶數}\Longrightarrow
+\text{多項式在−∞ 端最終為正},
+$$
+
+$$
+n\text{ 為奇數}\Longrightarrow
+\text{多項式在−∞ 端最終為負}.
+$$
+
+`odd_degree_root` 先處理正首項係數：多項式在−∞ 端為負，
+在+∞ 端為正，再由 IVT 得到根。負首項係數則先乘以 $`-1`$ ，
+把符號問題化為前一種情況。因此得到
+
+$$
+\deg p\text{ 為奇數}
+\quad\Longrightarrow\quad
+\exists x\in\mathbb R,\;p(x)=0.
+$$
+
+### 8.5 數列：不用 Filter 的 ε–N 極限
+
+本庫沒有引入 Filter 抽象。函數極限使用 `Limits` 中的 `TendsTo`，
+數列極限則直接定義在自然數上下標上。兩套定義刻意分開，
+使教程可以先看清極限本身，而不先引入 filter 的基礎設施。
+
+```lean
+/-- 數列 `u` 收斂到 `L`：`∀ ε > 0, ∃ N, ∀ n ≥ N, |uₙ − L| < ε`。 -/
+def SeqTendsTo (u : Nat → F) (L : F) : Prop :=
+  ∀ ε, 0 < ε → ∃ N : Nat, ∀ n, N ≤ n → abs (u n - L) < ε
+
+/-- **數列極限唯一**。 -/
+theorem seq_unique {u : Nat → F} {L M : F} (hL : SeqTendsTo u L) (hM : SeqTendsTo u M) :
+    L = M
+
+/-- **`1/(n+1) → 0`**（Archimedean 性質）。 -/
+theorem seq_inv_nat : SeqTendsTo (fun n => inv (natCast n + 1)) 0
+
+/-- **單調收斂定理**：遞增且有上界的實數列收斂（極限為上確界，且是一個上界）。 -/
+theorem monotone_convergence {u : Nat → Real} (hmono : ∀ n, u n ≤ u (n + 1))
+    (hbd : ∃ B, ∀ n, u n ≤ B) : ∃ L, SeqTendsTo u L ∧ ∀ n, u n ≤ L
+```
+
+數列極限的定義就是
+
+$$
+\forall\varepsilon>0\;\exists N\;\forall n\ge N,
+\qquad |u_n-L|<\varepsilon.
+$$
+
+`seq_unique` 以反證法使用三角不等式：若同一數列收斂到 $`L<M`$，
+取足夠小的 $`\varepsilon`$ 就會同時推出 $`u_n-L<\varepsilon`$
+與 $`M-u_n<\varepsilon`$ ，從而得到 $`M-L<2\varepsilon`$ 的矛盾。
+
+`seq_inv_nat` 則是 Archimedean 性質的第一個應用：
+對任意正 $`\varepsilon`$，可選取足夠大的自然數 $`N`$，
+使得 $`1/(N+1)<\varepsilon`$ 。
+
+```lean
+/-- **`1/(n+1) → 0`**（Archimedean 性質）。 -/
+theorem seq_inv_nat : SeqTendsTo (fun n => inv (natCast n + 1)) 0 := by
+  intro ε hε
+  obtain ⟨N, hN⟩ := archimedean (inv ε)
+  refine ⟨N, fun n hn => ?_⟩
+  have hd : inv ε < natCast n + 1 :=
+    lt_trans (lt_of_lt_of_le hN (natCast_le_natCast hn)) (lt_add_one _)
+  have hdpos : 0 < natCast n + 1 := lt_of_le_of_lt (natCast_nonneg n) (lt_add_one _)
+  have hle : inv (natCast n + 1) ≤ ε := by
+    have h := inv_le_inv (inv_pos hε) (le_of_lt hd)
+    rwa [Field.inv_inv ε (Ne.symm hε.right)] at h
+  have hlt : inv (natCast n + 1) < ε := ⟨hle, fun heq => hd.right (by
+    rw [← heq, Field.inv_inv _ (Ne.symm hdpos.right)])⟩
+  show abs (inv (natCast n + 1) - 0) < ε
+  rw [sub_zero, abs_of_nonneg (le_of_lt (inv_pos hdpos))]
+  exact hlt
+```
+
+單調收斂定理則真正使用實數完備性。令 $`S`$ 為數列各項組成的集合，
+由 `completeness` 取得其上確界 $`L`$ ；再用 $`L-\varepsilon/2`$ 附近的
+某個數列項與單調性，證明所有充分大的項都落在 $`L`$ 的 $`\varepsilon`$ 鄰域內。
+
+$$
+u_0\le u_1\le u_2\le\cdots\le B
+\quad\Longrightarrow\quad
+\exists L,\quad u_n\to L\ \land\ u_n\le L.
+$$
+
+遞減版本由對整個數列取負號得到。
+
+### 8.6 公理稽核：擴充模組沒有新增公理
+
+這些模組的共同原則是「**本層零新增公理**」；它們仍可依賴下層既有的公理。
+
+| 模組 | 主要依賴 | 本層新增公理 |
+|---|---|---|
+| `Minilib.Polynomial` | `Minilib.Algebra` | 無 |
+| `Minilib.Complex` | `Minilib.Sqrt`、實數域 | 無 |
+| `Minilib.Sqrt` | `Minilib.RealAnalysis` | 無 |
+| `Minilib.PolyCalculus` | `Minilib.Polynomial`、`Minilib.RealAnalysis` | 無 |
+| `Minilib.Sequence` | `Minilib.Real` | 無 |
+
+「零新增」不表示稽核結果只剩 Lean core 公理。例如
+`Minilib.Poly.eval_mul` 不依賴本庫任何公理（`Algebra` 層的公理只是類別欄位）；
+`Minilib.Real.exists_sqrt` 則會顯示 `Minilib.completeness`
+與使用選擇所需的 core 依賴。重點是這些依賴都已在較低層公開宣告。
+
+可用 `#print axioms` 逐一檢查，例如：
+
+- `#print axioms Minilib.Poly.eval_mul`
+- `#print axioms Minilib.Poly.card_roots_le`
+- `#print axioms Minilib.Real.exists_sqrt`
+- `#print axioms Minilib.RealAnalysis.odd_degree_root`
+- `#print axioms Minilib.RealAnalysis.monotone_convergence`
+
+其中 `exists_sqrt`、`odd_degree_root` 與 `monotone_convergence`
+分別經由 IVT、完備性或上確界使用 `completeness`；
+其餘結果則沿用較低層已公開的依賴。
+
+CI 中的 `scripts/AxiomAudit.lean` 會批次執行這類稽核，
+檢查全部定理所依賴的公理是否都屬於已核准清單。
+因此新增模組即使沒有自己的 `axiom` 宣告，也不能意外引入未揭露的公理。
+
+---
+
+## 9. 結論（Conclusion）
+
+### 9.1 這套設計換來了什麼
 
 | 目標 | 達成方式 | 驗證方式 |
 |---|---|---|
-| 極小編譯產物 | 只依賴 Lean core | `lake build` 產物約 3.6 MB |
-| 公理透明 | 公理集中於每層檔頭與 `axioms.md` | `#print axioms` 稽核 |
+| 極小編譯產物 | 只依賴 Lean core | 約 5,500 行、`.olean` 約 4.6 MB（`scripts/budget.sh`） |
+| 公理透明 | 公理集中於每層檔頭與 `axioms.md` | `#print axioms`；CI 以 `scripts/AxiomAudit.lean` 稽核全部定理 |
 | 分層可選載入 | `Set` 與 `Geometry` 零公理 | 看 `import` 行 |
-| 教學可用性 | 每個模組都有可執行範例 | `lake build Examples` |
+| 教學可用性 | 每個模組都有可執行範例 | `lake build` |
 | 公理相對一致 | 提供 `uniformProbSpace` 模型 | 編譯 `ProbSpace` 實例 |
 
-### 8.2 目前狀態
+### 9.2 目前狀態
 
 已完成：邏輯、集合、代數、微積分骨架（含 Archimedean 性質）、
 幾何（含畢氏定理與平行四邊形定律）、機率（含 Bayes 與全機率公式）、
 有限統計（平均數與變異數）。
 
-之後又完成了 ε-δ 極限與導數、IVT／EVT／Rolle／MVT、複數域與多項式因式定理；
-待辦見 [`roadmap.md`](roadmap.md)。
+之後又完成了 ε-δ 極限與導數、IVT／EVT／Rolle／MVT，以及第 8 章的
+多項式、複數、平方根、多項式微積分與數列；待辦見 [`roadmap.md`](roadmap.md)。
 
-### 8.3 給新貢獻者的三條實務提醒
+### 9.3 給新貢獻者的三條實務提醒
 
 1. **選對層**：只用環公理就放 `Algebra`，只用序與域公理就放 `Order`／`Limits`，用到完備性才放 `Real`／`RealAnalysis`。
    上層定理不得在下層重複。

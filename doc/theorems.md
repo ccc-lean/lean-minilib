@@ -1,207 +1,980 @@
 # minilib 定理總覽
 
-本文件列出 minilib 已證明的定義與定理，依模組分層。
-每個名字皆可用 `#print axioms Minilib.<名稱>` 稽核其公理依賴；
-各層公理來源見 [`axioms.md`](axioms.md)。
+> 本檔由 `scripts/gen_theorems.py` 從原始碼自動產生，**請勿手改**；
+> 改了定理或 docstring 後執行 `python3 scripts/gen_theorems.py`。
+> CI 會檢查本檔是否與原始碼同步。
 
-標記說明：**粗體**＝該層的招牌定理；`axiom`＝公理；其餘為定理。
+每個名字都可用 `#print axioms Minilib.<名稱>` 稽核公理依賴；
+各層公理見 [`axioms.md`](axioms.md)。**粗體**＝docstring 標為招牌的結果。
 
----
+## 模組索引
 
-## 1. 邏輯（`Minilib/Logic.lean`）
+| # | 模組 | 宣告數 |
+|---|---|---|
+| 1 | [`Minilib.Logic`](../Minilib/Logic.lean) | 22 |
+| 2 | [`Minilib.Set`](../Minilib/Set.lean) | 65 |
+| 3 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 79 |
+| 4 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
+| 5 | [`Minilib.Order`](../Minilib/Order.lean) | 77 |
+| 6 | [`Minilib.Real`](../Minilib/Real.lean) | 32 |
+| 7 | [`Minilib.Limits`](../Minilib/Limits.lean) | 38 |
+| 8 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 7 |
+| 9 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 24 |
+| 10 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 10 |
+| 11 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
+| 12 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 57 |
+| 13 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 69 |
+| 14 | [`Minilib.Complex`](../Minilib/Complex.lean) | 66 |
 
-公理：`em`（排中律 `p ∨ ¬p`，本庫唯一邏輯公理）。
-
-| 分類 | 定理 |
-|---|---|
-| 經典推理 | `by_contra`、`dne`、`not_not` |
-| 蘊含 | `imp_refl`、`imp_trans` |
-| 交換／結合 | `and_comm`、`and_assoc`、`or_comm`、`or_assoc` |
-| 德摩根 | `demorgan_or`、`demorgan_and` |
-| 否定與蘊含 | `contraposition`、`not_imp`、`not_false_iff_true` |
-| 分配律 | `and_or_distrib_left`、`or_and_distrib_left` |
-| 量詞 | `forall_and_distrib`、`exists_or_distrib`、`not_forall` |
-| Peano | `succ_ne_zero`、`peano_induction` |
-
----
-
-## 2. 集合（`Minilib/Set.lean`）
-
-定義：`Set α := α → Prop`、`∅`、`univ`、`∪`、`∩`、補集 `compl`、
-差集 `\`、`singleton`、`image`、`preimage`（零公理層；僅 `em` 相關者註明）。
-
-| 分類 | 定理 |
-|---|---|
-| 外延性 | **`ext`**（`funext`＋`propext`）、各 `mem_*` 展開 |
-| 子集 | `subset_refl`、`subset_trans`、`subset_antisymm`、`diff_subset` |
-| 單調 | `image_mono`、`preimage_mono` |
-| 冪等 | `inter_self`、`union_self` |
-| 單位 | `inter_univ`、`union_empty`、`diff_self` |
-| 吸收 | `union_inter_self`、`inter_union_self` |
-| 交換／結合 | `inter_comm`、`union_comm`、`inter_assoc`、`union_assoc` |
-| 分配 | `inter_distrib_left/right`、`union_distrib_left/right` |
-| 補集 | `compl_inter`、`compl_union`、`compl_compl`、`compl_empty`、`compl_univ` |
-| 差集 | `union_compl`（`s ∪ sᶜ = univ`，用 `em`）、`inter_compl_self`、`eq_union_diff`、`union_diff_self` |
-| 映像／原像 | `image_union`、`preimage_union`、`preimage_inter`、`preimage_compl` |
+統計：定理 484、定義 65、類別 7、結構 1、實例 25、公理 4。
 
 ---
 
-## 3. 代數（`Minilib/Algebra.lean`）
+## 1. Minilib.Logic
 
-類別（公理＝欄位）：`Monoid`、`Group`、`Ring`、`CommRing`、`Field`。
+### 經典公理
 
-| 結構 | 定理 |
-|---|---|
-| 么半群 | `one_unique`（左單位元唯一） |
-| 群 | **`mul_left_cancel`**、`mul_right_inv`（右反元素存在）、`mul_right_cancel`、`inv_unique`、`inv_inv`、`one_inv` |
-| 環 | `zero_add`、`add_right_neg`、**`add_left_cancel`**、`add_right_cancel`、`neg_unique`、`neg_neg`、`neg_zero`、`neg_mul`、`mul_neg`、`neg_add`、`neg_sub`、`sub_zero`、`sub_add_cancel`、`sub_add_sub_cancel`、`sub_sub_sub_cancel_right`、`sub_swap`、`sub_eq_zero`、`eq_sub_of_add_eq`、`sub_eq_add_neg` |
-| 環（平方） | `sq`、`sq_neg`、`sq_add`、`sq_sub` |
-| 交換環 | `mul_left_comm` |
-| 域 | **`mul_left_cancel`**、**`mul_eq_zero`**、`inv_mul_cancel`、`inv_ne_zero`、`sq_eq_zero`、`inv_inv`、`div_eq_mul_inv`、`div_self` |
-| 環（基本） | `mul_zero`、`zero_mul`、`sub_self`（`@[simp]`） |
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `em` | **公理** | 排中律：每個命題非真即假。 |
+| `by_contra` | 定理 | 反證法。 |
+| `dne` | 定理 | 雙重否定消去。 |
+| `not_not` | 定理 | `¬¬p ↔ p`。 |
 
----
+### 蘊含
 
-## 4. 微積分（`Order`／`Real`／`Limits`／`RealAnalysis`）
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `imp_refl` | 定理 |  |
+| `imp_trans` | 定理 |  |
 
-序、絕對值 → `Order`；嵌入、完備性、√2 → `Real`；極限、導數、連續 → `Limits`；
-極值與均值 → `RealAnalysis`。公理（全在 `Real`）：`Real : Type`、`instLinearOrderedFieldReal`（線性有序域）、
-`completeness`（Dedekind 完備性）。
+### 合取與析取
 
-定義：`natCast : ℕ → ℝ`、字面值 `OfNat Real 2..9`、序 `<`。
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `and_comm` | 定理 |  |
+| `and_assoc` | 定理 |  |
+| `or_comm` | 定理 |  |
+| `or_assoc` | 定理 |  |
 
-| 分類 | 定理 |
-|---|---|
-| 序基礎 | `zero_lt_one`、`le_of_lt`、`lt_irrefl`、`lt_of_lt_of_le` |
-| 保序運算 | `add_le_add_right`、`add_le_add`、`mul_le_mul_right`、`le_add_of_nonneg_right/left` |
-| 非負封閉 | **`add_nonneg`**、**`mul_nonneg`**、`neg_nonneg`、`sub_nonneg`、`add_eq_zero_of_nonneg` |
-| 減法與序 | `sub_le_self` |
-| 倒數 | **`inv_pos`**（正數倒數為正）、**`inv_le_inv`**（倒數反序） |
-| 平方 | **`sq_nonneg`**（平方非負） |
-| 嵌入（代數） | `natCast_add`、`natCast_mul` |
-| 嵌入（序） | `natCast_nonneg`、`natCast_pos`、**`natCast_le_natCast`**、`natCast_lt_natCast`、**`natCast_inj`** |
-| 完備性 | `completeness`（公理：非空有上界集合有最小上界）、**`archimedean`**（Archimedean 性質）、**`exists_lt_of_sup`**（sup 刻劃：sup 與上界差 ε 內必有元素）、`sub_lt_self`、`sqrt2_not_lt`／`sqrt2_not_gt`、**`sqrt2_exists`** |
-| 冪 | `npow`、`npow_zero/succ`、`Monoid.pow_add`、`npow_one`、`CommRing.npow_two` |
-| 絕對值 | `abs`、`abs_of_nonneg/nonpos`、`abs_le`、`abs_triangle`、`abs_mul`、`abs_sub_of_le`、`abs_sub_self_lt`、`abs_sub_lt_of_mem`、`lt_add_of_pos` |
-| 極限 | **`TendsTo`**、`lim_const`、**`lim_add`**、**`lim_mul`**、`lim_sub`、`lim_neg`、`lim_unique`、**`TendsTo_comp`**、`TendsTo_eventually_pos` |
-| 導數 | **`HasDerivAt`**、`deriv_const/id/add/mul/neg/sub/const_mul`、**`deriv_comp`**（鏈式法則）、**`deriv_continuous`** |
-| 連續 | **`ContinuousAt`**、`ContinuousOn`、`continuousAt_const/id/add/neg/sub/mul/const_mul/comp`、`continuousAt_of_deriv` |
-| 極值與均值 | **`bound_extend`**（有界延拓原理）、**`continuousOn_bddAbove`**、**`EVT`**、**`EVT_min`**、**`fermat`**、**`IVT`**、**`rolle`**、**`MVT`** |
+### 德摩根律
 
----
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `demorgan_or` | 定理 | 德摩根律（析取版），直覺主義可證。 |
+| `demorgan_and` | 定理 | 德摩根律（合取版），需排中律。 |
 
-## 5. 幾何（`Minilib/Geometry.lean`）
+### 否定與蘊含
 
-定義：`Point := Real × Real`、`distSq`、`subP`、`dot`、`cross`、
-`collinear`、`pneg`、向量加法（零新增公理層）。
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `contraposition` | 定理 | 逆否命題。 |
+| `not_imp` | 定理 | 否定蘊含的分解，需排中律。 |
+| `not_false_iff_true` | 定理 | 非假即真。 |
 
-| 分類 | 定理 |
-|---|---|
-| 距離平方 | **`distSq_eq_zero_iff`**（`distSq p q = 0 ↔ p = q`）、`distSq_self`、`distSq_comm`、`distSq_nonneg`、**`distSq_eq_dot_self`** |
-| 外積 | `cross_zero_left/right`、`cross_self`、`cross_neg_left/right` |
-| 內積 | `dot_comm`、`dot_zero_left/right`、`dot_neg_right`、`dot_pneg_left/right/both`、**`dot_add_left`**、**`dot_add_right`**、`dot_add_pneg_self` |
-| 共線（退化） | `collinear_self`、`collinear_left`、`collinear_right` |
-| 中點 | **`midpoint`**、`subP_midpoint_left/right`（差向量為半差向量） |
-| 序（補） | `eq_zero_of_add_self`（兩倍為零則為零） |
-| 招牌 | **`pythagoras`**、**`pythagoras_converse`**（逆畢氏：距離平方相加 ⇔ 垂直）、**`parallelogram`**（平行四邊形定律） |
-| 縮放 | `scale`、`dot_scale_left/right`、`cross_comm`、`cross_scale_left/right`、`subP_scale`、`distSq_scale`、`collinear_scale`（縮放不破壞共線） |
+### 全稱與存在量詞
 
----
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `forall_and_distrib` | 定理 | 全稱對合取分配。 |
+| `and_or_distrib_left` | 定理 | 合取對析取的分配。 |
+| `or_and_distrib_left` | 定理 | 析取對合取的分配。 |
+| `exists_or_distrib` | 定理 | 存在量詞對析取分配。 |
+| `not_forall` | 定理 | `¬∀` 與 `∃¬` 的等價，需排中律。 |
 
-## 6. 機率統計（`Minilib/ProbStat.lean`）
+### Peano 公理（由內建 `Nat` 實現）
 
-類別 `ProbSpace`（公理＝欄位：`p_nonneg`、`p_empty`、`p_full`、`p_add`）。
-
-| 分類 | 定理 |
-|---|---|
-| 基本公式 | **`p_compl`**（`P sᶜ = 1 − P s`）、`p_add_compl`、**`p_le_one`**、`mean_add_const`（平均數平移不變性） |
-| 單調 | `p_mono`、`p_inter_le_left/right`、`p_diff_le` |
-| 容斥 | **`p_union`**（`P(s∪t) = P s + P t − P(s∩t)`）、`p_compl_union` |
-| 差集 | `p_diff`（`P(s\t) = P s − P(s∩t)`） |
-| 條件機率 | **`p_cond`**（定義 `P(s∩t)/P t`）、`p_cond_le_one`、`p_cond_self`、`p_cond_add`（可加性） |
-| 獨立性 | `Independent`（定義 `P(s∩t) = P s·P t`）、`independent_symm`、`independent_compl_left/right`、**`independent_iff_cond`** |
-| 招牌 | **`bayes`**（`P(s\|t) = P(t\|s)·P(s)/P(t)`）、**`p_total`**（全機率公式，二分割）、**`p_total_list_univ`**（n-ary 版）、**`chebyshev`**（Chebyshev 不等式） |
-| 均勻模型 | `setFilter`＋計數引理（`length_setFilter_union`、`setFilter_ne_nil_of_mem`）、`uniform`、`uniform_empty/full`、`uniform_pos`、**`uniformProbSpace`**（公理的具體模型） |
-| 有限統計 | `listSum`、`listSum_append`、`listSum_nonneg`、`listSum_mono`、**`listSum_eq_zero`**、`listSum_congr`、`listSum_add_map`、`listSum_map_mul_neg_left/right`、`listSum_map_id`、`mean`、`mean_congr`、`mean_add_map`、`mean_neg_map`、`mean_nonneg`、`mean_mono`、`mean_map_const`、`variance`、**`variance_nonneg`**、**`variance_eq`**（E[X²]−E[X]²）、`listSum_map_const` |
-| 期望值 | `expectation`、**`markov`**（Markov 不等式：`P{x | c ≤ f x} ≤ E[f]/c`）、`listSum_filter_le`、`mem_setFilter_iff`、`listSum_ge_mul_const`、`le_div_iff_mul_le` |
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `succ_ne_zero` | 定理 | Peano 第三公理：後繼不為零。 |
+| `peano_induction` | 定理 | Peano 歸納公理。 |
 
 ---
 
-## 7. 多項式（`Minilib/Polynomial.lean`）
+## 2. Minilib.Set
 
-零公理層，只依賴 `Algebra`；`Poly R := List R`（低次在前）。
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Set` | 定義 | 集合＝謂詞。 |
+| `—` | 實例 | 屬於集合＝謂詞成立。 |
+| `—` | 實例 | 子集。 |
+| `Set.empty` | 定義 | 空集。 |
+| `Set.univ` | 定義 | 全集。 |
+| `Set.union` | 定義 | 聯集。 |
+| `Set.inter` | 定義 | 交集。 |
+| `Set.compl` | 定義 | 補集。 |
+| `Set.diff` | 定義 | 差集。 |
+| `Set.singleton` | 定義 | 單元集。 |
+| `Set.image` | 定義 | 映像。 |
+| `Set.preimage` | 定義 | 原像。 |
+| `—` | 實例 | `∪` 運算。 |
+| `—` | 實例 | `∩` 運算。 |
+| `—` | 實例 | `\` 運算。 |
+| `—` | 實例 | `∅` 記號。 |
 
-| 分類 | 定理 |
-|---|---|
-| 定義 | `eval`（Horner）、`C`、`X`、`add`、`smul`、`mul`、`natDegree`（形式次數）、`divLin`（綜合除法） |
-| 求值 | `eval_nil`、`eval_cons`、`eval_C`、`eval_X`、`eval_add`、`eval_smul`、**`eval_mul`** |
-| 因式定理 | `length_divLin`、**`eval_eq_divLin`**（`p(x) = (x−a)q(x) + p(a)`）、**`factor_of_root`** |
-| 根的個數（域） | `divLin_append`（綜合除法保留首項）、**`card_roots_le`**（`n` 次至多 `n` 個相異根） |
+### 外延性
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Set.ext` | 定理 | 集合外延性：逐點等價則相等。 |
+| `Set.mem_union` | 定理 |  |
+| `Set.mem_inter` | 定理 |  |
+| `Set.mem_compl` | 定理 |  |
+| `Set.mem_diff` | 定理 |  |
+| `Set.mem_singleton` | 定理 |  |
+| `Set.mem_image` | 定理 |  |
+| `Set.diff_subset` | 定理 | 差集包含於原集合。 |
+| `Set.image_mono` | 定理 | 映像對子集單調。 |
+| `Set.mem_preimage` | 定理 |  |
+| `Set.not_mem_empty` | 定理 |  |
+| `Set.mem_univ` | 定理 |  |
+
+### 子集
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Set.subset_refl` | 定理 |  |
+| `Set.subset_trans` | 定理 |  |
+| `Set.subset_antisymm` | 定理 |  |
+| `Set.subset_union_left` | 定理 |  |
+| `Set.subset_union_right` | 定理 |  |
+| `Set.inter_subset_left` | 定理 |  |
+| `Set.inter_subset_right` | 定理 |  |
+
+### 冪等律、單位律、吸收律
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Set.inter_self` | 定理 | 冪等律（交）。 |
+| `Set.union_self` | 定理 | 冪等律（聯）。 |
+| `Set.inter_univ` | 定理 | 單位律（交全集）。 |
+| `Set.inter_empty` | 定理 | 單位律（交空集）。 |
+| `Set.union_empty` | 定理 | 單位律（聯空集）。 |
+| `Set.diff_self` | 定理 | 自差為空。 |
+| `Set.union_inter_self` | 定理 | 吸收律（聯交）。 |
+| `Set.inter_union_self` | 定理 | 吸收律（交聯）。 |
+
+### 交換律與結合律
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Set.inter_comm` | 定理 |  |
+| `Set.union_comm` | 定理 |  |
+| `Set.inter_assoc` | 定理 |  |
+| `Set.union_assoc` | 定理 |  |
+
+### 分配律
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Set.inter_distrib_left` | 定理 |  |
+| `Set.union_distrib_left` | 定理 |  |
+| `Set.inter_distrib_right` | 定理 | 分配律（右版本，由左版本與交換律導出）。 |
+| `Set.union_distrib_right` | 定理 | 分配律（右版本，由左版本與交換律導出）。 |
+
+### 補集與德摩根律
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Set.compl_inter` | 定理 |  |
+| `Set.compl_union` | 定理 |  |
+| `Set.union_compl` | 定理 | 排中律的集合形式：`s ∪ sᶜ = univ`（依賴 `em`）。 |
+| `Set.eq_union_diff` | 定理 | 子集的差集分解：`s ⊆ t` 時 `t` 可拆成 `s` 與 `t \ s`（依賴 `em`）。 |
+| `Set.union_diff_self` | 定理 | 差集只補上不在 `s` 的部分（無條件成立，依賴 `em`）。 |
+| `Set.inter_compl_self` | 定理 | `s ∩ sᶜ = ∅`。 |
+| `Set.compl_compl` | 定理 | 雙重補集回到原集合（依賴 `em`）。 |
+| `Set.compl_empty` | 定理 | 空集的補集是全集。 |
+| `Set.compl_univ` | 定理 | 全集的補集是空集。 |
+
+### 映像與原像
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Set.image_union` | 定理 |  |
+| `Set.preimage_union` | 定理 |  |
+| `Set.preimage_inter` | 定理 |  |
+| `Set.preimage_compl` | 定理 |  |
+| `Set.preimage_mono` | 定理 | 原像對子集單調。 |
 
 ---
 
-## 8. 複數（`Minilib/Complex.lean`）
+## 3. Minilib.Algebra
 
-零公理層，`Complex := ⟨re, im⟩`。
+### 自然數冪
 
-| 分類 | 定理 |
-|---|---|
-| 結構 | `ext`、`*_re`／`*_im` 分量引理（`@[simp]`）、**`instance : Field Complex`** |
-| 實數嵌入與 `i` | `ofReal`、`I`、**`I_mul_I`**（`i² = −1`）、`I_ne_zero`、`re_add_im`、`ofReal_zero/one/add/neg/mul/inj` |
-| 共軛 | `conj`、`conj_conj`、`conj_add`、`conj_neg`、**`conj_mul`**、`conj_ofReal`、`conj_I`、`conj_eq_self` |
-| 模平方 | `normSq`、`normSq_nonneg`、`normSq_eq_zero`、`normSq_ne_zero`、`normSq_pos`、**`mul_conj`**、`normSq_conj`、`normSq_ofReal`、`normSq_I`、**`normSq_mul`** |
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `npow` | 定義 | 自然數冪：給定乘法與單位元即可定義（適用所有乘法結構）。 |
+| `npow_zero` | 定理 |  |
+| `npow_succ` | 定理 |  |
 
-另：`Algebra` 新增 `CommRing.add_left_comm`、迷你正規化 tactic **`ring_ac`** 與 `ring_ac_cancel`／`ring_ac_cancel_left`
-（展開分配律＋結合／交換律有序改寫；不做消去）。
+### 么半群
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Monoid` | 類別 |  |
+| `—` | 實例 | 么半群給出 `One` 實例（供 `npow` 使用）。 |
+| `Monoid.pow_add` | 定理 | 冪與加法相容：`a^(m+n) = a^m · a^n`。 |
+| `Monoid.npow_one` | 定理 | `a^1 = a`。 |
+| `Monoid.one_unique` | 定理 |  |
+
+### 群
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Group` | 類別 |  |
+| `Group.mul_left_cancel` | 定理 | 左消去律。 |
+| `Group.mul_right_inv` | 定理 | 右反元素存在（由左反元素導出）。 |
+| `Group.mul_right_cancel` | 定理 | 右消去律。 |
+| `Group.inv_unique` | 定理 | 反元素唯一性：`b * a = 1` 且 `a * c = 1` 則 `b = c`。 |
+| `Group.inv_inv` | 定理 | 反元素的反元素。 |
+| `Group.one_inv` | 定理 | 單位元的反元素。 |
+
+### 環
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Ring` | 類別 |  |
+| `—` | 實例 | 減法。 |
+| `Ring.sub_eq_add_neg` | 定理 |  |
+| `Ring.zero_add` | 定理 |  |
+| `Ring.add_right_neg` | 定理 |  |
+| `Ring.add_left_cancel` | 定理 |  |
+| `Ring.add_right_cancel` | 定理 |  |
+| `Ring.neg_unique` | 定理 |  |
+| `Ring.neg_neg` | 定理 |  |
+| `Ring.neg_zero` | 定理 |  |
+| `Ring.mul_zero` | 定理 |  |
+| `Ring.zero_mul` | 定理 |  |
+| `Ring.neg_mul` | 定理 |  |
+| `Ring.mul_neg` | 定理 |  |
+| `Ring.neg_add` | 定理 |  |
+| `Ring.sub_zero` | 定理 |  |
+| `Ring.add_sub_cancel` | 定理 | `(a + b) - b = a`。 |
+| `Ring.sub_add_cancel` | 定理 |  |
+| `Ring.neg_sub` | 定理 |  |
+| `Ring.sub_add_sub_cancel` | 定理 |  |
+| `Ring.sub_sub_sub_cancel_right` | 定理 |  |
+| `Ring.sub_swap` | 定理 |  |
+| `Ring.sub_eq_zero` | 定理 |  |
+| `Ring.eq_sub_of_add_eq` | 定理 |  |
+| `Ring.sq` | 定義 | 平方。 |
+| `Ring.sq_neg` | 定理 |  |
+| `Ring.sq_add` | 定理 | 平方展開（一般環形式，不使用字面值 2）。 |
+| `Ring.sq_sub` | 定理 | 平方差展開。 |
+| `Ring.mul_sub` | 定理 |  |
+| `Ring.sub_mul` | 定理 | `(a - b) * c = a * c - b * c`。 |
+| `Ring.sub_self` | 定理 |  |
+
+### 交換環
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `CommRing` | 類別 |  |
+| `CommRing.mul_left_comm` | 定理 | 乘法左交換（由交換律與結合律導出）。 |
+| `CommRing.sub_add_distrib` | 定理 | 減去和的分配：`a - (b + c) = (a - b) - c`。 |
+| `CommRing.sub_self_add` | 定理 | 減去自身加上某數的差。 |
+| `CommRing.sub_add_right` | 定理 | 和減去某數。 |
+| `CommRing.sub_mul_self` | 定理 | 「兩半合一」時，減去一半等於另一半。 |
+| `CommRing.sq_mul` | 定理 |  |
+| `CommRing.add_add_neg_add` | 定理 | `(a + b) + (a + -b) = a + a`（配對消去）。 |
+| `CommRing.add_add_right` | 定理 | `(p + d) + (q + d) = (p + q) + (d + d)`。 |
+| `CommRing.add_add_left` | 定理 | `(a + x) + (a + y) = (a + a) + (x + y)`。 |
+| `CommRing.pair_neg_pair` | 定理 | `(x + x) + ((-x) + (-x)) = 0`。 |
+| `CommRing.add_add_swap` | 定理 | 四項交換：`(a + b) + (c + d) = (a + c) + (b + d)`。 |
+| `CommRing.add_sub_add` | 定理 | `(a + b) - (c + d) = (a - c) + (b - d)`。 |
+| `CommRing.npow_two` | 定理 | `a² = a^2`。 |
+| `CommRing.sub_sub_self` | 定理 | 減去自身的差再減去。 |
+| `CommRing.mul_sub_mul_add` | 定理 | 平方差：`(a - b) * (a + b) = a² - b²`。 |
+| `CommRing.add_left_comm` | 定理 | 加法左交換（`ring_ac` 用）。 |
+| `Ring.eq_of_eq_add_cancel` | 定理 | `ring_ac_cancel` 用：右邊補上 `t + -t`。 |
+| `Ring.eq_of_add_cancel_eq` | 定理 | `ring_ac_cancel_left` 用：左邊補上 `t + -t`。 |
+
+### 域
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Field` | 類別 |  |
+| `Field.inv_mul_cancel` | 定理 |  |
+| `Field.inv_ne_zero` | 定理 |  |
+| `Field.mul_left_cancel` | 定理 |  |
+| `Field.mul_eq_zero` | 定理 |  |
+| `Field.sq_eq_zero` | 定理 |  |
+| `Field.inv_inv` | 定理 |  |
+| `—` | 實例 | 除法。 |
+| `Field.div_eq_mul_inv` | 定理 |  |
+| `Field.div_self` | 定理 |  |
+| `Field.div_add_distrib` | 定理 |  |
+| `Field.div_mul_div_cancel` | 定理 | 差商相消：`(a / b) * (b / c) = a / c`（`b ≠ 0`）。 |
+| `Field.mul_div_mul` | 定理 | `a * b / c = a / c * b`。 |
+| `Field.mul_div_assoc` | 定理 | `a * b / c = a * (b / c)`。 |
 
 ---
 
-## 9. 平方根（`Minilib/Sqrt.lean`）
+## 4. Minilib.Polynomial
 
-| 分類 | 定理 |
-|---|---|
-| 平方比較（泛型） | `mul_self_le_mul_self`、`le_of_mul_self_le`、**`eq_of_mul_self_eq`**、`mul_mul_self`、**`lagrange`**（二維 Lagrange 恆等式）、`cauchy_schwarz_sq` |
-| 平方根 | **`exists_sqrt`**（由 IVT）、`sqrt`、`sqrt_nonneg`、**`mul_self_sqrt`**、**`sqrt_eq_of`**（唯一性）、`sqrt_mul_self`、`sqrt_mul_self_eq_abs`、`sqrt_zero/one`、`sqrt_mul`、`sqrt_le_sqrt`、`eq_zero_of_sqrt_eq_zero`、`mul_self_sqrt_two` |
-| 不等式 | **`cauchy_schwarz`**、**`sqrt_add_le`**（Minkowski） |
-| 二次方程 | `eq_or_eq_neg_of_mul_self_eq`、`complete_square`（配方）、**`quadratic_formula`**（求根公式，雙向） |
-| 應用 | `Complex.abs`、`abs_nonneg`、`mul_self_abs`、`abs_eq_zero`、`abs_zero`、`abs_I`、`abs_ofReal`、`abs_conj`、**`abs_mul`**、**`abs_add`**；`Point.dist`、`dist_nonneg`、`mul_self_dist`、`dist_self`、`dist_comm`、`dist_eq_zero_iff`、**`dist_triangle`** |
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Poly` | 定義 | 多項式：係數串列，低次在前。 |
+| `Poly.eval` | 定義 | 求值（Horner）：`eval (a :: p) x = a + x · eval p x`。 |
+| `Poly.eval_nil` | 定理 |  |
+| `Poly.eval_cons` | 定理 |  |
+| `Poly.C` | 定義 | 常數多項式。 |
+| `Poly.X` | 定義 | 不定元 `X`。 |
+| `Poly.natDegree` | 定義 | 形式次數（長度 − 1；不做尾端 0 正規化，故為真次數的上界）。 |
+| `Poly.eval_C` | 定理 |  |
+| `Poly.eval_X` | 定理 |  |
+
+### 加法、純量乘、乘法
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Poly.add` | 定義 | 逐項相加（短的補 0）。 |
+| `Poly.smul` | 定義 | 純量乘。 |
+| `Poly.mul` | 定義 | 乘法：`(a + x·p) · q = a·q + x·(p·q)`。 |
+| `Poly.eval_add` | 定理 |  |
+| `Poly.eval_smul` | 定理 |  |
+| **`Poly.eval_mul`** | 定理 | **求值保乘法**：`(p·q)(x) = p(x)·q(x)`。 |
+
+### 因式定理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Poly.divLin` | 定義 | 綜合除法：`p` 除以 `x − a` 的商。 |
+| `Poly.length_divLin` | 定理 | 商的長度少一：次數降一。 |
+| **`Poly.eval_eq_divLin`** | 定理 | **因式定理（餘式形式）**：`p(x) = (x − a)·q(x) + p(a)`。 |
+| **`Poly.factor_of_root`** | 定理 | **因式定理**：`p(a) = 0` 則 `x − a` 整除 `p`。 |
+
+### 根的個數（域上）
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Poly.divLin_append` | 定理 | 綜合除法保留首項係數：`divLin (q ++ [k]) a = q' ++ [k]`，且 `q'` 短一項。 |
+| **`Poly.card_roots_le`** | 定理 | **根的個數**：域上 `p = q ++ [k]`（`k ≠ 0`，次數 `n = q.length`） 的相異根至多 `n` 個。用因式定理逐一除去 `x − r`。 |
 
 ---
 
-## 10. 多項式與微積分（`Minilib/PolyCalculus.lean`）
+## 5. Minilib.Order
 
-多項式以 `q ++ [k]` 寫出首項係數 `k`，次數為 `q.length`。
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `LinearOrderedField` | 類別 | 線性有序域：域加上線性序與兩條相容性公理。 |
+| `—` | 實例 | 嚴格序。 |
+| `LinearOrderedField.le_of_lt` | 定理 |  |
+| `LinearOrderedField.lt_irrefl` | 定理 |  |
+| `LinearOrderedField.zero_lt_one` | 定理 | `0 < 1`。 |
+| `LinearOrderedField.add_le_add_right` | 定理 | 左加法保序的右版本。 |
+| `LinearOrderedField.neg_nonneg` | 定理 | 非正數的相反數非負。 |
+| `LinearOrderedField.mul_le_mul_right` | 定理 | 右乘法保序（由左乘法保序與交換律）。 |
+| `LinearOrderedField.mul_nonneg` | 定理 | 非負數相乘非負。 |
+| `LinearOrderedField.mul_pos` | 定理 | 正數相乘為正。 |
+| `LinearOrderedField.add_nonneg` | 定理 | 非負數相加非負。 |
+| `LinearOrderedField.le_add_of_nonneg_right` | 定理 | 右加非負數不改變大小。 |
+| `LinearOrderedField.le_add_of_nonneg_left` | 定理 | 左加非負數不改變大小。 |
+| `LinearOrderedField.add_le_add` | 定理 | 雙邊保序加法。 |
+| `LinearOrderedField.add_eq_zero_of_nonneg` | 定理 | 非負數和為零則兩數皆為零。 |
+| `LinearOrderedField.sub_le_self` | 定理 | 減去非負數不超過原數。 |
+| `LinearOrderedField.sub_nonneg` | 定理 | 被減數不小於減數，則差非負。 |
+| `LinearOrderedField.lt_of_lt_of_le` | 定理 | 嚴格小於與 ≤ 的傳遞。 |
+| `LinearOrderedField.lt_of_le_of_lt` | 定理 |  |
+| `LinearOrderedField.add_lt_add_right` | 定理 |  |
+| `LinearOrderedField.mul_right_cancel` | 定理 | 右乘消去（非零乘數）。 |
+| `LinearOrderedField.mul_lt_mul_right` | 定理 | 右乘保持嚴格序（正乘數）。 |
+| `LinearOrderedField.sub_pos` | 定理 | 被減數較大則差為正。 |
+| `LinearOrderedField.lt_add_one` | 定理 |  |
+| `LinearOrderedField.inv_pos` | 定理 | 正數的倒數為正。 |
+| `LinearOrderedField.inv_le_inv` | 定理 | 倒數反序。 |
+| `LinearOrderedField.eq_zero_of_add_self` | 定理 | 兩倍為零則為零（有序域版）。 |
+| `LinearOrderedField.inv_half_add_half` | 定理 | The sum of two halves equals one（有序域專屬：特徵不為 2）。 |
+| `LinearOrderedField.sq_nonneg` | 定理 | 平方非負。 |
 
-| 分類 | 定理 |
-|---|---|
-| 連續與導數 | **`continuousAt_eval`**、`derivPoly`（形式導數）、**`deriv_eval`** |
-| 無窮遠行為 | `PosAtTop`、`PosAtBot`、`NegAtBot`、`const_pos`、`step_atTop`、`step_pos_atBot`、`step_neg_atBot`、**`pos_atTop`**、**`atBot_parity`** |
-| 輔助 | `mul_le_of_le_div`、`le_mul_of_div_le`、`mul_le_mul_of_nonpos`、`smul_append`、`length_smul` |
-| 招牌 | `odd_degree_root_pos`、**`odd_degree_root`**（奇次實多項式必有實根） |
+### 上確界的刻劃
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `sub_lt_self` | 定理 | 減去正數嚴格變小。 |
+
+### 序輔助引理（√2 前置）
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `LinearOrderedField.add_lt_add_left` | 定理 | 嚴格加法保序（左版本）。 |
+| `LinearOrderedField.add_lt_add_of_lt_of_le` | 定理 | 嚴格與非嚴格不等式相加。 |
+| `LinearOrderedField.sq_le_self` | 定理 | 平方不超過自身（對 `0 ≤ a ≤ 1`）。 |
+| `LinearOrderedField.le_of_not_lt` | 定理 | 由 `¬ a < b` 得 `b ≤ a`。 |
+| `LinearOrderedField.lt_of_sub_lt_sub` | 定理 | 由 `a − b < a − c` 得 `c < b`。 |
+| `LinearOrderedField.inv_one` | 定理 | 單位元的倒數。 |
+| `LinearOrderedField.div_mul_cancel` | 定理 | 除以非零元素再乘回。 |
+| `LinearOrderedField.div_pos` | 定理 | 兩正數相除為正。 |
+
+### 嚴格序搬移
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `LinearOrderedField.lt_trans` | 定理 | 嚴格序的傳遞。 |
+| `LinearOrderedField.le_of_add_le_add_right` | 定理 | 由右加法的不等式還原。 |
+
+### 絕對值
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `LinearOrderedField.abs` | 定義 | 絕對值（以 `ite` 定義，非可計算）。 |
+| `LinearOrderedField.neg_le_neg` | 定理 | 相反數反序。 |
+| `LinearOrderedField.neg_nonpos` | 定理 | 非負數的相反數非正。 |
+| `LinearOrderedField.abs_of_nonneg` | 定理 | 非負時的絕對值。 |
+| `LinearOrderedField.abs_of_nonpos` | 定理 | 非正時的絕對值。 |
+| `LinearOrderedField.abs_neg` | 定理 | `\|−x\| = \|x\|`。 |
+| `LinearOrderedField.abs_sub_of_le` | 定理 | 若 `x ≤ y`，則 `\|x − y\| = y − x`。 |
+| `LinearOrderedField.abs_nonneg` | 定理 | 絕對值非負。 |
+| `LinearOrderedField.le_abs_self` | 定理 | `x ≤ \|x\|`。 |
+| `LinearOrderedField.neg_le_abs_self` | 定理 | `-x ≤ \|x\|`。 |
+| **`LinearOrderedField.abs_le`** | 定理 | **樞紐引理**：`\|x\| ≤ y ↔ -y ≤ x ∧ x ≤ y`。 |
+| `LinearOrderedField.abs_triangle` | 定理 | 三角不等式。 |
+| `LinearOrderedField.mul_nonpos_left` | 定理 | 非正乘非負為非正。 |
+| `LinearOrderedField.mul_nonpos_right` | 定理 | 非負乘非正為非正。 |
+| `LinearOrderedField.mul_nonneg_of_nonpos` | 定理 | 非正乘非正為非負。 |
+| `LinearOrderedField.neg_pos_of_neg` | 定理 | 負數的相反數為正。 |
+| `LinearOrderedField.neg_neg_of_pos` | 定理 | 正數的相反數為負。 |
+| `LinearOrderedField.mul_pos_of_neg` | 定理 | 負乘負為正。 |
+| `LinearOrderedField.abs_mul` | 定理 | 絕對值與乘法相容。 |
+| `LinearOrderedField.mul_lt_mul_left` | 定理 | 左側嚴格乘單調。 |
+
+### `min` 與 ε/2
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `LinearOrderedField.min` | 定義 | 兩數的較小者。 |
+| `LinearOrderedField.min_le_left` | 定理 | `min a b ≤ a`。 |
+| `LinearOrderedField.min_le_right` | 定理 | `min a b ≤ b`。 |
+| `LinearOrderedField.lt_min` | 定理 | 小於兩數則小於其較小者。 |
+| `LinearOrderedField.max` | 定義 | 兩數的較大者。 |
+| `LinearOrderedField.le_max_left` | 定理 | `a ≤ max a b`。 |
+| `LinearOrderedField.le_max_right` | 定理 | `b ≤ max a b`。 |
+| `LinearOrderedField.max_lt` | 定理 | 兩數皆小於 `c` 則其較大者小於 `c`。 |
+| `LinearOrderedField.one_add_one_pos` | 定理 | `0 < 1 + 1`。 |
+| `LinearOrderedField.half` | 定義 | 一半（`ε * inv (1+1)`，避免字面值 `2`）。 |
+| `LinearOrderedField.half_pos` | 定理 | 一半為正。 |
+| `LinearOrderedField.half_add` | 定理 | 兩半相加為原數。 |
+| `LinearOrderedField.inv_two_lt_one` | 定理 | `inv (1+1) < 1`。 |
+| `LinearOrderedField.half_lt_self` | 定理 | 一半嚴格小於原數。 |
+
+### 區間鄰近（`RealAnalysis` 的延拓論證用）
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `LinearOrderedField.lt_add_of_pos` | 定理 | 加正數嚴格變大。 |
+| `LinearOrderedField.abs_sub_self_lt` | 定理 | `\|a − a\| < δ`（`δ > 0`）。 |
+| `LinearOrderedField.abs_sub_lt_of_mem` | 定理 | 落在 `(s − h, s + h]` 且 `h < δ`，則 `\|y − s\| < δ`。 |
 
 ---
 
-## 11. 數列（`Minilib/Sequence.lean`）
+## 6. Minilib.Real
 
-| 分類 | 定理 |
-|---|---|
-| 定義與代數 | **`SeqTendsTo`**、`seq_const`、`seq_add`、`seq_neg`、`seq_lt_false`、**`seq_unique`**、`mono_le` |
-| 招牌 | **`seq_inv_nat`**（`1/(n+1) → 0`）、**`monotone_convergence`**（單調收斂定理）、`antitone_convergence` |
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Real` | **公理** | 實數型別（公理化）。 |
+| `instLinearOrderedFieldReal` | **公理** | 實數的有序域結構（公理）。 |
+
+### 自然數嵌入
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `natCast` | 定義 | 自然數嵌入實數（遞迴定義，零新公理）。 |
+| `—` | 實例 | `2` 到 `9` 的字面值（`0`、`1` 由 `Zero`/`One` 實例提供）。 |
+| `—` | 實例 |  |
+| `—` | 實例 |  |
+| `—` | 實例 |  |
+| `—` | 實例 |  |
+| `—` | 實例 |  |
+| `—` | 實例 |  |
+| `—` | 實例 |  |
+| `completeness` | **公理** | Dedekind 完備性：非空且有上界的實數子集必有最小上界。 |
+
+### 嵌入的基本性質
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `natCast_nonneg` | 定理 | 嵌入非負。 |
+| `natCast_pos` | 定理 | 嵌入正實數。 |
+| `natCast_add` | 定理 | 嵌入與加法相容。 |
+| `natCast_mul` | 定理 | 嵌入與乘法相容。 |
+| `natCast_le_natCast` | 定理 | 嵌入保持 ≤。 |
+| `natCast_lt_natCast` | 定理 | 嵌入保持 <。 |
+| `natCast_inj` | 定理 | 嵌入單射。 |
+| `natCast_one` | 定理 | `natCast 1 = 1`。 |
+| `inv_natCast_pair` | 定理 | 兩半之和為一（`natCast` 形式，供幾何中點使用）。 |
+| **`archimedean`** | 定理 | **Archimedean 性質**：每個實數嚴格小於某個自然數的嵌入 （完備性公理的第一次兌現）。 |
+| **`exists_lt_of_sup`** | 定理 | **上確界刻劃**：若 `L` 是非空有上界集合 `s` 的最小上界，則對任意 `ε > 0` 存在 `x ∈ s` 使 `L − ε < x`（ε-δ 時代的地基）。 |
+
+### √2 的存在性
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `two_eq` | 定理 | `2 = 1 + 1`。 |
+| `two_pos` | 定理 | `0 < 2`。 |
+| `mul_two` | 定理 | `a * 2 = a + a`。 |
+| `two_lt_two_mul_two` | 定理 | `2 < 2 * 2`。 |
+| `two_lt_sq_of_le` | 定理 | `2 ≤ y` 則 `2 < y²`。 |
+| `sqrtTwoSet` | 定義 | 集合 `{y \| 0 ≤ y ∧ y² < 2}`。 |
+| `sqrt2_not_lt` | 定理 | √2 第一步：`L = sup S` 時 `L² < 2` 不可能——取 `δ = (2 − L²)/5`， 則 `(L + δ)² < 2`，`L + δ ∈ S` 與 `L` 為上界矛盾。 |
+| `sqrt2_not_gt` | 定理 | √2 第二步：`L = sup S` 時 `L² > 2` 不可能——取 `η = (L² − 2)/(2L)`， 由 sup 刻劃得 `x ∈ S` 且 `L − η < x`，推出 `x² > 2` 矛盾。 |
+| **`sqrt2_exists`** | 定理 | **√2 的存在性**：存在實數 `L` 使 `L² = 2`（完備性第二次兌現）。 |
 
 ---
 
-## 統計數據
+## 7. Minilib.Limits
 
-- 八層、約 **180 個**定義與定理、零 `sorry`。
-- 公理總數：`em`（1）＋ 實數三條（`Real`、有序域、完備性）＋
-  各代數類別欄位 ＋ 機率五條。
-- 新增招牌的依賴：`parallelogram`、`independent_iff_cond` 僅
-  `[Real, instLinearOrderedFieldReal]`。
-- 招牌定理的公理依賴（`#print axioms` 實測）：
-  - `pythagoras`：`[Real, instLinearOrderedFieldReal]`
-  - `bayes`：`[propext, Real, instLinearOrderedFieldReal, Quot.sound]`
-  - `Group.mul_left_cancel`、`Ring.mul_zero`、`LinearOrderedField.sq_nonneg`：**零公理**
-- 已完成 P2 第 1–4 步與 P3 第 5–7 步：ε-δ 極限、導數（含鏈式法則）、
-  連續性、EVT／IVT、Fermat 引理、Rolle 定理與均值定理（MVT）。
-  `Complex`（域結構、共軛、模平方）與多項式層（求值同態、因式定理）已完成（v0.24）；
-  後續見 [`roadmap.md`](roadmap.md)。
+### 極限（第 1 步）
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `LinearOrderedField.TendsTo` | 定義 | ε-δ 極限：`f x → L` 當 `x → a`。 |
+| `LinearOrderedField.lim_const` | 定理 | 常函數的極限。 |
+| `LinearOrderedField.lim_add` | 定理 | 極限對加法封閉（ε/2 與 `min`）。 |
+| `LinearOrderedField.lim_neg` | 定理 | 極限對取負封閉。 |
+| `LinearOrderedField.lim_mul` | 定理 | 極限對乘法封閉（局部有界＋兩個 ε/2）。 |
+| `LinearOrderedField.lim_id` | 定理 | 恆等函數的極限。 |
+| `LinearOrderedField.lim_sub` | 定理 | 極限對減法封閉。 |
+| `LinearOrderedField.lim_sub_id` | 定理 | `x → a` 時 `x - a → 0`。 |
+| `LinearOrderedField.TendsTo_comp` | 定理 | 極限合成：若 `h` 在 `b` 的值恰為 `L`，則 `h ∘ f → L`。 |
+| `LinearOrderedField.TendsTo_congr` | 定理 | 極限的函數替換（在 `a` 之外相等）。 |
+| `LinearOrderedField.lim_lt_lim_false` | 定理 | 若 `L < M`，則 `f` 不可能同時趨近 `L` 與 `M`。 |
+| **`LinearOrderedField.TendsTo_eventually_pos`** | 定理 | **正極限的最終正性**：若 `f → L > 0`，則在 `a` 附近 `f > 0`。 |
+| `LinearOrderedField.lim_unique` | 定理 | 極限唯一。 |
+
+### 導數（第 2 步）
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `LinearOrderedField.HasDerivAt` | 定義 | `f` 在 `a` 的導數為 `f'`（差商的 ε-δ 極限）。 |
+| `LinearOrderedField.deriv_const` | 定理 | 常函數導數為零。 |
+| `LinearOrderedField.deriv_id` | 定理 | 恆等函數導數為一。 |
+| `LinearOrderedField.deriv_add` | 定理 | 導數對加法封閉。 |
+| `LinearOrderedField.deriv_continuous` | 定理 | 可微 ⇒ 連續。 |
+| `LinearOrderedField.deriv_mul` | 定理 | 導數的乘法法則。 |
+| `LinearOrderedField.deriv_neg` | 定理 | 導數對取負封閉。 |
+| `LinearOrderedField.deriv_sub` | 定理 | 導數對減法封閉。 |
+| `LinearOrderedField.deriv_const_mul` | 定理 | 常數倍法則。 |
+| `LinearOrderedField.deriv_comp` | 定理 | 鏈式法則：`(g ∘ f)' = g'(f a) · f'(a)`。 |
+| **`LinearOrderedField.fermat`** | 定理 | **Fermat 引理**：內點取得局部極大且可微，則導數為零。 |
+| `LinearOrderedField.local_max_of_global` | 定理 | 全域上界在內點成為局部上界。 |
+
+### 連續性（第 5 步）
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `LinearOrderedField.ContinuousAt` | 定義 | 函數在 `a` 連續。 |
+| `LinearOrderedField.ContinuousOn` | 定義 | 函數在閉區間 `[a, b]` 上連續。 |
+| `LinearOrderedField.continuousAt_const` | 定理 | 常函數連續。 |
+| `LinearOrderedField.continuousAt_id` | 定理 | 恆等函數連續。 |
+| `LinearOrderedField.continuousAt_add` | 定理 | 連續對加法封閉。 |
+| `LinearOrderedField.continuousAt_neg` | 定理 | 連續對取負封閉。 |
+| `LinearOrderedField.continuousAt_sub` | 定理 | 連續對減法封閉。 |
+| `LinearOrderedField.continuousAt_mul` | 定理 | 連續對乘法封閉。 |
+| `LinearOrderedField.continuousAt_const_mul` | 定理 | 連續的常數倍。 |
+| `LinearOrderedField.continuousAt_comp` | 定理 | 連續的合成。 |
+| `LinearOrderedField.continuousAt_local_bound` | 定理 | 連續點的局部上界。 |
+| **`LinearOrderedField.continuousAt_gap`** | 定理 | **局部正間隙**：若 `f x < M` 且 `f` 在 `x` 連續，則在 `x` 附近 `f` 被某個嚴格小於 `M` 的常數 `C` 控制。 |
+| `LinearOrderedField.continuousAt_of_deriv` | 定理 | 可微 ⇒ 連續。 |
+
+---
+
+## 8. Minilib.RealAnalysis
+
+### 中間值定理（Real，第 6 步）
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`RealAnalysis.bound_extend`** | 定理 | **有界延拓原理**：若 `[a,b]` 的每一點附近都有「好」的上界， 而且好上界對 `max` 封閉，則整個 `[a,b]` 有一個好上界。 證明：取 `S = {x ∈ [a,b] \| [a,x] 上有好上界}` 的上確界 `s`， 用 `s` 附近的局部上界把 `S` 往右延拓，得 `s = b ∈ S`。 `continuousOn_bddAbove`（好 = 任意）與 `EVT`（好 = 小於 sup）共用此論證。 |
+| **`RealAnalysis.continuousOn_bddAbove`** | 定理 | **連續 ⇒ 有界**：在閉區間 `[a,b]` 上連續的實函數有上界。 |
+| **`RealAnalysis.EVT`** | 定理 | **極值定理（上確界可達）**：在閉區間 `[a,b]` 上連續的實函數在某點取得最大值。 取值域的上確界 `M`；若 `M` 不可達，則每點附近都有小於 `M` 的上界， 由 `bound_extend` 得整體上界 `C < M`，與 `M` 為最小上界矛盾。 |
+| **`RealAnalysis.EVT_min`** | 定理 | **極值定理（下確界可達）**：在閉區間 `[a,b]` 上連續的實函數在某點取得最小值。 |
+| **`RealAnalysis.rolle`** | 定理 | **Rolle 定理**：`g` 在 `[a,b]` 連續、在 `(a,b)` 可微且 `g a = g b`， 則存在內點 `c` 使 `g' c = 0`。 |
+| **`RealAnalysis.MVT`** | 定理 | **均值定理（MVT）**：`f` 在 `[a,b]` 連續、在 `(a,b)` 可微，則存在內點 `c` 使 `f' c = (f b − f a)/(b − a)`。 |
+| **`RealAnalysis.IVT`** | 定理 | **中間值定理**：`f` 在 `[a,b]` 連續、`f a ≤ c ≤ f b`，則存在 `x ∈ [a,b]` 使 `f x = c`。 |
+
+---
+
+## 9. Minilib.Sqrt
+
+### 非負數的平方比較（泛型有序域）
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `LinearOrderedField.mul_self_le_mul_self` | 定理 | `0 ≤ x ≤ y ⇒ x² ≤ y²`。 |
+| `LinearOrderedField.le_of_mul_self_le` | 定理 | `0 ≤ y` 且 `x² ≤ y²` ⇒ `x ≤ y`。 |
+| `LinearOrderedField.eq_of_mul_self_eq` | 定理 | 非負數平方相等則相等。 |
+| `LinearOrderedField.mul_mul_self` | 定理 | `(xy)² = x²y²`。 |
+| **`LinearOrderedField.lagrange`** | 定理 | **二維 Lagrange 恆等式**：`(a²+b²)(c²+d²) = (ac+bd)² + (ad−bc)²`。 |
+| `LinearOrderedField.cauchy_schwarz_sq` | 定理 | `(ac+bd)² ≤ (a²+b²)(c²+d²)`（Cauchy–Schwarz 的平方形式）。 |
+
+### 平方根
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Real.exists_sqrt`** | 定理 | **平方根存在**：`0 ≤ a ⇒ ∃ r ≥ 0, r² = a`（IVT 用在 `x ↦ x²`、`[0, a+1]`）。 |
+| `Real.sqrt` | 定義 | 平方根（`a < 0` 時為 `0`）。 |
+| `Real.sqrt_nonneg` | 定理 |  |
+| `Real.mul_self_sqrt` | 定理 | `√a · √a = a`（`a ≥ 0`）。 |
+| **`Real.sqrt_eq_of`** | 定理 | **唯一性**：非負的 `r` 滿足 `r² = a` 就是 `√a`。 |
+| `Real.sqrt_mul_self` | 定理 | `√(x²) = x`（`x ≥ 0`）。 |
+| `Real.sqrt_mul_self_eq_abs` | 定理 | `√(x²) = \|x\|`。 |
+| `Real.sqrt_zero` | 定理 |  |
+| `Real.sqrt_one` | 定理 |  |
+| `Real.sqrt_mul` | 定理 | `√(ab) = √a · √b`（`a, b ≥ 0`）。 |
+| `Real.sqrt_le_sqrt` | 定理 | 平方根保序。 |
+| `Real.eq_zero_of_sqrt_eq_zero` | 定理 | `√a = 0 ⇒ a = 0`（`a ≥ 0`）。 |
+| `Real.mul_self_sqrt_two` | 定理 | √2 的平方是 2（`sqrt2_exists` 的另一條路）。 |
+
+### Cauchy–Schwarz 與 Minkowski（二維）
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Real.cauchy_schwarz`** | 定理 | **Cauchy–Schwarz**：`ac + bd ≤ √(a²+b²) · √(c²+d²)`。 |
+| **`Real.sqrt_add_le`** | 定理 | **Minkowski（三角）不等式**： `√((a+c)² + (b+d)²) ≤ √(a²+b²) + √(c²+d²)`。 |
+
+### 二次方程
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Real.eq_or_eq_neg_of_mul_self_eq` | 定理 | `y² = s²` ⇒ `y = s ∨ y = −s`。 |
+| `Real.complete_square` | 定理 | 配方：`4a(ax² + bx + c) = (2ax + b)² − (b² − 4ac)`。 |
+| **`Real.quadratic_formula`** | 定理 | **二次方程求根公式**：`a ≠ 0`、`D = b² − 4ac ≥ 0` 時， `ax² + bx + c = 0 ⇔ x = (−b + √D)/(2a) ∨ x = (−b − √D)/(2a)`。 |
+
+---
+
+## 10. Minilib.Sequence
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `LinearOrderedField.SeqTendsTo` | 定義 | 數列 `u` 收斂到 `L`：`∀ ε > 0, ∃ N, ∀ n ≥ N, \|uₙ − L\| < ε`。 |
+| `LinearOrderedField.seq_const` | 定理 |  |
+| `LinearOrderedField.seq_add` | 定理 | 和的極限。 |
+| `LinearOrderedField.seq_neg` | 定理 | 負的極限。 |
+| `LinearOrderedField.seq_lt_false` | 定理 | 輔助：`L < M` 時不可能同時收斂到 `L` 與 `M`。 |
+| **`LinearOrderedField.seq_unique`** | 定理 | **數列極限唯一**。 |
+| `LinearOrderedField.mono_le` | 定理 | 遞增數列：逐項遞增 ⇒ 整體遞增。 |
+| **`RealAnalysis.seq_inv_nat`** | 定理 | **`1/(n+1) → 0`**（Archimedean 性質）。 |
+| **`RealAnalysis.monotone_convergence`** | 定理 | **單調收斂定理**：遞增且有上界的實數列收斂（極限為上確界，且是一個上界）。 |
+| **`RealAnalysis.antitone_convergence`** | 定理 | **單調收斂定理（遞減版）**：遞減且有下界的實數列收斂。 |
+
+---
+
+## 11. Minilib.PolyCalculus
+
+### 連續與導數
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Poly.continuousAt_eval`** | 定理 | **多項式處處連續**。 |
+| `Poly.derivPoly` | 定義 | 形式導數：`(c + x·q)' = q + x·q'`。 |
+| **`Poly.deriv_eval`** | 定理 | **多項式可微**，導數就是形式導數的值。 |
+
+### 無窮遠行為
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Poly.mul_le_of_le_div` | 定理 | 除以正數再乘回：`x ≤ B/m ⇒ x·m ≤ B`（`m > 0`）。 |
+| `Poly.le_mul_of_div_le` | 定理 | `B/m ≤ x ⇒ B ≤ x·m`（`m > 0`）。 |
+| `Poly.mul_le_mul_of_nonpos` | 定理 | 乘以非正數反序：`x ≤ 0, a ≤ b ⇒ x·b ≤ x·a`。 |
+| `Poly.PosAtTop` | 定義 | `x → +∞` 時最終 `≥` 某正數。 |
+| `Poly.PosAtBot` | 定義 | `x → −∞` 時最終 `≥` 某正數。 |
+| `Poly.NegAtBot` | 定義 | `x → −∞` 時最終 `≤` 某負數。 |
+| `Poly.const_pos` | 定理 | 正常數兩端都為正。 |
+| `Poly.step_atTop` | 定理 | Horner 一步保持 `+∞` 端為正：`g` 最終為正 ⇒ `c + x·g` 最終 `≥ 1`。 |
+| `Poly.step_pos_atBot` | 定理 | Horner 一步在 `−∞` 端翻號：`g` 最終為正 ⇒ `c + x·g` 最終 `≤ −1`。 |
+| `Poly.step_neg_atBot` | 定理 | Horner 一步在 `−∞` 端翻號：`g` 最終為負 ⇒ `c + x·g` 最終 `≥ 1`。 |
+| **`Poly.pos_atTop`** | 定理 | **首項係數為正 ⇒ `x → +∞` 時最終為正**。 |
+| **`Poly.atBot_parity`** | 定理 | **`x → −∞` 時的符號由次數奇偶決定**（首項係數為正）。 |
+| `Poly.smul_append` | 定理 | `smul` 保持「首項」形式。 |
+| `Poly.length_smul` | 定理 |  |
+| `RealAnalysis.odd_degree_root_pos` | 定理 | 首項係數為正的奇次實多項式有實根。 |
+| **`RealAnalysis.odd_degree_root`** | 定理 | **奇次實多項式必有實根**：`p = q ++ [k]`、`k ≠ 0`、次數 `q.length` 為奇數。 |
+
+---
+
+## 12. Minilib.Geometry
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Point` | 定義 | 平面上的點。 |
+| `Point.distSq` | 定義 | 兩點距離的平方。 |
+| `Point.subP` | 定義 | 向量（以點表示）：`p - q`。 |
+| `Point.dot` | 定義 | 內積。 |
+| `Point.cross` | 定義 | 外積（二維純量行列式）。 |
+| `Point.collinear` | 定義 | 三點共線：`(q - p) × (r - p) = 0`。 |
+| `Point.zero` | 定義 | 原點向量。 |
+| `Point.distSq_self` | 定理 | 距離平方的自反性：`distSq p p = 0`。 |
+| `Point.distSq_comm` | 定理 | 距離平方的對稱性。 |
+| `Point.cross_zero_left` | 定理 | 零向量與任何向量的外積為零。 |
+| `Point.cross_zero_right` | 定理 | 零向量在右側的外積亦為零。 |
+| `Point.cross_self` | 定理 | 向量與自己的外積為零。 |
+| `Point.distSq_eq_zero_iff` | 定理 | 距離平方為零當且僅當兩點相同。 |
+| `Point.collinear_left` | 定理 | 共線的退化情形：`(p, q, p)`。 |
+| `Point.collinear_self` | 定理 | 退化共線：`(p, p, q)`。 |
+| `Point.collinear_right` | 定理 |  |
+| `Point.dot_comm` | 定理 | 內積交換。 |
+| `Point.dot_zero_left` | 定理 | 零向量的內積為零（左側）。 |
+| `Point.dot_zero_right` | 定理 | 零向量的內積為零（右側）。 |
+| `Point.dot_neg_right` | 定理 | 與相反向量（右側）的內積為原內積的相反數。 |
+| `Point.distSq_eq_dot_self` | 定理 | 距離平方即差向量與自己的內積（定義展開即是，畢氏定理前置）。 |
+| `Point.distSq_nonneg` | 定理 | 距離平方非負。 |
+| `Point.subP_self` | 定理 | 向量與自己的差為零向量。 |
+| `Point.subP_zero_left` | 定理 | 減去零向量不變。 |
+| `Point.cross_neg_left` | 定理 | 與相反向量（左側）的外積為原外積的相反數。 |
+| `Point.cross_neg_right` | 定理 | 與相反向量（右側）的外積為原外積的相反數。 |
+| `Point.pneg` | 定義 | 相反向量。 |
+| `—` | 實例 | 向量加法（逐分量）。 |
+| `Point.dot_add_left` | 定理 | 內積對左加法分配。 |
+| `Point.dot_add_right` | 定理 | 內積對右加法分配。 |
+| `Point.dot_pneg_left` | 定理 |  |
+| `Point.dot_pneg_right` | 定理 |  |
+| `Point.dot_pneg_both` | 定理 |  |
+| `Point.dot_add_pneg_self` | 定理 | 垂直分解的核心引理：`u ⊥ w` 時 `dot (u + pneg w) (u + pneg w) = dot u u + dot w w`。 |
+| `Point.pythagoras` | 定理 | 畢氏定理：兩向量垂直則距離平方相加。 |
+| `Point.dot_add_self` | 定理 | 展開式：`\|u+w\|² = \|u\|² + 2(u·w) + \|w\|²`（不使用字面值 2）。 |
+| `Point.dot_sub_self` | 定理 | 展開式：`\|u−w\|² = \|u\|² − 2(u·w) + \|w\|²`（不使用字面值 2）。 |
+| `Point.parallelogram` | 定理 | 平行四邊形定律：`\|u+w\|² + \|u−w\|² = 2\|u\|² + 2\|w\|²`。 |
+| **`Point.pythagoras_converse`** | 定理 | **逆畢氏定理**：距離平方相加則兩向量垂直。 |
+| `Point.scale` | 定義 | 純量乘法（逐分量）。 |
+| `Point.dot_scale_left` | 定理 | 內積對左純量。 |
+| `Point.dot_scale_right` | 定理 | 內積對右純量。 |
+| `Point.cross_comm` | 定理 | 外積交換＝反對稱。 |
+| `Point.cross_scale_left` | 定理 | 外積對左純量。 |
+| `Point.cross_scale_right` | 定理 | 外積對右純量。 |
+| `Point.subP_scale` | 定理 | 差向量的純量。 |
+| `Point.distSq_scale` | 定理 | 距離平方的純量公式：`distSq (c·p) (c·q) = c²·distSq p q`。 |
+| `Point.collinear_scale` | 定理 | 縮放不破壞共線性。 |
+
+### 中點
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Point.midpoint` | 定義 | 中點。 |
+| `Point.subP_midpoint_left` | 定理 | 中點與起點的差向量是半個差向量。 |
+
+### 距離（開方）
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Point.dist` | 定義 | 兩點距離 `√distSq`。 |
+| `Point.dist_nonneg` | 定理 |  |
+| `Point.mul_self_dist` | 定理 | `dist² = distSq`。 |
+| `Point.dist_self` | 定理 |  |
+| `Point.dist_comm` | 定理 |  |
+| `Point.dist_eq_zero_iff` | 定理 |  |
+| **`Point.dist_triangle`** | 定理 | **三角不等式**：`dist p r ≤ dist p q + dist q r`。 |
+
+---
+
+## 13. Minilib.ProbStat
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Set.Disjoint` | 定義 | 兩集合不相交。 |
+| `ProbSpace` | 類別 | 有限可加機率空間。 |
+| `ProbSpace.p_add_compl` | 定理 | 全集分解：`P s + P sᶜ = 1`。 |
+| `ProbSpace.p_compl` | 定理 | 補集公式：`P sᶜ = 1 − P s`。 |
+| `ProbSpace.p_le_one` | 定理 | 機率不超過一。 |
+| `ProbSpace.p_mono` | 定理 | 單調性：子事件的機率不超過父事件。 |
+| `ProbSpace.p_union` | 定理 | 容斥公式：`P (s ∪ t) = P s + P t − P (s ∩ t)`。 |
+| `ProbSpace.p_compl_union` | 定理 | 補集的容斥形式。 |
+| `ProbSpace.p_inter_le_left` | 定理 | 交集機率不超過左事件。 |
+| `ProbSpace.p_inter_le_right` | 定理 | 交集機率不超過右事件。 |
+| `ProbSpace.p_diff_le` | 定理 | 差集機率不超過被減事件。 |
+
+### 條件機率與 Bayes 定理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `ProbSpace.p_cond` | 定義 | 條件機率 `P(s \| t) = P (s ∩ t) / P t`（`P t ≠ 0` 時才有意義）。 |
+| `ProbSpace.p_cond_le_one` | 定理 | 條件機率不超過一。 |
+| `ProbSpace.p_cond_self` | 定理 | 自身條件機率為一。 |
+| `ProbSpace.bayes` | 定理 | Bayes 定理：`P(s \| t) = P(t \| s) · P(s) / P(t)`。 |
+| `ProbSpace.p_total` | 定理 | 全機率公式（二分割）：`t₁ ∪ t₂ = univ` 且不相交時 `P s = P (s ∩ t₁) + P (s ∩ t₂)`。 |
+| `ProbSpace.p_cond_add` | 定理 | 條件機率的可加性：`s₁ ∩ s₂ = ∅` 時 `P(s₁∪s₂ \| t) = P(s₁\|t) + P(s₂\|t)`。 |
+| `ProbSpace.p_diff` | 定理 | 差集公式：`P (s \ t) = P s − P (s ∩ t)`。 |
+
+### 均勻分佈：`ProbSpace` 公理的具體模型
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `setFilter` | 定義 | 依集合過濾列表（用古典可判定性，故 `noncomputable`）。 |
+| `setFilter_cons` | 定理 |  |
+| `setFilter_empty` | 定理 | 過濾空集：什麼都留不下。 |
+| `length_setFilter_univ` | 定理 | 過濾全集：原列表不變。 |
+| `length_setFilter_union` | 定理 | 過濾不相交聯集：計數可加。 |
+| `list_length_pos` | 定理 | 非空列表長度為正。 |
+| `uniform` | 定義 | 非空列表上的均勻分佈：`P s = #{x ∈ xs \| s x} / xs.length`。 |
+| `uniform_empty` | 定理 |  |
+| `uniform_full` | 定理 |  |
+| `setFilter_ne_nil_of_mem` | 定理 | 支撐引理：`s` 命中列表中的元素，則過濾結果非空。 |
+| `uniform_pos` | 定理 | 均勻分佈：事件命中樣本點則機率嚴格為正。 |
+| **`uniformProbSpace`** | 定義 | **`ProbSpace` 公理的具體模型**：非空列表上的均勻分佈。 這證明五條公理至少是相對一致的。 |
+
+### 獨立性
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Independent` | 定義 | 兩事件獨立：`P (s ∩ t) = P s · P t`。 |
+| `independent_symm` | 定理 | 獨立性對稱。 |
+| `independent_compl_left` | 定理 | 與補集事件獨立（左側）。 |
+| `independent_compl_right` | 定理 | 與補集事件獨立（右側）。 |
+| `independent_iff_cond` | 定理 | 獨立性與條件機率的等價。 |
+
+### 有限統計 -//-! ## 有限統計
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `listSum` | 定義 | 列表的總和。 |
+| `listSum_append` | 定理 | 總和對串接可拆。 |
+| `listSum_nonneg` | 定理 | 全非負的列表，總和非負。 |
+| `listSum_map_id` | 定理 | 恆等映射不變總和。 |
+| `listSum_congr` | 定理 | 逐點相等的函數，總和相等。 |
+| `listSum_add_map` | 定理 | 總和對逐點加法分配。 |
+| `listSum_map_mul_right` | 定理 | 逐點右乘常數的總和。 |
+| `listSum_map_mul_neg_left` | 定理 | 逐點左乘取負的總和。 |
+| `listSum_map_mul_neg_right` | 定理 | 逐點右乘取負的總和。 |
+| `listSum_mono` | 定理 |  |
+| `listSum_eq_zero` | 定理 | 全非負且總和為零，則每項為零。 |
+| `mean` | 定義 | 平均數（總和除以長度；空列表定為 0）。 |
+| `mean_nonneg` | 定理 | 非負資料的平均數非負。 |
+| `mean_mono` | 定理 | 逐點不超過則平均數不超過（非空）。 |
+| `variance` | 定義 | 變異數：偏差平方的平均。 |
+| `listSum_map_const` | 定理 | 常數列表的總和＝長度 × 常數。 |
+| `mean_map_const` | 定理 | 非空常數列表的平均數就是該常數。 |
+| `variance_nonneg` | 定理 | 變異數非負。 |
+| `mean_congr` | 定理 | 逐點相等的函數，平均數相等。 |
+| `mean_add_map` | 定理 | 平均數對逐點加法分配（非空）。 |
+| `mean_neg_map` | 定理 | 逐點取負的平均數為平均數取負。 |
+| `variance_eq` | 定理 | 變異數的計算公式：`variance xs = mean (map sq xs) − mean xs²` （即 E[X²] − E[X]²）。 |
+
+### n-ary 全機率公式
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `PairwiseDisjoint` | 定義 | 事件列表兩兩不相交。 |
+| `mem_foldr_union` | 定理 | 屬於列表聯集則屬於列表中某個集合。 |
+| **`p_total_list`** | 定理 | **n-ary 全機率公式**（相對形式）：事件列表兩兩不相交時， 交集的機率等於機率的列表總和。 |
+| **`p_total_list_univ`** | 定理 | **n-ary 全機率公式**：事件列表兩兩不相交且聯集為全集時， `P s = Σ P (s ∩ tᵢ)`。 |
+
+### 期望值與 Markov 不等式 -//-! ## 期望值與 Markov 不等式
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `listSum_filter_le` | 定理 | 逐點不超過則過濾後的總和不超過全部總和（需非負）。 |
+| `mem_setFilter_iff` | 定理 | 過濾列表中的元素都滿足條件且屬於原列表。 |
+| `listSum_ge_mul_const` | 定理 | 列表元素皆 ≥ c 時，總和 ≥ 長度 × c。 |
+| `le_div_iff_mul_le` | 定理 | 除法轉乘法：`a ≤ b / c ↔ a · c ≤ b`（`c > 0`）。 |
+| `expectation` | 定義 | 期望值：均勻模型上隨機變數的平均。 |
+| **`markov`** | 定理 | **Markov 不等式**（均勻模型）：非負隨機變數超過門檻 `c` 的 樣本點比例不超過 `E[f] / c`。 |
+
+### 平均數平移與 Chebyshev
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `mean_add_const` | 定理 | 平均數平移不變性：`mean (map (·+c) xs) = mean xs + c`。 |
+| **`chebyshev`** | 定理 | **Chebyshev 不等式**（平方形式）：`c > 0` 時，偏離平均平方超過 `c` 的樣本點比例不超過 `variance xs / c`。 |
+
+---
+
+## 14. Minilib.Complex
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Complex` | 結構 | 複數：實部與虛部。 |
+| `Complex.ext` | 定理 | 外延性：實部虛部皆等則相等。 |
+
+### 運算
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `—` | 實例 |  |
+| `—` | 實例 |  |
+| `—` | 實例 |  |
+| `—` | 實例 |  |
+| `—` | 實例 |  |
+| `Complex.zero_re` | 定理 |  |
+| `Complex.zero_im` | 定理 |  |
+| `Complex.one_re` | 定理 |  |
+| `Complex.one_im` | 定理 |  |
+| `Complex.add_re` | 定理 |  |
+| `Complex.add_im` | 定理 |  |
+| `Complex.neg_re` | 定理 |  |
+| `Complex.neg_im` | 定理 |  |
+| `Complex.mul_re` | 定理 |  |
+| `Complex.mul_im` | 定理 |  |
+| `Complex.normSq` | 定義 | 模平方 `\|z\|² = re² + im²`。 |
+| `Complex.inv` | 定義 | 倒數：`z⁻¹ = conj z / \|z\|²`（`z = 0` 時給出 `0`）。 |
+| `Complex.normSq_nonneg` | 定理 |  |
+| `Complex.normSq_eq_zero` | 定理 | `\|z\|² = 0 ↔ z = 0`。 |
+| `Complex.normSq_ne_zero` | 定理 |  |
+
+### 域結構
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`—`** | 實例 | **複數是域**：環公理逐分量化為實數恆等式，以 `ring_ac` 正規化。 |
+| `Complex.inv_re` | 定理 |  |
+| `Complex.inv_im` | 定理 |  |
+
+### 實數嵌入與虛數單位
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Complex.ofReal` | 定義 | 實數嵌入 `r ↦ r + 0i`。 |
+| `Complex.I` | 定義 | 虛數單位 `i`。 |
+| `Complex.ofReal_re` | 定理 |  |
+| `Complex.ofReal_im` | 定理 |  |
+| `Complex.I_re` | 定理 |  |
+| `Complex.I_im` | 定理 |  |
+| `Complex.ofReal_zero` | 定理 |  |
+| `Complex.ofReal_one` | 定理 |  |
+| `Complex.ofReal_inj` | 定理 |  |
+| `Complex.ofReal_add` | 定理 |  |
+| `Complex.ofReal_neg` | 定理 |  |
+| `Complex.ofReal_mul` | 定理 |  |
+| **`Complex.I_mul_I`** | 定理 | **`i² = −1`**。 |
+| `Complex.I_ne_zero` | 定理 |  |
+| `Complex.re_add_im` | 定理 | 標準形：`z = re + im · i`。 |
+
+### 共軛
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Complex.conj` | 定義 | 共軛 `conj (a + bi) = a − bi`。 |
+| `Complex.conj_re` | 定理 |  |
+| `Complex.conj_im` | 定理 |  |
+| `Complex.conj_conj` | 定理 | 共軛是對合：`conj (conj z) = z`。 |
+| `Complex.conj_add` | 定理 |  |
+| `Complex.conj_neg` | 定理 |  |
+| `Complex.conj_mul` | 定理 | 共軛保乘法。 |
+| `Complex.conj_ofReal` | 定理 |  |
+| `Complex.conj_I` | 定理 |  |
+| `Complex.conj_eq_self` | 定理 | 共軛不動 ⇔ 是實數。 |
+
+### 模平方
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Complex.mul_conj`** | 定理 | **`z · conj z = \|z\|²`**。 |
+| `Complex.normSq_conj` | 定理 |  |
+| `Complex.normSq_ofReal` | 定理 |  |
+| `Complex.normSq_I` | 定理 |  |
+| **`Complex.normSq_mul`** | 定理 | **模平方乘法性**：`\|zw\|² = \|z\|²\|w\|²`（Brahmagupta–Fibonacci 恆等式）。 |
+| `Complex.normSq_pos` | 定理 | 非零複數的模平方為正。 |
+
+### 模長
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Complex.abs` | 定義 | 模長 `\|z\| = √(re² + im²)`。 |
+| `Complex.abs_nonneg` | 定理 |  |
+| `Complex.mul_self_abs` | 定理 | `\|z\|² = normSq z`。 |
+| `Complex.abs_eq_zero` | 定理 |  |
+| `Complex.abs_zero` | 定理 |  |
+| `Complex.abs_I` | 定理 |  |
+| `Complex.abs_ofReal` | 定理 | 實數的複數模長就是實數絕對值。 |
+| `Complex.abs_conj` | 定理 |  |
+| **`Complex.abs_mul`** | 定理 | **模長乘法性**：`\|zw\| = \|z\|\|w\|`。 |
+| **`Complex.abs_add`** | 定理 | **三角不等式**：`\|z + w\| ≤ \|z\| + \|w\|`（Minkowski 不等式）。 |

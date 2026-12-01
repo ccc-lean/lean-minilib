@@ -10,7 +10,7 @@
 
 ### 1.1 極小化：只依賴 Lean core
 
-minilib 不依賴 Mathlib。整個函式庫約 5,000 行，編譯產物（`.olean`）約 3.6 MB，
+minilib 不依賴 Mathlib。整個函式庫約 5,500 行，編譯產物（`.olean`）約 4.6 MB，
 因為 Lean 的證明檢查只需要 **kernel + 本庫的公理與定理**。
 規模小到可以考慮讓純前端（WASM）的 Lean 檢查器離線載入。
 
@@ -255,7 +255,9 @@ instance : Monoid Two where
    檢查全部定理，出現 `sorryAx` 或白名單外公理就失敗。
 4. **在 `Examples.lean` 加一個具體實例**：這既是使用說明，
    也是迴歸測試——`lake build` 通過即代表新定理可用且敘述合理。
-5. **守住預算**：跑 `./scripts/budget.sh`，單一檔案 ≤ 1,000 行、
+5. **更新定理總覽**：執行 `python3 scripts/gen_theorems.py` 重新產生 `doc/theorems.md`
+   （CI 會檢查是否同步）；新定理請寫 docstring，招牌結果用 `**粗體**` 標記。
+6. **守住預算**：跑 `./scripts/budget.sh`，單一檔案 ≤ 1,000 行、
    單一證明 ≤ 120 行（見 [`roadmap.md`](roadmap.md) §2）。
 
 ## 4. 設計決策紀錄：ε-δ 極限與導數

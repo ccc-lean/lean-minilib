@@ -20,5 +20,8 @@ jobs:
       - name: 公理稽核（sorryAx 或白名單外公理即失敗）
         run: lake env lean scripts/AxiomAudit.lean
 
+      - name: 定理總覽與原始碼同步
+        run: python3 scripts/gen_theorems.py --check
+
       - name: 極小化預算（超標只警告）
         run: ./scripts/budget.sh

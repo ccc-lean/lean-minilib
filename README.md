@@ -4,7 +4,7 @@
 
 極小的 Lean 4 函式庫（「small mathlib」）：涵蓋邏輯、集合、代數、幾何、
 微積分、機率統計、多項式與複數的基本公理與定理。**不依賴 Mathlib**，只用 Lean core，
-函式庫約 5,000 行，編譯產物（`.olean`）約 3.6 MB，適合教學、展示與離線驗證。
+函式庫約 5,500 行，編譯產物（`.olean`）約 4.6 MB，適合教學、展示與離線驗證。
 
 **核心承諾：公理透明。** 整個函式庫只有 4 條公理（排中律 `em`、實數 `Real`、
 有序域結構、Dedekind 完備性）加上代數／機率類別的欄位；
@@ -58,7 +58,7 @@ flowchart LR
 | 文件 | 內容 |
 |---|---|
 | [`doc/tutorial.md`](doc/tutorial.md) | 逐層設計導向的教程 |
-| [`doc/theorems.md`](doc/theorems.md) | 已證明定理總覽 |
+| [`doc/theorems.md`](doc/theorems.md) | 已證明定理總覽（由 `scripts/gen_theorems.py` 自動產生） |
 | [`doc/axioms.md`](doc/axioms.md) | 各層公理清單 |
 | [`doc/dev-guide.md`](doc/dev-guide.md) | 設計想法、證明方法、貢獻流程 |
 | [`doc/QA.md`](doc/QA.md) | 問答（外延性、羅素悖論…） |
@@ -99,5 +99,6 @@ lake env lean scripts/AxiomAudit.lean
   同時是迴歸測試：編譯通過，所有範例就都成立。
 - `scripts/AxiomAudit.lean` 對全部定理做公理稽核。
 - `scripts/budget.sh` 檢查極小化預算（總行數、單檔行數、單一證明長度）。
+- `scripts/gen_theorems.py` 從原始碼產生 `doc/theorems.md`（`--check` 檢查是否同步）。
 
 需求：Lean 4（見 `lean-toolchain`）。

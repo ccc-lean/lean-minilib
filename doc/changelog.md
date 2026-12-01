@@ -35,3 +35,4 @@
 | v0.29 | D3–D4：**`PolyCalculus`** 新模組——多項式處處連續、形式導數 `derivPoly` 與 **`deriv_eval`**、無窮遠符號（Horner 歸納）、**奇次實多項式必有實根** `odd_degree_root`（IVT） |
 | v0.30 | D5–D6：**`card_roots_le`**（域上首項非零的 `n` 次多項式至多 `n` 個相異根；次數以 `q ++ [k]` 表示，不另做正規化）、`divLin_append`；**二次方程求根公式** `quadratic_formula`（雙向）、配方 `complete_square` |
 | v0.31 | D7：**`Sequence`** 新模組——數列極限 `SeqTendsTo`（常數、和、負、**唯一性**）、`1/(n+1) → 0`、**單調收斂定理**（遞增／遞減） |
+| v0.32 | 階段 E：`scripts/gen_theorems.py` **自動產生 `theorems.md`**（CI 檢查同步）；教程新增第 8 章「擴充：多項式、複數、平方根與數列」 |
