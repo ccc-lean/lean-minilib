@@ -368,7 +368,23 @@ theorem mul_sub_mul_add (a b : R) : (a - b) * (a + b) = a * a - b * b := by
     ← sub_eq_add_neg (a * a) (b * a), CommRing.mul_comm a b,
     ← sub_eq_add_neg (b * a) (b * b), sub_add_sub_cancel (a * a) (b * a) (b * b)]
 
+/-- 加法左交換（`ring_ac` 用）。 -/
+theorem add_left_comm (a b c : R) : a + (b + c) = b + (a + c) := by
+  rw [← add_assoc, add_comm a b, add_assoc]
+
 end CommRing
+
+/-- `ring_ac`：交換環上的**迷你正規化** tactic（本庫沒有 `ring`）。
+展開分配律、把負號推到單項式外、再以結合／交換律做有序改寫，
+兩邊化為同一個單項式和即得證。**不做消去**（`x + -x` 不會自動變 `0`），
+需要消去時先手動改寫。 -/
+macro "ring_ac" : tactic => `(tactic| (
+  simp only [Ring.sub_eq_add_neg, Ring.left_distrib, Ring.right_distrib,
+    Ring.neg_add, Ring.neg_mul, Ring.mul_neg, Ring.neg_neg, Ring.neg_zero,
+    Ring.mul_zero, Ring.zero_mul, Ring.mul_one, Ring.one_mul, Ring.add_zero, Ring.zero_add,
+    Ring.mul_assoc,
+    Ring.add_assoc, Ring.add_comm, CommRing.add_left_comm,
+    CommRing.mul_comm, CommRing.mul_left_comm]))
 
 /-! ## 域 -/
 

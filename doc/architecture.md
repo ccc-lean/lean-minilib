@@ -17,8 +17,10 @@
 
 ```
 Logic  ─┬─ Set ─┬─ Calculus ─┬─ Geometry
-        │       │            └─ ProbStat
+        │       │            ├─ ProbStat
+        │       │            └─ Complex
         └───────┴─ Algebra ──┘（Algebra 被 Calculus 使用）
+                   └─ Polynomial（只依賴 Algebra）
 ```
 
 | 模組 | 檔案 | 內容 | 現況 |
@@ -29,6 +31,8 @@ Logic  ─┬─ Set ─┬─ Calculus ─┬─ Geometry
 | Calculus | `Minilib/Calculus.lean` | 公理化 `Real`（有序域＋完備性）、序引理、平方非負 | 🚧 骨架（ε-δ 待補） |
 | Geometry | `Minilib/Geometry.lean` | 座標點、距離平方、外積、共線 | 🚧 骨架（畢氏定理待補） |
 | ProbStat | `Minilib/ProbStat.lean` | 機率空間公理、補集公式 | 🚧 骨架（Bayes 待補） |
+| Polynomial | `Minilib/Polynomial.lean` | 係數串列多項式、求值同態、因式定理 | ✅ v0.24 |
+| Complex | `Minilib/Complex.lean` | 複數域、共軛、模平方 | ✅ v0.24 |
 
 各模組的公理清單見 [`axioms.md`](axioms.md)。
 

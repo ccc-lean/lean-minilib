@@ -27,6 +27,7 @@
 | v0.21 | P3 第 6 步：**中間值定理**（`IVT`，sup＋完備性） |
 | v0.22 | P3 第 6b 步：**連續⇒有界**、**EVT**（上／下確界可達）；`max`、局部有界／正間隙 |
 | v0.23 | P3 第 7 步：**Fermat 引理**、**Rolle 定理**、**均值定理 MVT** |
+| v0.24 | P3 第 8 步：**`Complex` 是域**、共軛、模平方乘法性；多項式層（**求值同態**、**因式定理**）；`ring_ac` 迷你正規化 tactic |
 
 ## 規劃
 
@@ -195,8 +196,18 @@ P1.5–P1.7 的存款使原 P2 兩項提前可證。執行順序 4 → 5 → 3 �
   - [x] **第 6b 步：EVT**（v0.22）：`continuousOn_bddAbove`、`EVT`、`EVT_min`
   - [x] **第 7 步：Rolle 與 MVT**（v0.23）：`fermat`、`rolle`、`MVT`
     （以 EVT＋局部極值證得，解鎖多項式實根）
-- [ ] **`Complex` 與多項式層**（**下一步優先**；FTC 之前）：以 `Real × Real`
-      建 `Complex`、複數算術／共軛／模、多項式環與次數；為 FTA 鋪路。
+- [x] **第 8 步：`Complex` 與多項式層**（v0.24）：
+  - [x] `Algebra`：`CommRing.add_left_comm`、迷你正規化 tactic `ring_ac`
+    （取代缺席的 `ring`；不做消去，需消去時以 `x + -x` 補項後手動 `add_right_neg`）
+  - [x] `Polynomial`（零公理、只依賴 `Algebra`）：`Poly R := List R`、
+    `eval`／`add`／`smul`／`mul`、`eval_add`／`eval_smul`／`eval_mul`、
+    綜合除法 `divLin`、`length_divLin`、因式定理 `eval_eq_divLin`／`factor_of_root`
+  - [x] `Complex`（零公理）：`structure Complex`、`instance : Field Complex`、
+    `I_mul_I`、`ofReal`、`conj`（保加、保乘、對合）、`normSq`、`mul_conj`、`normSq_mul`
+  - 刻意簡化（相對 Mathlib）：不做 `abs`（需開方）、拓撲、多項式正規化／真次數。
+- [ ] **多項式第二波**（候選，依需求）：真次數（去尾端 0）、
+      域上「次數 n 的非零多項式至多 n 個根」、實係數多項式複根成對（`conj` 封閉）、
+      二次方程求根公式（需 `sqrt2_exists` 的一般化：非負實數開方存在）。
 - [ ] **Riemann 積分與 FTC**（暫緩，**先不做**）：分割／上下和、Darboux 可積、
       連續 ⇒ 可積（均勻連續、Heine–Cantor）、變上限積分、`FTC` 兩部分。
       公理足夠，但工作量遠大於現有全部；待 `Complex`／多項式層完成後再評估。

@@ -126,9 +126,37 @@
 
 ---
 
+## 7. 多項式（`Minilib/Polynomial.lean`）
+
+零公理層，只依賴 `Algebra`；`Poly R := List R`（低次在前）。
+
+| 分類 | 定理 |
+|---|---|
+| 定義 | `eval`（Horner）、`C`、`X`、`add`、`smul`、`mul`、`natDegree`（形式次數）、`divLin`（綜合除法） |
+| 求值 | `eval_nil`、`eval_cons`、`eval_C`、`eval_X`、`eval_add`、`eval_smul`、**`eval_mul`** |
+| 因式定理 | `length_divLin`、**`eval_eq_divLin`**（`p(x) = (x−a)q(x) + p(a)`）、**`factor_of_root`** |
+
+---
+
+## 8. 複數（`Minilib/Complex.lean`）
+
+零公理層，`Complex := ⟨re, im⟩`。
+
+| 分類 | 定理 |
+|---|---|
+| 結構 | `ext`、`*_re`／`*_im` 分量引理（`@[simp]`）、**`instance : Field Complex`** |
+| 實數嵌入與 `i` | `ofReal`、`I`、**`I_mul_I`**（`i² = −1`）、`I_ne_zero`、`re_add_im`、`ofReal_zero/one/add/neg/mul/inj` |
+| 共軛 | `conj`、`conj_conj`、`conj_add`、`conj_neg`、**`conj_mul`**、`conj_ofReal`、`conj_I`、`conj_eq_self` |
+| 模平方 | `normSq`、`normSq_nonneg`、`normSq_eq_zero`、`normSq_ne_zero`、`normSq_pos`、**`mul_conj`**、`normSq_conj`、`normSq_ofReal`、`normSq_I`、**`normSq_mul`** |
+
+另：`Algebra` 新增 `CommRing.add_left_comm` 與迷你正規化 tactic **`ring_ac`**
+（展開分配律＋結合／交換律有序改寫；不做消去）。
+
+---
+
 ## 統計數據
 
-- 六層、約 **130 個**定義與定理、零 `sorry`。
+- 八層、約 **180 個**定義與定理、零 `sorry`。
 - 公理總數：`em`（1）＋ 實數三條（`Real`、有序域、完備性）＋
   各代數類別欄位 ＋ 機率五條。
 - 新增招牌的依賴：`parallelogram`、`independent_iff_cond` 僅
@@ -139,4 +167,5 @@
   - `Group.mul_left_cancel`、`Ring.mul_zero`、`LinearOrderedField.sq_nonneg`：**零公理**
 - 已完成 P2 第 1–4 步與 P3 第 5–7 步：ε-δ 極限、導數（含鏈式法則）、
   連續性、EVT／IVT、Fermat 引理、Rolle 定理與均值定理（MVT）。
-  後續為 `Complex` 與多項式層（見 [`roadmap.md`](roadmap.md)）。
+  `Complex`（域結構、共軛、模平方）與多項式層（求值同態、因式定理）已完成（v0.24）；
+  後續見 [`roadmap.md`](roadmap.md)。

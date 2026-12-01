@@ -16,6 +16,8 @@
 | `Minilib.Calculus` | 公理化實數（有序域＋Dedekind 完備性）、序引理、平方非負 | 3 |
 | `Minilib.Geometry` | 座標點、距離平方、外積、共線 | 0 |
 | `Minilib.ProbStat` | 機率空間公理、補集公式 | 類別欄位 |
+| `Minilib.Polynomial` | 係數串列多項式、求值同態、因式定理 | 0 |
+| `Minilib.Complex` | 複數 `⟨re, im⟩`：域結構、共軛、模平方 | 0 |
 
 分層架構與路線圖見 [`doc/architecture.md`](doc/architecture.md)，
 各層公理清單見 [`doc/axioms.md`](doc/axioms.md)，

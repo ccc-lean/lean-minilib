@@ -87,6 +87,28 @@ kernel 已保證，不需額外公理。
 **具體模型**：`uniformProbSpace`——非空列表上的均勻分佈滿足全部公理，
 故公理至少相對一致。條件機率、Bayes 等為待補定理。
 
+## 7. 多項式（`Minilib/Polynomial.lean`）
+
+**無新增公理**，只依賴 `Algebra`。交換環 `R` 上的多項式為係數串列
+`Poly R := List R`（低次在前），不做尾端 0 正規化。
+
+定理：`eval_add`、`eval_smul`、**`eval_mul`**（求值是環同態）、
+`length_divLin`（綜合除法商的次數降一）、
+**`eval_eq_divLin`／`factor_of_root`（因式定理）**。
+`#print axioms Minilib.Poly.eval_eq_divLin` 只依賴 `propext`。
+
+## 8. 複數（`Minilib/Complex.lean`）
+
+**無新增公理。** `Complex` 是實部 `re`、虛部 `im` 的結構，
+依賴微積分層的實數公理（`Real`、`instLinearOrderedFieldReal`，不需完備性）。
+
+**`instance : Field Complex`**：環公理逐分量化為實數恆等式；
+倒數 `z⁻¹ = conj z / |z|²`，`mul_inv_cancel` 由 `normSq_ne_zero` 得證。
+定理：**`I_mul_I`**（`i² = −1`）、`re_add_im`、`ofReal_add/mul/neg/inj`、
+`conj_conj`、`conj_add`、**`conj_mul`**、`conj_eq_self`、**`mul_conj`**
+（`z · conj z = |z|²`）、`normSq_nonneg`、`normSq_eq_zero`、`normSq_pos`、
+**`normSq_mul`**（`|zw|² = |z|²|w|²`）。
+
 ## 已知可再緊縮處
 
 - 環的 `right_distrib` 可由 `left_distrib`＋`mul_comm` 導出（僅在交換環中）；
