@@ -141,7 +141,16 @@ P1.5–P1.7 的存款使原 P2 兩項提前可證。執行順序 4 → 5 → 3 �
   `le_div_iff_mul_le`
 - [x] **6. n-ary 全機率公式**：`PairwiseDisjoint`、`p_total_list`（相對形式）、
   `p_total_list_univ`、`mem_foldr_union`、`Set.inter_empty`
-- [ ] **5.（下一批）√2 的存在性**（完備性第二次兌現，單獨一批）
+- [ ] **5. √2 的存在性**（完備性第二次兌現——設計已完成的「下一批」）
+  - 已備引理：`mul_lt_mul_right`、`mul_right_cancel`、`sub_pos`、
+    `two_lt_sq_of_le` 草稿（2 ≤ y → 2 < y²）
+  - 證明藍圖：S = {y | 0 ≤ y ∧ y² < 2}，sup 為 L
+    （i）L² < 2 時取 δ = (2−L²)/5：由 L < 2 得 2Lδ < 4δ、δ² ≤ δ（δ ≤ 1）、
+        故 (L+δ)² < L² + 5δ = 2，L+δ ∈ S 與 L 為上界矛盾
+    （ii）2 < L² 時取 η = (L²−2)/(2L)：由 sup 刻劃取 x ∈ S、L−η < x ≤ L，
+        得 (L−x)(L+x) < η·2L = L²−2，故 x² > 2 與 x ∈ S 矛盾
+  - 所需新引理：`mul_two`、`div_mul_cancel`、`inv_one`、`sub_sub_self`、
+    `mul_sq_cancel` 型展開（(L−x)(L+x) = L²−x²）——約 200 行
 
 ## P2：大塊數學（依需求啟動，交辦外部）
 

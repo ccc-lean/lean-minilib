@@ -1,6 +1,87 @@
 # Lean-minilib 問答
 
+## 問：這裡的 funext 和 propext 是什麼意思？
+
+```lean
+theorem ext {s t : Set α} (h : ∀ a, a ∈ s ↔ a ∈ t) : s = t := by
+  apply funext
+  intro a
+  exact propext (h a)
+```
+
+$$
+\bigl(\forall a.\; a \in s \leftrightarrow a \in t\bigr) \;\Longrightarrow\; s = t
+$$
+
+答：
+
+在這段證明中，`funext` 和 `propext` 是 Lean 內建的兩個「外延性（Extensionality）」原則，分別用來處理**函數相等**與**命題相等**。
+
+因為在 `minilib` 裡，`Set α` 的本質是 `α → Prop`（一個把元素映到命題的函數），所以要證明兩個集合 `s` 和 `t` 相等（`s = t`），剛好需要拆成兩層來證：
+
+1. **先把「兩個函數相等」化約成「對每個輸入的輸出都相等」** $\longrightarrow$ 用 `funext`
+2. **再把「兩個命題相等」化約成「兩個命題互相蘊含（等價）」** $\longrightarrow$ 用 `propext`
+
+---
+
+### 1. `funext`（Function Extensionality，函數外延性）
+
+* **直覺意義**：如果兩個函數 `f` 和 `g` 對所有輸入 `x` 都有 `f x = g x`，那麼這兩個函數本身就是相等的（`f = g`）。
+* **型別簽章（簡化版）**：
+  ```lean
+  funext : (∀ x, f x = g x) → f = g
+  ```
+* **為什麼需要它**：
+  在純型別論中，兩個計算過程不同的函數（例如 `fun x => x + 1` 與 `fun x => 1 + x`），即使對每個輸入結果都一樣，也不會自動被視為「同一個函數」，必須靠 `funext` 才能從「逐點相等」推得「函數相等」。
+
+---
+
+### 2. `propext`（Propositional Extensionality，命題外延性）
+
+* **直覺意義**：如果兩個命題 `P` 和 `Q` 在邏輯上互相等價（`P ↔ Q`），那麼它們在 Lean 裡就是同一個命題（`P = Q`）。
+* **型別簽章**：
+  ```lean
+  propext : (P ↔ Q) → P = Q
+  ```
+* **為什麼需要它**：
+  邏輯等價 `↔`（若且唯若）不等於型別論裡的等號 `=`。沒有 `propext` 的話，你知道 `a ∈ s ↔ a ∈ t`（兩邊真假值完全一致），但你還是沒辦法推得 `s a = t a`。`propext` 就是把 `↔` 升級成 `=` 的橋樑。
+
+---
+
+### 3. 逐行看懂 `ext` 是怎麼運作的
+
+回頭看這三行證明，每一步的目標（Goal）變化如下：
+
+```lean
+theorem ext {s t : Set α} (h : ∀ a, a ∈ s ↔ a ∈ t) : s = t := by
+  -- 目前目標：s = t  （型別是 α → Prop）
+  apply funext
+  -- 目標變成：∀ (x : α), s x = t x
+
+  intro a
+  -- 取出一個任意元素 a : α，目標變成：s a = t a （兩邊都是 Prop）
+
+  exact propext (h a)
+  -- h a 的型別是 a ∈ s ↔ a ∈ t，展開定義就是 s a ↔ t a
+  -- 透過 propext，就把 s a ↔ t a 轉成 s a = t a，剛好完成目標！
+```
+
+---
+
+### 小補充：和教程第 1.1 節 `#print axioms` 的對應
+
+你可能注意到教程 1.1 節有這一行輸出：
+```lean
+-- 依賴：propext, Minilib.Real, Minilib.em, instLinearOrderedFieldReal, Quot.sound
+```
+這裡出現了 `propext` 和 `Quot.sound`，卻沒有出現 `funext`，原因是：
+* `propext` 在 Lean 4 中是直接內建的公理（`axiom`）。
+* `funext` 在 Lean 4 中**不是**獨立公理，而是用商型別（Quotient）的公理 `Quot.sound` 推導出來的**定理**。所以只要用到集合外延性 `ext`，背後就會連帶依賴 `propext` 和 `Quot.sound`。
+
+
 ## 問: 這種設計會有羅素集合悖論嗎？
+
+答：
 
 **不會。** 這套設計從根本上就避開了羅素悖論（Russell's Paradox），原因不在於它補了什麼集合論公理，而在於 **Lean 的依賴型別論（Dependent Type Theory）直接讓「自我包含」變成型別錯誤**。
 

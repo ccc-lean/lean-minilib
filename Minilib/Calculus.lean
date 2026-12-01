@@ -172,6 +172,24 @@ theorem lt_of_le_of_lt {a b c : F} (hab : a ≤ b) (hbc : b < c) : a < c := by
 theorem add_lt_add_right {a b : F} (h : a < b) (c : F) : a + c < b + c :=
   ⟨add_le_add_right h.left c, fun h' => h.right (add_right_cancel _ _ _ h')⟩
 
+/-- 右乘消去（非零乘數）。 -/
+theorem mul_right_cancel {a b c : F} (hc : c ≠ 0) (h : a * c = b * c) : a = b := by
+  have h1 : a * c * inv c = b * c * inv c := by rw [h]
+  rw [mul_assoc, mul_assoc, mul_inv_cancel c hc, mul_one, mul_one] at h1
+  exact h1
+
+
+/-- 右乘保持嚴格序（正乘數）。 -/
+theorem mul_lt_mul_right {a b c : F} (h : a < b) (hc : 0 < c) : a * c < b * c :=
+  ⟨mul_le_mul_right h.left (le_of_lt hc),
+    fun h' => h.right (mul_right_cancel (Ne.symm hc.right) h')⟩
+
+/-- 被減數較大則差為正。 -/
+theorem sub_pos {a b : F} (h : b < a) : 0 < a - b := by
+  refine ⟨sub_nonneg h.left, ?_⟩
+  intro heq
+  exact h.right (sub_eq_zero heq.symm).symm
+
 theorem lt_add_one (a : F) : a < a + 1 := by
   refine ⟨le_add_of_nonneg_right zero_le_one, ?_⟩
   intro heq
