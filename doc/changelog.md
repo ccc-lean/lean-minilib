@@ -64,3 +64,4 @@
 | v0.56 | **費馬小定理** `fermat_little`（`p ∣ aᵖ − a`）：吸收恆等式 `choose_absorb`、**`prime_dvd_choose`**（`p ∣ C(p, k)`）、`CommRing Int` 實例（core 引理）、`npow_int`、`nsmul_int`、`dvd_sumRange`、`add_one_pow_prime`；`NumberTheory` 改為也匯入 `Binomial` |
 | v0.57 | `Sequence`：`IsCauchy`、**收斂 ⇒ Cauchy**、**Cauchy ⇒ 有界**（`runMax`）；`limsup_exists`（上極限的兩個性質）、**Bolzano–Weierstrass**（聚點形式）、**Cauchy ⇒ 收斂**、**`cauchy_iff`**——不需要子數列 |
 | v0.58 | **幾何級數** `hasSum_geom`（`\|r\| < 1` ⇒ `Σ rⁿ = 1/(1 − r)`；`npow_tendsto_zero`、`partialSum_geom`、`abs_npow`）、**調和級數發散** `harmonic_diverges`（`H(2ᵏ) ≥ 1 + k/2`）；`Sequence` 新增 `seq_const_mul`、`seq_shift`；`Order` 新增 `add_pos` |
+| v0.59 | `Matrix`：跡 `trace`、`trace_add`、`trace_smul`、`trace_transpose`、**`trace_mul_comm`**（`tr(AB) = tr(BA)`）；`Series`：**奇數和** `sum_odd`、**平方和** `sum_sq`（`six_eq`、`sum_sq_step`）；`Complex`：`inv_eq_conj`（`\|z\| = 1` ⇒ `z⁻¹ = z̄`） |

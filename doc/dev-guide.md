@@ -398,6 +398,7 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `Matrix.det2_mul` | `Matrix.det_mul` | Mathlib 對一般 `n` |
 | `Matrix.det2_transpose`、`det3_transpose` | `Matrix.det_transpose` | |
 | `Matrix.mul_adj2` | `Matrix.mul_adjugate` | |
+| `Matrix.trace_mul_comm` | `Matrix.trace_mul_comm` | 同名 |
 | `Binomial.binomial` | `add_pow` | Mathlib 用 `Finset.range` 的和與 `Nat.cast` |
 | `Binomial.choose` | `Nat.choose` | 同樣是 Pascal 遞迴 |
 | `Binomial.geom_sum` | `mul_neg_geom_sum` | 同樣是無除法形式 |

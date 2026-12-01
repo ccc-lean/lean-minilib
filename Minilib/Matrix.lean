@@ -235,6 +235,27 @@ theorem smul_smul (c d : R) (A : Mat n R) : smul c (smul d A) = smul (c * d) A :
 /-- `1·A = A`。 -/
 theorem one_smul (A : Mat n R) : smul 1 A = A := ext fun i j => Ring.one_mul (A i j)
 
+/-! ## 跡 -/
+
+/-- 跡：對角線元素和。 -/
+def trace (A : Mat n R) : R := sumFin n (fun i => A i i)
+
+theorem trace_add (A B : Mat n R) : trace (A + B) = trace A + trace B := sumFin_add n _ _
+
+theorem trace_smul (c : R) (A : Mat n R) : trace (smul c A) = c * trace A :=
+  (mul_sumFin n c _).symm
+
+theorem trace_transpose (A : Mat n R) : trace (transpose A) = trace A := rfl
+
+/-- **`tr(AB) = tr(BA)`**（交換求和順序）。 -/
+theorem trace_mul_comm (A B : Mat n R) : trace (A * B) = trace (B * A) := by
+  show sumFin n (fun i => sumFin n (fun k => A i k * B k i))
+    = sumFin n (fun k => sumFin n (fun i => B k i * A i k))
+  rw [sumFin_comm]
+  apply sumFin_congr; intro k
+  apply sumFin_congr; intro i
+  exact mul_comm _ _
+
 /-! ## 小維度行列式 -/
 
 theorem sumFin_two (f : Fin 2 → R) : sumFin 2 f = f 0 + f 1 := by

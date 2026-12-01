@@ -233,6 +233,10 @@ example {R : Type} [CommRing R] (n : Nat) (A B C : Matrix.Mat n R) :
 example {R : Type} [CommRing R] (n : Nat) (A B : Matrix.Mat n R) :
     Matrix.transpose (A * B) = Matrix.transpose B * Matrix.transpose A := Matrix.transpose_mul A B
 
+/-- **`tr(AB) = tr(BA)`**。 -/
+example {R : Type} [CommRing R] (n : Nat) (A B : Matrix.Mat n R) :
+    Matrix.trace (A * B) = Matrix.trace (B * A) := Matrix.trace_mul_comm A B
+
 /-- 2×2：**`det(AB) = det A · det B`**、伴隨矩陣公式。 -/
 example {R : Type} [CommRing R] (A B : Matrix.Mat 2 R) :
     Matrix.det2 (A * B) = Matrix.det2 A * Matrix.det2 B := Matrix.det2_mul A B
@@ -698,6 +702,9 @@ example (z : Complex) : csqrt z * csqrt z = z := csqrt_mul_self z
 example (p : List Minilib.Real) (z : Complex) (h : Poly.eval (realPoly p) z = 0) :
     Poly.eval (realPoly p) (conj z) = 0 := conj_root h
 
+/-- 單位複數的倒數是共軛。 -/
+example (z : Complex) (h : Complex.abs z = 1) : Field.inv z = conj z := inv_eq_conj h
+
 /-- **每個複係數二次方程都有根**。 -/
 example (a b c : Complex) (ha : a ≠ 0) : ∃ x, a * x * x + b * x + c = 0 :=
   quadratic_has_root ha
@@ -836,6 +843,11 @@ example (n : Nat) :
 example (r : Minilib.Real) (hr : LinearOrderedField.abs r < 1) :
     HasSum (fun k => npow r k) (Field.inv (1 - r)) := hasSum_geom hr
 example : ¬ ∃ S, HasSum harm S := harmonic_diverges
+
+/-- 奇數和 `= n²`；平方和 `6·Σ k² = n(n + 1)(2n + 1)`。 -/
+example (n : Nat) : partialSum (fun k => 2 * natCast k + 1) n = natCast n * natCast n := sum_odd n
+example (n : Nat) : 6 * partialSum (fun k => natCast k * natCast k) (n + 1)
+    = natCast n * (natCast n + 1) * (2 * natCast n + 1) := sum_sq n
 
 end Examples.Series
 

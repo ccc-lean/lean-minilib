@@ -366,6 +366,15 @@ theorem conj_root {p : List Real} {z : Complex} (h : Poly.eval (realPoly p) z = 
     Poly.eval (realPoly p) (conj z) = 0 := by
   rw [eval_conj, h, conj_zero]
 
+/-- **單位複數的倒數是共軛**：`|z| = 1` ⇒ `z⁻¹ = z̄`。 -/
+theorem inv_eq_conj {z : Complex} (h : abs z = 1) : Field.inv z = conj z := by
+  have hz : z ≠ 0 := fun h0 => by
+    rw [h0, abs_zero] at h
+    exact zero_ne_one h
+  have h1 : z * conj z = 1 := by
+    rw [mul_conj, ← mul_self_abs, h, mul_one]; rfl
+  exact Field.mul_left_cancel z hz _ _ (by rw [Field.mul_inv_cancel z hz, h1])
+
 end Complex
 
 end Minilib

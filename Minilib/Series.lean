@@ -176,6 +176,45 @@ theorem gauss_sum (n : Nat) :
     show natCast n * (natCast n + 1) + 2 * (natCast n + 1) = (natCast n + 1) * (natCast n + 1 + 1)
     rw [two_eq]; ring_ac
 
+/-- **奇數和**：`1 + 3 + ⋯ + (2n − 1) = n²`。 -/
+theorem sum_odd (n : Nat) : partialSum (fun k => 2 * natCast k + 1) n = natCast n * natCast n := by
+  induction n with
+  | zero => show (0 : Real) = natCast 0 * natCast 0; exact (zero_mul _).symm
+  | succ n ih =>
+    show partialSum (fun k => 2 * natCast k + 1) n + (2 * natCast n + 1)
+      = (natCast n + 1) * (natCast n + 1)
+    rw [ih, two_eq]
+    generalize natCast n = x
+    ring_ac
+
+/-- `6 = 1 + 1 + 1 + 1 + 1 + 1`。 -/
+theorem six_eq : (6 : Real) = 1 + 1 + 1 + 1 + 1 + 1 := by
+  show natCast 6 = _
+  show (0 : Real) + 1 + 1 + 1 + 1 + 1 + 1 = _
+  rw [zero_add]
+
+/-- 平方和的歸納步：`(x + 2)(2(x + 1) + 1) = x(2x + 1) + 6(x + 1)`。 -/
+theorem sum_sq_step (x : Real) :
+    (x + 1 + 1) * (2 * (x + 1) + 1) = x * (2 * x + 1) + 6 * (x + 1) := by
+  rw [six_eq, two_eq]; ring_ac
+
+/-- **平方和**：`6·(0² + 1² + ⋯ + n²) = n(n + 1)(2n + 1)`。 -/
+theorem sum_sq (n : Nat) :
+    6 * partialSum (fun k => natCast k * natCast k) (n + 1)
+      = natCast n * (natCast n + 1) * (2 * natCast n + 1) := by
+  induction n with
+  | zero =>
+    show 6 * ((0 : Real) + natCast 0 * natCast 0) = natCast 0 * (natCast 0 + 1) * (2 * natCast 0 + 1)
+    show 6 * ((0 : Real) + 0 * 0) = 0 * (0 + 1) * (2 * 0 + 1)
+    rw [zero_mul, add_zero, mul_zero, zero_mul, zero_mul]
+  | succ n ih =>
+    show 6 * (partialSum (fun k => natCast k * natCast k) (n + 1) + (natCast n + 1) * (natCast n + 1))
+      = (natCast n + 1) * (natCast n + 1 + 1) * (2 * (natCast n + 1) + 1)
+    rw [left_distrib, ih]
+    generalize natCast n = x
+    rw [mul_assoc (x + 1), sum_sq_step]
+    ring_ac
+
 /-! ## 指數函數 `exp` -/
 
 /-- `exp` 的第 `n` 項 `xⁿ/n!`（遞迴：`t₀ = 1`，`tₙ₊₁ = tₙ · x/(n+1)`）。 -/

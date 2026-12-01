@@ -18,22 +18,22 @@
 | 5 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 83 |
 | 6 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
 | 7 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 20 |
-| 8 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 43 |
+| 8 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 48 |
 | 9 | [`Minilib.Order`](../Minilib/Order.lean) | 95 |
 | 10 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
 | 11 | [`Minilib.Limits`](../Minilib/Limits.lean) | 51 |
 | 12 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 21 |
 | 13 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 27 |
 | 14 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 26 |
-| 15 | [`Minilib.Series`](../Minilib/Series.lean) | 36 |
+| 15 | [`Minilib.Series`](../Minilib/Series.lean) | 40 |
 | 16 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
 | 17 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 61 |
 | 18 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
 | 19 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
 | 20 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 73 |
-| 21 | [`Minilib.Complex`](../Minilib/Complex.lean) | 77 |
+| 21 | [`Minilib.Complex`](../Minilib/Complex.lean) | 78 |
 
-統計：定理 724、定義 103、類別 8、結構 1、實例 23、公理 4。
+統計：定理 733、定義 104、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -544,6 +544,16 @@
 | `Matrix.smul_smul` | 定理 | `c(dA) = (cd)A`。 |
 | `Matrix.one_smul` | 定理 | `1·A = A`。 |
 
+### 跡
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Matrix.trace` | 定義 | 跡：對角線元素和。 |
+| `Matrix.trace_add` | 定理 |  |
+| `Matrix.trace_smul` | 定理 |  |
+| `Matrix.trace_transpose` | 定理 |  |
+| **`Matrix.trace_mul_comm`** | 定理 | **`tr(AB) = tr(BA)`**（交換求和順序）。 |
+
 ### 小維度行列式
 
 | 名稱 | 種類 | 說明 |
@@ -1000,6 +1010,10 @@
 | **`Series.hasSum_of_abs`** | 定理 | **絕對收斂 ⇒ 收斂**：`Σ \|uₙ\|` 收斂 ⇒ `Σ uₙ` 收斂。 拆成正部 `max uₙ 0` 與負部 `max (−uₙ) 0`，兩者都被 `\|uₙ\|` 控制。 |
 | **`Series.hasSum_of_ratio_half`** | 定理 | **比值判別法（1/2 版）**：非負項，且從第 `N` 項起 `2·uₙ₊₁ ≤ uₙ` ⇒ 收斂。 不變量：`Sₙ + 2uₙ` 從 `N` 起遞減，所以部分和以 `S_N + 2u_N` 為上界。 |
 | **`Series.gauss_sum`** | 定理 | **等差數列求和（Gauss）**：`2·(0 + 1 + ⋯ + n) = n(n + 1)`。 |
+| **`Series.sum_odd`** | 定理 | **奇數和**：`1 + 3 + ⋯ + (2n − 1) = n²`。 |
+| `Series.six_eq` | 定理 | `6 = 1 + 1 + 1 + 1 + 1 + 1`。 |
+| `Series.sum_sq_step` | 定理 | 平方和的歸納步：`(x + 2)(2(x + 1) + 1) = x(2x + 1) + 6(x + 1)`。 |
+| **`Series.sum_sq`** | 定理 | **平方和**：`6·(0² + 1² + ⋯ + n²) = n(n + 1)(2n + 1)`。 |
 
 ### 指數函數 `exp`
 
@@ -1496,3 +1510,4 @@
 | `Complex.realPoly` | 定義 | 實係數多項式（係數經 `ofReal` 嵌入）。 |
 | **`Complex.eval_conj`** | 定理 | **`p(z̄) = conj(p(z))`**（係數為實數）。 |
 | **`Complex.conj_root`** | 定理 | **實係數多項式的根成對出現**：`p(z) = 0` ⇒ `p(z̄) = 0`。 |
+| **`Complex.inv_eq_conj`** | 定理 | **單位複數的倒數是共軛**：`\|z\| = 1` ⇒ `z⁻¹ = z̄`。 |
