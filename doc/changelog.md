@@ -43,3 +43,4 @@
 | v0.37 | 階段 F 第 2 層：偏導數 `HasPartialX`／`HasPartialY`、梯度 `HasGrad`（線性、乘積法則、`∇(xy) = (y, x)`）、散度 `HasDiv`、二維旋度 `HasCurl`；**Schwarz 定理**（二階差分＋兩次 MVT＋方框連續）、**梯度場旋度為零** `curl_grad` |
 | v0.38 | **`Limits` 泛型化**：極限與連續推廣到任意帶距離的空間（`DistSpace X F`，只有 `dist` 一個欄位、不帶公理）；`NotIsolated` 與 `lim_unique_of`，一維 `lim_unique` 簽名不變；`Point` 以方框距離 `boxDist` 成為實例，刪除重複的 `ContinuousAt2`／`InBox`，Schwarz 定理改用泛型 `ContinuousAt`。564 條既有定理的公理依賴逐條不變；下游只改 2 行 |
 | v0.38.1 | 原則調整：**取消總行數 8,000 行上限**，改以「架構清楚、容易閱讀」為準（依賴方向、模組檔頭、單檔 ≤ 1,000 行、單一證明 ≤ 120 行）；`budget.sh` 與 CI 改為檢查可讀性規則，總行數只記錄 |
+| v0.39 | 階段 F 第 3 層：**`FDeriv`** 新模組——全微分 `HasFDerivAt`（誤差 ≤ ε·方框距離）、全微分 ⇒ 偏導（`fderiv_grad`）與連續、線性法則、**C¹ 判準** `fderiv_of_continuous_partials`（兩次均值定理）、`fderiv_xy`、**曲線上的鏈式法則** `fderiv_comp_curve`；一維輔助：導數 ⇔ 線性誤差界、不限順序的 `mvt_between`；`Order` 新增 `max_le`、`max_eq_left/right` |

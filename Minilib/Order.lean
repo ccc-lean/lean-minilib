@@ -573,6 +573,21 @@ theorem max_lt {a b c : F} (ha : a < c) (hb : b < c) : max a b < c := by
   | inl h => rw [ite_eq_left h]; exact hb
   | inr h => rw [ite_eq_right h]; exact ha
 
+/-- `a ≤ c`、`b ≤ c` ⇒ `max a b ≤ c`。 -/
+theorem max_le {a b c : F} (ha : a ≤ c) (hb : b ≤ c) : max a b ≤ c := by
+  show (if a ≤ b then b else a) ≤ c
+  cases em (a ≤ b) with
+  | inl h => rw [ite_eq_left h]; exact hb
+  | inr h => rw [ite_eq_right h]; exact ha
+
+/-- `b ≤ a` ⇒ `max a b = a`。 -/
+theorem max_eq_left {a b : F} (h : b ≤ a) : max a b = a :=
+  le_antisymm _ _ (max_le (le_refl a) h) (le_max_left a b)
+
+/-- `a ≤ b` ⇒ `max a b = b`。 -/
+theorem max_eq_right {a b : F} (h : a ≤ b) : max a b = b :=
+  le_antisymm _ _ (max_le h (le_refl b)) (le_max_right a b)
+
 /-- `0 < 1 + 1`。 -/
 theorem one_add_one_pos : (0 : F) < 1 + 1 :=
   lt_of_lt_of_le zero_lt_one (le_add_of_nonneg_right zero_le_one)

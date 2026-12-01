@@ -10,5 +10,6 @@ import Minilib.Sequence
 import Minilib.PolyCalculus
 import Minilib.Geometry
 import Minilib.VectorCalculus
+import Minilib.FDeriv
 import Minilib.ProbStat
 import Minilib.Complex

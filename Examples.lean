@@ -716,6 +716,27 @@ example (f fx fy fxy fyx : Point → Minilib.Real) (p : Point) (r : Minilib.Real
 
 end Examples.VectorCalculus
 
+/-! ## 12. 全微分（`Minilib.FDeriv`） -/
+
+namespace Examples.FDeriv
+
+open Minilib Point
+
+/-- `xy` 的全微分是 `(y, x)`（C¹ 判準）。 -/
+example (p : Point) : HasFDerivAt (fun q => q.1 * q.2) p (p.2, p.1) := fderiv_xy p
+
+/-- 全微分 ⇒ 梯度存在。 -/
+example (f : Point → Minilib.Real) (p g : Point) (hf : HasFDerivAt f p g) : HasGrad f p g :=
+  fderiv_grad hf
+
+/-- **曲線上的鏈式法則**：沿直線 `s ↦ p + s·v` 走，`xy` 的變化率是 `∇(xy) · v`。 -/
+example (p v : Point) (t : Minilib.Real) :
+    LinearOrderedField.HasDerivAt (fun s => (p + scale s v).1 * (p + scale s v).2) t
+      (dot ((p + scale t v).2, (p + scale t v).1) v) :=
+  fderiv_comp_curve (f := fun q => q.1 * q.2) (fderiv_xy _) (curve_line p v t)
+
+end Examples.FDeriv
+
 /-! ## 11. 公理稽核
 
 編譯時的 `#print axioms` 輸出可確認每個結果依賴哪些公理。
@@ -755,3 +776,5 @@ end Examples.VectorCalculus
 #print axioms Minilib.RealAnalysis.continuousAt_iff_seq
 #print axioms Minilib.Point.tangent_perp_radius
 #print axioms Minilib.Point.schwarz
+#print axioms Minilib.Point.fderiv_comp_curve
+#print axioms Minilib.Point.fderiv_of_continuous_partials

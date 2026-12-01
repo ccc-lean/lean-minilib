@@ -15,7 +15,7 @@
 | 2 | [`Minilib.Set`](../Minilib/Set.lean) | 65 |
 | 3 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 79 |
 | 4 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
-| 5 | [`Minilib.Order`](../Minilib/Order.lean) | 77 |
+| 5 | [`Minilib.Order`](../Minilib/Order.lean) | 80 |
 | 6 | [`Minilib.Real`](../Minilib/Real.lean) | 26 |
 | 7 | [`Minilib.Limits`](../Minilib/Limits.lean) | 45 |
 | 8 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 7 |
@@ -24,10 +24,11 @@
 | 11 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
 | 12 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 57 |
 | 13 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 32 |
-| 14 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 69 |
-| 15 | [`Minilib.Complex`](../Minilib/Complex.lean) | 66 |
+| 14 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
+| 15 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 69 |
+| 16 | [`Minilib.Complex`](../Minilib/Complex.lean) | 66 |
 
-統計：定理 516、定義 74、類別 8、結構 1、實例 20、公理 4。
+統計：定理 547、定義 75、類別 8、結構 1、實例 20、公理 4。
 
 ---
 
@@ -452,6 +453,9 @@
 | `LinearOrderedField.le_max_left` | 定理 | `a ≤ max a b`。 |
 | `LinearOrderedField.le_max_right` | 定理 | `b ≤ max a b`。 |
 | `LinearOrderedField.max_lt` | 定理 | 兩數皆小於 `c` 則其較大者小於 `c`。 |
+| `LinearOrderedField.max_le` | 定理 | `a ≤ c`、`b ≤ c` ⇒ `max a b ≤ c`。 |
+| `LinearOrderedField.max_eq_left` | 定理 | `b ≤ a` ⇒ `max a b = a`。 |
+| `LinearOrderedField.max_eq_right` | 定理 | `a ≤ b` ⇒ `max a b = b`。 |
 | `LinearOrderedField.one_add_one_pos` | 定理 | `0 < 1 + 1`。 |
 | `LinearOrderedField.half` | 定義 | 一半（`ε * inv (1+1)`，避免字面值 `2`）。 |
 | `LinearOrderedField.half_pos` | 定理 | 一半為正。 |
@@ -845,7 +849,65 @@
 
 ---
 
-## 14. Minilib.ProbStat
+## 14. Minilib.FDeriv
+
+### 一維輔助：導數 ⇔ 線性誤差界
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Point.abs_div_le` | 定理 | `\|A\| ≤ c·\|t\|`、`t ≠ 0` ⇒ `\|A / t\| ≤ c`。 |
+| `Point.div_sub_eq` | 定理 | 差商與線性誤差的換算：`(A/t) − d = (A − d·t)/t`。 |
+| **`Point.hasDerivAt_of_bound`** | 定理 | **線性誤差界 ⇒ 導數**：`\|φ x − φ a − d(x − a)\| ≤ ε\|x − a\|` ⇒ `φ'(a) = d`。 |
+| **`Point.bound_of_hasDerivAt`** | 定理 | **導數 ⇒ 線性誤差界**（`x = a` 時兩邊都是 0）。 |
+| **`Point.mvt_between`** | 定理 | **均值定理（不限大小順序）**：`g(y) − g(x) = g'(c)(y − x)`，`c` 在 `x` 與 `y` 之間。 |
+
+### 全微分的定義與基本性質
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Point.boxDist_nonneg` | 定理 | 方框距離非負。 |
+| `Point.abs_dot_le` | 定理 | 線性部分的估計：`\|g·(q − p)\| ≤ (\|g₁\| + \|g₂\|)·boxDist q p`。 |
+| **`Point.HasFDerivAt`** | 定義 | **全微分**：`f` 在 `p` 可微，梯度為 `g`。 |
+| `Point.boxDist_x` | 定理 | 只動 `x` 時方框距離就是 `\|x − p₁\|`。 |
+| `Point.boxDist_y` | 定理 | 只動 `y` 時方框距離就是 `\|y − p₂\|`。 |
+| `Point.fderiv_partialX` | 定理 | 全微分 ⇒ 對 `x` 的偏導數是 `g₁`。 |
+| `Point.fderiv_partialY` | 定理 | 全微分 ⇒ 對 `y` 的偏導數是 `g₂`。 |
+| **`Point.fderiv_grad`** | 定理 | **全微分 ⇒ 梯度存在且就是 `g`**。 |
+| **`Point.fderiv_continuousAt`** | 定理 | **全微分 ⇒ 連續**。 |
+
+### 線性法則
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Point.fderiv_const` | 定理 | 常數函數的全微分是 `0`。 |
+| `Point.fderiv_fst` | 定理 | 座標函數 `x` 的全微分是 `(1, 0)`。 |
+| `Point.fderiv_snd` | 定理 | 座標函數 `y` 的全微分是 `(0, 1)`。 |
+| `Point.fderiv_add` | 定理 | 全微分對加法線性。 |
+| `Point.fderiv_const_mul` | 定理 | 全微分對常數倍線性。 |
+
+### C¹ 判準：偏導連續 ⇒ 全微分
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Point.continuousAt_le` | 定理 | 連續的 `≤` 版本（含 `q = p`）。 |
+| `Point.abs_sub_self_lt'` | 定理 | `\|0\| < r`（`r > 0`），方框估計的常用片段。 |
+| **`Point.fderiv_of_continuous_partials`** | 定理 | **C¹ 判準**：`f_x`、`f_y` 在 `p` 的鄰域存在且在 `p` 連續 ⇒ `f` 在 `p` 全微分，梯度 `(f_x(p), f_y(p))`。 證明：`f(q) − f(p)` 拆成先沿 `x`、再沿 `y` 的兩段，各用一次均值定理。 |
+| `Point.continuousAt_fst` | 定理 | 座標函數 `x` 連續（方框距離下）。 |
+| `Point.continuousAt_snd` | 定理 | 座標函數 `y` 連續（方框距離下）。 |
+| `Point.fderiv_xy` | 定理 | 例（C¹ 判準的用法）：`xy` 的全微分是 `(y, x)`。 |
+
+### 曲線上的鏈式法則
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Point.lip_of_hasDerivAt` | 定理 | 一維：導數存在 ⇒ 局部 Lipschitz：`\|φ s − φ t\| ≤ (\|d\| + 1)·\|s − t\|`。 |
+| `Point.curve_lip` | 定理 | 曲線局部 Lipschitz：`boxDist (γ s) (γ t) ≤ B·\|s − t\|`，`B = \|v₁\| + \|v₂\| + 2`。 |
+| `Point.curve_lin` | 定理 | 曲線的線性近似：`\|g·(γ s − γ t) − (g·v)(s − t)\| ≤ (\|g₁\| + \|g₂\|)·η·\|s − t\|`。 |
+| **`Point.fderiv_comp_curve`** | 定理 | **曲線上的鏈式法則**：`f` 在 `γ(t)` 全微分、`γ` 在 `t` 可微 ⇒ `(f ∘ γ)'(t) = ∇f(γ(t)) · γ'(t)`。 |
+
+---
+
+## 15. Minilib.ProbStat
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -956,7 +1018,7 @@
 
 ---
 
-## 15. Minilib.Complex
+## 16. Minilib.Complex
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
