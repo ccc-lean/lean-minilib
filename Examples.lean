@@ -216,6 +216,13 @@ example {R : Type} [CommRing R] (a b c : R) : (a + b) * c = c * b + a * c := by 
 example {R : Type} [CommRing R] (a b : R) : (a + b) * (a - b) = a * a - b * b := by
   ring_ac_cancel (a * b)
 
+/-- **二項式定理**（任意交換環）。 -/
+example {R : Type} [CommRing R] (a b : R) (n : Nat) :
+    npow (a + b) n = Binomial.sumRange (Binomial.term a b n) (n + 1) := Binomial.binomial a b n
+
+/-- Pascal 三角形：`C(4, 2) = 6`。 -/
+example : Binomial.choose 4 2 = 6 := rfl
+
 end Examples.Algebra
 
 /-! ## 4. 微積分（`Minilib.Calculus`） -/
@@ -864,4 +871,5 @@ end Examples.FDeriv
 #print axioms Minilib.NumberTheory.exists_prime_gt
 #print axioms Minilib.LinearOrderedField.deriv_div
 #print axioms Minilib.Complex.conj_root
+#print axioms Minilib.Binomial.binomial
 #print axioms Minilib.Real.sqrt_two_irrational

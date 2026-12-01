@@ -1,0 +1,187 @@
+/-
+# Minilib.Binomial
+
+二項式係數與**二項式定理**（任意交換環）。**本層零公理**，只依賴 `Algebra`。
+
+- `choose n k`：Pascal 遞迴定義；`k > n` 時為 `0`。
+- `nsmul m x = x + ⋯ + x`（`m` 個）：把自然數係數乘到環元素上，不需要「自然數嵌入任意環」。
+- `sumRange f n = f 0 + ⋯ + f (n − 1)`：有限和與其平移、線性性。
+- **二項式定理**（`binomial`）：`(a + b)ⁿ = Σ_{k=0}^{n} C(n, k)·aᵏ·bⁿ⁻ᵏ`。
+-/
+
+import Minilib.Algebra
+
+set_option autoImplicit false
+
+namespace Minilib
+
+namespace Binomial
+
+open Ring CommRing
+
+/-! ## 二項式係數 -/
+
+/-- 二項式係數（Pascal 三角形）。 -/
+def choose : Nat → Nat → Nat
+  | _, 0 => 1
+  | 0, _ + 1 => 0
+  | n + 1, k + 1 => choose n k + choose n (k + 1)
+
+theorem choose_zero_right (n : Nat) : choose n 0 = 1 := by cases n <;> rfl
+
+theorem choose_succ_succ (n k : Nat) : choose (n + 1) (k + 1) = choose n k + choose n (k + 1) :=
+  rfl
+
+/-- `k > n` ⇒ `C(n, k) = 0`。 -/
+theorem choose_eq_zero_of_lt : ∀ {n k : Nat}, n < k → choose n k = 0
+  | 0, _ + 1, _ => rfl
+  | n + 1, k + 1, h => by
+    rw [choose_succ_succ, choose_eq_zero_of_lt (by omega : n < k),
+      choose_eq_zero_of_lt (by omega : n < k + 1)]
+
+theorem choose_self (n : Nat) : choose n n = 1 := by
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [choose_succ_succ, ih, choose_eq_zero_of_lt (Nat.lt_succ_self n)]
+
+variable {R : Type} [CommRing R]
+
+/-! ## 自然數倍 `nsmul` -/
+
+/-- `nsmul m x = x + ⋯ + x`（`m` 個）。 -/
+def nsmul (m : Nat) (x : R) : R :=
+  match m with
+  | 0 => 0
+  | m + 1 => nsmul m x + x
+
+theorem nsmul_zero (x : R) : nsmul 0 x = 0 := rfl
+
+theorem nsmul_one (x : R) : nsmul 1 x = x := by
+  show (0 : R) + x = x; exact zero_add x
+
+theorem nsmul_add (m n : Nat) (x : R) : nsmul (m + n) x = nsmul m x + nsmul n x := by
+  induction n with
+  | zero => show nsmul m x = nsmul m x + 0; rw [add_zero]
+  | succ n ih =>
+    show nsmul (m + n) x + x = nsmul m x + (nsmul n x + x)
+    rw [ih, add_assoc]
+
+theorem mul_nsmul (c : R) (m : Nat) (x : R) : c * nsmul m x = nsmul m (c * x) := by
+  induction m with
+  | zero => show c * 0 = 0; exact mul_zero c
+  | succ m ih =>
+    show c * (nsmul m x + x) = nsmul m (c * x) + c * x
+    rw [left_distrib, ih]
+
+/-! ## 有限和 -/
+
+/-- `sumRange f n = f 0 + f 1 + ⋯ + f (n − 1)`。 -/
+def sumRange (f : Nat → R) : Nat → R
+  | 0 => 0
+  | n + 1 => sumRange f n + f n
+
+theorem sumRange_succ (f : Nat → R) (n : Nat) : sumRange f (n + 1) = sumRange f n + f n := rfl
+
+/-- 首項拆出：`Σ_{k<n+1} f k = f 0 + Σ_{k<n} f (k+1)`。 -/
+theorem sumRange_shift (f : Nat → R) (n : Nat) :
+    sumRange f (n + 1) = f 0 + sumRange (fun k => f (k + 1)) n := by
+  induction n with
+  | zero => show (0 : R) + f 0 = f 0 + 0; rw [zero_add, add_zero]
+  | succ n ih =>
+    show sumRange f (n + 1) + f (n + 1) = f 0 + (sumRange (fun k => f (k + 1)) n + f (n + 1))
+    rw [ih, add_assoc]
+
+theorem sumRange_add (f g : Nat → R) (n : Nat) :
+    sumRange (fun k => f k + g k) n = sumRange f n + sumRange g n := by
+  induction n with
+  | zero => show (0 : R) = 0 + 0; rw [add_zero]
+  | succ n ih =>
+    show sumRange (fun k => f k + g k) n + (f n + g n) = sumRange f n + f n + (sumRange g n + g n)
+    rw [ih]; ring_ac
+
+theorem mul_sumRange (c : R) (f : Nat → R) (n : Nat) :
+    c * sumRange f n = sumRange (fun k => c * f k) n := by
+  induction n with
+  | zero => show c * 0 = 0; exact mul_zero c
+  | succ n ih =>
+    show c * (sumRange f n + f n) = sumRange (fun k => c * f k) n + c * f n
+    rw [left_distrib, ih]
+
+theorem sumRange_congr {f g : Nat → R} {n : Nat} (h : ∀ k, k < n → f k = g k) :
+    sumRange f n = sumRange g n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    show sumRange f n + f n = sumRange g n + g n
+    rw [ih (fun k hk => h k (by omega)), h n (Nat.lt_succ_self n)]
+
+/-! ## 二項式定理 -/
+
+/-- `x · xⁿ = xⁿ⁺¹`。 -/
+theorem mul_npow (x : R) (n : Nat) : x * npow x n = npow x (n + 1) := by
+  rw [npow_succ, mul_comm]
+
+/-- 第 `k` 項 `C(n, k)·aᵏ·bⁿ⁻ᵏ`。 -/
+def term (a b : R) (n k : Nat) : R := nsmul (choose n k) (npow a k * npow b (n - k))
+
+/-- **二項式定理**：`(a + b)ⁿ = Σ_{k=0}^{n} C(n, k)·aᵏ·bⁿ⁻ᵏ`。 -/
+theorem binomial (a b : R) (n : Nat) : npow (a + b) n = sumRange (term a b n) (n + 1) := by
+  induction n with
+  | zero =>
+    show (One.one : R) = 0 + nsmul 1 (One.one * One.one)
+    rw [nsmul_one, zero_add]; exact (Ring.mul_one _).symm
+  | succ n ih =>
+    -- 左邊：`(a + b)ⁿ⁺¹ = a·(a+b)ⁿ + b·(a+b)ⁿ`
+    have hL : npow (a + b) (n + 1) = a * npow (a + b) n + b * npow (a + b) n := by
+      rw [npow_succ, mul_comm, right_distrib]
+    -- `a·T(n,k)` 與 `b·T(n,k+1)` 都寫成 `C·aᵏ⁺¹bⁿ⁻ᵏ` 的形狀
+    let X : Nat → R := fun k => nsmul (choose n k) (npow a (k + 1) * npow b (n - k))
+    let Y : Nat → R := fun k => nsmul (choose n (k + 1)) (npow a (k + 1) * npow b (n - k))
+    have hX : ∀ k, a * term a b n k = X k := fun k => by
+      show a * nsmul _ _ = nsmul _ _
+      rw [mul_nsmul, ← mul_assoc, mul_npow]
+    have hY : ∀ k, k < n + 1 → b * term a b n (k + 1) = Y k := fun k hk => by
+      show b * nsmul _ _ = nsmul _ _
+      cases Nat.lt_or_ge k n with
+      | inl hlt =>
+        rw [mul_nsmul]
+        have e : n - k = n - (k + 1) + 1 := by omega
+        rw [e, ← mul_npow b (n - (k + 1)), ← mul_assoc, mul_comm b (npow a (k + 1)), mul_assoc]
+      | inr hge =>
+        have hk' : k = n := by omega
+        rw [hk', choose_eq_zero_of_lt (Nat.lt_succ_self n), nsmul_zero, nsmul_zero, mul_zero]
+    have hb0 : b * term a b n 0 = npow b (n + 1) := by
+      show b * nsmul (choose n 0) (npow a 0 * npow b (n - 0)) = _
+      rw [choose_zero_right, nsmul_one, Nat.sub_zero, show (npow a 0 : R) = 1 from rfl,
+        one_mul, mul_npow]
+    have ht0 : term a b (n + 1) 0 = npow b (n + 1) := by
+      show nsmul (choose (n + 1) 0) (npow a 0 * npow b (n + 1 - 0)) = _
+      rw [choose_zero_right, nsmul_one, Nat.sub_zero, show (npow a 0 : R) = 1 from rfl, one_mul]
+    -- Pascal：`T(n+1, k+1) = X k + Y k`
+    have htk : ∀ k, term a b (n + 1) (k + 1) = X k + Y k := fun k => by
+      show nsmul (choose (n + 1) (k + 1)) (npow a (k + 1) * npow b (n + 1 - (k + 1))) = _
+      rw [choose_succ_succ, nsmul_add, Nat.succ_sub_succ]
+    -- `Y` 的最後一項是 0
+    have hYn : sumRange Y (n + 1) = sumRange Y n := by
+      rw [sumRange_succ]
+      show _ + nsmul (choose n (n + 1)) _ = _
+      rw [choose_eq_zero_of_lt (Nat.lt_succ_self n), nsmul_zero, add_zero]
+    -- 左邊
+    have hA : a * sumRange (term a b n) (n + 1) = sumRange X (n + 1) := by
+      rw [mul_sumRange]; exact sumRange_congr (fun k _ => hX k)
+    have hB : b * sumRange (term a b n) (n + 1) = npow b (n + 1) + sumRange Y n := by
+      rw [sumRange_shift, left_distrib, mul_sumRange, hb0]
+      congr 1
+      exact sumRange_congr (fun k hk => hY k (by omega))
+    -- 右邊
+    have hR : sumRange (term a b (n + 1)) (n + 1 + 1)
+        = npow b (n + 1) + (sumRange X (n + 1) + sumRange Y (n + 1)) := by
+      rw [sumRange_shift, ht0, ← sumRange_add]
+      congr 1
+      exact sumRange_congr (fun k _ => htk k)
+    rw [hL, ih, hA, hB, hR, hYn]
+    ring_ac
+
+end Binomial
+
+end Minilib

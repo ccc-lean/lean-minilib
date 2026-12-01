@@ -94,6 +94,11 @@ kernel 已保證，不需額外公理。
 **具體模型**：`uniformProbSpace`——非空列表上的均勻分佈滿足全部公理，
 故公理至少相對一致。
 
+## 6.5 二項式定理（`Minilib/Binomial.lean`）
+
+**無新增公理**，只依賴 `Algebra`。係數用 `nsmul`（重複加法）乘到環元素上，
+因此對任意交換環成立，不需要自然數嵌入。
+
 ## 7. 多項式（`Minilib/Polynomial.lean`）
 
 **無新增公理**，只依賴 `Algebra`。交換環 `R` 上的多項式為係數串列

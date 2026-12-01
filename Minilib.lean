@@ -6,6 +6,7 @@ import Minilib.Set
 import Minilib.Function
 import Minilib.Algebra
 import Minilib.Polynomial
+import Minilib.Binomial
 import Minilib.Calculus
 import Minilib.Sqrt
 import Minilib.Sequence
