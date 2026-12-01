@@ -128,6 +128,8 @@ kernel 已保證，不需額外公理。
 
 **無新增公理。** 數列極限的代數（`seq_add`、`seq_neg`、`seq_unique`）對任意有序域成立；
 `seq_inv_nat` 用 Archimedean 性質、`monotone_convergence` 用上確界，兩者依賴完備性。
+`continuousAt_seq`（連續 ⇒ 保持數列收斂）對任意有序域成立；反方向 `continuousAt_of_seq`
+用 `seq_inv_nat` 與 `Classical.choose`，因此依賴完備性。
 
 ## 已知可再緊縮處
 

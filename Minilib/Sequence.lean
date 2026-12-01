@@ -6,12 +6,15 @@
 - 數列極限的定義與代數（常數、和、負、唯一性）對任意有序域成立。
 - `seq_inv_nat`：`1/(n+1) → 0`（Archimedean 性質）。
 - **單調收斂定理**：遞增且有上界的實數列收斂到其上確界（完備性）；遞減版本取負號即得。
+- **兩種極限的橋**：函數極限把收斂數列送到收斂數列（`tendsTo_seq`、`continuousAt_seq`）；
+  在實數上反之亦然（`continuousAt_iff_seq`，連續的數列刻劃）。
 
 函數極限 `TendsTo`（`Limits`）與數列極限是兩套定義：本庫沒有 Filter 抽象，
-這是刻意的取捨（見 `doc/dev-guide.md` §4）。
+這是刻意的取捨（見 `doc/dev-guide.md` §4）；兩者由本檔的數列刻劃接起來。
 -/
 
 import Minilib.Real
+import Minilib.Limits
 
 set_option autoImplicit false
 
@@ -88,6 +91,29 @@ theorem mono_le {u : Nat → F} (hmono : ∀ n, u n ≤ u (n + 1)) {m n : Nat} (
   | zero => exact le_refl _
   | succ k ih => exact le_trans _ _ _ (ih (by omega)) (hmono (m + k))
 
+/-! ## 數列與函數極限的橋 -/
+
+/-- **數列刻劃（函數極限 ⇒ 數列極限）**：`f x → L`（`x → a`），
+    `uₙ → a` 且 `uₙ ≠ a`，則 `f(uₙ) → L`。 -/
+theorem tendsTo_seq {f : F → F} {a L : F} (hf : TendsTo f a L) {u : Nat → F}
+    (hu : SeqTendsTo u a) (hne : ∀ n, u n ≠ a) : SeqTendsTo (fun n => f (u n)) L := by
+  intro ε hε
+  obtain ⟨δ, hδ, hfδ⟩ := hf ε hε
+  obtain ⟨N, hN⟩ := hu δ hδ
+  exact ⟨N, fun n hn => hfδ (u n) (hne n) (hN n hn)⟩
+
+/-- **連續 ⇒ 保持數列收斂**：`f` 在 `a` 連續、`uₙ → a`，則 `f(uₙ) → f(a)`
+    （不需 `uₙ ≠ a`：`uₙ = a` 的項誤差為零）。 -/
+theorem continuousAt_seq {f : F → F} {a : F} (hf : ContinuousAt f a) {u : Nat → F}
+    (hu : SeqTendsTo u a) : SeqTendsTo (fun n => f (u n)) (f a) := by
+  intro ε hε
+  obtain ⟨δ, hδ, hfδ⟩ := hf ε hε
+  obtain ⟨N, hN⟩ := hu δ hδ
+  refine ⟨N, fun n hn => ?_⟩
+  cases em (u n = a) with
+  | inl h => show abs (f (u n) - f a) < ε; rw [h]; exact abs_sub_self_lt hε
+  | inr h => exact hfδ (u n) h (hN n hn)
+
 end LinearOrderedField
 
 namespace RealAnalysis
@@ -139,6 +165,39 @@ theorem antitone_convergence {u : Nat → Real} (hanti : ∀ n, u (n + 1) ≤ u 
     exact h
   · have h := neg_le_neg (hub n)
     rwa [neg_neg] at h
+
+/-- **連續的數列刻劃（反方向）**：若每個收斂到 `a` 的數列 `uₙ` 都使 `f(uₙ) → f(a)`，
+    則 `f` 在 `a` 連續。反證：不連續時對每個 `n` 取 `|xₙ − a| < 1/(n+1)` 而
+    `|f(xₙ) − f(a)| ≥ ε` 的點（`Classical.choose`），得到矛盾。 -/
+theorem continuousAt_of_seq {f : Real → Real} {a : Real}
+    (h : ∀ u : Nat → Real, SeqTendsTo u a → SeqTendsTo (fun n => f (u n)) (f a)) :
+    ContinuousAt f a := by
+  intro ε hε
+  refine by_contra fun hno => ?_
+  -- 不連續：每個 δ > 0 都有反例點
+  have hbad : ∀ δ, 0 < δ → ∃ x, abs (x - a) < δ ∧ ε ≤ abs (f x - f a) := by
+    intro δ hδ
+    refine by_contra fun hx => hno ⟨δ, hδ, fun x _ hxd => ?_⟩
+    refine by_contra fun hlt => hx ⟨x, hxd, le_of_not_lt hlt⟩
+  have hpos : ∀ n : Nat, (0 : Real) < Field.inv (natCast n + 1) := fun n =>
+    inv_pos (lt_of_le_of_lt (natCast_nonneg n) (lt_add_one _))
+  let u : Nat → Real := fun n => Classical.choose (hbad _ (hpos n))
+  have hu : ∀ n, abs (u n - a) < Field.inv (natCast n + 1) ∧ ε ≤ abs (f (u n) - f a) :=
+    fun n => Classical.choose_spec (hbad _ (hpos n))
+  have hconv : SeqTendsTo u a := by
+    intro η hη
+    obtain ⟨N, hN⟩ := seq_inv_nat η hη
+    refine ⟨N, fun n hn => lt_trans (hu n).left ?_⟩
+    have h1 := hN n hn
+    rwa [sub_zero, abs_of_nonneg (le_of_lt (hpos n))] at h1
+  obtain ⟨N, hN⟩ := h u hconv ε hε
+  exact lt_irrefl _ (lt_of_lt_of_le (hN N (Nat.le_refl N)) (hu N).right)
+
+/-- **連續的數列刻劃**：`f` 在 `a` 連續 ⇔ 每個 `uₙ → a` 都有 `f(uₙ) → f(a)`。 -/
+theorem continuousAt_iff_seq {f : Real → Real} {a : Real} :
+    ContinuousAt f a ↔
+      ∀ u : Nat → Real, SeqTendsTo u a → SeqTendsTo (fun n => f (u n)) (f a) :=
+  ⟨fun hf _ hu => continuousAt_seq hf hu, continuousAt_of_seq⟩
 
 end RealAnalysis
 

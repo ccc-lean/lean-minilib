@@ -38,3 +38,4 @@
 | v0.32 | 階段 E：`scripts/gen_theorems.py` **自動產生 `theorems.md`**（CI 檢查同步）；教程新增第 8 章「擴充：多項式、複數、平方根與數列」 |
 | v0.33 | 公理稽核補漏：除了定理，也檢查**定義、實例、結構**（203 個）；原本定義裡藏 `sorry` 不會被 CI 抓到。以故意放 `sorry` 的定義驗證會失敗 |
 | v0.34 | **字面值**：`OfNat Real (n + 2)` 取代 `2..9` 八個實例，求根公式改寫為 `b * b - 4 * a * c`；**命名整理**：實數專用定理移入 `Real`、有限統計與均勻模型移入 `Stats`、獨立性與 n-ary 全機率移入 `ProbSpace`、`sub_lt_self` 移入 `LinearOrderedField`、`TendsTo_*` → `tendsTo_*`（公理依賴逐條不變）；dev-guide 新增命名慣例與 **Mathlib 對照表**（名稱皆在 Mathlib 原始碼確認）；README 新增招牌定理 |
+| v0.35 | **兩種極限接軌**：`tendsTo_seq`、`continuousAt_seq`（泛型有序域）、`continuousAt_of_seq` 與 **`continuousAt_iff_seq`**（連續的數列刻劃，實數）；`Sequence` 改為也匯入 `Limits` |

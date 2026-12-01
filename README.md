@@ -23,7 +23,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Limits` | ε-δ 極限、導數（含鏈式法則）、連續（任意有序域） | 0 |
 | `Minilib.RealAnalysis` | 連續 ⇒ 有界、EVT、IVT、Rolle、MVT（用到完備性） | 0 |
 | `Minilib.PolyCalculus` | 多項式連續、形式導數與可微、無窮遠行為、**奇次實多項式必有實根** | 0 |
-| `Minilib.Sequence` | 數列極限、`1/(n+1) → 0`、**單調收斂定理** | 0 |
+| `Minilib.Sequence` | 數列極限、`1/(n+1) → 0`、**單調收斂定理**、連續的數列刻劃 | 0 |
 | `Minilib.Sqrt` | 平方根（由 IVT）、Cauchy–Schwarz、Minkowski 三角不等式、二次方程求根公式 | 0 |
 | `Minilib.Geometry` | 座標點、距離（平方）、內外積、共線、畢氏定理、平行四邊形定律、三角不等式 | 0 |
 | `Minilib.ProbStat` | 機率空間公理、Bayes、獨立性、均勻模型、期望值、Markov／Chebyshev | 類別欄位 |
@@ -44,6 +44,7 @@ flowchart LR
   Limits --> RealAnalysis
   RealAnalysis --> Sqrt
   Real --> Sequence
+  Limits --> Sequence
   Polynomial --> PolyCalculus
   RealAnalysis --> PolyCalculus
   Sqrt --> Geometry
@@ -60,7 +61,7 @@ flowchart LR
 | 代數 | 複數是域（`instance : Field Complex`）、`i² = −1`、`\|zw\| = \|z\|\|w\|` |
 | 多項式 | 求值是環同態、因式定理、`n` 次多項式至多 `n` 個根、**奇次實多項式必有實根** |
 | 實數 | Archimedean 性質、√2 存在、非負實數開方、**二次方程求根公式** |
-| 分析 | ε-δ 極限與導數（含鏈式法則）、**中間值定理**、**極值定理**、Rolle、**均值定理**、**單調收斂定理** |
+| 分析 | ε-δ 極限與導數（含鏈式法則）、**中間值定理**、**極值定理**、Rolle、**均值定理**、**單調收斂定理**、連續 ⇔ 保持數列收斂 |
 | 不等式 | 三角不等式、Cauchy–Schwarz、Minkowski、Markov、Chebyshev |
 | 幾何 | **畢氏定理**、平行四邊形定律、距離三角不等式 |
 | 機率 | **Bayes 定理**、全機率公式、獨立性、變異數公式 `E[X²] − E[X]²` |

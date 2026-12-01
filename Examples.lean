@@ -678,6 +678,12 @@ example (u : Nat → Minilib.Real) (hmono : ∀ n, u n ≤ u (n + 1)) (hbd : ∃
 example (u : Nat → Minilib.Real) (L M : Minilib.Real) (hL : SeqTendsTo u L)
     (hM : SeqTendsTo u M) : L = M := seq_unique hL hM
 
+/-- **連續的數列刻劃**：函數極限與數列極限接軌。 -/
+example (f : Minilib.Real → Minilib.Real) (a : Minilib.Real) :
+    ContinuousAt f a ↔
+      ∀ u : Nat → Minilib.Real, SeqTendsTo u a → SeqTendsTo (fun n => f (u n)) (f a) :=
+  continuousAt_iff_seq
+
 end Examples.Sequence
 
 /-! ## 11. 公理稽核
@@ -716,3 +722,4 @@ end Examples.Sequence
 #print axioms Minilib.Poly.card_roots_le
 #print axioms Minilib.Real.quadratic_formula
 #print axioms Minilib.RealAnalysis.monotone_convergence
+#print axioms Minilib.RealAnalysis.continuousAt_iff_seq

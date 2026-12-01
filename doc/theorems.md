@@ -20,13 +20,13 @@
 | 7 | [`Minilib.Limits`](../Minilib/Limits.lean) | 38 |
 | 8 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 7 |
 | 9 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 24 |
-| 10 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 10 |
+| 10 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 14 |
 | 11 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
 | 12 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 57 |
 | 13 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 69 |
 | 14 | [`Minilib.Complex`](../Minilib/Complex.lean) | 66 |
 
-統計：定理 485、定義 65、類別 7、結構 1、實例 18、公理 4。
+統計：定理 489、定義 65、類別 7、結構 1、實例 18、公理 4。
 
 ---
 
@@ -648,9 +648,18 @@
 | `LinearOrderedField.seq_lt_false` | 定理 | 輔助：`L < M` 時不可能同時收斂到 `L` 與 `M`。 |
 | **`LinearOrderedField.seq_unique`** | 定理 | **數列極限唯一**。 |
 | `LinearOrderedField.mono_le` | 定理 | 遞增數列：逐項遞增 ⇒ 整體遞增。 |
+
+### 數列與函數極限的橋
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`LinearOrderedField.tendsTo_seq`** | 定理 | **數列刻劃（函數極限 ⇒ 數列極限）**：`f x → L`（`x → a`）， `uₙ → a` 且 `uₙ ≠ a`，則 `f(uₙ) → L`。 |
+| **`LinearOrderedField.continuousAt_seq`** | 定理 | **連續 ⇒ 保持數列收斂**：`f` 在 `a` 連續、`uₙ → a`，則 `f(uₙ) → f(a)` （不需 `uₙ ≠ a`：`uₙ = a` 的項誤差為零）。 |
 | **`RealAnalysis.seq_inv_nat`** | 定理 | **`1/(n+1) → 0`**（Archimedean 性質）。 |
 | **`RealAnalysis.monotone_convergence`** | 定理 | **單調收斂定理**：遞增且有上界的實數列收斂（極限為上確界，且是一個上界）。 |
 | **`RealAnalysis.antitone_convergence`** | 定理 | **單調收斂定理（遞減版）**：遞減且有下界的實數列收斂。 |
+| **`RealAnalysis.continuousAt_of_seq`** | 定理 | **連續的數列刻劃（反方向）**：若每個收斂到 `a` 的數列 `uₙ` 都使 `f(uₙ) → f(a)`， 則 `f` 在 `a` 連續。反證：不連續時對每個 `n` 取 `\|xₙ − a\| < 1/(n+1)` 而 `\|f(xₙ) − f(a)\| ≥ ε` 的點（`Classical.choose`），得到矛盾。 |
+| **`RealAnalysis.continuousAt_iff_seq`** | 定理 | **連續的數列刻劃**：`f` 在 `a` 連續 ⇔ 每個 `uₙ → a` 都有 `f(uₙ) → f(a)`。 |
 
 ---
 
