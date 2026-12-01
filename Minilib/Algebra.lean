@@ -376,8 +376,8 @@ end CommRing
 
 /-- `ring_ac`：交換環上的**迷你正規化** tactic（本庫沒有 `ring`）。
 展開分配律、把負號推到單項式外、再以結合／交換律做有序改寫，
-兩邊化為同一個單項式和即得證。**不做消去**（`x + -x` 不會自動變 `0`），
-需要消去時先手動改寫。 -/
+兩邊化為同一個單項式和即得證。**不做消去**（`x + -x` 不會自動變 `0`）；
+需要消去時用 `ring_ac_cancel t`。 -/
 macro "ring_ac" : tactic => `(tactic| (
   simp only [Ring.sub_eq_add_neg, Ring.left_distrib, Ring.right_distrib,
     Ring.neg_add, Ring.neg_mul, Ring.mul_neg, Ring.neg_neg, Ring.neg_zero,
@@ -385,6 +385,29 @@ macro "ring_ac" : tactic => `(tactic| (
     Ring.mul_assoc,
     Ring.add_assoc, Ring.add_comm, CommRing.add_left_comm,
     CommRing.mul_comm, CommRing.mul_left_comm]))
+
+namespace Ring
+
+/-- `ring_ac_cancel` 用：右邊補上 `t + -t`。 -/
+theorem eq_of_eq_add_cancel {R : Type} [Ring R] {a b : R} (t : R)
+    (h : a = b + (t + -t)) : a = b := by
+  rw [h, add_right_neg, add_zero]
+
+/-- `ring_ac_cancel_left` 用：左邊補上 `t + -t`。 -/
+theorem eq_of_add_cancel_eq {R : Type} [Ring R] {a b : R} (t : R)
+    (h : a + (t + -t) = b) : a = b := by
+  rw [← h, add_right_neg, add_zero]
+
+end Ring
+
+/-- `ring_ac_cancel t`：**左邊**展開後會出現 `t` 與 `-t` 而右邊沒有時使用。
+在右邊補上 `t + -t` 再 `ring_ac`。`t` 可以是多項之和，一次消掉多對。 -/
+macro "ring_ac_cancel " t:term : tactic =>
+  `(tactic| (apply Ring.eq_of_eq_add_cancel $t; ring_ac))
+
+/-- `ring_ac_cancel_left t`：**右邊**展開後才出現 `t` 與 `-t` 時使用。 -/
+macro "ring_ac_cancel_left " t:term : tactic =>
+  `(tactic| (apply Ring.eq_of_add_cancel_eq $t; ring_ac))
 
 /-! ## 域 -/
 

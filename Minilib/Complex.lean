@@ -99,10 +99,7 @@ noncomputable instance : Field Complex where
     · show z.re * (z.re * Field.inv (normSq z)) - z.im * (-z.im * Field.inv (normSq z)) = 1
       rw [← hn]; simp only [normSq]; ring_ac
     · show z.re * (-z.im * Field.inv (normSq z)) + z.im * (z.re * Field.inv (normSq z)) = 0
-      have h : z.re * (-z.im * Field.inv (normSq z)) + z.im * (z.re * Field.inv (normSq z))
-          = -(z.re * z.im * Field.inv (normSq z)) + z.re * z.im * Field.inv (normSq z) := by
-        ring_ac
-      rw [h, add_left_neg]
+      ring_ac_cancel (z.re * z.im * Field.inv (normSq z))
 
 @[simp] theorem inv_re (z : Complex) : (Field.inv z).re = z.re * Field.inv (normSq z) := rfl
 @[simp] theorem inv_im (z : Complex) : (Field.inv z).im = -z.im * Field.inv (normSq z) := rfl
@@ -204,11 +201,8 @@ theorem normSq_I : normSq I = 1 := by
 
 /-- **模平方乘法性**：`|zw|² = |z|²|w|²`（Brahmagupta–Fibonacci 恆等式）。 -/
 theorem normSq_mul (z w : Complex) : normSq (z * w) = normSq z * normSq w := by
-  have h : normSq (z * w) = normSq z * normSq w
-      + ((z.re * z.im * w.re * w.im + -(z.re * z.im * w.re * w.im))
-        + (z.re * z.im * w.re * w.im + -(z.re * z.im * w.re * w.im))) := by
-    simp only [normSq, mul_re, mul_im]; ring_ac
-  rw [h, add_right_neg, add_zero, add_zero]
+  simp only [normSq, mul_re, mul_im]
+  ring_ac_cancel (z.re * z.im * w.re * w.im + z.re * z.im * w.re * w.im)
 
 /-- 非零複數的模平方為正。 -/
 theorem normSq_pos {z : Complex} (hz : z ≠ 0) : 0 < normSq z :=

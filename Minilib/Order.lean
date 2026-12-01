@@ -610,6 +610,34 @@ theorem half_lt_self {ε : F} (h : 0 < ε) : half ε < ε := by
   show ε * inv (1 + 1) < ε
   rw [mul_comm ε (inv (1 + 1))]
   exact hmul
+/-! ### 區間鄰近（`RealAnalysis` 的延拓論證用） -/
+
+/-- 加正數嚴格變大。 -/
+theorem lt_add_of_pos {a e : F} (h : 0 < e) : a < a + e := by
+  have hh := add_lt_add_left h a
+  rwa [add_zero] at hh
+
+/-- `|a − a| < δ`（`δ > 0`）。 -/
+theorem abs_sub_self_lt {a δ : F} (h : 0 < δ) : abs (a - a) < δ := by
+  rw [sub_self, abs_of_nonneg (le_refl 0)]
+  exact h
+
+/-- 落在 `(s − h, s + h]` 且 `h < δ`，則 `|y − s| < δ`。 -/
+theorem abs_sub_lt_of_mem {y s h δ : F} (hlo : s - h < y) (hhi : y ≤ s + h)
+    (hδ : h < δ) : abs (y - s) < δ := by
+  cases le_total s y with
+  | inl hsy =>
+    rw [abs_of_nonneg (sub_nonneg hsy)]
+    have hh := add_le_add_right hhi (-s)
+    rw [add_comm s h, add_assoc, add_right_neg, add_zero, ← sub_eq_add_neg] at hh
+    exact lt_of_le_of_lt hh hδ
+  | inr hys =>
+    rw [abs_sub_of_le hys]
+    have hh := add_lt_add_right (add_lt_add_right hlo h) (-y)
+    rw [Ring.sub_add_cancel, add_comm y h, add_assoc, add_right_neg, add_zero,
+      ← sub_eq_add_neg] at hh
+    exact lt_trans hh hδ
+
 end LinearOrderedField
 
 end Minilib

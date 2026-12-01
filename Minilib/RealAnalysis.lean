@@ -20,322 +20,88 @@ namespace RealAnalysis
 
 open LinearOrderedField Ring CommRing Field
 
-/-- **連續 ⇒ 有界**：在閉區間 `[a,b]` 上連續的實函數有上界。
-    以「有界前段」集合的上確界配合局部有界性逐步延拓。 -/
+/-- **有界延拓原理**：若 `[a,b]` 的每一點附近都有「好」的上界，
+    而且好上界對 `max` 封閉，則整個 `[a,b]` 有一個好上界。
+    證明：取 `S = {x ∈ [a,b] | [a,x] 上有好上界}` 的上確界 `s`，
+    用 `s` 附近的局部上界把 `S` 往右延拓，得 `s = b ∈ S`。
+    `continuousOn_bddAbove`（好 = 任意）與 `EVT`（好 = 小於 sup）共用此論證。 -/
+theorem bound_extend {f : Real → Real} {a b : Real} (good : Real → Prop)
+    (hmax : ∀ B C, good B → good C → good (max B C)) (hab : a ≤ b)
+    (hloc : ∀ s, a ≤ s → s ≤ b →
+      ∃ δ, 0 < δ ∧ ∃ M, good M ∧ ∀ y, abs (y - s) < δ → f y ≤ M) :
+    ∃ B, good B ∧ ∀ y, a ≤ y → y ≤ b → f y ≤ B := by
+  let S : Set Real := fun x => a ≤ x ∧ x ≤ b ∧
+    ∃ B, good B ∧ ∀ y, a ≤ y → y ≤ x → f y ≤ B
+  have haS : a ∈ S := by
+    obtain ⟨δ, hδ, M, hgM, hM⟩ := hloc a (le_refl a) hab
+    refine ⟨le_refl a, hab, M, hgM, fun y hay hya => ?_⟩
+    rw [le_antisymm y a hya hay]
+    exact hM a (abs_sub_self_lt hδ)
+  have hSne : ∃ x, x ∈ S := ⟨a, haS⟩
+  have hSbd : ∃ B, ∀ x ∈ S, x ≤ B := ⟨b, fun x hx => hx.right.left⟩
+  obtain ⟨s, hs⟩ := completeness S hSne hSbd
+  have hSA : a ≤ s := hs.left a haS
+  have hSB : s ≤ b := hs.right b (fun x hx => hx.right.left)
+  -- 延拓步：取 `x ∈ S` 落在 `(s − δ/2, s]`，則 `[a, t]`（`t ≤ s + δ/2`）有好上界
+  obtain ⟨δ, hδ, M, hgM, hM⟩ := hloc s hSA hSB
+  obtain ⟨x, hxS, hxlt⟩ := exists_lt_of_sup (half_pos hδ) hSne hSbd hs
+  obtain ⟨_, _, Bx, hgB, hBx⟩ := hxS
+  have hext : ∀ t, s ≤ t → t ≤ b → t ≤ s + half δ → t ∈ S := by
+    intro t hst htb hth
+    refine ⟨le_trans a s t hSA hst, htb, max Bx M, hmax Bx M hgB hgM,
+      fun y hay hyt => ?_⟩
+    cases le_total y x with
+    | inl hyx => exact le_trans _ _ _ (hBx y hay hyx) (le_max_left Bx M)
+    | inr hxy =>
+      have hyd := abs_sub_lt_of_mem (lt_of_lt_of_le hxlt hxy)
+        (le_trans _ _ _ hyt hth) (half_lt_self hδ)
+      exact le_trans _ _ _ (hM y hyd) (le_max_right Bx M)
+  -- `s = b`：否則 `t = min b (s + δ/2) > s` 屬於 `S`，與 `s` 為上界矛盾
+  have hbs : b ≤ s := by
+    refine by_contra fun hnot => ?_
+    have hsltb : s < b := ⟨hSB, fun hsb => hnot (by rw [hsb]; exact le_refl b)⟩
+    have hst : s < min b (s + half δ) := lt_min hsltb (lt_add_of_pos (half_pos hδ))
+    exact lt_irrefl s (lt_of_lt_of_le hst (hs.left _
+      (hext _ (le_of_lt hst) (min_le_left _ _) (min_le_right _ _))))
+  obtain ⟨_, _, B, hgB', hB⟩ := hext b hSB (le_refl b)
+    (le_trans _ _ _ hbs (le_of_lt (lt_add_of_pos (half_pos hδ))))
+  exact ⟨B, hgB', hB⟩
+
+/-- **連續 ⇒ 有界**：在閉區間 `[a,b]` 上連續的實函數有上界。 -/
 theorem continuousOn_bddAbove {f : Real → Real} {a b : Real}
     (hab : a ≤ b) (hcont : ContinuousOn f a b) :
     ∃ B, ∀ x, a ≤ x → x ≤ b → f x ≤ B := by
-  let S : Set Real := fun x => a ≤ x ∧ x ≤ b ∧
-    ∃ B, ∀ y, a ≤ y → y ≤ x → f y ≤ B
-  have haS : a ∈ S :=
-    ⟨le_refl a, hab, f a, fun y hay hya => by
-      rw [le_antisymm y a hya hay]; exact le_refl (f a)⟩
-  have hSne : ∃ x, x ∈ S := ⟨a, haS⟩
-  have hSbd : ∃ B, ∀ x ∈ S, x ≤ B := ⟨b, fun x hx => hx.right.left⟩
-  cases completeness S hSne hSbd with
-  | intro s hs =>
-    have hSA : a ≤ s := hs.left a haS
-    have hSB : s ≤ b := hs.right b (fun x hx => hx.right.left)
-    have hbs : b ≤ s := by
-      refine by_contra fun hnot => ?_
-      have hsltb : s < b := by
-        refine ⟨hSB, ?_⟩
-        intro hsb
-        exact hnot (by rw [hsb]; exact le_refl b)
-      have hcs : ContinuousAt f s := hcont s hSA hSB
-      cases continuousAt_local_bound hcs with
-      | intro δ hδ =>
-        cases hδ.right with
-        | intro M hM =>
-          have hdpos : 0 < min (b - s) δ := lt_min (sub_pos hsltb) hδ.left
-          cases exists_lt_of_sup (half_pos hdpos) hSne hSbd hs with
-          | intro x hx =>
-            have hxS : x ∈ S := hx.left
-            have hxlt : s - half (min (b - s) δ) < x := hx.right
-            have hxs : x ≤ s := hs.left x hxS
-            cases hxS.right.right with
-            | intro Bx hBx =>
-              let t : Real := s + half (min (b - s) δ)
-              have hst : s < t := by
-                dsimp [t]
-                have hh := add_lt_add_left (half_pos hdpos) s
-                rwa [Ring.add_zero] at hh
-              have htle : t ≤ b := by
-                dsimp [t]
-                have h1 := add_lt_add_left (half_lt_self hdpos) s
-                have h2 := add_le_add_left (min_le_left (b - s) δ) s
-                have h3 : s + (b - s) = b := by
-                  rw [Ring.add_comm s (b - s), Ring.sub_add_cancel]
-                have h2' : s + min (b - s) δ ≤ b := by rwa [h3] at h2
-                exact le_of_lt (lt_of_lt_of_le h1 h2')
-              have htS : t ∈ S := by
-                refine ⟨le_trans a s t hSA (le_of_lt hst), htle, ?_⟩
-                refine ⟨max Bx M, ?_⟩
-                intro y hay hyt
-                cases le_total y x with
-                | inl hyx =>
-                  exact le_trans (f y) Bx (max Bx M)
-                    (hBx y hay hyx) (le_max_left Bx M)
-                | inr hxy =>
-                  have hys_lo : s - half (min (b - s) δ) < y :=
-                    lt_of_lt_of_le hxlt hxy
-                  have hys_hi : y ≤ s + half (min (b - s) δ) := by
-                    dsimp [t] at hyt; exact hyt
-                  have h1 : y - s ≤ half (min (b - s) δ) := by
-                    have hh := add_le_add_right hys_hi (-s)
-                    rw [Ring.add_assoc, Ring.add_comm (half (min (b - s) δ)) (-s),
-                      ← Ring.add_assoc, Ring.add_right_neg, Ring.zero_add] at hh
-                    rwa [← Ring.sub_eq_add_neg] at hh
-                  have h2 : s - y < half (min (b - s) δ) := by
-                    have hh := add_lt_add_right hys_lo (half (min (b - s) δ))
-                    rw [Ring.sub_add_cancel] at hh
-                    have hh2 := add_lt_add_right hh (-y)
-                    rw [Ring.add_assoc, Ring.add_comm (half (min (b - s) δ)) (-y),
-                      ← Ring.add_assoc, Ring.add_right_neg, Ring.zero_add] at hh2
-                    rwa [← Ring.sub_eq_add_neg] at hh2
-                  have hlt : half (min (b - s) δ) < δ :=
-                    lt_of_lt_of_le (half_lt_self hdpos) (min_le_right (b - s) δ)
-                  have hyd : abs (y - s) < δ := by
-                    cases le_total s y with
-                    | inl hsy =>
-                      rw [abs_of_nonneg (sub_nonneg hsy)]
-                      exact lt_of_le_of_lt h1 hlt
-                    | inr hys =>
-                      rw [abs_sub_of_le hys]
-                      exact lt_trans h2 hlt
-                  exact le_trans (f y) M (max Bx M)
-                    (hM y hyd) (le_max_right Bx M)
-              exact lt_irrefl s (lt_of_lt_of_le hst (hs.left t htS))
-    have hsb : s = b := le_antisymm s b hSB hbs
-    have hcs : ContinuousAt f b := hcont b hab (le_refl b)
-    cases continuousAt_local_bound hcs with
-    | intro δ hδ =>
-      cases hδ.right with
-      | intro M hM =>
-        have hbS : b ∈ S := by
-          refine ⟨hab, le_refl b, ?_⟩
-          cases exists_lt_of_sup (half_pos hδ.left) hSne hSbd hs with
-          | intro x hx =>
-            have hxS : x ∈ S := hx.left
-            have hxlt : b - half δ < x := by
-              have hh := hx.right
-              rwa [hsb] at hh
-            have hxs : x ≤ b := by
-              rw [← hsb]; exact hs.left x hxS
-            cases hxS.right.right with
-            | intro Bx hBx =>
-              refine ⟨max Bx M, ?_⟩
-              intro y hay hyb
-              cases le_total y x with
-              | inl hyx =>
-                exact le_trans (f y) Bx (max Bx M)
-                  (hBx y hay hyx) (le_max_left Bx M)
-              | inr hxy =>
-                have hyl : b - half δ < y := lt_of_lt_of_le hxlt hxy
-                have h2 : b - y < half δ := by
-                  have hh := add_lt_add_right hyl (half δ)
-                  rw [Ring.sub_add_cancel] at hh
-                  have hh2 := add_lt_add_right hh (-y)
-                  rw [Ring.add_assoc, Ring.add_comm (half δ) (-y),
-                    ← Ring.add_assoc, Ring.add_right_neg, Ring.zero_add] at hh2
-                  rwa [← Ring.sub_eq_add_neg] at hh2
-                have hyd : abs (y - b) < δ := by
-                  cases le_total b y with
-                  | inl hby =>
-                    have : y = b := le_antisymm y b hyb hby
-                    rw [this, Ring.sub_self]
-                    rw [show abs (0 : Real) = 0 from abs_of_nonneg (le_refl 0)]
-                    exact hδ.left
-                  | inr hyb' =>
-                    rw [abs_sub_of_le hyb']
-                    exact lt_trans h2 (half_lt_self hδ.left)
-                exact le_trans (f y) M (max Bx M)
-                  (hM y hyd) (le_max_right Bx M)
-        cases hbS.right.right with
-        | intro B hB => exact ⟨B, hB⟩
+  obtain ⟨B, _, hB⟩ := bound_extend (f := f) (fun _ => True) (fun _ _ _ _ => trivial) hab
+    (fun s hsa hsb => by
+      obtain ⟨δ, hδ, M, hM⟩ := continuousAt_local_bound (hcont s hsa hsb)
+      exact ⟨δ, hδ, M, trivial, hM⟩)
+  exact ⟨B, hB⟩
 
-/-- **極值定理（上確界可達）**：在閉區間 `[a,b]` 上連續的實函數在某點取得最大值。 -/
+/-- **極值定理（上確界可達）**：在閉區間 `[a,b]` 上連續的實函數在某點取得最大值。
+    取值域的上確界 `M`；若 `M` 不可達，則每點附近都有小於 `M` 的上界，
+    由 `bound_extend` 得整體上界 `C < M`，與 `M` 為最小上界矛盾。 -/
 theorem EVT {f : Real → Real} {a b : Real}
     (hab : a ≤ b) (hcont : ContinuousOn f a b) :
     ∃ x, a ≤ x ∧ x ≤ b ∧ ∀ y, a ≤ y → y ≤ b → f y ≤ f x := by
-  cases continuousOn_bddAbove hab hcont with
-  | intro B hB =>
-    let R : Set Real := fun v => ∃ x, a ≤ x ∧ x ≤ b ∧ v = f x
-    have hRne : ∃ v, v ∈ R := ⟨f a, a, le_refl a, hab, rfl⟩
-    have hRbd : ∃ C, ∀ v ∈ R, v ≤ C :=
-      ⟨B, fun v hv => by
-        cases hv with
-        | intro x hx =>
-          rw [hx.right.right]
-          exact hB x hx.left hx.right.left⟩
-    cases completeness R hRne hRbd with
-    | intro M hM =>
-      have hattain : ∃ x, a ≤ x ∧ x ≤ b ∧ f x = M := by
-        refine by_contra fun hno => ?_
-        have hltM : ∀ x, a ≤ x → x ≤ b → f x < M := by
-          intro x hax hxb
-          have hle : f x ≤ M := hM.left (f x) ⟨x, hax, hxb, rfl⟩
-          refine ⟨hle, ?_⟩
-          intro heq
-          exact hno ⟨x, hax, hxb, heq⟩
-        let S : Set Real := fun x => a ≤ x ∧ x ≤ b ∧
-          ∃ C, C < M ∧ ∀ y, a ≤ y → y ≤ x → f y ≤ C
-        have haS : a ∈ S := by
-          cases continuousAt_gap (hcont a (le_refl a) hab)
-            (hltM a (le_refl a) hab) with
-          | intro δ hδ =>
-            cases hδ.right with
-            | intro C hC =>
-              refine ⟨le_refl a, hab, C, hC.left, ?_⟩
-              intro y hay hya
-              have heq : y = a := le_antisymm y a hya hay
-              rw [heq]
-              have h0 : abs (a - a) < δ := by
-                rw [Ring.sub_self]
-                rw [show abs (0 : Real) = 0 from abs_of_nonneg (le_refl 0)]
-                exact hδ.left
-              exact hC.right a h0
-        have hSne : ∃ x, x ∈ S := ⟨a, haS⟩
-        have hSbd : ∃ C, ∀ x ∈ S, x ≤ C := ⟨b, fun x hx => hx.right.left⟩
-        cases completeness S hSne hSbd with
-        | intro s hs =>
-          have hSA : a ≤ s := hs.left a haS
-          have hSB : s ≤ b := hs.right b (fun x hx => hx.right.left)
-          have hbs : b ≤ s := by
-            refine by_contra fun hnot => ?_
-            have hsltb : s < b := by
-              refine ⟨hSB, ?_⟩
-              intro hsb
-              exact hnot (by rw [hsb]; exact le_refl b)
-            cases continuousAt_gap (hcont s hSA hSB) (hltM s hSA hSB) with
-            | intro δ hδ =>
-              cases hδ.right with
-              | intro C hC =>
-                have hdpos : 0 < min (b - s) δ := lt_min (sub_pos hsltb) hδ.left
-                cases exists_lt_of_sup (half_pos hdpos) hSne hSbd hs with
-                | intro x hx =>
-                  have hxS : x ∈ S := hx.left
-                  have hxlt : s - half (min (b - s) δ) < x := hx.right
-                  have hxs : x ≤ s := hs.left x hxS
-                  cases hxS.right.right with
-                  | intro Bx hBx =>
-                    let t : Real := s + half (min (b - s) δ)
-                    have hst : s < t := by
-                      dsimp [t]
-                      have hh := add_lt_add_left (half_pos hdpos) s
-                      rwa [Ring.add_zero] at hh
-                    have htle : t ≤ b := by
-                      dsimp [t]
-                      have h1 := add_lt_add_left (half_lt_self hdpos) s
-                      have h2 := add_le_add_left (min_le_left (b - s) δ) s
-                      have h3 : s + (b - s) = b := by
-                        rw [Ring.add_comm s (b - s), Ring.sub_add_cancel]
-                      have h2' : s + min (b - s) δ ≤ b := by rwa [h3] at h2
-                      exact le_of_lt (lt_of_lt_of_le h1 h2')
-                    have htS : t ∈ S := by
-                      refine ⟨le_trans a s t hSA (le_of_lt hst), htle, ?_⟩
-                      refine ⟨max Bx C, max_lt hBx.left hC.left, ?_⟩
-                      intro y hay hyt
-                      cases le_total y x with
-                      | inl hyx =>
-                        exact le_trans (f y) Bx (max Bx C)
-                          (hBx.right y hay hyx) (le_max_left Bx C)
-                      | inr hxy =>
-                        have hys_lo : s - half (min (b - s) δ) < y :=
-                          lt_of_lt_of_le hxlt hxy
-                        have hys_hi : y ≤ s + half (min (b - s) δ) := by
-                          dsimp [t] at hyt; exact hyt
-                        have h1 : y - s ≤ half (min (b - s) δ) := by
-                          have hh := add_le_add_right hys_hi (-s)
-                          rw [Ring.add_assoc,
-                            Ring.add_comm (half (min (b - s) δ)) (-s),
-                            ← Ring.add_assoc, Ring.add_right_neg,
-                            Ring.zero_add] at hh
-                          rwa [← Ring.sub_eq_add_neg] at hh
-                        have h2 : s - y < half (min (b - s) δ) := by
-                          have hh := add_lt_add_right hys_lo
-                            (half (min (b - s) δ))
-                          rw [Ring.sub_add_cancel] at hh
-                          have hh2 := add_lt_add_right hh (-y)
-                          rw [Ring.add_assoc,
-                            Ring.add_comm (half (min (b - s) δ)) (-y),
-                            ← Ring.add_assoc, Ring.add_right_neg,
-                            Ring.zero_add] at hh2
-                          rwa [← Ring.sub_eq_add_neg] at hh2
-                        have hlt : half (min (b - s) δ) < δ :=
-                          lt_of_lt_of_le (half_lt_self hdpos)
-                            (min_le_right (b - s) δ)
-                        have hyd : abs (y - s) < δ := by
-                          cases le_total s y with
-                          | inl hsy =>
-                            rw [abs_of_nonneg (sub_nonneg hsy)]
-                            exact lt_of_le_of_lt h1 hlt
-                          | inr hys =>
-                            rw [abs_sub_of_le hys]
-                            exact lt_trans h2 hlt
-                        exact le_trans (f y) C (max Bx C)
-                          (hC.right y hyd) (le_max_right Bx C)
-                    exact lt_irrefl s (lt_of_lt_of_le hst (hs.left t htS))
-          have hsb : s = b := le_antisymm s b hSB hbs
-          have hbS : b ∈ S := by
-            cases continuousAt_gap (hcont b hab (le_refl b))
-              (hltM b hab (le_refl b)) with
-            | intro δ hδ =>
-              cases hδ.right with
-              | intro C hC =>
-                refine ⟨hab, le_refl b, ?_⟩
-                cases exists_lt_of_sup (half_pos hδ.left) hSne hSbd hs with
-                | intro x hx =>
-                  have hxS : x ∈ S := hx.left
-                  have hxlt : b - half δ < x := by
-                    have hh := hx.right
-                    rwa [hsb] at hh
-                  have hxs : x ≤ b := by
-                    rw [← hsb]; exact hs.left x hxS
-                  cases hxS.right.right with
-                  | intro Bx hBx =>
-                    refine ⟨max Bx C, max_lt hBx.left hC.left, ?_⟩
-                    intro y hay hyb
-                    cases le_total y x with
-                    | inl hyx =>
-                      exact le_trans (f y) Bx (max Bx C)
-                        (hBx.right y hay hyx) (le_max_left Bx C)
-                    | inr hxy =>
-                      have hyl : b - half δ < y := lt_of_lt_of_le hxlt hxy
-                      have h2 : b - y < half δ := by
-                        have hh := add_lt_add_right hyl (half δ)
-                        rw [Ring.sub_add_cancel] at hh
-                        have hh2 := add_lt_add_right hh (-y)
-                        rw [Ring.add_assoc, Ring.add_comm (half δ) (-y),
-                          ← Ring.add_assoc, Ring.add_right_neg,
-                          Ring.zero_add] at hh2
-                        rwa [← Ring.sub_eq_add_neg] at hh2
-                      have hyd : abs (y - b) < δ := by
-                        cases le_total b y with
-                        | inl hby =>
-                          have heq : y = b := le_antisymm y b hyb hby
-                          rw [heq, Ring.sub_self]
-                          rw [show abs (0 : Real) = 0 from abs_of_nonneg (le_refl 0)]
-                          exact hδ.left
-                        | inr hyb' =>
-                          rw [abs_sub_of_le hyb']
-                          exact lt_trans h2 (half_lt_self hδ.left)
-                      exact le_trans (f y) C (max Bx C)
-                        (hC.right y hyd) (le_max_right Bx C)
-          cases hbS.right.right with
-          | intro C hC =>
-            have hub : ∀ v ∈ R, v ≤ C := by
-              intro v hv
-              cases hv with
-              | intro x hx =>
-                rw [hx.right.right]
-                exact hC.right x hx.left hx.right.left
-            exact lt_irrefl C (lt_of_lt_of_le hC.left (hM.right C hub))
-      cases hattain with
-      | intro x hx =>
-        exact ⟨x, hx.left, hx.right.left, fun y hay hyb => by
-          rw [hx.right.right]
-          exact hM.left (f y) ⟨y, hay, hyb, rfl⟩⟩
+  obtain ⟨B, hB⟩ := continuousOn_bddAbove hab hcont
+  let R : Set Real := fun v => ∃ x, a ≤ x ∧ x ≤ b ∧ v = f x
+  have hRne : ∃ v, v ∈ R := ⟨f a, a, le_refl a, hab, rfl⟩
+  have hRbd : ∃ C, ∀ v ∈ R, v ≤ C := ⟨B, fun v ⟨x, hax, hxb, hv⟩ => by
+    rw [hv]; exact hB x hax hxb⟩
+  obtain ⟨M, hM⟩ := completeness R hRne hRbd
+  have hattain : ∃ x, a ≤ x ∧ x ≤ b ∧ f x = M := by
+    refine by_contra fun hno => ?_
+    have hltM : ∀ x, a ≤ x → x ≤ b → f x < M := fun x hax hxb =>
+      ⟨hM.left (f x) ⟨x, hax, hxb, rfl⟩, fun heq => hno ⟨x, hax, hxb, heq⟩⟩
+    obtain ⟨C, hCM, hC⟩ := bound_extend (f := f) (· < M)
+      (fun _ _ hB hC => max_lt hB hC) hab
+      (fun s hsa hsb => continuousAt_gap (hcont s hsa hsb) (hltM s hsa hsb))
+    have hub : ∀ v ∈ R, v ≤ C := fun v ⟨x, hax, hxb, hv⟩ => by
+      rw [hv]; exact hC x hax hxb
+    exact lt_irrefl C (lt_of_lt_of_le hCM (hM.right C hub))
+  obtain ⟨x, hax, hxb, hx⟩ := hattain
+  exact ⟨x, hax, hxb, fun y hay hyb => by
+    rw [hx]; exact hM.left (f y) ⟨y, hay, hyb, rfl⟩⟩
 
 /-- **極值定理（下確界可達）**：在閉區間 `[a,b]` 上連續的實函數在某點取得最小值。 -/
 theorem EVT_min {f : Real → Real} {a b : Real}

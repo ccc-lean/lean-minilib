@@ -114,18 +114,24 @@ flowchart TD
 
 **完成標準**：每個檔案 ≤ 1,000 行；拆分前後公理稽核輸出逐行相同。
 
-### 階段 C：證明工程與壓縮（v0.27）
+### 階段 C：證明工程與壓縮（v0.27，✅ 完成）
 
-- [ ] **強化 `ring_ac`**：試著加入消去規則（如 `a + (-a + b) = b`），
-  讓它在交換律有序改寫下能消掉 `x + -x`。做不到時，改寫成
-  `ring_ac_cancel t` 的形式：自動補上 `t + -t` 後再消去。
-- [ ] **小型序 tactic**（選做）：把常用的
-  `add_nonneg`／`mul_nonneg`／`sq_nonneg` 鏈包成 `nonneg` 巨集（極簡版 `positivity`）。
-- [ ] **重寫最長的 6 個證明**（`EVT`、`sqrt2_exists`、`continuousOn_bddAbove`、
-  `rolle`、`IVT`、`fermat`），目標是全部 ≤ 120 行，`Calculus` 系列總行數減少 20% 以上。
-  拆出可重用的引理，而不是硬壓行數。
+- [x] **`ring_ac` 消去**：實驗確認 simp 的有序改寫不會把 `t` 和 `-t` 排在一起，
+  所以消去規則無效；真正的正規化器需要 `import Lean`（會讓每個下游模組載入整個 Lean 環境，
+  違反極小原則），**決定不做**。改為 `ring_ac_cancel t`／`ring_ac_cancel_left t`：
+  由使用者指出要消去的項，巨集自動補上 `t + -t` 再 `ring_ac`。
+  已用在 `Complex.normSq_mul`、`Complex` 的 `mul_inv_cancel`、`Poly.eval_eq_divLin`。
+- [ ] **小型序 tactic**（選做，暫緩）：`nonneg` 巨集（極簡版 `positivity`）。
+- [x] **重寫超標證明**：實測只有 3 條超過 120 行（v0.24 時目測的 6 條是粗估）。
+  - `continuousOn_bddAbove`（132 行）與 `EVT`（182 行）重複同一段 sup 延拓論證 →
+    抽出 **`bound_extend`**（有界延拓原理），兩者各剩約 10 與 30 行。
+  - `sqrt2_exists`（155 行）→ 拆成 `sqrt2_not_lt`、`sqrt2_not_gt` 兩步。
+  - `Order` 新增 `lt_add_of_pos`、`abs_sub_self_lt`、`abs_sub_lt_of_mem`。
 
-**完成標準**：沒有證明超過 120 行；新增的 tactic 寫進 `dev-guide.md`。
+實測：`RealAnalysis` 631 → 397 行（−37%），函式庫總行數 4,965 → 約 4,770；
+所有既有定理的公理依賴不變。原訂「`Calculus` 系列 −20%」只達成約 −10%，
+其餘長證明（`rolle` 等）未超預算，不為壓行數而重寫。
+附帶發現：`sqrt2_not_lt`／`sqrt2_not_gt` 本身**不需要完備性**，完備性只用在取 sup。
 
 ### 階段 D：數學擴充（v0.28 起，依「簡單 × 重要 × 接軌」排序）
 
@@ -170,4 +176,4 @@ D7 完成後再重新評估 FTC。
 
 ## 5. 下一步
 
-階段 A、B 已完成（v0.25、v0.26）；接著做 **階段 C**：證明壓縮。
+階段 A、B、C 已完成（v0.25–v0.27）；接著做 **階段 D**：數學擴充，從 D1 開方開始。

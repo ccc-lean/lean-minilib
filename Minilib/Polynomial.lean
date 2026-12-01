@@ -131,10 +131,7 @@ theorem eval_eq_divLin (p : Poly R) (a x : R) :
       generalize hq : divLin (b :: p) a = q at ih
       generalize hr : eval (b :: p : Poly R) a = r at ih
       rw [eval_cons c (b :: p) x, ih, eval_cons, eval_cons c (b :: p) a, hr]
-      have h : (x - a) * (r + x * eval q x) + (c + a * r)
-          = c + x * ((x - a) * eval q x + r) + (a * r + -(a * r)) := by
-        ring_ac
-      rw [h, add_right_neg, add_zero]
+      ring_ac_cancel_left (a * r)
 
 /-- **因式定理**：`p(a) = 0` 則 `x − a` 整除 `p`。 -/
 theorem factor_of_root {p : Poly R} {a : R} (h : eval p a = 0) :

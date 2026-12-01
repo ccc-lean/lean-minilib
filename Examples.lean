@@ -202,6 +202,13 @@ example : (MulInt.mk 2 - MulInt.mk 5) + MulInt.mk 5 = MulInt.mk 2 := rfl
 
 end MulInt
 
+/-- `ring_ac`：交換環恆等式的迷你正規化。 -/
+example {R : Type} [CommRing R] (a b c : R) : (a + b) * c = c * b + a * c := by ring_ac
+
+/-- `ring_ac_cancel`：左邊展開出 `a*b` 與 `-(a*b)`，指名消去。 -/
+example {R : Type} [CommRing R] (a b : R) : (a + b) * (a - b) = a * a - b * b := by
+  ring_ac_cancel (a * b)
+
 end Examples.Algebra
 
 /-! ## 4. 微積分（`Minilib.Calculus`） -/

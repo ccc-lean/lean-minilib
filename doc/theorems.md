@@ -80,13 +80,13 @@
 | 平方 | **`sq_nonneg`**（平方非負） |
 | 嵌入（代數） | `natCast_add`、`natCast_mul` |
 | 嵌入（序） | `natCast_nonneg`、`natCast_pos`、**`natCast_le_natCast`**、`natCast_lt_natCast`、**`natCast_inj`** |
-| 完備性 | `completeness`（公理：非空有上界集合有最小上界）、**`archimedean`**（Archimedean 性質）、**`exists_lt_of_sup`**（sup 刻劃：sup 與上界差 ε 內必有元素）、`sub_lt_self` |
+| 完備性 | `completeness`（公理：非空有上界集合有最小上界）、**`archimedean`**（Archimedean 性質）、**`exists_lt_of_sup`**（sup 刻劃：sup 與上界差 ε 內必有元素）、`sub_lt_self`、`sqrt2_not_lt`／`sqrt2_not_gt`、**`sqrt2_exists`** |
 | 冪 | `npow`、`npow_zero/succ`、`Monoid.pow_add`、`npow_one`、`CommRing.npow_two` |
-| 絕對值 | `abs`、`abs_of_nonneg/nonpos`、`abs_le`、`abs_triangle`、`abs_mul`、`abs_sub_of_le` |
+| 絕對值 | `abs`、`abs_of_nonneg/nonpos`、`abs_le`、`abs_triangle`、`abs_mul`、`abs_sub_of_le`、`abs_sub_self_lt`、`abs_sub_lt_of_mem`、`lt_add_of_pos` |
 | 極限 | **`TendsTo`**、`lim_const`、**`lim_add`**、**`lim_mul`**、`lim_sub`、`lim_neg`、`lim_unique`、**`TendsTo_comp`**、`TendsTo_eventually_pos` |
 | 導數 | **`HasDerivAt`**、`deriv_const/id/add/mul/neg/sub/const_mul`、**`deriv_comp`**（鏈式法則）、**`deriv_continuous`** |
 | 連續 | **`ContinuousAt`**、`ContinuousOn`、`continuousAt_const/id/add/neg/sub/mul/const_mul/comp`、`continuousAt_of_deriv` |
-| 極值與均值 | **`continuousOn_bddAbove`**、**`EVT`**、**`EVT_min`**、**`fermat`**、**`IVT`**、**`rolle`**、**`MVT`** |
+| 極值與均值 | **`bound_extend`**（有界延拓原理）、**`continuousOn_bddAbove`**、**`EVT`**、**`EVT_min`**、**`fermat`**、**`IVT`**、**`rolle`**、**`MVT`** |
 
 ---
 
@@ -150,7 +150,7 @@
 | 共軛 | `conj`、`conj_conj`、`conj_add`、`conj_neg`、**`conj_mul`**、`conj_ofReal`、`conj_I`、`conj_eq_self` |
 | 模平方 | `normSq`、`normSq_nonneg`、`normSq_eq_zero`、`normSq_ne_zero`、`normSq_pos`、**`mul_conj`**、`normSq_conj`、`normSq_ofReal`、`normSq_I`、**`normSq_mul`** |
 
-另：`Algebra` 新增 `CommRing.add_left_comm` 與迷你正規化 tactic **`ring_ac`**
+另：`Algebra` 新增 `CommRing.add_left_comm`、迷你正規化 tactic **`ring_ac`** 與 `ring_ac_cancel`／`ring_ac_cancel_left`
 （展開分配律＋結合／交換律有序改寫；不做消去）。
 
 ---

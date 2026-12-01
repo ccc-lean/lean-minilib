@@ -278,9 +278,22 @@ instance : Monoid Two where
 本庫沒有 `ring`。`Algebra.lean` 提供 `ring_ac`：它展開分配律、把負號推到單項式外，
 再用結合律與交換律做有序改寫，讓等式兩邊化成同一個單項式和。
 
-- 它**不會消去** `x + -x`。需要消去時，先證明「左邊 = 右邊 + (t + -t)」，
-  再用 `add_right_neg`、`add_zero` 收尾（例子見 `Complex.normSq_mul`）。
+- 它**不會消去** `x + -x`：simp 的有序改寫不會把 `t` 與 `-t` 排在一起。
+  需要消去時用 **`ring_ac_cancel t`**（左邊有 `t` 與 `-t`）或
+  **`ring_ac_cancel_left t`**（右邊有）：巨集在另一邊補上 `t + -t` 再 `ring_ac`。
+  `t` 可以是多項之和，一次消掉多對。例：
+  ```lean
+  theorem normSq_mul (z w : Complex) : normSq (z * w) = normSq z * normSq w := by
+    simp only [normSq, mul_re, mul_im]
+    ring_ac_cancel (z.re * z.im * w.re * w.im + z.re * z.im * w.re * w.im)
+  ```
+- 為什麼不寫真正的 `ring`：那需要 `import Lean` 寫元程式，
+  每個下游模組都會載入整個 Lean 環境，違反極小原則。
 - 適合用在逐分量的代數恆等式（例如複數的環公理每條一行）。
+
+另一個常用手法是**抽出共同論證**：`continuousOn_bddAbove` 與 `EVT`
+原本各自重寫同一段 sup 延拓論證（合計 300 多行），抽成 `bound_extend`
+（「好上界」謂詞當參數）後兩者都只剩幾十行。
 
 ## 6. 已知限制
 
