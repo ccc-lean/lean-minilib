@@ -659,6 +659,20 @@ theorem abs_sub_lt_of_mem {y s h δ : F} (hlo : s - h < y) (hhi : y ≤ s + h)
       ← sub_eq_add_neg] at hh
     exact lt_trans hh hδ
 
+/-- 落在開區間 `(s − δ, s + δ)` ⇒ `|y − s| < δ`。 -/
+theorem abs_sub_lt_of_lt {y s δ : F} (hlo : s - δ < y) (hhi : y < s + δ) : abs (y - s) < δ := by
+  cases le_total s y with
+  | inl hsy =>
+    rw [abs_of_nonneg (sub_nonneg hsy)]
+    have hh := add_lt_add_right hhi (-s)
+    rwa [add_comm s δ, add_assoc, add_right_neg, add_zero, ← sub_eq_add_neg] at hh
+  | inr hys =>
+    rw [abs_sub_of_le hys]
+    have hh := add_lt_add_right (add_lt_add_right hlo δ) (-y)
+    rw [Ring.sub_add_cancel, add_comm y δ, add_assoc, add_right_neg, add_zero,
+      ← sub_eq_add_neg] at hh
+    exact hh
+
 end LinearOrderedField
 
 end Minilib

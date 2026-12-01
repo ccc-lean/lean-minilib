@@ -15,10 +15,10 @@
 | 2 | [`Minilib.Set`](../Minilib/Set.lean) | 65 |
 | 3 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 82 |
 | 4 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
-| 5 | [`Minilib.Order`](../Minilib/Order.lean) | 81 |
+| 5 | [`Minilib.Order`](../Minilib/Order.lean) | 82 |
 | 6 | [`Minilib.Real`](../Minilib/Real.lean) | 26 |
 | 7 | [`Minilib.Limits`](../Minilib/Limits.lean) | 45 |
-| 8 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 7 |
+| 8 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 11 |
 | 9 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 23 |
 | 10 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 14 |
 | 11 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
@@ -28,7 +28,7 @@
 | 15 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 69 |
 | 16 | [`Minilib.Complex`](../Minilib/Complex.lean) | 73 |
 
-統計：定理 555、定義 77、類別 8、結構 1、實例 20、公理 4。
+統計：定理 559、定義 78、類別 8、結構 1、實例 20、公理 4。
 
 ---
 
@@ -479,6 +479,7 @@
 | `LinearOrderedField.lt_add_of_pos` | 定理 | 加正數嚴格變大。 |
 | `LinearOrderedField.abs_sub_self_lt` | 定理 | `\|a − a\| < δ`（`δ > 0`）。 |
 | `LinearOrderedField.abs_sub_lt_of_mem` | 定理 | 落在 `(s − h, s + h]` 且 `h < δ`，則 `\|y − s\| < δ`。 |
+| `LinearOrderedField.abs_sub_lt_of_lt` | 定理 | 落在開區間 `(s − δ, s + δ)` ⇒ `\|y − s\| < δ`。 |
 
 ---
 
@@ -608,13 +609,22 @@
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
-| **`RealAnalysis.bound_extend`** | 定理 | **有界延拓原理**：若 `[a,b]` 的每一點附近都有「好」的上界， 而且好上界對 `max` 封閉，則整個 `[a,b]` 有一個好上界。 證明：取 `S = {x ∈ [a,b] \| [a,x] 上有好上界}` 的上確界 `s`， 用 `s` 附近的局部上界把 `S` 往右延拓，得 `s = b ∈ S`。 `continuousOn_bddAbove`（好 = 任意）與 `EVT`（好 = 小於 sup）共用此論證。 |
+| **`RealAnalysis.interval_induction`** | 定理 | **區間歸納原理**：若 `P a` 成立，而且對 `[a,b]` 中每個 `s` 都有 `δ > 0`， 使得「`P` 在 `s` 左側 `(s − δ, s]` 某點成立 ⇒ `P` 在 `[s, s + δ)`（不超過 `b`）都成立」， 則 `P b` 成立。 證明：取 `{x ∈ [a,b] \| P x}` 的上確界 `s`，由上確界刻劃在 `(s − δ, s]` 找到 `P` 成立的點， 往右延拓得矛盾，除非 `s = b`。 `bound_extend`（有界延拓）與 `heine_cantor`（均勻連續）都由此推出。 |
+| **`RealAnalysis.bound_extend`** | 定理 | **有界延拓原理**：若 `[a,b]` 的每一點附近都有「好」的上界， 而且好上界對 `max` 封閉，則整個 `[a,b]` 有一個好上界。 以 `P x =`「`[a, x]` 上有好上界」套用 `interval_induction`。 `continuousOn_bddAbove`（好 = 任意）與 `EVT`（好 = 小於 sup）共用此論證。 |
 | **`RealAnalysis.continuousOn_bddAbove`** | 定理 | **連續 ⇒ 有界**：在閉區間 `[a,b]` 上連續的實函數有上界。 |
 | **`RealAnalysis.EVT`** | 定理 | **極值定理（上確界可達）**：在閉區間 `[a,b]` 上連續的實函數在某點取得最大值。 取值域的上確界 `M`；若 `M` 不可達，則每點附近都有小於 `M` 的上界， 由 `bound_extend` 得整體上界 `C < M`，與 `M` 為最小上界矛盾。 |
 | **`RealAnalysis.EVT_min`** | 定理 | **極值定理（下確界可達）**：在閉區間 `[a,b]` 上連續的實函數在某點取得最小值。 |
 | **`RealAnalysis.rolle`** | 定理 | **Rolle 定理**：`g` 在 `[a,b]` 連續、在 `(a,b)` 可微且 `g a = g b`， 則存在內點 `c` 使 `g' c = 0`。 |
 | **`RealAnalysis.MVT`** | 定理 | **均值定理（MVT）**：`f` 在 `[a,b]` 連續、在 `(a,b)` 可微，則存在內點 `c` 使 `f' c = (f b − f a)/(b − a)`。 |
 | **`RealAnalysis.IVT`** | 定理 | **中間值定理**：`f` 在 `[a,b]` 連續、`f a ≤ c ≤ f b`，則存在 `x ∈ [a,b]` 使 `f x = c`。 |
+
+### Heine–Cantor：閉區間上連續 ⇒ 均勻連續
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`RealAnalysis.UniformContinuousOn`** | 定義 | 在 `[a,b]` 上**均勻連續**：同一個 `δ` 對區間內所有點都有效。 |
+| `RealAnalysis.near_pair` | 定理 | 輔助：`x` 在 `(s − d, s]`、`y, z ≤ t < s + d`、`z ≥ x`、`\|y − z\| < d` ⇒ `y`、`z` 都落在 `(s − 2d, s + 2d)`。 |
+| **`RealAnalysis.heine_cantor`** | 定理 | **Heine–Cantor 定理**：在閉區間 `[a,b]` 上連續的實函數均勻連續。 以 `P x =`「`[a, x]` 上存在共同的 `δ`」套用 `interval_induction`： 在 `s` 附近用連續性的 `δ₀`（誤差 `ε/2`），把共同的 `δ` 往右延拓。 |
 
 ---
 

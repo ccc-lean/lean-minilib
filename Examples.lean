@@ -364,6 +364,11 @@ example (f f' : Real → Real) (a b : Real) (hab : a < b)
     ∃ c, a < c ∧ c < b ∧ f' c = (f b - f a) / (b - a) :=
   RealAnalysis.MVT hab hcont hdiff
 
+/-- **Heine–Cantor**：閉區間上連續 ⇒ 均勻連續。 -/
+example (f : Minilib.Real → Minilib.Real) (a b : Minilib.Real) (hab : a ≤ b)
+    (hcont : ContinuousOn f a b) : RealAnalysis.UniformContinuousOn f a b :=
+  RealAnalysis.heine_cantor hab hcont
+
 end Examples.Calculus
 
 /-! ## 5. 幾何（`Minilib.Geometry`） -/
@@ -786,3 +791,4 @@ end Examples.FDeriv
 #print axioms Minilib.Point.fderiv_comp_curve
 #print axioms Minilib.Point.fderiv_of_continuous_partials
 #print axioms Minilib.Complex.quadratic_has_root
+#print axioms Minilib.RealAnalysis.heine_cantor

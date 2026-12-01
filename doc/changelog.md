@@ -45,3 +45,4 @@
 | v0.38.1 | 原則調整：**取消總行數 8,000 行上限**，改以「架構清楚、容易閱讀」為準（依賴方向、模組檔頭、單檔 ≤ 1,000 行、單一證明 ≤ 120 行）；`budget.sh` 與 CI 改為檢查可讀性規則，總行數只記錄 |
 | v0.39 | 階段 F 第 3 層：**`FDeriv`** 新模組——全微分 `HasFDerivAt`（誤差 ≤ ε·方框距離）、全微分 ⇒ 偏導（`fderiv_grad`）與連續、線性法則、**C¹ 判準** `fderiv_of_continuous_partials`（兩次均值定理）、`fderiv_xy`、**曲線上的鏈式法則** `fderiv_comp_curve`；一維輔助：導數 ⇔ 線性誤差界、不限順序的 `mvt_between`；`Order` 新增 `max_le`、`max_eq_left/right` |
 | v0.40 | **二次方程對任意域**：`Field.quadratic_eq_zero_iff`（`t = 1 + 1` 代表 2）、`eq_or_eq_neg_of_mul_self_eq`、`complete_square` 移到 `Algebra`，實數版 `quadratic_formula` 改為一行引用；**複數平方根** `csqrt`（`csqrt_mul_self`）與 **`quadratic_has_root`**（複係數二次方程必有根）；`Order` 新增 `lt_of_not_ge` |
+| v0.41 | **區間歸納原理** `interval_induction`（上確界延拓抽成一條定理，`bound_extend` 改由它推出）；**Heine–Cantor** `heine_cantor`（閉區間上連續 ⇒ 均勻連續 `UniformContinuousOn`）；`Order` 新增 `abs_sub_lt_of_lt` |

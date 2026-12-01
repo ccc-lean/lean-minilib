@@ -4,7 +4,8 @@
 實數上的大定理：本庫中**唯一需要完備性公理**的分析定理都在這裡
 （另有 `Real` 層的 Archimedean 性質與 √2）。
 
-內容：連續 ⇒ 有界、極值定理 EVT、中間值定理 IVT、Rolle 定理、均值定理 MVT。
+內容：區間歸納原理、連續 ⇒ 有界、極值定理 EVT、中間值定理 IVT、Rolle 定理、均值定理 MVT、
+Heine–Cantor（閉區間上連續 ⇒ 均勻連續）。
 -/
 
 import Minilib.Real
@@ -20,52 +21,63 @@ namespace RealAnalysis
 
 open LinearOrderedField Ring CommRing Field Real
 
+/-- **區間歸納原理**：若 `P a` 成立，而且對 `[a,b]` 中每個 `s` 都有 `δ > 0`，
+    使得「`P` 在 `s` 左側 `(s − δ, s]` 某點成立 ⇒ `P` 在 `[s, s + δ)`（不超過 `b`）都成立」，
+    則 `P b` 成立。
+    證明：取 `{x ∈ [a,b] | P x}` 的上確界 `s`，由上確界刻劃在 `(s − δ, s]` 找到 `P` 成立的點，
+    往右延拓得矛盾，除非 `s = b`。
+    `bound_extend`（有界延拓）與 `heine_cantor`（均勻連續）都由此推出。 -/
+theorem interval_induction {a b : Real} (hab : a ≤ b) (P : Real → Prop) (h0 : P a)
+    (hstep : ∀ s, a ≤ s → s ≤ b → ∃ δ, 0 < δ ∧
+      ∀ x, s - δ < x → x ≤ s → a ≤ x → P x → ∀ t, s ≤ t → t ≤ b → t < s + δ → P t) :
+    P b := by
+  let S : Set Real := fun x => a ≤ x ∧ x ≤ b ∧ P x
+  have haS : a ∈ S := ⟨le_refl a, hab, h0⟩
+  have hSne : ∃ x, x ∈ S := ⟨a, haS⟩
+  have hSbd : ∃ B, ∀ x ∈ S, x ≤ B := ⟨b, fun x hx => hx.right.left⟩
+  obtain ⟨s, hs⟩ := completeness S hSne hSbd
+  have hSA : a ≤ s := hs.left a haS
+  have hSB : s ≤ b := hs.right b (fun x hx => hx.right.left)
+  obtain ⟨δ, hδ, hst⟩ := hstep s hSA hSB
+  obtain ⟨x, hxS, hxlt⟩ := exists_lt_of_sup hδ hSne hSbd hs
+  have hext := hst x hxlt (hs.left x hxS) hxS.left hxS.right.right
+  have hsδ : s < s + δ := lt_add_of_pos hδ
+  -- `s = b`：否則 `t = min b (s + δ/2) > s` 也滿足 `P`，與 `s` 為上界矛盾
+  have hbs : b ≤ s := by
+    refine by_contra fun hnot => ?_
+    have hsltb : s < b := lt_of_not_ge hnot
+    have hst' : s < min b (s + half δ) := lt_min hsltb (lt_add_of_pos (half_pos hδ))
+    have htδ : min b (s + half δ) < s + δ :=
+      lt_of_le_of_lt (min_le_right _ _) (add_lt_add_left (half_lt_self hδ) s)
+    have hPt := hext _ (le_of_lt hst') (min_le_left _ _) htδ
+    exact lt_irrefl s (lt_of_lt_of_le hst'
+      (hs.left _ ⟨le_trans _ _ _ hSA (le_of_lt hst'), min_le_left _ _, hPt⟩))
+  exact hext b hSB (le_refl b) (lt_of_le_of_lt hbs hsδ)
+
 /-- **有界延拓原理**：若 `[a,b]` 的每一點附近都有「好」的上界，
     而且好上界對 `max` 封閉，則整個 `[a,b]` 有一個好上界。
-    證明：取 `S = {x ∈ [a,b] | [a,x] 上有好上界}` 的上確界 `s`，
-    用 `s` 附近的局部上界把 `S` 往右延拓，得 `s = b ∈ S`。
+    以 `P x =`「`[a, x]` 上有好上界」套用 `interval_induction`。
     `continuousOn_bddAbove`（好 = 任意）與 `EVT`（好 = 小於 sup）共用此論證。 -/
 theorem bound_extend {f : Real → Real} {a b : Real} (good : Real → Prop)
     (hmax : ∀ B C, good B → good C → good (max B C)) (hab : a ≤ b)
     (hloc : ∀ s, a ≤ s → s ≤ b →
       ∃ δ, 0 < δ ∧ ∃ M, good M ∧ ∀ y, abs (y - s) < δ → f y ≤ M) :
     ∃ B, good B ∧ ∀ y, a ≤ y → y ≤ b → f y ≤ B := by
-  let S : Set Real := fun x => a ≤ x ∧ x ≤ b ∧
-    ∃ B, good B ∧ ∀ y, a ≤ y → y ≤ x → f y ≤ B
-  have haS : a ∈ S := by
-    obtain ⟨δ, hδ, M, hgM, hM⟩ := hloc a (le_refl a) hab
-    refine ⟨le_refl a, hab, M, hgM, fun y hay hya => ?_⟩
+  refine interval_induction hab (fun x => ∃ B, good B ∧ ∀ y, a ≤ y → y ≤ x → f y ≤ B) ?_ ?_
+  · obtain ⟨δ, hδ, M, hgM, hM⟩ := hloc a (le_refl a) hab
+    refine ⟨M, hgM, fun y hay hya => ?_⟩
     rw [le_antisymm y a hya hay]
     exact hM a (abs_sub_self_lt hδ)
-  have hSne : ∃ x, x ∈ S := ⟨a, haS⟩
-  have hSbd : ∃ B, ∀ x ∈ S, x ≤ B := ⟨b, fun x hx => hx.right.left⟩
-  obtain ⟨s, hs⟩ := completeness S hSne hSbd
-  have hSA : a ≤ s := hs.left a haS
-  have hSB : s ≤ b := hs.right b (fun x hx => hx.right.left)
-  -- 延拓步：取 `x ∈ S` 落在 `(s − δ/2, s]`，則 `[a, t]`（`t ≤ s + δ/2`）有好上界
-  obtain ⟨δ, hδ, M, hgM, hM⟩ := hloc s hSA hSB
-  obtain ⟨x, hxS, hxlt⟩ := exists_lt_of_sup (half_pos hδ) hSne hSbd hs
-  obtain ⟨_, _, Bx, hgB, hBx⟩ := hxS
-  have hext : ∀ t, s ≤ t → t ≤ b → t ≤ s + half δ → t ∈ S := by
-    intro t hst htb hth
-    refine ⟨le_trans a s t hSA hst, htb, max Bx M, hmax Bx M hgB hgM,
-      fun y hay hyt => ?_⟩
+  · intro s hsa hsb
+    obtain ⟨δ, hδ, M, hgM, hM⟩ := hloc s hsa hsb
+    refine ⟨half δ, half_pos hδ, fun x hxlt _ _ ⟨Bx, hgB, hBx⟩ t _ _ htlt => ?_⟩
+    refine ⟨max Bx M, hmax Bx M hgB hgM, fun y hay hyt => ?_⟩
     cases le_total y x with
     | inl hyx => exact le_trans _ _ _ (hBx y hay hyx) (le_max_left Bx M)
     | inr hxy =>
       have hyd := abs_sub_lt_of_mem (lt_of_lt_of_le hxlt hxy)
-        (le_trans _ _ _ hyt hth) (half_lt_self hδ)
+        (le_of_lt (lt_of_le_of_lt hyt htlt)) (half_lt_self hδ)
       exact le_trans _ _ _ (hM y hyd) (le_max_right Bx M)
-  -- `s = b`：否則 `t = min b (s + δ/2) > s` 屬於 `S`，與 `s` 為上界矛盾
-  have hbs : b ≤ s := by
-    refine by_contra fun hnot => ?_
-    have hsltb : s < b := ⟨hSB, fun hsb => hnot (by rw [hsb]; exact le_refl b)⟩
-    have hst : s < min b (s + half δ) := lt_min hsltb (lt_add_of_pos (half_pos hδ))
-    exact lt_irrefl s (lt_of_lt_of_le hst (hs.left _
-      (hext _ (le_of_lt hst) (min_le_left _ _) (min_le_right _ _))))
-  obtain ⟨_, _, B, hgB', hB⟩ := hext b hSB (le_refl b)
-    (le_trans _ _ _ hbs (le_of_lt (lt_add_of_pos (half_pos hδ))))
-  exact ⟨B, hgB', hB⟩
 
 /-- **連續 ⇒ 有界**：在閉區間 `[a,b]` 上連續的實函數有上界。 -/
 theorem continuousOn_bddAbove {f : Real → Real} {a b : Real}
@@ -391,7 +403,87 @@ theorem IVT {f : Real → Real} {a b c : Real}
           exact lt_irrefl s (lt_of_lt_of_le hsx (hs.left x hxS))
     exact ⟨s, hSA, hSB, le_antisymm (f s) c hfsle hcfsle⟩
 
+/-! ## Heine–Cantor：閉區間上連續 ⇒ 均勻連續 -/
+
+/-- 在 `[a,b]` 上**均勻連續**：同一個 `δ` 對區間內所有點都有效。 -/
+def UniformContinuousOn (f : Real → Real) (a b : Real) : Prop :=
+  ∀ ε, 0 < ε → ∃ δ, 0 < δ ∧ ∀ x y, a ≤ x → x ≤ b → a ≤ y → y ≤ b →
+    abs (x - y) < δ → abs (f x - f y) < ε
+
+/-- 輔助：`x` 在 `(s − d, s]`、`y, z ≤ t < s + d`、`z ≥ x`、`|y − z| < d`
+    ⇒ `y`、`z` 都落在 `(s − 2d, s + 2d)`。 -/
+theorem near_pair {s d x y z t : Real} (hx : s - d < x) (hxz : x ≤ z) (hyt : y ≤ t)
+    (hzt : z ≤ t) (ht : t < s + d) (hyz : abs (y - z) < d) (hd : 0 < d) :
+    abs (y - s) < d + d ∧ abs (z - s) < d + d := by
+  have hdd : s + d < s + (d + d) := add_lt_add_left (lt_add_of_pos hd) s
+  have hsub : s - (d + d) < s - d := by
+    have := add_lt_add_left (neg_neg_of_pos hd) (s + -d)
+    have e : s + -d + -d = s - (d + d) := by ring_ac
+    rwa [add_zero, e, ← sub_eq_add_neg] at this
+  have hz_lo : s - (d + d) < z := lt_of_lt_of_le (lt_trans hsub hx) hxz
+  have hy_lo : s - (d + d) < y := by
+    have h1 : z - y < d := lt_of_le_of_lt (by rw [sub_swap]; exact neg_le_abs_self _) hyz
+    have h2 : z - d < y := by
+      have := add_lt_add_right h1 (y - d)
+      have e1 : z - y + (y - d) = z - d := by ring_ac_cancel y
+      have e2 : d + (y - d) = y := by ring_ac_cancel d
+      rwa [e1, e2] at this
+    have h3 : s - (d + d) < z - d := by
+      have := add_lt_add_right (lt_of_lt_of_le hx hxz) (-d)
+      have e1 : s - d + -d = s - (d + d) := by ring_ac
+      rwa [e1, ← sub_eq_add_neg] at this
+    exact lt_trans h3 h2
+  exact ⟨abs_sub_lt_of_lt hy_lo (lt_trans (lt_of_le_of_lt hyt ht) hdd),
+    abs_sub_lt_of_lt hz_lo (lt_trans (lt_of_le_of_lt hzt ht) hdd)⟩
+
+/-- **Heine–Cantor 定理**：在閉區間 `[a,b]` 上連續的實函數均勻連續。
+    以 `P x =`「`[a, x]` 上存在共同的 `δ`」套用 `interval_induction`：
+    在 `s` 附近用連續性的 `δ₀`（誤差 `ε/2`），把共同的 `δ` 往右延拓。 -/
+theorem heine_cantor {f : Real → Real} {a b : Real} (hab : a ≤ b)
+    (hcont : ContinuousOn f a b) : UniformContinuousOn f a b := by
+  intro ε hε
+  have key := interval_induction hab (fun x => ∃ δ, 0 < δ ∧ ∀ y z, a ≤ y → y ≤ x →
+      a ≤ z → z ≤ x → abs (y - z) < δ → abs (f y - f z) < ε) ?_ ?_
+  · obtain ⟨δ, hδ, hb⟩ := key
+    exact ⟨δ, hδ, fun x y hax hxb hay hyb hxy => hb x y hax hxb hay hyb hxy⟩
+  · -- `P a`：`[a, a]` 只有一點
+    refine ⟨1, zero_lt_one, fun y z hay hya haz hza _ => ?_⟩
+    rw [le_antisymm y a hya hay, le_antisymm z a hza haz]
+    exact abs_sub_self_lt hε
+  · intro s hsa hsb
+    -- 在 `s` 的連續性：`|w − s| < δ₀ ⇒ |f w − f s| < ε/2`
+    obtain ⟨δ0, hδ0, hc0⟩ := hcont s hsa hsb (half ε) (half_pos hε)
+    have hc : ∀ w, abs (w - s) < δ0 → abs (f w - f s) < half ε := fun w hw => by
+      cases em (w = s) with
+      | inl he => rw [he]; exact abs_sub_self_lt (half_pos hε)
+      | inr hne => exact hc0 w hne hw
+    have hd : 0 < half δ0 := half_pos hδ0
+    refine ⟨half δ0, hd, fun x hxlt _ _ ⟨δx, hδx, hbx⟩ t _ _ htlt => ?_⟩
+    refine ⟨min δx (half δ0), lt_min hδx hd, fun y z hay hyt haz hzt hyz => ?_⟩
+    have hyz' : abs (y - z) < half δ0 := lt_of_lt_of_le hyz (min_le_right _ _)
+    -- 兩點都在 `s` 附近時，經由 `f s` 估計
+    have hnear : abs (y - s) < δ0 → abs (z - s) < δ0 → abs (f y - f z) < ε := by
+      intro h1 h2
+      have e : f y - f z = (f y - f s) + -(f z - f s) := by ring_ac_cancel_left (f s)
+      rw [e]
+      refine lt_of_le_of_lt (abs_triangle _ _) ?_
+      rw [abs_neg]
+      have := add_lt_add_of_lt_of_le (hc y h1) (le_of_lt (hc z h2))
+      rwa [half_add] at this
+    cases le_total y x with
+    | inl hyx =>
+      cases le_total z x with
+      | inl hzx => exact hbx y z hay hyx haz hzx (lt_of_lt_of_le hyz (min_le_left _ _))
+      | inr hxz =>
+        have h := near_pair hxlt hxz hyt hzt htlt hyz' hd
+        rw [half_add] at h
+        exact hnear h.left h.right
+    | inr hxy =>
+      have hzy : abs (z - y) < half δ0 := by rw [sub_swap, abs_neg]; exact hyz'
+      have h := near_pair hxlt hxy hzt hyt htlt hzy hd
+      rw [half_add] at h
+      exact hnear h.right h.left
+
 end RealAnalysis
 
 end Minilib
-

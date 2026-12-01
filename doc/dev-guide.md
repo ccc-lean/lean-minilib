@@ -299,7 +299,7 @@ instance : Monoid Two where
   每個下游模組都會載入整個 Lean 環境，違反極小原則。
 - 適合用在逐分量的代數恆等式（例如複數的環公理每條一行）。
 
-另一個常用手法是**抽出共同論證**：`continuousOn_bddAbove` 與 `EVT`
+另一個常用手法是**抽出共同論證**（v0.41 再進一步：三者共同的上確界延拓抽成 `interval_induction`，`bound_extend` 與 `heine_cantor` 都由它推出）：`continuousOn_bddAbove` 與 `EVT`
 原本各自重寫同一段 sup 延拓論證（合計 300 多行），抽成 `bound_extend`
 （「好上界」謂詞當參數）後兩者都只剩幾十行。
 
@@ -345,6 +345,7 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `RealAnalysis.EVT` | `IsCompact.exists_isMaxOn` | Mathlib 對緊緻集 |
 | `RealAnalysis.rolle` | `exists_deriv_eq_zero` | |
 | `RealAnalysis.MVT` | `exists_deriv_eq_slope` | |
+| `RealAnalysis.heine_cantor` | `CompactSpace.uniformContinuous_of_continuous` | Mathlib 對緊緻空間 |
 | `RealAnalysis.monotone_convergence` | `tendsto_atTop_ciSup` | |
 | `RealAnalysis.seq_inv_nat` | `tendsto_one_div_add_atTop_nhds_zero_nat` | |
 | `Real.mul_self_sqrt` | `Real.mul_self_sqrt` | 同名 |
