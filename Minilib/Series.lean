@@ -6,6 +6,7 @@
 - 部分和 `partialSum`、級數和 `HasSum u S`（部分和收斂到 `S`）；**等差數列求和** `gauss_sum`。
 - 收斂判別：非負且部分和有界 ⇒ 收斂；**比較判別法**；**絕對收斂 ⇒ 收斂**（拆成正部與負部）；
   **比值判別法（1/2 版）**：從某項起 `2·uₙ₊₁ ≤ uₙ`（以不變量 `Sₙ + 2uₙ` 遞減證明，不需幾何級數）。
+- **幾何級數** `Σ rⁿ = 1/(1 − r)`（`|r| < 1`，`hasSum_geom`）、**調和級數發散**（`harmonic_diverges`）。
 - **`exp x = Σ xⁿ/n!`**：收斂、`exp 0 = 1`、`x ≥ 0` 時 `exp x ≥ 1 + x`。
 
 全部建立在 `Sequence` 的單調收斂定理上，不另做 Cauchy 數列。
@@ -271,6 +272,147 @@ theorem one_add_le_exp {x : Real} (hx : 0 ≤ x) : 1 + x ≤ exp x := by
 /-- `x ≥ 0` ⇒ `exp x ≥ 1 > 0`。 -/
 theorem one_le_exp {x : Real} (hx : 0 ≤ x) : 1 ≤ exp x :=
   le_trans _ _ _ (le_add_of_nonneg_right hx) (one_add_le_exp hx)
+
+/-! ## 幾何級數與調和級數 -/
+
+/-- `|xⁿ| = |x|ⁿ`。 -/
+theorem abs_npow (x : Real) (n : Nat) :
+    LinearOrderedField.abs (npow x n) = npow (LinearOrderedField.abs x) n := by
+  induction n with
+  | zero => show LinearOrderedField.abs (One.one : Real) = One.one; exact abs_of_nonneg zero_le_one
+  | succ n ih => rw [npow_succ, npow_succ, LinearOrderedField.abs_mul, ih]
+
+theorem npow_nonneg {s : Real} (h0 : 0 ≤ s) (n : Nat) : 0 ≤ npow s n := by
+  induction n with
+  | zero => exact zero_le_one
+  | succ n ih => exact mul_nonneg ih h0
+
+/-- `0 ≤ s < 1` ⇒ `sⁿ → 0`：遞減有界收斂到 `L`，且 `L = s·L`，所以 `L = 0`。 -/
+theorem npow_tendsto_zero {s : Real} (h0 : 0 ≤ s) (h1 : s < 1) :
+    SeqTendsTo (fun n => npow s n) 0 := by
+  have hanti : ∀ n, npow s (n + 1) ≤ npow s n := fun n => by
+    rw [npow_succ]
+    have := mul_le_mul_left (le_of_lt h1) (npow s n) (npow_nonneg h0 n)
+    rwa [mul_one] at this
+  obtain ⟨L, hL, _⟩ := antitone_convergence hanti ⟨0, npow_nonneg h0⟩
+  have hshift : (fun n => npow s (n + 1)) = (fun n => s * npow s n) := by
+    funext n; rw [npow_succ, mul_comm]
+  have h2 := seq_shift hL
+  rw [hshift] at h2
+  have hLs : L = s * L := seq_unique h2 (seq_const_mul s hL)
+  have hprod : L * (1 - s) = 0 := by
+    have e : L * (1 - s) = L - s * L := by ring_ac
+    rw [e, ← hLs, sub_self]
+  cases Field.mul_eq_zero _ _ hprod with
+  | inl h => rw [h] at hL; exact hL
+  | inr h => exact absurd (sub_eq_zero h) (Ne.symm h1.right)
+
+/-- 有限幾何和：`(Σ_{k<n} rᵏ)·(1 − r) = 1 − rⁿ`。 -/
+theorem partialSum_geom (r : Real) (n : Nat) :
+    partialSum (fun k => npow r k) n * (1 - r) = 1 - npow r n := by
+  induction n with
+  | zero => show (0 : Real) * (1 - r) = 1 - One.one; rw [zero_mul]; exact (sub_self 1).symm
+  | succ n ih =>
+    show (partialSum (fun k => npow r k) n + npow r n) * (1 - r) = 1 - npow r (n + 1)
+    rw [right_distrib, ih, npow_succ]
+    ring_ac_cancel (npow r n)
+
+/-- **幾何級數**：`|r| < 1` ⇒ `Σ rⁿ = 1/(1 − r)`。 -/
+theorem hasSum_geom {r : Real} (hr : LinearOrderedField.abs r < 1) :
+    HasSum (fun k => npow r k) (Field.inv (1 - r)) := by
+  have hr1 : r < 1 := lt_of_le_of_lt (le_abs_self r) hr
+  have hne : 1 - r ≠ 0 := Ne.symm (sub_pos hr1).right
+  -- `rⁿ → 0`
+  have hz : SeqTendsTo (fun n => npow r n) 0 := by
+    intro ε hε
+    obtain ⟨N, hN⟩ := npow_tendsto_zero (abs_nonneg r) hr ε hε
+    refine ⟨N, fun n hn => ?_⟩
+    have h := hN n hn
+    show LinearOrderedField.abs (npow r n - 0) < ε
+    rw [sub_zero, abs_npow]
+    rwa [sub_zero, abs_of_nonneg (npow_nonneg (abs_nonneg r) n)] at h
+  have hlim := seq_const_mul (Field.inv (1 - r)) (seq_add (seq_const 1) (seq_neg hz))
+  have hfun : (fun n => Field.inv (1 - r) * (1 + -npow r n)) = partialSum (fun k => npow r k) := by
+    funext n
+    have h := partialSum_geom r n
+    have e : partialSum (fun k => npow r k) n
+        = partialSum (fun k => npow r k) n * (1 - r) * Field.inv (1 - r) := by
+      rw [mul_assoc, Field.mul_inv_cancel _ hne, mul_one]
+    rw [e, h, mul_comm]; rfl
+  rw [hfun, neg_zero, add_zero, mul_one] at hlim
+  exact hlim
+
+/-- 部分和拆段：`S(n + m) = S(n) + Σ_{i<m} u(n + i)`。 -/
+theorem partialSum_split (u : Nat → Real) (n m : Nat) :
+    partialSum u (n + m) = partialSum u n + partialSum (fun i => u (n + i)) m := by
+  induction m with
+  | zero => show partialSum u n = partialSum u n + 0; rw [add_zero]
+  | succ m ih =>
+    show partialSum u (n + m) + u (n + m) = partialSum u n + (partialSum (fun i => u (n + i)) m + u (n + m))
+    rw [ih, add_assoc]
+
+/-- 每項 `≥ c` ⇒ 前 `m` 項和 `≥ m·c`。 -/
+theorem le_partialSum {u : Nat → Real} {c : Real} {m : Nat} (h : ∀ i, i < m → c ≤ u i) :
+    natCast m * c ≤ partialSum u m := by
+  induction m with
+  | zero => show (0 : Real) * c ≤ 0; rw [zero_mul]; exact le_refl 0
+  | succ m ih =>
+    show (natCast m + 1) * c ≤ partialSum u m + u m
+    rw [right_distrib, one_mul]
+    exact add_le_add (ih fun i hi => h i (by omega)) (h m (Nat.lt_succ_self m))
+
+/-- 調和級數的項 `1/(k + 1)`。 -/
+noncomputable def harm (k : Nat) : Real := Field.inv (natCast k + 1)
+
+/-- `H(2n) ≥ H(n) + 1/2`（`n ≥ 1`）：後半段的 `n` 項都 `≥ 1/(2n)`。 -/
+theorem harm_double {n : Nat} (hn : 1 ≤ n) :
+    partialSum harm n + Field.inv (1 + 1) ≤ partialSum harm (n + n) := by
+  rw [partialSum_split]
+  refine add_le_add_left ?_ _
+  have hpos : (0 : Real) < natCast n := natCast_pos n hn
+  have h2n : (0 : Real) < natCast n + natCast n := add_pos hpos hpos
+  have hlow : ∀ i, i < n → Field.inv (natCast n + natCast n) ≤ harm (n + i) := fun i hi => by
+    refine inv_le_inv (natCast_succ_pos (n + i)) ?_
+    have := natCast_le_natCast (show n + i + 1 ≤ n + n by omega)
+    rwa [natCast_add n n] at this
+  refine le_trans _ _ _ ?_ (le_partialSum hlow)
+  have e : natCast n * Field.inv (natCast n + natCast n) = Field.inv (1 + 1) := by
+    have h := Field.div_eq_div_of_mul_eq (Ne.symm h2n.right) (Ne.symm one_add_one_pos.right)
+      (show natCast n * (1 + 1) = (1 : Real) * (natCast n + natCast n) by ring_ac)
+    rw [div_eq_mul_inv, div_eq_mul_inv, one_mul] at h
+    exact h
+  rw [e]; exact le_refl _
+
+/-- `H(2ᵏ) ≥ 1 + k/2`。 -/
+theorem harm_pow_two (k : Nat) :
+    1 + natCast k * Field.inv (1 + 1) ≤ partialSum harm (2 ^ k) := by
+  induction k with
+  | zero =>
+    show 1 + (0 : Real) * Field.inv (1 + 1) ≤ 0 + Field.inv ((0 : Real) + 1)
+    rw [zero_mul, add_zero, zero_add, zero_add, LinearOrderedField.inv_one]; exact le_refl _
+  | succ k ih =>
+    have h2 : 2 ^ (k + 1) = 2 ^ k + 2 ^ k := by rw [Nat.pow_succ]; omega
+    rw [h2]
+    refine le_trans _ _ _ ?_ (harm_double (Nat.one_le_two_pow))
+    show 1 + (natCast k + 1) * Field.inv (1 + 1) ≤ _
+    rw [right_distrib, one_mul, ← add_assoc]
+    exact add_le_add_right ih _
+
+/-- **調和級數發散**：`Σ 1/(k + 1)` 不收斂。 -/
+theorem harmonic_diverges : ¬ ∃ S, HasSum harm S := by
+  intro ⟨S, hS⟩
+  have h0 : ∀ k, 0 ≤ harm k := fun k => le_of_lt (inv_pos (natCast_succ_pos k))
+  have hbd := le_lim_of_mono (partialSum_mono h0) hS
+  obtain ⟨k, hk⟩ := archimedean (S + S)
+  have hc : (0 : Real) < Field.inv (1 + 1) := inv_pos one_add_one_pos
+  have h1 : S < natCast k * Field.inv (1 + 1) := by
+    have h := mul_lt_mul_right hk hc
+    have e : (S + S) * Field.inv (1 + 1) = S := by
+      have : (S + S) * Field.inv (1 + 1) = S * ((1 + 1) * Field.inv (1 + 1)) := by ring_ac
+      rw [this, Field.mul_inv_cancel _ (Ne.symm one_add_one_pos.right), mul_one]
+    rwa [e] at h
+  have h2 := lt_of_lt_of_le h1 (le_trans _ _ _ (le_add_of_nonneg_left zero_le_one) (harm_pow_two k))
+  exact lt_irrefl S (lt_of_lt_of_le h2 (hbd (2 ^ k)))
 
 end Series
 

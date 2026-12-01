@@ -85,6 +85,27 @@ theorem seq_unique {u : Nat → F} {L M : F} (hL : SeqTendsTo u L) (hM : SeqTend
   | inl h => exact seq_lt_false ⟨h, hne⟩ hL hM
   | inr h => exact seq_lt_false ⟨h, fun e => hne e.symm⟩ hM hL
 
+/-- 常數倍的極限：`uₙ → L` ⇒ `c·uₙ → c·L`。 -/
+theorem seq_const_mul (c : F) {u : Nat → F} {L : F} (hu : SeqTendsTo u L) :
+    SeqTendsTo (fun n => c * u n) (c * L) := by
+  intro ε hε
+  have hK : 0 < abs c + 1 := lt_of_le_of_lt (abs_nonneg c) (lt_add_one _)
+  obtain ⟨N, hN⟩ := hu (ε / (abs c + 1)) (div_pos hε hK)
+  refine ⟨N, fun n hn => ?_⟩
+  show abs (c * u n - c * L) < ε
+  rw [← Ring.mul_sub, abs_mul]
+  have h1 := mul_le_mul_right (le_of_lt (lt_add_one (abs c))) (abs_nonneg (u n - L))
+  refine lt_of_le_of_lt h1 ?_
+  have h2 := mul_lt_mul_left (hN n hn) hK
+  rwa [CommRing.mul_comm (abs c + 1) (ε / _), div_mul_cancel _ _ (Ne.symm hK.right)] at h2
+
+/-- 平移：`uₙ → L` ⇒ `uₙ₊₁ → L`。 -/
+theorem seq_shift {u : Nat → F} {L : F} (hu : SeqTendsTo u L) :
+    SeqTendsTo (fun n => u (n + 1)) L := by
+  intro ε hε
+  obtain ⟨N, hN⟩ := hu ε hε
+  exact ⟨N, fun n hn => hN (n + 1) (by omega)⟩
+
 /-- **夾擠定理（數列）**：`uₙ ≤ vₙ ≤ wₙ`，`uₙ → L` 且 `wₙ → L` ⇒ `vₙ → L`。 -/
 theorem seq_squeeze {u v w : Nat → F} {L : F} (huv : ∀ n, u n ≤ v n) (hvw : ∀ n, v n ≤ w n)
     (hu : SeqTendsTo u L) (hw : SeqTendsTo w L) : SeqTendsTo v L := by

@@ -63,3 +63,4 @@
 | v0.55 | `NumberTheory`：`prime_two`、**Euclid 引理** `euclid_lemma`（借用 core 的 gcd／互質引理）、**`no_sqrt_prime`**（`x² = p·y²` 無正整數解）；`no_sqrt_two` 改為其特例（移除 `even_of_sq_even`、`lt_two_mul_self`）；`Sqrt`：**`sqrt_prime_irrational`**（對每個質數 `p`，√p 是無理數），`sqrt_two_irrational` 改為其特例 |
 | v0.56 | **費馬小定理** `fermat_little`（`p ∣ aᵖ − a`）：吸收恆等式 `choose_absorb`、**`prime_dvd_choose`**（`p ∣ C(p, k)`）、`CommRing Int` 實例（core 引理）、`npow_int`、`nsmul_int`、`dvd_sumRange`、`add_one_pow_prime`；`NumberTheory` 改為也匯入 `Binomial` |
 | v0.57 | `Sequence`：`IsCauchy`、**收斂 ⇒ Cauchy**、**Cauchy ⇒ 有界**（`runMax`）；`limsup_exists`（上極限的兩個性質）、**Bolzano–Weierstrass**（聚點形式）、**Cauchy ⇒ 收斂**、**`cauchy_iff`**——不需要子數列 |
+| v0.58 | **幾何級數** `hasSum_geom`（`\|r\| < 1` ⇒ `Σ rⁿ = 1/(1 − r)`；`npow_tendsto_zero`、`partialSum_geom`、`abs_npow`）、**調和級數發散** `harmonic_diverges`（`H(2ᵏ) ≥ 1 + k/2`）；`Sequence` 新增 `seq_const_mul`、`seq_shift`；`Order` 新增 `add_pos` |

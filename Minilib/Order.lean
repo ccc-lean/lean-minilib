@@ -757,6 +757,10 @@ theorem abs_abs_sub_le (a b : F) : abs (abs a - abs b) ≤ abs (a - b) := by
   have := neg_le_neg h2
   rwa [← sub_swap] at this
 
+/-- 正數相加為正。 -/
+theorem add_pos {a b : F} (ha : 0 < a) (hb : 0 < b) : 0 < a + b :=
+  lt_of_lt_of_le ha (le_add_of_nonneg_right (le_of_lt hb))
+
 end LinearOrderedField
 
 end Minilib

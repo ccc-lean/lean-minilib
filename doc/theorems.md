@@ -19,13 +19,13 @@
 | 6 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
 | 7 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 20 |
 | 8 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 43 |
-| 9 | [`Minilib.Order`](../Minilib/Order.lean) | 94 |
+| 9 | [`Minilib.Order`](../Minilib/Order.lean) | 95 |
 | 10 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
 | 11 | [`Minilib.Limits`](../Minilib/Limits.lean) | 51 |
 | 12 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 21 |
 | 13 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 27 |
-| 14 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 24 |
-| 15 | [`Minilib.Series`](../Minilib/Series.lean) | 25 |
+| 14 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 26 |
+| 15 | [`Minilib.Series`](../Minilib/Series.lean) | 36 |
 | 16 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
 | 17 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 61 |
 | 18 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
@@ -33,7 +33,7 @@
 | 20 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 73 |
 | 21 | [`Minilib.Complex`](../Minilib/Complex.lean) | 77 |
 
-統計：定理 711、定義 102、類別 8、結構 1、實例 23、公理 4。
+統計：定理 724、定義 103、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -691,6 +691,7 @@
 | `LinearOrderedField.abs_sub_lt_right` | 定理 | `a ≤ t < x` ⇒ `\|t − a\| < \|x − a\|`。 |
 | `LinearOrderedField.abs_sub_lt_left` | 定理 | `x < t ≤ a` ⇒ `\|t − a\| < \|x − a\|`。 |
 | **`LinearOrderedField.abs_abs_sub_le`** | 定理 | **反向三角不等式**：`\|\|a\| − \|b\|\| ≤ \|a − b\|`。 |
+| `LinearOrderedField.add_pos` | 定理 | 正數相加為正。 |
 
 ---
 
@@ -937,6 +938,8 @@
 | `LinearOrderedField.seq_neg` | 定理 | 負的極限。 |
 | `LinearOrderedField.seq_lt_false` | 定理 | 輔助：`L < M` 時不可能同時收斂到 `L` 與 `M`。 |
 | **`LinearOrderedField.seq_unique`** | 定理 | **數列極限唯一**。 |
+| `LinearOrderedField.seq_const_mul` | 定理 | 常數倍的極限：`uₙ → L` ⇒ `c·uₙ → c·L`。 |
+| `LinearOrderedField.seq_shift` | 定理 | 平移：`uₙ → L` ⇒ `uₙ₊₁ → L`。 |
 | **`LinearOrderedField.seq_squeeze`** | 定理 | **夾擠定理（數列）**：`uₙ ≤ vₙ ≤ wₙ`，`uₙ → L` 且 `wₙ → L` ⇒ `vₙ → L`。 |
 | `LinearOrderedField.mono_le` | 定理 | 遞增數列：逐項遞增 ⇒ 整體遞增。 |
 
@@ -1014,6 +1017,22 @@
 | `Series.partialSum_expTerm_two` | 定理 | 前兩項：`1 + x`。 |
 | **`Series.one_add_le_exp`** | 定理 | **`x ≥ 0` ⇒ `1 + x ≤ exp x`**。 |
 | `Series.one_le_exp` | 定理 | `x ≥ 0` ⇒ `exp x ≥ 1 > 0`。 |
+
+### 幾何級數與調和級數
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Series.abs_npow` | 定理 | `\|xⁿ\| = \|x\|ⁿ`。 |
+| `Series.npow_nonneg` | 定理 |  |
+| `Series.npow_tendsto_zero` | 定理 | `0 ≤ s < 1` ⇒ `sⁿ → 0`：遞減有界收斂到 `L`，且 `L = s·L`，所以 `L = 0`。 |
+| `Series.partialSum_geom` | 定理 | 有限幾何和：`(Σ_{k<n} rᵏ)·(1 − r) = 1 − rⁿ`。 |
+| **`Series.hasSum_geom`** | 定理 | **幾何級數**：`\|r\| < 1` ⇒ `Σ rⁿ = 1/(1 − r)`。 |
+| `Series.partialSum_split` | 定理 | 部分和拆段：`S(n + m) = S(n) + Σ_{i<m} u(n + i)`。 |
+| `Series.le_partialSum` | 定理 | 每項 `≥ c` ⇒ 前 `m` 項和 `≥ m·c`。 |
+| `Series.harm` | 定義 | 調和級數的項 `1/(k + 1)`。 |
+| `Series.harm_double` | 定理 | `H(2n) ≥ H(n) + 1/2`（`n ≥ 1`）：後半段的 `n` 項都 `≥ 1/(2n)`。 |
+| `Series.harm_pow_two` | 定理 | `H(2ᵏ) ≥ 1 + k/2`。 |
+| **`Series.harmonic_diverges`** | 定理 | **調和級數發散**：`Σ 1/(k + 1)` 不收斂。 |
 
 ---
 

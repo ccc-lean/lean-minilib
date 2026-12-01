@@ -832,6 +832,11 @@ example (x : Minilib.Real) (hx : 0 ≤ x) : 1 + x ≤ exp x := one_add_le_exp hx
 example (n : Nat) :
     2 * partialSum (fun k => natCast k) (n + 1) = natCast n * (natCast n + 1) := gauss_sum n
 
+/-- **幾何級數**：`|r| < 1` ⇒ `Σ rⁿ = 1/(1 − r)`；**調和級數發散**。 -/
+example (r : Minilib.Real) (hr : LinearOrderedField.abs r < 1) :
+    HasSum (fun k => npow r k) (Field.inv (1 - r)) := hasSum_geom hr
+example : ¬ ∃ S, HasSum harm S := harmonic_diverges
+
 end Examples.Series
 
 /-! ## 11. 向量微積分（`Minilib.VectorCalculus`） -/
@@ -943,4 +948,5 @@ end Examples.FDeriv
 #print axioms Minilib.Point.apollonius
 #print axioms Minilib.NumberTheory.fermat_little
 #print axioms Minilib.RealAnalysis.cauchy_iff
+#print axioms Minilib.Series.harmonic_diverges
 #print axioms Minilib.Real.sqrt_two_irrational
