@@ -160,6 +160,14 @@ open Two in
 /-- 庫存定理直接可用：左消去律。 -/
 example (x y : Two) (h : e * x = e * y) : x = y := Group.mul_left_cancel e x y h
 
+/-! ### 3.1.5 群同態 -/
+
+/-- **同態是單射 ⇔ 核只有單位元**；核是子群。 -/
+example {G H : Type} [Group G] [Group H] (f : G → H) (hf : GroupHom.IsHom f) :
+    Function.Injective f ↔ ∀ a, f a = Monoid.one → a = Monoid.one := GroupHom.injective_iff_ker hf
+example {G H : Type} [Group G] [Group H] (f : G → H) (hf : GroupHom.IsHom f) :
+    GroupHom.IsSubgroup (GroupHom.ker f) := GroupHom.ker_isSubgroup hf
+
 /-! ### 3.2 包裝的整數：環實例的撰寫示範 -/
 
 /-- 包裝一層整數（避免與 core 的 `Int` 實例衝突）。 -/
@@ -961,4 +969,5 @@ end Examples.FDeriv
 #print axioms Minilib.NumberTheory.fermat_little
 #print axioms Minilib.RealAnalysis.cauchy_iff
 #print axioms Minilib.Series.harmonic_diverges
+#print axioms Minilib.GroupHom.injective_iff_ker
 #print axioms Minilib.Real.sqrt_two_irrational

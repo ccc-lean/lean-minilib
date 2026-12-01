@@ -16,24 +16,25 @@
 | 3 | [`Minilib.Set`](../Minilib/Set.lean) | 65 |
 | 4 | [`Minilib.Function`](../Minilib/Function.lean) | 17 |
 | 5 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 83 |
-| 6 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
-| 7 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 20 |
-| 8 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 48 |
-| 9 | [`Minilib.Order`](../Minilib/Order.lean) | 95 |
-| 10 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
-| 11 | [`Minilib.Limits`](../Minilib/Limits.lean) | 51 |
-| 12 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 21 |
-| 13 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 27 |
-| 14 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 26 |
-| 15 | [`Minilib.Series`](../Minilib/Series.lean) | 40 |
-| 16 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
-| 17 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 61 |
-| 18 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
-| 19 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
-| 20 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 73 |
-| 21 | [`Minilib.Complex`](../Minilib/Complex.lean) | 78 |
+| 6 | [`Minilib.GroupHom`](../Minilib/GroupHom.lean) | 10 |
+| 7 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
+| 8 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 20 |
+| 9 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 48 |
+| 10 | [`Minilib.Order`](../Minilib/Order.lean) | 95 |
+| 11 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
+| 12 | [`Minilib.Limits`](../Minilib/Limits.lean) | 51 |
+| 13 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 21 |
+| 14 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 27 |
+| 15 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 26 |
+| 16 | [`Minilib.Series`](../Minilib/Series.lean) | 40 |
+| 17 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
+| 18 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 61 |
+| 19 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
+| 20 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
+| 21 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 73 |
+| 22 | [`Minilib.Complex`](../Minilib/Complex.lean) | 78 |
 
-統計：定理 733、定義 104、類別 8、結構 1、實例 23、公理 4。
+統計：定理 739、定義 108、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -409,7 +410,29 @@
 
 ---
 
-## 6. Minilib.Polynomial
+## 6. Minilib.GroupHom
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `GroupHom.IsHom` | 定義 | 群同態：`f(ab) = f(a)f(b)`。 |
+| **`GroupHom.hom_one`** | 定理 | **同態保單位元**：`f(1) = 1`。 |
+| **`GroupHom.hom_inv`** | 定理 | **同態保反元素**：`f(a⁻¹) = f(a)⁻¹`。 |
+| `GroupHom.isHom_comp` | 定理 | 同態的合成是同態。 |
+
+### 子群、核與像
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `GroupHom.IsSubgroup` | 定義 | 子群：含單位元、對乘法與反元素封閉。 |
+| `GroupHom.ker` | 定義 | 核：被送到單位元的元素。 |
+| `GroupHom.range` | 定義 | 像。 |
+| **`GroupHom.ker_isSubgroup`** | 定理 | **核是子群**。 |
+| **`GroupHom.range_isSubgroup`** | 定理 | **像是子群**。 |
+| **`GroupHom.injective_iff_ker`** | 定理 | **同態是單射 ⇔ 核只有單位元**。 |
+
+---
+
+## 7. Minilib.Polynomial
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -452,7 +475,7 @@
 
 ---
 
-## 7. Minilib.Binomial
+## 8. Minilib.Binomial
 
 ### 二項式係數
 
@@ -496,7 +519,7 @@
 
 ---
 
-## 8. Minilib.Matrix
+## 9. Minilib.Matrix
 
 ### 對 `Fin n` 的有限和
 
@@ -573,7 +596,7 @@
 
 ---
 
-## 9. Minilib.Order
+## 10. Minilib.Order
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -705,7 +728,7 @@
 
 ---
 
-## 10. Minilib.Real
+## 11. Minilib.Real
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -754,7 +777,7 @@
 
 ---
 
-## 11. Minilib.Limits
+## 12. Minilib.Limits
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -832,7 +855,7 @@
 
 ---
 
-## 12. Minilib.RealAnalysis
+## 13. Minilib.RealAnalysis
 
 ### 中間值定理（Real，第 6 步）
 
@@ -882,7 +905,7 @@
 
 ---
 
-## 13. Minilib.Sqrt
+## 14. Minilib.Sqrt
 
 ### 非負數的平方比較（泛型有序域）
 
@@ -938,7 +961,7 @@
 
 ---
 
-## 14. Minilib.Sequence
+## 15. Minilib.Sequence
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -986,7 +1009,7 @@
 
 ---
 
-## 15. Minilib.Series
+## 16. Minilib.Series
 
 ### 數列的兩個序性質
 
@@ -1050,7 +1073,7 @@
 
 ---
 
-## 16. Minilib.PolyCalculus
+## 17. Minilib.PolyCalculus
 
 ### 連續與導數
 
@@ -1083,7 +1106,7 @@
 
 ---
 
-## 17. Minilib.Geometry
+## 18. Minilib.Geometry
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1161,7 +1184,7 @@
 
 ---
 
-## 18. Minilib.VectorCalculus
+## 19. Minilib.VectorCalculus
 
 ### 平面曲線
 
@@ -1216,7 +1239,7 @@
 
 ---
 
-## 19. Minilib.FDeriv
+## 20. Minilib.FDeriv
 
 ### 一維輔助：導數 ⇔ 線性誤差界
 
@@ -1274,7 +1297,7 @@
 
 ---
 
-## 20. Minilib.ProbStat
+## 21. Minilib.ProbStat
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1389,7 +1412,7 @@
 
 ---
 
-## 21. Minilib.Complex
+## 22. Minilib.Complex
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

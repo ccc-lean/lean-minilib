@@ -19,6 +19,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Set` | 謂詞式集合 `α → Prop`：併、交、補、差、映像、原像 | 0 |
 | `Minilib.Function` | 單射、滿射、雙射、合成、反函數、與 `image`／`preimage` 的關係、**Cantor 定理** | 0 |
 | `Minilib.Algebra` | 群、環、交換環、域；`ring_ac` 迷你正規化 tactic | 類別欄位 |
+| `Minilib.GroupHom` | 群同態（保單位元、反元素）、子群、核與像是子群、**單射 ⇔ 核平凡** | 0 |
 | `Minilib.Binomial` | 二項式係數（Pascal）、自然數倍、有限和、等比數列求和、**二項式定理**（任意交換環） | 0 |
 | `Minilib.Matrix` | 任意交換環上的 `n×n` 矩陣：有限和、乘法結合律、分配律、單位矩陣、`(AB)ᵀ = BᵀAᵀ`、跡 `tr(AB) = tr(BA)`；2×2 行列式乘法性、伴隨矩陣與反矩陣；3×3 行列式 | 0 |
 | `Minilib.Polynomial` | 係數串列多項式、求值同態、因式定理、`n` 次至多 `n` 根 | 0 |
@@ -48,6 +49,8 @@ flowchart LR
   Logic --> Algebra
   Algebra --> Polynomial
   Algebra --> Binomial
+  Algebra --> GroupHom
+  Set --> GroupHom
   Algebra --> Matrix
   Algebra --> Order
   Order --> Real
@@ -78,7 +81,7 @@ flowchart LR
 |---|---|
 | 數論 | **費馬小定理** `p ∣ aᵖ − a`、**質數有無限多個**（Euclid）、每個 `n ≥ 2` 都有質因數、**Euclid 引理**、`x² = p·y²` 無正整數解 |
 | 集合與函數 | 德摩根律、**雙射 ⇔ 有雙邊反函數**、**Cantor 定理**（無 `α → Set α` 的滿射） |
-| 代數 | **二項式定理**（任意交換環）、矩陣乘法結合律、2×2 的 `det(AB) = det A · det B`、複數是域（`instance : Field Complex`）、`i² = −1`、`\|zw\| = \|z\|\|w\|`、**每個複數都有平方根**、**複係數二次方程必有根** |
+| 代數 | **二項式定理**（任意交換環）、群同態單射 ⇔ 核平凡、矩陣乘法結合律、2×2 的 `det(AB) = det A · det B`、複數是域（`instance : Field Complex`）、`i² = −1`、`\|zw\| = \|z\|\|w\|`、**每個複數都有平方根**、**複係數二次方程必有根** |
 | 多項式 | 求值是環同態、因式定理、`n` 次多項式至多 `n` 個根、**奇次實多項式必有實根**、實係數多項式的複數根成對 |
 | 實數 | Archimedean 性質、√2 存在、**對每個質數 p，√p 是無理數**、非負實數開方、**二次方程求根公式**（對任意域） |
 | 級數 | **幾何級數** `Σ rⁿ = 1/(1 − r)`、**調和級數發散**、等差與等比數列求和、平方和與奇數和、比較判別法、絕對收斂 ⇒ 收斂、比值判別法、`exp` 收斂、`exp 0 = 1`、`1 + x ≤ exp x` |

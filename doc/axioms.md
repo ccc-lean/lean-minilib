@@ -94,6 +94,11 @@ kernel 已保證，不需額外公理。
 **具體模型**：`uniformProbSpace`——非空列表上的均勻分佈滿足全部公理，
 故公理至少相對一致。
 
+## 6.4 群同態（`Minilib/GroupHom.lean`）
+
+**無新增公理**，只依賴 `Algebra` 與 `Set`。同態、子群、核、像都是定義；
+`injective_iff_ker` 等定理只用群公理（類別欄位）。
+
 ## 6.5 二項式定理（`Minilib/Binomial.lean`）
 
 **無新增公理**，只依賴 `Algebra`。係數用 `nsmul`（重複加法）乘到環元素上，

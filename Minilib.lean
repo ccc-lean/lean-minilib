@@ -5,6 +5,7 @@ import Minilib.NumberTheory
 import Minilib.Set
 import Minilib.Function
 import Minilib.Algebra
+import Minilib.GroupHom
 import Minilib.Polynomial
 import Minilib.Binomial
 import Minilib.Matrix
