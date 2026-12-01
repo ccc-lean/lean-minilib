@@ -335,6 +335,8 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | minilib | Mathlib | 差異 |
 |---|---|---|
 | `em` | `Classical.em` | 本庫是公理；Mathlib 由選擇公理推出 |
+| `NumberTheory.exists_prime_gt` | `Nat.exists_infinite_primes` | |
+| `NumberTheory.exists_prime_dvd` | `Nat.exists_prime_and_dvd` | |
 | `Fn.Bijective` | `Function.Bijective` | 單射、滿射直接用 Lean core 的 `Function.Injective`／`Surjective` |
 | `Fn.bijective_iff_has_inverse` | `Function.bijective_iff_has_inverse` | 同名 |
 | `Fn.preimage_image_of_injective` | `Function.Injective.preimage_image` | |

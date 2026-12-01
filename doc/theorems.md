@@ -12,7 +12,7 @@
 | # | 模組 | 宣告數 |
 |---|---|---|
 | 1 | [`Minilib.Logic`](../Minilib/Logic.lean) | 22 |
-| 2 | [`Minilib.NumberTheory`](../Minilib/NumberTheory.lean) | 3 |
+| 2 | [`Minilib.NumberTheory`](../Minilib/NumberTheory.lean) | 9 |
 | 3 | [`Minilib.Set`](../Minilib/Set.lean) | 65 |
 | 4 | [`Minilib.Function`](../Minilib/Function.lean) | 17 |
 | 5 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 82 |
@@ -31,7 +31,7 @@
 | 18 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 69 |
 | 19 | [`Minilib.Complex`](../Minilib/Complex.lean) | 73 |
 
-統計：定理 611、定義 83、類別 8、結構 1、實例 20、公理 4。
+統計：定理 615、定義 85、類別 8、結構 1、實例 20、公理 4。
 
 ---
 
@@ -103,6 +103,17 @@
 | `NumberTheory.even_of_sq_even` | 定理 | 平方是偶數 ⇒ 本身是偶數。 |
 | `NumberTheory.lt_two_mul_self` | 定理 | `X > 0` ⇒ `X < 2X`（把 `q·q` 當成一個數處理，避開非線性）。 |
 | **`NumberTheory.no_sqrt_two`** | 定理 | **`p² = 2q²` 沒有 `q ≠ 0` 的自然數解**（無窮遞降）： `p` 必為偶數 `2k`，於是 `q² = 2k²` 是更小的解。 |
+
+### 質數有無限多個
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`NumberTheory.Prime`** | 定義 | **質數**：`p ≥ 2`，且只有 `1` 與 `p` 兩個因數。 |
+| `NumberTheory.fact` | 定義 | 階乘 `n! = 1·2·⋯·n`。 |
+| `NumberTheory.fact_pos` | 定理 |  |
+| `NumberTheory.dvd_fact` | 定理 | `1 ≤ m ≤ n` ⇒ `m ∣ n!`。 |
+| **`NumberTheory.exists_prime_dvd`** | 定理 | **每個 `n ≥ 2` 都有質因數**（強歸納：`n` 不是質數就取一個真因數）。 |
+| **`NumberTheory.exists_prime_gt`** | 定理 | **質數有無限多個**（Euclid）：對每個 `n` 都有比 `n` 大的質數。 取 `n! + 1` 的質因數 `p`；若 `p ≤ n` 則 `p ∣ n!`，於是 `p ∣ 1`，矛盾。 |
 
 ---
 

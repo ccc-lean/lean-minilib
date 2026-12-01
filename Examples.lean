@@ -679,6 +679,10 @@ example (a b : Minilib.Real) (ha : 0 ≤ a) (hb : 0 ≤ b) : 2 * sqrt (a * b) �
 /-- 算術核心：`p² = 2q²` 沒有正整數解。 -/
 example (p q : Nat) (hq : q ≠ 0) : p * p ≠ 2 * q * q := NumberTheory.no_sqrt_two p q hq
 
+/-- **質數有無限多個**（Euclid）；每個 `n ≥ 2` 都有質因數。 -/
+example (n : Nat) : ∃ p, n < p ∧ NumberTheory.Prime p := NumberTheory.exists_prime_gt n
+example (n : Nat) (h : 2 ≤ n) : ∃ p, NumberTheory.Prime p ∧ p ∣ n := NumberTheory.exists_prime_dvd n h
+
 end Examples.Sqrt
 
 /-! ## 9. 多項式與微積分（`Minilib.PolyCalculus`） -/
@@ -847,4 +851,5 @@ end Examples.FDeriv
 #print axioms Minilib.RealAnalysis.monotone_of_deriv_nonneg
 #print axioms Minilib.NumberTheory.no_sqrt_two
 #print axioms Minilib.Fn.cantor
+#print axioms Minilib.NumberTheory.exists_prime_gt
 #print axioms Minilib.Real.sqrt_two_irrational
