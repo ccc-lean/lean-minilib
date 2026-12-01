@@ -40,7 +40,7 @@ kernel 已保證，不需額外公理。
 
 微積分層分成四個檔案（`Minilib/Calculus.lean` 只是匯入彙總）。
 **三條公理全部在 `Minilib/Real.lean`**；`Order`（序公理就是類別欄位）、
-`Limits`、`RealAnalysis` 都不新增公理。實數**直接公理化**，不從有理數構造：
+`Limits`、`RealAnalysis` 都不新增公理（`Limits` 的 `DistSpace` 類別只有 `dist` 一個欄位，不帶距離公理）。實數**直接公理化**，不從有理數構造：
 
 | 公理 | 敘述 |
 |---|---|

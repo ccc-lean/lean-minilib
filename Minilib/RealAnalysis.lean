@@ -161,14 +161,14 @@ theorem rolle {g g' : Real → Real} {a b : Real}
               | inl hcx => exact le_trans a c x (le_of_lt hca) hcx
               | inr hxc =>
                 have h1 : c - x < δ := by
-                  rw [abs_sub_of_le hxc] at hd
+                  rw [dist_eq_abs, abs_sub_of_le hxc] at hd
                   exact hd
                 have h2 := lt_of_lt_of_le h1 (min_le_left (c - a) (b - c))
                 exact le_of_lt (lt_of_sub_lt_sub h2)
             · cases le_total c x with
               | inl hcx =>
                 have h1 : x - c < δ := by
-                  rw [abs_of_nonneg (sub_nonneg hcx)] at hd
+                  rw [dist_eq_abs, abs_of_nonneg (sub_nonneg hcx)] at hd
                   exact hd
                 have h2 := lt_of_lt_of_le h1 (min_le_right (c - a) (b - c))
                 have h3 := add_lt_add_right h2 c

@@ -17,17 +17,17 @@
 | 4 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
 | 5 | [`Minilib.Order`](../Minilib/Order.lean) | 77 |
 | 6 | [`Minilib.Real`](../Minilib/Real.lean) | 26 |
-| 7 | [`Minilib.Limits`](../Minilib/Limits.lean) | 38 |
+| 7 | [`Minilib.Limits`](../Minilib/Limits.lean) | 45 |
 | 8 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 7 |
 | 9 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 24 |
 | 10 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 14 |
 | 11 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
 | 12 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 57 |
-| 13 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
+| 13 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 32 |
 | 14 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 69 |
 | 15 | [`Minilib.Complex`](../Minilib/Complex.lean) | 66 |
 
-統計：定理 511、定義 74、類別 7、結構 1、實例 18、公理 4。
+統計：定理 516、定義 74、類別 8、結構 1、實例 20、公理 4。
 
 ---
 
@@ -519,6 +519,17 @@
 
 ## 7. Minilib.Limits
 
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`DistSpace`** | 類別 | **帶距離的空間**：一個取值在線性有序域 `F` 的距離函數。 極限與連續的定理只用到「`dist x a < δ`」這個形狀，**不需要任何距離公理** （對稱、三角不等式都用不到；唯一性另以 `NotIsolated` 處理）， 所以類別只有一個欄位、不帶公理，實例也不會把額外的公理帶進定理。 |
+
+### 距離空間
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `LinearOrderedField.instDistSpaceSelf` | 實例 | 有序域本身是距離空間：`dist x y = \|x − y\|`。 |
+| `LinearOrderedField.dist_eq_abs` | 定理 |  |
+
 ### 極限（第 1 步）
 
 | 名稱 | 種類 | 說明 |
@@ -533,9 +544,13 @@
 | `LinearOrderedField.lim_sub_id` | 定理 | `x → a` 時 `x - a → 0`。 |
 | `LinearOrderedField.tendsTo_comp` | 定理 | 極限合成：若 `h` 在 `b` 的值恰為 `L`，則 `h ∘ f → L`。 |
 | `LinearOrderedField.tendsTo_congr` | 定理 | 極限的函數替換（在 `a` 之外相等）。 |
-| `LinearOrderedField.lim_lt_lim_false` | 定理 | 若 `L < M`，則 `f` 不可能同時趨近 `L` 與 `M`。 |
 | **`LinearOrderedField.tendsTo_eventually_pos`** | 定理 | **正極限的最終正性**：若 `f → L > 0`，則在 `a` 附近 `f > 0`。 |
-| `LinearOrderedField.lim_unique` | 定理 | 極限唯一。 |
+| `LinearOrderedField.NotIsolated` | 定義 | `a` 不是孤立點：任意近處都有異於 `a` 的點（極限唯一性需要）。 |
+| `LinearOrderedField.notIsolated_self` | 定理 | 有序域中沒有孤立點（取 `a + δ/2`）。 |
+| `LinearOrderedField.lim_lt_lim_false_of` | 定理 | 若 `L < M`，則 `f` 不可能同時趨近 `L` 與 `M`（`a` 非孤立點）。 |
+| `LinearOrderedField.lim_lt_lim_false` | 定理 | 一維版本（有序域上自動非孤立）。 |
+| **`LinearOrderedField.lim_unique_of`** | 定理 | **極限唯一**（`a` 非孤立點）。 |
+| `LinearOrderedField.lim_unique` | 定理 | 極限唯一（一維）。 |
 
 ### 導數（第 2 步）
 
@@ -813,11 +828,17 @@
 |---|---|---|
 | `Point.mvt_mul` | 定理 | 均值定理的乘法形式：`g(b) − g(a) = g'(c)·(b − a)`。 |
 | `Point.abs_sub_le_of_mem` | 定理 | `c ≤ x ≤ c + h ⇒ \|x − c\| ≤ h`。 |
-| `Point.InBox` | 定義 | 點 `q` 落在以 `p` 為中心、半寬 `r` 的開方框內。 |
+
+### 方框距離：讓 `Point → Real` 使用泛型極限
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Point.boxDist` | 定義 | 方框距離 `max(\|Δx\|, \|Δy\|)`（不需開方；與歐氏距離 `dist` 定義同樣的鄰域）。 |
+| `Point.boxDist_lt` | 定理 | 兩個座標差都 `< δ` ⇒ 方框距離 `< δ`。 |
+| `Point.instDistSpaceBox` | 實例 | 平面以方框距離作為 `DistSpace`，因此 `Limits` 的極限與連續直接適用於 `Point → Real`。 |
 | `Point.secondDiff` | 定義 | 二階差分 `Δ(h) = f(x+h, y+h) − f(x+h, y) − (f(x, y+h) − f(x, y))`。 |
 | `Point.secondDiff_xy` | 定理 | 先對 `x` 再對 `y` 用兩次均值定理：`Δ(h) = f_xy(ξ, η)·h·h`。 |
 | `Point.secondDiff_yx` | 定理 | 先對 `y` 再對 `x`：`Δ(h) = f_yx(ξ, η)·h·h`。 |
-| `Point.ContinuousAt2` | 定義 | 在 `p` 連續（方框鄰域版本，避免開方）。 |
 | `Point.eq_of_abs_sub_lt` | 定理 | 任意小則相等：`∀ ε > 0, \|a − b\| < ε ⇒ a = b`。 |
 | **`Point.schwarz`** | 定理 | **Schwarz 定理**：若 `f_x, f_y, f_xy, f_yx` 在 `p` 的方框鄰域內存在， 且 `f_xy`、`f_yx` 在 `p` 連續，則 `f_xy(p) = f_yx(p)`。 |
 | **`Point.curl_grad`** | 定理 | **梯度場的旋度為零**：`F = ∇f` 且混合偏導滿足 Schwarz 定理的條件，則 `curl F = 0`。 |

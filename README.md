@@ -20,7 +20,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Polynomial` | 係數串列多項式、求值同態、因式定理、`n` 次至多 `n` 根 | 0 |
 | `Minilib.Order` | 泛型線性有序域、序引理、`abs`／`min`／`max` | 類別欄位 |
 | `Minilib.Real` | 公理化實數、自然數嵌入、Archimedean、√2 | 3 |
-| `Minilib.Limits` | ε-δ 極限、導數（含鏈式法則）、連續（任意有序域） | 0 |
+| `Minilib.Limits` | ε-δ 極限與連續（任意帶距離的空間 `X → F`）、導數（含鏈式法則，一維） | 0 |
 | `Minilib.RealAnalysis` | 連續 ⇒ 有界、EVT、IVT、Rolle、MVT（用到完備性） | 0 |
 | `Minilib.PolyCalculus` | 多項式連續、形式導數與可微、無窮遠行為、**奇次實多項式必有實根** | 0 |
 | `Minilib.Sequence` | 數列極限、`1/(n+1) → 0`、**單調收斂定理**、連續的數列刻劃 | 0 |

@@ -707,11 +707,11 @@ example (p : Point) : HasCurl (fun q => (-q.2, q.1)) p (1 + 1) := curl_rot p
 
 /-- **Schwarz 定理**：混合偏導可交換。 -/
 example (f fx fy fxy fyx : Point → Minilib.Real) (p : Point) (r : Minilib.Real) (hr : 0 < r)
-    (hfx : ∀ q, InBox p r q → HasPartialX f q (fx q))
-    (hfy : ∀ q, InBox p r q → HasPartialY f q (fy q))
-    (hfxy : ∀ q, InBox p r q → HasPartialY fx q (fxy q))
-    (hfyx : ∀ q, InBox p r q → HasPartialX fy q (fyx q))
-    (hc1 : ContinuousAt2 fxy p) (hc2 : ContinuousAt2 fyx p) : fxy p = fyx p :=
+    (hfx : ∀ q, boxDist q p < r → HasPartialX f q (fx q))
+    (hfy : ∀ q, boxDist q p < r → HasPartialY f q (fy q))
+    (hfxy : ∀ q, boxDist q p < r → HasPartialY fx q (fxy q))
+    (hfyx : ∀ q, boxDist q p < r → HasPartialX fy q (fyx q))
+    (hc1 : LinearOrderedField.ContinuousAt fxy p) (hc2 : LinearOrderedField.ContinuousAt fyx p) : fxy p = fyx p :=
   schwarz hr hfx hfy hfxy hfyx hc1 hc2
 
 end Examples.VectorCalculus

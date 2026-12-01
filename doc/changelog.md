@@ -41,3 +41,4 @@
 | v0.35 | **兩種極限接軌**：`tendsTo_seq`、`continuousAt_seq`（泛型有序域）、`continuousAt_of_seq` 與 **`continuousAt_iff_seq`**（連續的數列刻劃，實數）；`Sequence` 改為也匯入 `Limits` |
 | v0.36 | 階段 F 第 1 層：**`VectorCalculus`** 新模組——平面曲線導數 `HasCurveDeriv`（逐分量）、`curve_line`／`curve_add`／`curve_scale`、內積乘積法則 `curve_dot`、`deriv_unique`、**圓的切線垂直半徑** `tangent_perp_radius`；roadmap 新增階段 F（第 3–4 層明確不做） |
 | v0.37 | 階段 F 第 2 層：偏導數 `HasPartialX`／`HasPartialY`、梯度 `HasGrad`（線性、乘積法則、`∇(xy) = (y, x)`）、散度 `HasDiv`、二維旋度 `HasCurl`；**Schwarz 定理**（二階差分＋兩次 MVT＋方框連續）、**梯度場旋度為零** `curl_grad` |
+| v0.38 | **`Limits` 泛型化**：極限與連續推廣到任意帶距離的空間（`DistSpace X F`，只有 `dist` 一個欄位、不帶公理）；`NotIsolated` 與 `lim_unique_of`，一維 `lim_unique` 簽名不變；`Point` 以方框距離 `boxDist` 成為實例，刪除重複的 `ContinuousAt2`／`InBox`，Schwarz 定理改用泛型 `ContinuousAt`。564 條既有定理的公理依賴逐條不變；下游只改 2 行 |

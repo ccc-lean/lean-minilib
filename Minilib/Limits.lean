@@ -1,8 +1,12 @@
 /-
 # Minilib.Limits
 
-ε-δ 極限、導數與連續性，對**任意**線性有序域 `F` 成立。**本層零公理**，
-也**不需要完備性**（完備性只在 `RealAnalysis` 用到）。
+ε-δ 極限、導數與連續性。**本層零公理**，也**不需要完備性**（完備性只在 `RealAnalysis` 用到）。
+
+- **極限與連續**對任意**帶距離的空間** `X`（`DistSpace X F`，距離取值在有序域 `F`）上的函數
+  `X → F` 成立（v0.38 起；之前只支援 `F → F`）。有序域 `F` 本身是距離空間（`dist x y = |x − y|`）。
+- **導數**仍是一維的 `F → F`：差商 `(f x − f a)/(x − a)` 只在一維有意義。
+- 極限唯一性需要「`a` 不是孤立點」（`NotIsolated`）；在 `F` 上自動成立，所以 `lim_unique` 照舊可用。
 
 內容：`TendsTo`（極限的代數與唯一性、合成）、`HasDerivAt`（和、積、合成＝鏈式法則）、
 Fermat 引理、`ContinuousAt`／`ContinuousOn`。
@@ -14,22 +18,39 @@ set_option autoImplicit false
 
 namespace Minilib
 
+/-- **帶距離的空間**：一個取值在線性有序域 `F` 的距離函數。
+    極限與連續的定理只用到「`dist x a < δ`」這個形狀，**不需要任何距離公理**
+    （對稱、三角不等式都用不到；唯一性另以 `NotIsolated` 處理），
+    所以類別只有一個欄位、不帶公理，實例也不會把額外的公理帶進定理。 -/
+class DistSpace (X : Type) (F : outParam Type) [LinearOrderedField F] where
+  dist : X → X → F
+
 namespace LinearOrderedField
 
-open Ring CommRing Field
+open Ring CommRing Field DistSpace
 
 variable {F : Type} [LinearOrderedField F]
 
 attribute [local instance] Classical.propDecidable
 
+/-! ### 距離空間 -/
+
+/-- 有序域本身是距離空間：`dist x y = |x − y|`。 -/
+noncomputable instance instDistSpaceSelf : DistSpace F F where
+  dist x y := abs (x - y)
+
+theorem dist_eq_abs (x y : F) : dist x y = abs (x - y) := rfl
+
+variable {X : Type} [DistSpace X F]
+
 /-! ### 極限（第 1 步） -/
 
 /-- ε-δ 極限：`f x → L` 當 `x → a`。 -/
-def TendsTo (f : F → F) (a L : F) : Prop :=
-  ∀ ε, 0 < ε → ∃ δ, 0 < δ ∧ ∀ x, x ≠ a → abs (x - a) < δ → abs (f x - L) < ε
+def TendsTo (f : X → F) (a : X) (L : F) : Prop :=
+  ∀ ε, 0 < ε → ∃ δ, 0 < δ ∧ ∀ x, x ≠ a → dist x a < δ → abs (f x - L) < ε
 
 /-- 常函數的極限。 -/
-theorem lim_const (c a : F) : TendsTo (fun _ => c) a c := by
+theorem lim_const (c : F) (a : X) : TendsTo (fun _ : X => c) a c := by
   intro ε hε
   refine ⟨1, zero_lt_one, ?_⟩
   intro x _ _
@@ -38,7 +59,7 @@ theorem lim_const (c a : F) : TendsTo (fun _ => c) a c := by
   exact hε
 
 /-- 極限對加法封閉（ε/2 與 `min`）。 -/
-theorem lim_add {f g : F → F} {a L M : F}
+theorem lim_add {f g : X → F} {a : X} {L M : F}
     (hf : TendsTo f a L) (hg : TendsTo g a M) :
     TendsTo (fun x => f x + g x) a (L + M) := by
   intro ε hε
@@ -49,8 +70,8 @@ theorem lim_add {f g : F → F} {a L M : F}
     | intro δ2 h2 =>
       refine ⟨min δ1 δ2, lt_min h1.left h2.left, ?_⟩
       intro x hx hd
-      have hd1 : abs (x - a) < δ1 := lt_of_lt_of_le hd (min_le_left δ1 δ2)
-      have hd2 : abs (x - a) < δ2 := lt_of_lt_of_le hd (min_le_right δ1 δ2)
+      have hd1 : dist x a < δ1 := lt_of_lt_of_le hd (min_le_left δ1 δ2)
+      have hd2 : dist x a < δ2 := lt_of_lt_of_le hd (min_le_right δ1 δ2)
       have hfε : abs (f x - L) < half ε := h1.right x hx hd1
       have hgε : abs (g x - M) < half ε := h2.right x hx hd2
       have hsum : abs (f x - L) + abs (g x - M) < half ε + half ε :=
@@ -63,7 +84,7 @@ theorem lim_add {f g : F → F} {a L M : F}
       exact lt_of_le_of_lt htri hsum
 
 /-- 極限對取負封閉。 -/
-theorem lim_neg {f : F → F} {a L : F} (hf : TendsTo f a L) :
+theorem lim_neg {f : X → F} {a : X} {L : F} (hf : TendsTo f a L) :
     TendsTo (fun x => -f x) a (-L) := by
   intro ε hε
   cases hf ε hε with
@@ -77,7 +98,7 @@ theorem lim_neg {f : F → F} {a L : F} (hf : TendsTo f a L) :
     exact hx'
 
 /-- 極限對乘法封閉（局部有界＋兩個 ε/2）。 -/
-theorem lim_mul {f g : F → F} {a L M : F}
+theorem lim_mul {f g : X → F} {a : X} {L M : F}
     (hf : TendsTo f a L) (hg : TendsTo g a M) :
     TendsTo (fun x => f x * g x) a (L * M) := by
   intro ε hε
@@ -94,13 +115,13 @@ theorem lim_mul {f g : F → F} {a L M : F}
         refine ⟨min δ0 (min δ1 δ2),
           lt_min h0.left (lt_min h1.left h2.left), ?_⟩
         intro x hx hd
-        have hd0 : abs (x - a) < δ0 :=
+        have hd0 : dist x a < δ0 :=
           lt_of_lt_of_le hd (min_le_left δ0 (min δ1 δ2))
-        have hd12 : abs (x - a) < min δ1 δ2 :=
+        have hd12 : dist x a < min δ1 δ2 :=
           lt_of_lt_of_le hd (min_le_right δ0 (min δ1 δ2))
-        have hd1 : abs (x - a) < δ1 :=
+        have hd1 : dist x a < δ1 :=
           lt_of_lt_of_le hd12 (min_le_left δ1 δ2)
-        have hd2 : abs (x - a) < δ2 :=
+        have hd2 : dist x a < δ2 :=
           lt_of_lt_of_le hd12 (min_le_right δ1 δ2)
         have hgM1 : abs (g x - M) < 1 := h0.right x hx hd0
         have hfx : abs (f x - L) < half ε / (abs M + 1) := h1.right x hx hd1
@@ -152,12 +173,12 @@ theorem lim_mul {f g : F → F} {a L M : F}
         exact lt_of_le_of_lt htri hsum
 
 /-- 恆等函數的極限。 -/
-theorem lim_id (a : F) : TendsTo (fun x => x) a a := by
+theorem lim_id (a : F) : TendsTo (fun x : F => x) a a := by
   intro ε hε
   exact ⟨ε, hε, fun x _ h => h⟩
 
 /-- 極限對減法封閉。 -/
-theorem lim_sub {f g : F → F} {a L M : F}
+theorem lim_sub {f g : X → F} {a : X} {L M : F}
     (hf : TendsTo f a L) (hg : TendsTo g a M) :
     TendsTo (fun x => f x - g x) a (L - M) := by
   have h := lim_add hf (lim_neg hg)
@@ -169,7 +190,7 @@ theorem lim_sub_id (a : F) : TendsTo (fun x => x - a) a 0 := by
   simpa [Ring.sub_self] using h
 
 /-- 極限合成：若 `h` 在 `b` 的值恰為 `L`，則 `h ∘ f → L`。 -/
-theorem tendsTo_comp {f h : F → F} {a b L : F}
+theorem tendsTo_comp {f : X → F} {h : F → F} {a : X} {b L : F}
     (hf : TendsTo f a b) (hh : TendsTo h b L) (hval : h b = L) :
     TendsTo (fun x => h (f x)) a L := by
   intro ε hε
@@ -189,7 +210,7 @@ theorem tendsTo_comp {f h : F → F} {a b L : F}
         exact hδ.right (f x) hne hfy
 
 /-- 極限的函數替換（在 `a` 之外相等）。 -/
-theorem tendsTo_congr {f g : F → F} {a L : F}
+theorem tendsTo_congr {f g : X → F} {a : X} {L : F}
     (h : ∀ x, x ≠ a → f x = g x) (hf : TendsTo f a L) :
     TendsTo g a L := by
   intro ε hε
@@ -200,63 +221,10 @@ theorem tendsTo_congr {f g : F → F} {a L : F}
     have hx' := hδ.right x hx hd
     rwa [h x hx] at hx'
 
-/-- 若 `L < M`，則 `f` 不可能同時趨近 `L` 與 `M`。 -/
-theorem lim_lt_lim_false {f : F → F} {a L M : F}
-    (hLM : L < M) (hL : TendsTo f a L) (hM : TendsTo f a M) : False := by
-  have hd : 0 < M - L := sub_pos hLM
-  let ε : F := half (M - L)
-  have hε : 0 < ε := half_pos hd
-  have hεε : ε + ε = M - L := half_add (M - L)
-  cases hL ε hε with
-  | intro δ1 h1 =>
-    cases hM ε hε with
-    | intro δ2 h2 =>
-      let δ : F := min δ1 δ2
-      have hδpos : 0 < δ := lt_min h1.left h2.left
-      have hδhalf : 0 < half δ := half_pos hδpos
-      let x : F := a + half δ
-      have hxne : x ≠ a := by
-        intro heq
-        have hh : a + half δ = a + 0 := by
-          rw [show a + half δ = a from heq, Ring.add_zero]
-        have hc : half δ = 0 := Ring.add_left_cancel a (half δ) 0 hh
-        exact absurd hc (Ne.symm hδhalf.right)
-      have hxa : x - a = half δ := by
-        show (a + half δ) - a = half δ
-        apply Ring.add_right_cancel (a := a)
-        rw [Ring.sub_add_cancel, Ring.add_comm (half δ) a]
-      have hxabs : abs (x - a) = half δ := by
-        rw [hxa, abs_of_nonneg (le_of_lt hδhalf)]
-      have hd1 : abs (x - a) < δ1 := by
-        rw [hxabs]
-        exact lt_of_lt_of_le (half_lt_self hδpos) (min_le_left δ1 δ2)
-      have hd2 : abs (x - a) < δ2 := by
-        rw [hxabs]
-        exact lt_of_lt_of_le (half_lt_self hδpos) (min_le_right δ1 δ2)
-      have hLx : abs (f x - L) < ε := h1.right x hxne hd1
-      have hMx : abs (f x - M) < ε := h2.right x hxne hd2
-      have hupper0 : f x - L < ε :=
-        lt_of_le_of_lt (le_abs_self (f x - L)) hLx
-      have hupper : f x < L + ε := by
-        have hh := add_lt_add_right hupper0 L
-        rwa [Ring.sub_add_cancel, Ring.add_comm ε L] at hh
-      have hMbound := abs_le.mp (le_of_lt hMx)
-      have hlower : M - ε ≤ f x := by
-        have hh := add_le_add_left hMbound.left M
-        rw [Ring.add_comm M (f x - M), Ring.sub_add_cancel] at hh
-        rwa [← Ring.sub_eq_add_neg] at hh
-      have hLMeq : (L + ε) + ε = M := by
-        rw [Ring.add_assoc L ε ε, hεε, Ring.add_comm L (M - L), Ring.sub_add_cancel]
-      have hmid : L + ε = M - ε := by
-        rw [← hLMeq, Ring.add_sub_cancel]
-      have hcontra : M - ε < M - ε :=
-        lt_of_le_of_lt hlower (by rw [hmid] at hupper; exact hupper)
-      exact lt_irrefl (M - ε) hcontra
-
 /-- **正極限的最終正性**：若 `f → L > 0`，則在 `a` 附近 `f > 0`。 -/
-theorem tendsTo_eventually_pos {f : F → F} {a L : F}
+theorem tendsTo_eventually_pos {f : X → F} {a : X} {L : F}
     (hL : 0 < L) (hf : TendsTo f a L) :
-    ∃ δ, 0 < δ ∧ ∀ x, x ≠ a → abs (x - a) < δ → 0 < f x := by
+    ∃ δ, 0 < δ ∧ ∀ x, x ≠ a → dist x a < δ → 0 < f x := by
   have hhalf : 0 < half L := half_pos hL
   cases hf (half L) hhalf with
   | intro δ hδ =>
@@ -275,18 +243,77 @@ theorem tendsTo_eventually_pos {f : F → F} {a L : F}
       exact hh
     exact lt_of_lt_of_le hhalf hge
 
-/-- 極限唯一。 -/
-theorem lim_unique {f : F → F} {a L M : F}
+/-- `a` 不是孤立點：任意近處都有異於 `a` 的點（極限唯一性需要）。 -/
+def NotIsolated (F : Type) [LinearOrderedField F] {X : Type} [DistSpace X F] (a : X) : Prop :=
+  ∀ δ : F, 0 < δ → ∃ x, x ≠ a ∧ dist x a < δ
+
+/-- 有序域中沒有孤立點（取 `a + δ/2`）。 -/
+theorem notIsolated_self (a : F) : NotIsolated F a := by
+  intro δ hδ
+  have hδhalf : 0 < half δ := half_pos hδ
+  refine ⟨a + half δ, ?_, ?_⟩
+  · intro heq
+    have hh : a + half δ = a + 0 := by rw [heq, Ring.add_zero]
+    exact absurd (Ring.add_left_cancel a (half δ) 0 hh) (Ne.symm hδhalf.right)
+  · show abs (a + half δ - a) < δ
+    have hxa : a + half δ - a = half δ := by
+      apply Ring.add_right_cancel (a := a)
+      rw [Ring.sub_add_cancel, Ring.add_comm (half δ) a]
+    rw [hxa, abs_of_nonneg (le_of_lt hδhalf)]
+    exact half_lt_self hδ
+
+/-- 若 `L < M`，則 `f` 不可能同時趨近 `L` 與 `M`（`a` 非孤立點）。 -/
+theorem lim_lt_lim_false_of {f : X → F} {a : X} {L M : F} (ha : NotIsolated F a)
+    (hLM : L < M) (hL : TendsTo f a L) (hM : TendsTo f a M) : False := by
+  have hd : 0 < M - L := sub_pos hLM
+  let ε : F := half (M - L)
+  have hε : 0 < ε := half_pos hd
+  have hεε : ε + ε = M - L := half_add (M - L)
+  obtain ⟨δ1, h1⟩ := hL ε hε
+  obtain ⟨δ2, h2⟩ := hM ε hε
+  obtain ⟨x, hxne, hxd⟩ := ha (min δ1 δ2) (lt_min h1.left h2.left)
+  have hLx : abs (f x - L) < ε := h1.right x hxne (lt_of_lt_of_le hxd (min_le_left δ1 δ2))
+  have hMx : abs (f x - M) < ε := h2.right x hxne (lt_of_lt_of_le hxd (min_le_right δ1 δ2))
+  have hupper0 : f x - L < ε :=
+    lt_of_le_of_lt (le_abs_self (f x - L)) hLx
+  have hupper : f x < L + ε := by
+    have hh := add_lt_add_right hupper0 L
+    rwa [Ring.sub_add_cancel, Ring.add_comm ε L] at hh
+  have hMbound := abs_le.mp (le_of_lt hMx)
+  have hlower : M - ε ≤ f x := by
+    have hh := add_le_add_left hMbound.left M
+    rw [Ring.add_comm M (f x - M), Ring.sub_add_cancel] at hh
+    rwa [← Ring.sub_eq_add_neg] at hh
+  have hLMeq : (L + ε) + ε = M := by
+    rw [Ring.add_assoc L ε ε, hεε, Ring.add_comm L (M - L), Ring.sub_add_cancel]
+  have hmid : L + ε = M - ε := by
+    rw [← hLMeq, Ring.add_sub_cancel]
+  have hcontra : M - ε < M - ε :=
+    lt_of_le_of_lt hlower (by rw [hmid] at hupper; exact hupper)
+  exact lt_irrefl (M - ε) hcontra
+
+/-- 一維版本（有序域上自動非孤立）。 -/
+theorem lim_lt_lim_false {f : F → F} {a L M : F}
+    (hLM : L < M) (hL : TendsTo f a L) (hM : TendsTo f a M) : False :=
+  lim_lt_lim_false_of (notIsolated_self a) hLM hL hM
+
+/-- **極限唯一**（`a` 非孤立點）。 -/
+theorem lim_unique_of {f : X → F} {a : X} {L M : F} (ha : NotIsolated F a)
     (hL : TendsTo f a L) (hM : TendsTo f a M) : L = M := by
   cases le_total L M with
   | inl hle =>
     cases em (L = M) with
     | inl heq => exact heq
-    | inr hne => exact False.elim (lim_lt_lim_false ⟨hle, hne⟩ hL hM)
+    | inr hne => exact False.elim (lim_lt_lim_false_of ha ⟨hle, hne⟩ hL hM)
   | inr hle =>
     cases em (M = L) with
     | inl heq => exact heq.symm
-    | inr hne => exact False.elim (lim_lt_lim_false ⟨hle, hne⟩ hM hL)
+    | inr hne => exact False.elim (lim_lt_lim_false_of ha ⟨hle, hne⟩ hM hL)
+
+/-- 極限唯一（一維）。 -/
+theorem lim_unique {f : F → F} {a L M : F}
+    (hL : TendsTo f a L) (hM : TendsTo f a M) : L = M :=
+  lim_unique_of (notIsolated_self a) hL hM
 
 /-! ### 導數（第 2 步） -/
 
@@ -558,7 +585,7 @@ theorem local_max_of_global {f : F → F} {a b c M : F}
 /-! ### 連續性（第 5 步） -/
 
 /-- 函數在 `a` 連續。 -/
-def ContinuousAt (f : F → F) (a : F) : Prop :=
+def ContinuousAt (f : X → F) (a : X) : Prop :=
   TendsTo f a (f a)
 
 /-- 函數在閉區間 `[a, b]` 上連續。 -/
@@ -566,52 +593,52 @@ def ContinuousOn (f : F → F) (a b : F) : Prop :=
   ∀ x, a ≤ x → x ≤ b → ContinuousAt f x
 
 /-- 常函數連續。 -/
-theorem continuousAt_const (c a : F) : ContinuousAt (fun _ => c) a :=
+theorem continuousAt_const (c : F) (a : X) : ContinuousAt (fun _ : X => c) a :=
   lim_const c a
 
 /-- 恆等函數連續。 -/
-theorem continuousAt_id (a : F) : ContinuousAt (fun x => x) a :=
+theorem continuousAt_id (a : F) : ContinuousAt (fun x : F => x) a :=
   lim_id a
 
 /-- 連續對加法封閉。 -/
-theorem continuousAt_add {f g : F → F} {a : F}
+theorem continuousAt_add {f g : X → F} {a : X}
     (hf : ContinuousAt f a) (hg : ContinuousAt g a) :
     ContinuousAt (fun x => f x + g x) a :=
   lim_add hf hg
 
 /-- 連續對取負封閉。 -/
-theorem continuousAt_neg {f : F → F} {a : F} (hf : ContinuousAt f a) :
+theorem continuousAt_neg {f : X → F} {a : X} (hf : ContinuousAt f a) :
     ContinuousAt (fun x => -f x) a :=
   lim_neg hf
 
 /-- 連續對減法封閉。 -/
-theorem continuousAt_sub {f g : F → F} {a : F}
+theorem continuousAt_sub {f g : X → F} {a : X}
     (hf : ContinuousAt f a) (hg : ContinuousAt g a) :
     ContinuousAt (fun x => f x - g x) a :=
   lim_sub hf hg
 
 /-- 連續對乘法封閉。 -/
-theorem continuousAt_mul {f g : F → F} {a : F}
+theorem continuousAt_mul {f g : X → F} {a : X}
     (hf : ContinuousAt f a) (hg : ContinuousAt g a) :
     ContinuousAt (fun x => f x * g x) a :=
   lim_mul hf hg
 
 /-- 連續的常數倍。 -/
-theorem continuousAt_const_mul (c : F) {f : F → F} {a : F}
+theorem continuousAt_const_mul (c : F) {f : X → F} {a : X}
     (hf : ContinuousAt f a) :
     ContinuousAt (fun x => c * f x) a :=
   lim_mul (lim_const c a) hf
 
 /-- 連續的合成。 -/
-theorem continuousAt_comp {f g : F → F} {a : F}
+theorem continuousAt_comp {f : X → F} {g : F → F} {a : X}
     (hf : ContinuousAt f a) (hg : ContinuousAt g (f a)) :
     ContinuousAt (fun x => g (f x)) a :=
   tendsTo_comp hf hg rfl
 
 /-- 連續點的局部上界。 -/
-theorem continuousAt_local_bound {f : F → F} {x : F}
+theorem continuousAt_local_bound {f : X → F} {x : X}
     (hx : ContinuousAt f x) :
-    ∃ δ, 0 < δ ∧ ∃ M, ∀ y, abs (y - x) < δ → f y ≤ M := by
+    ∃ δ, 0 < δ ∧ ∃ M, ∀ y, dist y x < δ → f y ≤ M := by
   cases hx 1 zero_lt_one with
   | intro δ hδ =>
     refine ⟨δ, hδ.left, abs (f x) + 1, ?_⟩
@@ -633,9 +660,9 @@ theorem continuousAt_local_bound {f : F → F} {x : F}
 
 /-- **局部正間隙**：若 `f x < M` 且 `f` 在 `x` 連續，則在 `x` 附近
     `f` 被某個嚴格小於 `M` 的常數 `C` 控制。 -/
-theorem continuousAt_gap {f : F → F} {x M : F}
+theorem continuousAt_gap {f : X → F} {x : X} {M : F}
     (hx : ContinuousAt f x) (hxM : f x < M) :
-    ∃ δ, 0 < δ ∧ ∃ C, C < M ∧ ∀ y, abs (y - x) < δ → f y ≤ C := by
+    ∃ δ, 0 < δ ∧ ∃ C, C < M ∧ ∀ y, dist y x < δ → f y ≤ C := by
   have hpos : 0 < M - f x := sub_pos hxM
   have hhalf : 0 < half (M - f x) := half_pos hpos
   cases hx (half (M - f x)) hhalf with
