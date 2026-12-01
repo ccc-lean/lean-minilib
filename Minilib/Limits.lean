@@ -315,11 +315,27 @@ theorem lim_unique {f : F → F} {a L M : F}
     (hL : TendsTo f a L) (hM : TendsTo f a M) : L = M :=
   lim_unique_of (notIsolated_self a) hL hM
 
+/-- **夾擠定理**：`f ≤ g ≤ h`（在 `a` 之外），`f → L` 且 `h → L` ⇒ `g → L`。 -/
+theorem tendsTo_squeeze {f g h : X → F} {a : X} {L : F}
+    (hfg : ∀ x, x ≠ a → f x ≤ g x) (hgh : ∀ x, x ≠ a → g x ≤ h x)
+    (hf : TendsTo f a L) (hh : TendsTo h a L) : TendsTo g a L := by
+  intro ε hε
+  obtain ⟨δ1, hδ1, h1⟩ := hf ε hε
+  obtain ⟨δ2, hδ2, h2⟩ := hh ε hε
+  refine ⟨min δ1 δ2, lt_min hδ1 hδ2, fun x hx hd => ?_⟩
+  have hlo := lt_of_abs_sub_lt_lo (h1 x hx (lt_of_lt_of_le hd (min_le_left _ _)))
+  have hhi := lt_of_abs_sub_lt_hi (h2 x hx (lt_of_lt_of_le hd (min_le_right _ _)))
+  exact abs_sub_lt_of_lt (lt_of_lt_of_le hlo (hfg x hx)) (lt_of_le_of_lt (hgh x hx) hhi)
+
 /-! ### 導數（第 2 步） -/
 
 /-- `f` 在 `a` 的導數為 `f'`（差商的 ε-δ 極限）。 -/
 def HasDerivAt (f : F → F) (a f' : F) : Prop :=
   TendsTo (fun x => (f x - f a) / (x - a)) a f'
+
+/-- 導數值可改寫成相等的式子。 -/
+theorem deriv_eq_of {f : F → F} {a d d' : F} (h : HasDerivAt f a d) (e : d = d') :
+    HasDerivAt f a d' := e ▸ h
 
 /-- 常函數導數為零。 -/
 theorem deriv_const (c a : F) : HasDerivAt (fun _ => c) a 0 := by

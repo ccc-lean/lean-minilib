@@ -15,21 +15,21 @@
 | 2 | [`Minilib.Set`](../Minilib/Set.lean) | 65 |
 | 3 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 82 |
 | 4 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
-| 5 | [`Minilib.Order`](../Minilib/Order.lean) | 82 |
+| 5 | [`Minilib.Order`](../Minilib/Order.lean) | 84 |
 | 6 | [`Minilib.Real`](../Minilib/Real.lean) | 26 |
-| 7 | [`Minilib.Limits`](../Minilib/Limits.lean) | 45 |
-| 8 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 11 |
+| 7 | [`Minilib.Limits`](../Minilib/Limits.lean) | 47 |
+| 8 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 17 |
 | 9 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 23 |
-| 10 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 14 |
+| 10 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 15 |
 | 11 | [`Minilib.Series`](../Minilib/Series.lean) | 24 |
 | 12 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
 | 13 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 57 |
-| 14 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 32 |
+| 14 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
 | 15 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
 | 16 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 69 |
 | 17 | [`Minilib.Complex`](../Minilib/Complex.lean) | 73 |
 
-統計：定理 579、定義 82、類別 8、結構 1、實例 20、公理 4。
+統計：定理 589、定義 82、類別 8、結構 1、實例 20、公理 4。
 
 ---
 
@@ -481,6 +481,8 @@
 | `LinearOrderedField.abs_sub_self_lt` | 定理 | `\|a − a\| < δ`（`δ > 0`）。 |
 | `LinearOrderedField.abs_sub_lt_of_mem` | 定理 | 落在 `(s − h, s + h]` 且 `h < δ`，則 `\|y − s\| < δ`。 |
 | `LinearOrderedField.abs_sub_lt_of_lt` | 定理 | 落在開區間 `(s − δ, s + δ)` ⇒ `\|y − s\| < δ`。 |
+| `LinearOrderedField.lt_of_abs_sub_lt_lo` | 定理 | `\|y − L\| < ε` ⇒ `L − ε < y`。 |
+| `LinearOrderedField.lt_of_abs_sub_lt_hi` | 定理 | `\|y − L\| < ε` ⇒ `y < L + ε`。 |
 
 ---
 
@@ -566,12 +568,14 @@
 | `LinearOrderedField.lim_lt_lim_false` | 定理 | 一維版本（有序域上自動非孤立）。 |
 | **`LinearOrderedField.lim_unique_of`** | 定理 | **極限唯一**（`a` 非孤立點）。 |
 | `LinearOrderedField.lim_unique` | 定理 | 極限唯一（一維）。 |
+| **`LinearOrderedField.tendsTo_squeeze`** | 定理 | **夾擠定理**：`f ≤ g ≤ h`（在 `a` 之外），`f → L` 且 `h → L` ⇒ `g → L`。 |
 
 ### 導數（第 2 步）
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
 | `LinearOrderedField.HasDerivAt` | 定義 | `f` 在 `a` 的導數為 `f'`（差商的 ε-δ 極限）。 |
+| `LinearOrderedField.deriv_eq_of` | 定理 | 導數值可改寫成相等的式子。 |
 | `LinearOrderedField.deriv_const` | 定理 | 常函數導數為零。 |
 | `LinearOrderedField.deriv_id` | 定理 | 恆等函數導數為一。 |
 | `LinearOrderedField.deriv_add` | 定理 | 導數對加法封閉。 |
@@ -617,6 +621,22 @@
 | **`RealAnalysis.EVT_min`** | 定理 | **極值定理（下確界可達）**：在閉區間 `[a,b]` 上連續的實函數在某點取得最小值。 |
 | **`RealAnalysis.rolle`** | 定理 | **Rolle 定理**：`g` 在 `[a,b]` 連續、在 `(a,b)` 可微且 `g a = g b`， 則存在內點 `c` 使 `g' c = 0`。 |
 | **`RealAnalysis.MVT`** | 定理 | **均值定理（MVT）**：`f` 在 `[a,b]` 連續、在 `(a,b)` 可微，則存在內點 `c` 使 `f' c = (f b − f a)/(b − a)`。 |
+
+### 均值定理的推論
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `RealAnalysis.continuousOn_sub` | 定理 | `ContinuousOn` 限制到子區間。 |
+| `RealAnalysis.mvt_sub` | 定理 | 均值定理的乘法形式（在子區間 `[x, y] ⊆ [a, b]` 上）：`f y − f x = f'(c)·(y − x)`。 |
+| **`RealAnalysis.monotone_of_deriv_nonneg`** | 定理 | **導數非負 ⇒ 遞增**。 |
+| **`RealAnalysis.strictMono_of_deriv_pos`** | 定理 | **導數為正 ⇒ 嚴格遞增**。 |
+| **`RealAnalysis.const_of_deriv_zero`** | 定理 | **導數為零 ⇒ 常數**。 |
+
+### 冪函數的導數
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`RealAnalysis.deriv_npow`** | 定理 | **`(xⁿ)' = n·xⁿ⁻¹`**（`n = 0` 時右邊為 `0`）。 |
 | **`RealAnalysis.IVT`** | 定理 | **中間值定理**：`f` 在 `[a,b]` 連續、`f a ≤ c ≤ f b`，則存在 `x ∈ [a,b]` 使 `f x = c`。 |
 
 ### Heine–Cantor：閉區間上連續 ⇒ 均勻連續
@@ -686,6 +706,7 @@
 | `LinearOrderedField.seq_neg` | 定理 | 負的極限。 |
 | `LinearOrderedField.seq_lt_false` | 定理 | 輔助：`L < M` 時不可能同時收斂到 `L` 與 `M`。 |
 | **`LinearOrderedField.seq_unique`** | 定理 | **數列極限唯一**。 |
+| **`LinearOrderedField.seq_squeeze`** | 定理 | **夾擠定理（數列）**：`uₙ ≤ vₙ ≤ wₙ`，`uₙ → L` 且 `wₙ → L` ⇒ `vₙ → L`。 |
 | `LinearOrderedField.mono_le` | 定理 | 遞增數列：逐項遞增 ⇒ 整體遞增。 |
 
 ### 數列與函數極限的橋
@@ -853,10 +874,6 @@
 ---
 
 ## 14. Minilib.VectorCalculus
-
-| 名稱 | 種類 | 說明 |
-|---|---|---|
-| `Point.deriv_eq` | 定理 | 導數值可改寫成相等的式子。 |
 
 ### 平面曲線
 

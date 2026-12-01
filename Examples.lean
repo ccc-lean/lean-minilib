@@ -369,6 +369,21 @@ example (f : Minilib.Real → Minilib.Real) (a b : Minilib.Real) (hab : a ≤ b)
     (hcont : ContinuousOn f a b) : RealAnalysis.UniformContinuousOn f a b :=
   RealAnalysis.heine_cantor hab hcont
 
+/-- **導數非負 ⇒ 遞增**；**導數為零 ⇒ 常數**。 -/
+example (f f' : Minilib.Real → Minilib.Real) (a b : Minilib.Real) (hcont : ContinuousOn f a b)
+    (hdiff : ∀ t, a < t → t < b → HasDerivAt f t (f' t)) (hpos : ∀ t, a < t → t < b → 0 ≤ f' t) :
+    ∀ x y, a ≤ x → x ≤ y → y ≤ b → f x ≤ f y :=
+  RealAnalysis.monotone_of_deriv_nonneg hcont hdiff hpos
+
+/-- **`(xⁿ)' = n·xⁿ⁻¹`**。 -/
+example (n : Nat) (a : Minilib.Real) :
+    HasDerivAt (fun x => npow x n) a (natCast n * npow a (n - 1)) := RealAnalysis.deriv_npow n a
+
+/-- **夾擠定理**。 -/
+example (f g h : Minilib.Real → Minilib.Real) (a L : Minilib.Real)
+    (hfg : ∀ x, x ≠ a → f x ≤ g x) (hgh : ∀ x, x ≠ a → g x ≤ h x)
+    (hf : TendsTo f a L) (hh : TendsTo h a L) : TendsTo g a L := tendsTo_squeeze hfg hgh hf hh
+
 end Examples.Calculus
 
 /-! ## 5. 幾何（`Minilib.Geometry`） -/
@@ -814,3 +829,4 @@ end Examples.FDeriv
 #print axioms Minilib.Complex.quadratic_has_root
 #print axioms Minilib.RealAnalysis.heine_cantor
 #print axioms Minilib.Series.exp_summable
+#print axioms Minilib.RealAnalysis.monotone_of_deriv_nonneg

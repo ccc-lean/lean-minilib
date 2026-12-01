@@ -83,6 +83,17 @@ theorem seq_unique {u : Nat → F} {L M : F} (hL : SeqTendsTo u L) (hM : SeqTend
   | inl h => exact seq_lt_false ⟨h, hne⟩ hL hM
   | inr h => exact seq_lt_false ⟨h, fun e => hne e.symm⟩ hM hL
 
+/-- **夾擠定理（數列）**：`uₙ ≤ vₙ ≤ wₙ`，`uₙ → L` 且 `wₙ → L` ⇒ `vₙ → L`。 -/
+theorem seq_squeeze {u v w : Nat → F} {L : F} (huv : ∀ n, u n ≤ v n) (hvw : ∀ n, v n ≤ w n)
+    (hu : SeqTendsTo u L) (hw : SeqTendsTo w L) : SeqTendsTo v L := by
+  intro ε hε
+  obtain ⟨N1, h1⟩ := hu ε hε
+  obtain ⟨N2, h2⟩ := hw ε hε
+  refine ⟨N1 + N2, fun n hn => ?_⟩
+  have hlo := lt_of_abs_sub_lt_lo (h1 n (by omega))
+  have hhi := lt_of_abs_sub_lt_hi (h2 n (by omega))
+  exact abs_sub_lt_of_lt (lt_of_lt_of_le hlo (huv n)) (lt_of_le_of_lt (hvw n) hhi)
+
 /-- 遞增數列：逐項遞增 ⇒ 整體遞增。 -/
 theorem mono_le {u : Nat → F} (hmono : ∀ n, u n ≤ u (n + 1)) {m n : Nat} (h : m ≤ n) :
     u m ≤ u n := by

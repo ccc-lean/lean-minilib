@@ -27,10 +27,6 @@ namespace Point
 
 open Ring CommRing Field LinearOrderedField
 
-/-- 導數值可改寫成相等的式子。 -/
-theorem deriv_eq {f : Real → Real} {a d d' : Real} (h : HasDerivAt f a d) (e : d = d') :
-    HasDerivAt f a d' := e ▸ h
-
 /-! ## 平面曲線 -/
 
 /-- 曲線 `γ` 在 `t` 的速度向量為 `v`：兩個分量各自可微。 -/
@@ -45,9 +41,9 @@ theorem curve_const (p : Point) (t : Real) : HasCurveDeriv (fun _ => p) t zero :
 theorem curve_line (p v : Point) (t : Real) :
     HasCurveDeriv (fun s => p + scale s v) t v := by
   refine ⟨?_, ?_⟩
-  · exact deriv_eq (deriv_add (deriv_const p.1 t) (deriv_mul (deriv_id t) (deriv_const v.1 t)))
+  · exact deriv_eq_of (deriv_add (deriv_const p.1 t) (deriv_mul (deriv_id t) (deriv_const v.1 t)))
       (by ring_ac)
-  · exact deriv_eq (deriv_add (deriv_const p.2 t) (deriv_mul (deriv_id t) (deriv_const v.2 t)))
+  · exact deriv_eq_of (deriv_add (deriv_const p.2 t) (deriv_mul (deriv_id t) (deriv_const v.2 t)))
       (by ring_ac)
 
 /-- 速度對加法線性。 -/
@@ -65,7 +61,7 @@ theorem curve_scale (c : Real) {γ : Real → Point} {t : Real} {v : Point}
 theorem curve_dot {γ η : Real → Point} {t : Real} {v w : Point}
     (hγ : HasCurveDeriv γ t v) (hη : HasCurveDeriv η t w) :
     HasDerivAt (fun s => dot (γ s) (η s)) t (dot v (η t) + dot (γ t) w) :=
-  deriv_eq (deriv_add (deriv_mul hγ.left hη.left) (deriv_mul hγ.right hη.right))
+  deriv_eq_of (deriv_add (deriv_mul hγ.left hη.left) (deriv_mul hγ.right hη.right))
     (by simp only [dot]; ring_ac)
 
 /-- 導數唯一。 -/
@@ -120,14 +116,14 @@ theorem grad_add {f g : Point → Real} {p a b : Point} (hf : HasGrad f p a) (hg
 /-- 梯度的乘積法則：`∇(fg) = g·∇f + f·∇g`。 -/
 theorem grad_mul {f g : Point → Real} {p a b : Point} (hf : HasGrad f p a) (hg : HasGrad g p b) :
     HasGrad (fun q => f q * g q) p (scale (g p) a + scale (f p) b) :=
-  ⟨deriv_eq (deriv_mul hf.left hg.left) (by show _ = g p * a.1 + f p * b.1; ring_ac; rfl),
-    deriv_eq (deriv_mul hf.right hg.right) (by show _ = g p * a.2 + f p * b.2; ring_ac; rfl)⟩
+  ⟨deriv_eq_of (deriv_mul hf.left hg.left) (by show _ = g p * a.1 + f p * b.1; ring_ac; rfl),
+    deriv_eq_of (deriv_mul hf.right hg.right) (by show _ = g p * a.2 + f p * b.2; ring_ac; rfl)⟩
 
 /-- 例：`∇(xy) = (y, x)`。 -/
 theorem grad_xy (p : Point) : HasGrad (fun q => q.1 * q.2) p (p.2, p.1) := by
   have h := grad_mul (grad_fst p) (grad_snd p)
-  exact ⟨deriv_eq h.left (by show p.2 * 1 + p.1 * 0 = p.2; ring_ac),
-    deriv_eq h.right (by show p.2 * 0 + p.1 * 1 = p.1; ring_ac)⟩
+  exact ⟨deriv_eq_of h.left (by show p.2 * 1 + p.1 * 0 = p.2; ring_ac),
+    deriv_eq_of h.right (by show p.2 * 0 + p.1 * 1 = p.1; ring_ac)⟩
 
 /-- 例：恆等場 `F(q) = q` 的散度是 `2`。 -/
 theorem div_id (p : Point) : HasDiv (fun q => q) p (1 + 1) :=

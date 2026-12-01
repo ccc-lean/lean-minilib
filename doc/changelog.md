@@ -48,3 +48,4 @@
 | v0.41 | **區間歸納原理** `interval_induction`（上確界延拓抽成一條定理，`bound_extend` 改由它推出）；**Heine–Cantor** `heine_cantor`（閉區間上連續 ⇒ 均勻連續 `UniformContinuousOn`）；`Order` 新增 `abs_sub_lt_of_lt` |
 | v0.42 | **`Series`** 新模組——部分和、`HasSum`、`lim_le_of_le`／`le_lim_of_mono`、非負有界 ⇒ 收斂、**比較判別法**、**絕對收斂 ⇒ 收斂**（正負部）、**比值判別法（1/2 版，不變量 `Sₙ + 2uₙ`）**；**`exp x = Σ xⁿ/n!`** 對所有實數收斂、`exp 0 = 1`、`x ≥ 0` 時 `1 + x ≤ exp x` |
 | v0.42.1 | 評估 `nonneg` 巨集：全庫只有 15 行非負引理鏈且都很短，**決定不做**（記入 roadmap） |
+| v0.43 | **均值定理推論**：`monotone_of_deriv_nonneg`、`strictMono_of_deriv_pos`、`const_of_deriv_zero`（`mvt_sub`、`continuousOn_sub`）；**夾擠定理** `tendsTo_squeeze`（泛型）與 `seq_squeeze`；**`(xⁿ)' = n·xⁿ⁻¹`** `deriv_npow`；泛型 `deriv_eq_of` 取代 `Point.deriv_eq` |

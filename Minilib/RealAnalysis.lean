@@ -4,7 +4,8 @@
 實數上的大定理：本庫中**唯一需要完備性公理**的分析定理都在這裡
 （另有 `Real` 層的 Archimedean 性質與 √2）。
 
-內容：區間歸納原理、連續 ⇒ 有界、極值定理 EVT、中間值定理 IVT、Rolle 定理、均值定理 MVT、
+內容：區間歸納原理、連續 ⇒ 有界、極值定理 EVT、中間值定理 IVT、Rolle 定理、均值定理 MVT
+與其推論（導數符號決定單調、導數為零則常數）、冪函數的導數、
 Heine–Cantor（閉區間上連續 ⇒ 均勻連續）。
 -/
 
@@ -289,6 +290,82 @@ theorem MVT {f f' : Real → Real} {a b : Real}
     have hh := congrArg (fun z => z + k) hzero
     rw [Ring.sub_add_cancel, Ring.zero_add] at hh
     exact hh
+
+/-! ## 均值定理的推論 -/
+
+/-- `ContinuousOn` 限制到子區間。 -/
+theorem continuousOn_sub {f : Real → Real} {a b x y : Real} (h : ContinuousOn f a b)
+    (hax : a ≤ x) (hyb : y ≤ b) : ContinuousOn f x y :=
+  fun t hxt hty => h t (le_trans _ _ _ hax hxt) (le_trans _ _ _ hty hyb)
+
+/-- 均值定理的乘法形式（在子區間 `[x, y] ⊆ [a, b]` 上）：`f y − f x = f'(c)·(y − x)`。 -/
+theorem mvt_sub {f f' : Real → Real} {a b x y : Real} (hcont : ContinuousOn f a b)
+    (hdiff : ∀ t, a < t → t < b → HasDerivAt f t (f' t)) (hax : a ≤ x) (hxy : x < y)
+    (hyb : y ≤ b) : ∃ c, a < c ∧ c < b ∧ f y - f x = f' c * (y - x) := by
+  obtain ⟨c, hxc, hcy, hc⟩ := MVT hxy (continuousOn_sub hcont hax hyb)
+    (fun t h1 h2 => hdiff t (lt_of_le_of_lt hax h1) (lt_of_lt_of_le h2 hyb))
+  refine ⟨c, lt_of_le_of_lt hax hxc, lt_of_lt_of_le hcy hyb, ?_⟩
+  rw [hc, div_mul_cancel _ _ (Ne.symm (sub_pos hxy).right)]
+
+/-- **導數非負 ⇒ 遞增**。 -/
+theorem monotone_of_deriv_nonneg {f f' : Real → Real} {a b : Real} (hcont : ContinuousOn f a b)
+    (hdiff : ∀ t, a < t → t < b → HasDerivAt f t (f' t))
+    (hpos : ∀ t, a < t → t < b → 0 ≤ f' t) :
+    ∀ x y, a ≤ x → x ≤ y → y ≤ b → f x ≤ f y := by
+  intro x y hax hxy hyb
+  cases em (x = y) with
+  | inl he => rw [he]; exact le_refl _
+  | inr hne =>
+    obtain ⟨c, hac, hcb, hc⟩ := mvt_sub hcont hdiff hax ⟨hxy, hne⟩ hyb
+    have h0 : 0 ≤ f y - f x := by rw [hc]; exact mul_nonneg (hpos c hac hcb) (sub_nonneg hxy)
+    have h1 := add_le_add_right h0 (f x)
+    rwa [zero_add, Ring.sub_add_cancel] at h1
+
+/-- **導數為正 ⇒ 嚴格遞增**。 -/
+theorem strictMono_of_deriv_pos {f f' : Real → Real} {a b : Real} (hcont : ContinuousOn f a b)
+    (hdiff : ∀ t, a < t → t < b → HasDerivAt f t (f' t))
+    (hpos : ∀ t, a < t → t < b → 0 < f' t) :
+    ∀ x y, a ≤ x → x < y → y ≤ b → f x < f y := by
+  intro x y hax hxy hyb
+  obtain ⟨c, hac, hcb, hc⟩ := mvt_sub hcont hdiff hax hxy hyb
+  have h0 : 0 < f y - f x := by rw [hc]; exact mul_pos (hpos c hac hcb) (sub_pos hxy)
+  have h1 := add_lt_add_right h0 (f x)
+  rwa [zero_add, Ring.sub_add_cancel] at h1
+
+/-- **導數為零 ⇒ 常數**。 -/
+theorem const_of_deriv_zero {f f' : Real → Real} {a b : Real} (hcont : ContinuousOn f a b)
+    (hdiff : ∀ t, a < t → t < b → HasDerivAt f t (f' t))
+    (hzero : ∀ t, a < t → t < b → f' t = 0) :
+    ∀ x, a ≤ x → x ≤ b → f x = f a := by
+  intro x hax hxb
+  cases em (a = x) with
+  | inl he => rw [he]
+  | inr hne =>
+    obtain ⟨c, hac, hcb, hc⟩ := mvt_sub hcont hdiff (le_refl a) ⟨hax, hne⟩ hxb
+    rw [hzero c hac hcb, zero_mul] at hc
+    exact sub_eq_zero hc
+
+/-! ## 冪函數的導數 -/
+
+/-- **`(xⁿ)' = n·xⁿ⁻¹`**（`n = 0` 時右邊為 `0`）。 -/
+theorem deriv_npow (n : Nat) (a : Real) :
+    HasDerivAt (fun x => npow x n) a (natCast n * npow a (n - 1)) := by
+  induction n with
+  | zero =>
+    exact deriv_eq_of (deriv_const _ a) (by show (0 : Real) = 0 * npow a 0; rw [zero_mul])
+  | succ n ih =>
+    have h := deriv_mul ih (deriv_id a)
+    refine deriv_eq_of h ?_
+    show natCast n * npow a (n - 1) * a + npow a n * 1 = (natCast n + 1) * npow a n
+    cases n with
+    | zero =>
+      show natCast 0 * npow a 0 * a + npow a 0 * 1 = (natCast 0 + 1) * npow a 0
+      show (0 : Real) * npow a 0 * a + npow a 0 * 1 = ((0 : Real) + 1) * npow a 0
+      rw [zero_mul, zero_mul, zero_add, zero_add, mul_one, one_mul]
+    | succ m =>
+      show natCast (m + 1) * npow a m * a + npow a (m + 1) * 1
+        = (natCast (m + 1) + 1) * (npow a m * a)
+      rw [npow_succ]; ring_ac
 
 /-- **中間值定理**：`f` 在 `[a,b]` 連續、`f a ≤ c ≤ f b`，則存在 `x ∈ [a,b]` 使 `f x = c`。 -/
 theorem IVT {f : Real → Real} {a b c : Real}

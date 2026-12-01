@@ -673,6 +673,20 @@ theorem abs_sub_lt_of_lt {y s δ : F} (hlo : s - δ < y) (hhi : y < s + δ) : ab
       ← sub_eq_add_neg] at hh
     exact hh
 
+/-- `|y − L| < ε` ⇒ `L − ε < y`。 -/
+theorem lt_of_abs_sub_lt_lo {y L ε : F} (h : abs (y - L) < ε) : L - ε < y := by
+  have h1 : L - y < ε := lt_of_le_of_lt (by rw [sub_swap]; exact neg_le_abs_self _) h
+  have h2 := add_lt_add_right h1 (y - ε)
+  have e1 : L - y + (y - ε) = L - ε := by ring_ac_cancel y
+  have e2 : ε + (y - ε) = y := by ring_ac_cancel ε
+  rwa [e1, e2] at h2
+
+/-- `|y − L| < ε` ⇒ `y < L + ε`。 -/
+theorem lt_of_abs_sub_lt_hi {y L ε : F} (h : abs (y - L) < ε) : y < L + ε := by
+  have h1 : y - L < ε := lt_of_le_of_lt (le_abs_self _) h
+  have h2 := add_lt_add_right h1 L
+  rwa [Ring.sub_add_cancel, add_comm ε L] at h2
+
 end LinearOrderedField
 
 end Minilib
