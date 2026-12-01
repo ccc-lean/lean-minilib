@@ -631,6 +631,12 @@ example (a b c d : Minilib.Real) :
 example (p q r : Point) : Point.dist p r ≤ Point.dist p q + Point.dist q r :=
   Point.dist_triangle p q r
 
+/-- **二次方程求根公式**。 -/
+example (a b c x : Minilib.Real) (ha : a ≠ 0) (hD : 0 ≤ b * b - 2 * 2 * a * c) :
+    a * x * x + b * x + c = 0 ↔
+      x = (-b + sqrt (b * b - 2 * 2 * a * c)) / (2 * a) ∨
+      x = (-b - sqrt (b * b - 2 * 2 * a * c)) / (2 * a) := quadratic_formula ha hD
+
 end Examples.Sqrt
 
 /-! ## 9. 多項式與微積分（`Minilib.PolyCalculus`） -/
@@ -647,6 +653,11 @@ example (a : Minilib.Real) :
 /-- **奇次實多項式必有實根**：`x³ − x − 1`（`q = [−1, −1, 0]`，首項 `1`）。 -/
 example : ∃ x, eval (([-1, -1, 0] : List Minilib.Real) ++ [1]) x = 0 :=
   RealAnalysis.odd_degree_root _ (Ne.symm LinearOrderedField.zero_lt_one.right) (by decide)
+
+/-- **根的個數**：首項非零的 `n` 次多項式至多 `n` 個相異根（任何域，例如複數）。 -/
+example (q : List Complex) (k : Complex) (hk : k ≠ 0) (rs : List Complex) (hnd : rs.Nodup)
+    (hroot : ∀ r ∈ rs, eval (q ++ [k]) r = 0) : rs.length ≤ q.length :=
+  card_roots_le q.length q k rfl hk rs hnd hroot
 
 end Examples.PolyCalculus
 
@@ -683,3 +694,5 @@ end Examples.PolyCalculus
 #print axioms Minilib.ProbSpace.p_compl
 #print axioms Minilib.Real.sqrt_add_le
 #print axioms Minilib.RealAnalysis.odd_degree_root
+#print axioms Minilib.Poly.card_roots_le
+#print axioms Minilib.Real.quadratic_formula

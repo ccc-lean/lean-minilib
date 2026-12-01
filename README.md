@@ -17,13 +17,13 @@ CI 會對**每一條**定理做公理稽核，出現 `sorry` 或其他公理就�
 | `Minilib.Logic` | 命題邏輯、量詞邏輯、Peano 包裝 | 1（排中律 `em`） |
 | `Minilib.Set` | 謂詞式集合 `α → Prop`：併、交、補、差、映像、原像 | 0 |
 | `Minilib.Algebra` | 群、環、交換環、域；`ring_ac` 迷你正規化 tactic | 類別欄位 |
-| `Minilib.Polynomial` | 係數串列多項式、求值同態、因式定理 | 0 |
+| `Minilib.Polynomial` | 係數串列多項式、求值同態、因式定理、`n` 次至多 `n` 根 | 0 |
 | `Minilib.Order` | 泛型線性有序域、序引理、`abs`／`min`／`max` | 類別欄位 |
 | `Minilib.Real` | 公理化實數、自然數嵌入、Archimedean、√2 | 3 |
 | `Minilib.Limits` | ε-δ 極限、導數（含鏈式法則）、連續（任意有序域） | 0 |
 | `Minilib.RealAnalysis` | 連續 ⇒ 有界、EVT、IVT、Rolle、MVT（用到完備性） | 0 |
 | `Minilib.PolyCalculus` | 多項式連續、形式導數與可微、無窮遠行為、**奇次實多項式必有實根** | 0 |
-| `Minilib.Sqrt` | 平方根（由 IVT）、Cauchy–Schwarz、Minkowski 三角不等式 | 0 |
+| `Minilib.Sqrt` | 平方根（由 IVT）、Cauchy–Schwarz、Minkowski 三角不等式、二次方程求根公式 | 0 |
 | `Minilib.Geometry` | 座標點、距離（平方）、內外積、共線、畢氏定理、平行四邊形定律、三角不等式 | 0 |
 | `Minilib.ProbStat` | 機率空間公理、Bayes、獨立性、均勻模型、期望值、Markov／Chebyshev | 類別欄位 |
 | `Minilib.Complex` | 複數域、共軛、模平方與模長（乘法性、三角不等式） | 0 |

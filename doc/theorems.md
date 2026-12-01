@@ -136,6 +136,7 @@
 | 定義 | `eval`（Horner）、`C`、`X`、`add`、`smul`、`mul`、`natDegree`（形式次數）、`divLin`（綜合除法） |
 | 求值 | `eval_nil`、`eval_cons`、`eval_C`、`eval_X`、`eval_add`、`eval_smul`、**`eval_mul`** |
 | 因式定理 | `length_divLin`、**`eval_eq_divLin`**（`p(x) = (x−a)q(x) + p(a)`）、**`factor_of_root`** |
+| 根的個數（域） | `divLin_append`（綜合除法保留首項）、**`card_roots_le`**（`n` 次至多 `n` 個相異根） |
 
 ---
 
@@ -162,6 +163,7 @@
 | 平方比較（泛型） | `mul_self_le_mul_self`、`le_of_mul_self_le`、**`eq_of_mul_self_eq`**、`mul_mul_self`、**`lagrange`**（二維 Lagrange 恆等式）、`cauchy_schwarz_sq` |
 | 平方根 | **`exists_sqrt`**（由 IVT）、`sqrt`、`sqrt_nonneg`、**`mul_self_sqrt`**、**`sqrt_eq_of`**（唯一性）、`sqrt_mul_self`、`sqrt_mul_self_eq_abs`、`sqrt_zero/one`、`sqrt_mul`、`sqrt_le_sqrt`、`eq_zero_of_sqrt_eq_zero`、`mul_self_sqrt_two` |
 | 不等式 | **`cauchy_schwarz`**、**`sqrt_add_le`**（Minkowski） |
+| 二次方程 | `eq_or_eq_neg_of_mul_self_eq`、`complete_square`（配方）、**`quadratic_formula`**（求根公式，雙向） |
 | 應用 | `Complex.abs`、`abs_nonneg`、`mul_self_abs`、`abs_eq_zero`、`abs_zero`、`abs_I`、`abs_ofReal`、`abs_conj`、**`abs_mul`**、**`abs_add`**；`Point.dist`、`dist_nonneg`、`mul_self_dist`、`dist_self`、`dist_comm`、`dist_eq_zero_iff`、**`dist_triangle`** |
 
 ---

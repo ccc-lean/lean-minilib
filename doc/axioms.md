@@ -96,7 +96,8 @@ kernel 已保證，不需額外公理。
 
 定理：`eval_add`、`eval_smul`、**`eval_mul`**（求值是環同態）、
 `length_divLin`（綜合除法商的次數降一）、
-**`eval_eq_divLin`／`factor_of_root`（因式定理）**。
+**`eval_eq_divLin`／`factor_of_root`（因式定理）**、
+**`card_roots_le`**（域上 `n` 次多項式至多 `n` 個相異根）。
 `#print axioms Minilib.Poly.eval_eq_divLin` 只依賴 `propext`。
 
 ## 8. 複數（`Minilib/Complex.lean`）

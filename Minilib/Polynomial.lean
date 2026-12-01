@@ -8,10 +8,12 @@
 - **求值是環同態**：`eval_add`、`eval_smul`、`eval_mul`。
 - **因式定理**：`p(x) = (x − a)·q(x) + p(a)`，`q = divLin p a`（綜合除法），
   且 `q` 的長度少一（次數降一）。
+- **根的個數**（域上）：首項係數非零的 `n` 次多項式至多 `n` 個相異根（`card_roots_le`）。
 
 刻意簡化（相對 Mathlib `Polynomial`）：不做正規化（尾端可有 0），
 所以「相等」以**函數相等**（`∀ x, eval p x = eval q x`）陳述；
 `natDegree` 只是形式次數（長度 − 1），是真次數的上界。
+需要真次數時，把多項式寫成 `q ++ [k]`（`k ≠ 0`），次數就是 `q.length`。
 -/
 
 import Minilib.Algebra
@@ -138,6 +140,61 @@ theorem factor_of_root {p : Poly R} {a : R} (h : eval p a = 0) :
     ∀ x, eval p x = (x - a) * eval (divLin p a) x := by
   intro x
   rw [eval_eq_divLin p a x, h, add_zero]
+
+/-! ## 根的個數（域上） -/
+
+/-- 綜合除法保留首項係數：`divLin (q ++ [k]) a = q' ++ [k]`，且 `q'` 短一項。 -/
+theorem divLin_append (q : List R) (k a : R) (hq : q ≠ []) :
+    ∃ q' k', divLin (q ++ [k]) a = q' ++ [k'] ∧ k' = k ∧ q'.length + 1 = q.length := by
+  induction q with
+  | nil => exact absurd rfl hq
+  | cons c q ih =>
+    cases q with
+    | nil =>
+      refine ⟨[], eval [k] a, rfl, ?_, rfl⟩
+      simp only [eval_cons, eval_nil, mul_zero, add_zero]
+    | cons d q =>
+      obtain ⟨q', k', h, hk, hl⟩ := ih (List.cons_ne_nil d q)
+      refine ⟨eval (d :: q ++ [k]) a :: q', k', ?_, hk, ?_⟩
+      · show eval (d :: q ++ [k]) a :: divLin (d :: q ++ [k]) a = _
+        rw [h]; rfl
+      · simp only [List.length_cons] at hl ⊢; omega
+
+/-- **根的個數**：域上 `p = q ++ [k]`（`k ≠ 0`，次數 `n = q.length`）
+    的相異根至多 `n` 個。用因式定理逐一除去 `x − r`。 -/
+theorem card_roots_le {F : Type} [Field F] (n : Nat) :
+    ∀ (q : List F) (k : F), q.length = n → k ≠ 0 →
+    ∀ rs : List F, rs.Nodup → (∀ r ∈ rs, eval (q ++ [k]) r = 0) → rs.length ≤ n := by
+  induction n with
+  | zero =>
+    intro q k hq hk rs _ hroot
+    cases rs with
+    | nil => exact Nat.le_refl 0
+    | cons r _ =>
+      have hq0 : q = [] := List.eq_nil_of_length_eq_zero hq
+      have h := hroot r (List.mem_cons_self ..)
+      rw [hq0] at h
+      simp only [List.nil_append, eval_cons, eval_nil, mul_zero, add_zero] at h
+      exact absurd h hk
+  | succ n ih =>
+    intro q k hq hk rs hnd hroot
+    cases rs with
+    | nil => exact Nat.zero_le _
+    | cons r rs =>
+      have hqne : q ≠ [] := fun h => by rw [h] at hq; simp at hq
+      obtain ⟨q', k', hd, hk', hl⟩ := divLin_append q k r hqne
+      have hfac := factor_of_root (hroot r (List.mem_cons_self ..))
+      rw [hd] at hfac
+      have hnd' := List.nodup_cons.mp hnd
+      have hrs : ∀ r' ∈ rs, eval (q' ++ [k']) r' = 0 := by
+        intro r' hr'
+        have h0 := hroot r' (List.mem_cons_of_mem r hr')
+        rw [hfac r'] at h0
+        cases Field.mul_eq_zero _ _ h0 with
+        | inl h => exact absurd (by rw [← sub_eq_zero h]; exact hr') hnd'.left
+        | inr h => exact h
+      have := ih q' k' (by rw [hq] at hl; omega) (by rw [hk']; exact hk) rs hnd'.right hrs
+      simp only [List.length_cons]; omega
 
 end Poly
 

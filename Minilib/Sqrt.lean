@@ -8,6 +8,8 @@
 - `sqrt a` 以 `Classical.choose` 取定，`a < 0` 時定為 `0`。
 - 唯一性靠「非負數平方相等則相等」（`eq_of_mul_self_eq`）。
 - Minkowski 不等式 `sqrt_add_le` 同時給出 `Complex.abs_add` 與 `Geometry.dist_triangle`。
+- **二次方程求根公式**（`quadratic_formula`）：判別式 `D ≥ 0` 時，
+  `ax² + bx + c = 0 ⇔ x = (−b ± √D) / (2a)`。
 -/
 
 import Minilib.RealAnalysis
@@ -169,6 +171,74 @@ theorem sqrt_add_le (a b c d : Real) :
     ring_ac
   rw [mul_self_sqrt hS, e1, e2, mul_self_sqrt hA, mul_self_sqrt hC]
   exact add_le_add_left (add_le_add (cauchy_schwarz a b c d) (cauchy_schwarz a b c d)) _
+
+/-! ## 二次方程 -/
+
+/-- `y² = s²` ⇒ `y = s ∨ y = −s`。 -/
+theorem eq_or_eq_neg_of_mul_self_eq {y s : Real} (h : y * y = s * s) : y = s ∨ y = -s := by
+  have h0 : (y - s) * (y + s) = 0 := by rw [mul_sub_mul_add, h, sub_self]
+  cases Field.mul_eq_zero _ _ h0 with
+  | inl h1 => exact Or.inl (sub_eq_zero h1)
+  | inr h1 =>
+    refine Or.inr ?_
+    have h2 : y = s + y + -s := by ring_ac_cancel_left s
+    rw [h2, add_comm s y, h1, zero_add]
+
+/-- 配方：`4a(ax² + bx + c) = (2ax + b)² − (b² − 4ac)`。 -/
+theorem complete_square (a b c x : Real) :
+    2 * 2 * a * (a * x * x + b * x + c)
+      = (2 * a * x + b) * (2 * a * x + b) - (b * b - 2 * 2 * a * c) := by
+  rw [two_eq]; ring_ac_cancel_left (b * b)
+
+/-- **二次方程求根公式**：`a ≠ 0`、`D = b² − 4ac ≥ 0` 時，
+    `ax² + bx + c = 0 ⇔ x = (−b + √D)/(2a) ∨ x = (−b − √D)/(2a)`。 -/
+theorem quadratic_formula {a b c x : Real} (ha : a ≠ 0)
+    (hD : 0 ≤ b * b - 2 * 2 * a * c) :
+    a * x * x + b * x + c = 0 ↔
+      x = (-b + sqrt (b * b - 2 * 2 * a * c)) / (2 * a) ∨
+      x = (-b - sqrt (b * b - 2 * 2 * a * c)) / (2 * a) := by
+  have h2 : (2 : Real) ≠ 0 := Ne.symm two_pos.right
+  have h2a : 2 * a ≠ 0 := fun h => by
+    cases Field.mul_eq_zero _ _ h with
+    | inl h' => exact h2 h'
+    | inr h' => exact ha h'
+  have h4a : 2 * 2 * a ≠ 0 := fun h => by
+    rw [mul_assoc] at h
+    cases Field.mul_eq_zero _ _ h with
+    | inl h' => exact h2 h'
+    | inr h' => exact h2a h'
+  -- `x = (y − b)/(2a)` ⇔ `2ax + b = y`
+  have hsolve : ∀ y, x = (y - b) / (2 * a) ↔ 2 * a * x + b = y := by
+    intro y
+    constructor
+    · intro hx
+      rw [hx, mul_comm, div_mul_cancel _ _ h2a, Ring.sub_add_cancel]
+    · intro hy
+      apply Field.mul_left_cancel (2 * a) h2a
+      rw [mul_comm (2 * a) ((y - b) / (2 * a)), div_mul_cancel _ _ h2a, ← hy,
+        Ring.add_sub_cancel]
+  have e1 : -b + sqrt (b * b - 2 * 2 * a * c) = sqrt (b * b - 2 * 2 * a * c) - b := by
+    ring_ac
+  have e2 : -b - sqrt (b * b - 2 * 2 * a * c) = -sqrt (b * b - 2 * 2 * a * c) - b := by
+    ring_ac
+  rw [e1, e2, hsolve, hsolve]
+  constructor
+  · intro hq
+    apply eq_or_eq_neg_of_mul_self_eq
+    have h := complete_square a b c x
+    rw [hq, mul_zero] at h
+    rw [mul_self_sqrt hD]
+    exact sub_eq_zero h.symm
+  · intro hy
+    have hsq : (2 * a * x + b) * (2 * a * x + b) = b * b - 2 * 2 * a * c := by
+      cases hy with
+      | inl h => rw [h, mul_self_sqrt hD]
+      | inr h => rw [h, neg_mul, mul_neg, neg_neg, mul_self_sqrt hD]
+    have h := complete_square a b c x
+    rw [hsq, sub_self] at h
+    cases Field.mul_eq_zero _ _ h with
+    | inl h' => exact absurd h' h4a
+    | inr h' => exact h'
 
 end Real
 
