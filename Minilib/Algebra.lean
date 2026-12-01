@@ -486,6 +486,19 @@ theorem mul_div_mul (a b c : F) : a * b / c = a / c * b := by
 theorem mul_div_assoc (a b c : F) : a * b / c = a * (b / c) := by
   rw [div_eq_mul_inv, div_eq_mul_inv, mul_assoc]
 
+/-- 交叉相乘：`a·d = c·b`（`b, d ≠ 0`）⇒ `a/b = c/d`。 -/
+theorem div_eq_div_of_mul_eq {a b c d : F} (hb : b ≠ 0) (hd : d ≠ 0) (h : a * d = c * b) :
+    a / b = c / d := by
+  have e1 : a / b = a * d * (inv b * inv d) := by
+    rw [div_eq_mul_inv]
+    have : a * d * (inv b * inv d) = a * inv b * (d * inv d) := by ring_ac
+    rw [this, mul_inv_cancel d hd, mul_one]
+  have e2 : c / d = c * b * (inv b * inv d) := by
+    rw [div_eq_mul_inv]
+    have : c * b * (inv b * inv d) = c * inv d * (b * inv b) := by ring_ac
+    rw [this, mul_inv_cancel b hb, mul_one]
+  rw [e1, e2, h]
+
 /-! ## 二次方程（任意域） -/
 
 /-- `y² = s²` ⇒ `y = s ∨ y = −s`（域沒有零因子）。 -/

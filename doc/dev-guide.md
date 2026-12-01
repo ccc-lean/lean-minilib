@@ -357,6 +357,8 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `RealAnalysis.monotone_of_deriv_nonneg` | `monotoneOn_of_deriv_nonneg` | |
 | `RealAnalysis.strictMono_of_deriv_pos` | `strictMonoOn_of_deriv_pos` | |
 | `RealAnalysis.deriv_npow` | `hasDerivAt_pow` | |
+| `RealAnalysis.cauchy_mvt` | `exists_ratio_hasDerivAt_eq_ratio_slope` | |
+| `RealAnalysis.lhopital` | `HasDerivAt.lhopital_zero_nhds` | Mathlib 只要求在 `a` 的去心鄰域可微 |
 | `LinearOrderedField.tendsTo_squeeze` | `tendsto_of_tendsto_of_tendsto_of_le_of_le` | Mathlib 用濾子，只需「最終」成立 |
 | `Series.hasSum_of_le` | `Summable.of_nonneg_of_le` | Mathlib 用無窮和 `tsum` 與濾子 |
 | `Series.hasSum_of_abs` | `Summable.of_norm` | |

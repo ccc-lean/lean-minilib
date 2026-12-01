@@ -397,6 +397,15 @@ example (f f' : Minilib.Real → Minilib.Real) (a b : Minilib.Real) (hcont : Con
 example (n : Nat) (a : Minilib.Real) :
     HasDerivAt (fun x => npow x n) a (natCast n * npow a (n - 1)) := RealAnalysis.deriv_npow n a
 
+/-- **L'Hôpital 法則（0/0 型）**。 -/
+example (f g f' g' : Minilib.Real → Minilib.Real) (a L δ0 : Minilib.Real) (hδ0 : 0 < δ0)
+    (hf : ∀ t, LinearOrderedField.abs (t - a) < δ0 → HasDerivAt f t (f' t))
+    (hg : ∀ t, LinearOrderedField.abs (t - a) < δ0 → HasDerivAt g t (g' t))
+    (hg' : ∀ t, t ≠ a → LinearOrderedField.abs (t - a) < δ0 → g' t ≠ 0)
+    (hfa : f a = 0) (hga : g a = 0) (hlim : TendsTo (fun x => f' x / g' x) a L) :
+    TendsTo (fun x => f x / g x) a L :=
+  RealAnalysis.lhopital hδ0 hf hg hg' hfa hga hlim
+
 /-- **商的求導法則**：`(f/g)' = (f'g − fg')/g²`。 -/
 example (f g : Minilib.Real → Minilib.Real) (a f' g' : Minilib.Real) (hf : HasDerivAt f a f')
     (hg : HasDerivAt g a g') (ha : g a ≠ 0) :
@@ -890,4 +899,5 @@ end Examples.FDeriv
 #print axioms Minilib.Complex.conj_root
 #print axioms Minilib.Binomial.binomial
 #print axioms Minilib.Point.law_of_cosines
+#print axioms Minilib.RealAnalysis.lhopital
 #print axioms Minilib.Real.sqrt_two_irrational

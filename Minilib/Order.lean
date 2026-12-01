@@ -712,6 +712,30 @@ theorem lt_of_add_lt_add_left {a b c : F} (h : a + b < a + c) : b < c := by
   have h1 := add_lt_add_left h (-a)
   rwa [← add_assoc, ← add_assoc, add_left_neg, zero_add, zero_add] at h1
 
+/-- 嚴格反序：`u < v` ⇒ `−v < −u`。 -/
+theorem neg_lt_neg {u v : F} (h : u < v) : -v < -u :=
+  ⟨neg_le_neg (le_of_lt h), fun e => h.right (by rw [← neg_neg u, ← neg_neg v, e])⟩
+
+/-- `a ≤ t ≤ x` ⇒ `|t − a| ≤ |x − a|`。 -/
+theorem abs_sub_le_right {a t x : F} (h1 : a ≤ t) (h2 : t ≤ x) : abs (t - a) ≤ abs (x - a) := by
+  rw [abs_of_nonneg (sub_nonneg h1), abs_of_nonneg (sub_nonneg (le_trans _ _ _ h1 h2))]
+  exact add_le_add_right h2 (-a)
+
+/-- `x ≤ t ≤ a` ⇒ `|t − a| ≤ |x − a|`。 -/
+theorem abs_sub_le_left {a t x : F} (h1 : x ≤ t) (h2 : t ≤ a) : abs (t - a) ≤ abs (x - a) := by
+  rw [abs_sub_of_le h2, abs_sub_of_le (le_trans _ _ _ h1 h2)]
+  exact add_le_add_left (neg_le_neg h1) a
+
+/-- `a ≤ t < x` ⇒ `|t − a| < |x − a|`。 -/
+theorem abs_sub_lt_right {a t x : F} (h1 : a ≤ t) (h2 : t < x) : abs (t - a) < abs (x - a) := by
+  rw [abs_of_nonneg (sub_nonneg h1), abs_of_nonneg (sub_nonneg (le_trans _ _ _ h1 (le_of_lt h2)))]
+  exact add_lt_add_right h2 (-a)
+
+/-- `x < t ≤ a` ⇒ `|t − a| < |x − a|`。 -/
+theorem abs_sub_lt_left {a t x : F} (h1 : x < t) (h2 : t ≤ a) : abs (t - a) < abs (x - a) := by
+  rw [abs_sub_of_le h2, abs_sub_of_le (le_trans _ _ _ (le_of_lt h1) h2)]
+  exact add_lt_add_left (neg_lt_neg h1) a
+
 end LinearOrderedField
 
 end Minilib

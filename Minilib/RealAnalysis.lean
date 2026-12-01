@@ -5,7 +5,7 @@
 （另有 `Real` 層的 Archimedean 性質與 √2）。
 
 內容：區間歸納原理、連續 ⇒ 有界、極值定理 EVT、中間值定理 IVT、Rolle 定理、均值定理 MVT
-與其推論（導數符號決定單調、導數為零則常數）、冪函數的導數、
+與其推論（導數符號決定單調、導數為零則常數）、Cauchy 均值定理、L'Hôpital 法則、冪函數的導數、
 Heine–Cantor（閉區間上連續 ⇒ 均勻連續）。
 -/
 
@@ -344,6 +344,105 @@ theorem const_of_deriv_zero {f f' : Real → Real} {a b : Real} (hcont : Continu
     obtain ⟨c, hac, hcb, hc⟩ := mvt_sub hcont hdiff (le_refl a) ⟨hax, hne⟩ hxb
     rw [hzero c hac hcb, zero_mul] at hc
     exact sub_eq_zero hc
+
+/-! ## Cauchy 均值定理與 L'Hôpital 法則 -/
+
+/-- **Cauchy 均值定理**：`(f b − f a)·g'(c) = (g b − g a)·f'(c)`，`c ∈ (a, b)`。
+    對 `h = (f b − f a)·g − (g b − g a)·f` 用 Rolle 定理。 -/
+theorem cauchy_mvt {f g f' g' : Real → Real} {a b : Real} (hab : a < b)
+    (hfc : ContinuousOn f a b) (hgc : ContinuousOn g a b)
+    (hf : ∀ x, a < x → x < b → HasDerivAt f x (f' x))
+    (hg : ∀ x, a < x → x < b → HasDerivAt g x (g' x)) :
+    ∃ c, a < c ∧ c < b ∧ (f b - f a) * g' c = (g b - g a) * f' c := by
+  have hha : (f b - f a) * g a - (g b - g a) * f a = f b * g a - g b * f a := by
+    ring_ac_cancel (f a * g a)
+  have hhb : (f b - f a) * g b - (g b - g a) * f b = f b * g a - g b * f a := by
+    ring_ac_cancel (f b * g b)
+  obtain ⟨c, hac, hcb, hc⟩ := rolle (g := fun x => (f b - f a) * g x - (g b - g a) * f x)
+    (g' := fun x => (f b - f a) * g' x - (g b - g a) * f' x) hab
+    (fun x h1 h2 => continuousAt_sub (continuousAt_const_mul _ (hgc x h1 h2))
+      (continuousAt_const_mul _ (hfc x h1 h2)))
+    (fun x h1 h2 => deriv_sub (deriv_const_mul _ (hg x h1 h2)) (deriv_const_mul _ (hf x h1 h2)))
+    (by show (f b - f a) * g a - (g b - g a) * f a = (f b - f a) * g b - (g b - g a) * f b
+        rw [hha, hhb])
+  exact ⟨c, hac, hcb, sub_eq_zero hc⟩
+
+/-- L'Hôpital 的一側（`a < x`）：存在 `c ∈ (a, x)` 使 `g x ≠ 0` 且 `f x / g x = f'(c) / g'(c)`。 -/
+theorem lhopital_right {f g f' g' : Real → Real} {a x δ0 : Real}
+    (hf : ∀ t, abs (t - a) < δ0 → HasDerivAt f t (f' t))
+    (hg : ∀ t, abs (t - a) < δ0 → HasDerivAt g t (g' t))
+    (hg' : ∀ t, t ≠ a → abs (t - a) < δ0 → g' t ≠ 0)
+    (hfa : f a = 0) (hga : g a = 0) (hax : a < x) (hx : abs (x - a) < δ0) :
+    ∃ c, a < c ∧ c < x ∧ f x / g x = f' c / g' c := by
+  have hin : ∀ t, a ≤ t → t ≤ x → abs (t - a) < δ0 := fun t h1 h2 =>
+    lt_of_le_of_lt (abs_sub_le_right h1 h2) hx
+  have hcont : ∀ (u : Real → Real) (u' : Real → Real),
+      (∀ t, abs (t - a) < δ0 → HasDerivAt u t (u' t)) → ContinuousOn u a x :=
+    fun u u' hu t h1 h2 => continuousAt_of_deriv (hu t (hin t h1 h2))
+  have hne : ∀ t, a < t → t < x → g' t ≠ 0 := fun t h1 h2 =>
+    hg' t (Ne.symm h1.right) (hin t (le_of_lt h1) (le_of_lt h2))
+  -- `g x ≠ 0`：否則 Rolle 給出 `g' = 0` 的點
+  have hgx : g x ≠ 0 := fun h0 => by
+    obtain ⟨c, h1, h2, hc⟩ := rolle hax (hcont g g' hg)
+      (fun t h1 h2 => hg t (hin t (le_of_lt h1) (le_of_lt h2))) (by rw [hga, h0])
+    exact hne c h1 h2 hc
+  obtain ⟨c, h1, h2, hc⟩ := cauchy_mvt hax (hcont f f' hf) (hcont g g' hg)
+    (fun t h1 h2 => hf t (hin t (le_of_lt h1) (le_of_lt h2)))
+    (fun t h1 h2 => hg t (hin t (le_of_lt h1) (le_of_lt h2)))
+  rw [hfa, hga, sub_zero, sub_zero] at hc
+  exact ⟨c, h1, h2, Field.div_eq_div_of_mul_eq hgx (hne c h1 h2) (by rw [hc, mul_comm])⟩
+
+/-- L'Hôpital 的另一側（`x < a`）。 -/
+theorem lhopital_left {f g f' g' : Real → Real} {a x δ0 : Real}
+    (hf : ∀ t, abs (t - a) < δ0 → HasDerivAt f t (f' t))
+    (hg : ∀ t, abs (t - a) < δ0 → HasDerivAt g t (g' t))
+    (hg' : ∀ t, t ≠ a → abs (t - a) < δ0 → g' t ≠ 0)
+    (hfa : f a = 0) (hga : g a = 0) (hxa : x < a) (hx : abs (x - a) < δ0) :
+    ∃ c, x < c ∧ c < a ∧ f x / g x = f' c / g' c := by
+  have hin : ∀ t, x ≤ t → t ≤ a → abs (t - a) < δ0 := fun t h1 h2 =>
+    lt_of_le_of_lt (abs_sub_le_left h1 h2) hx
+  have hcont : ∀ (u : Real → Real) (u' : Real → Real),
+      (∀ t, abs (t - a) < δ0 → HasDerivAt u t (u' t)) → ContinuousOn u x a :=
+    fun u u' hu t h1 h2 => continuousAt_of_deriv (hu t (hin t h1 h2))
+  have hne : ∀ t, x < t → t < a → g' t ≠ 0 := fun t h1 h2 =>
+    hg' t h2.right (hin t (le_of_lt h1) (le_of_lt h2))
+  have hgx : g x ≠ 0 := fun h0 => by
+    obtain ⟨c, h1, h2, hc⟩ := rolle hxa (hcont g g' hg)
+      (fun t h1 h2 => hg t (hin t (le_of_lt h1) (le_of_lt h2))) (by rw [hga, h0])
+    exact hne c h1 h2 hc
+  obtain ⟨c, h1, h2, hc⟩ := cauchy_mvt hxa (hcont f f' hf) (hcont g g' hg)
+    (fun t h1 h2 => hf t (hin t (le_of_lt h1) (le_of_lt h2)))
+    (fun t h1 h2 => hg t (hin t (le_of_lt h1) (le_of_lt h2)))
+  rw [hfa, hga, sub_eq_add_neg, sub_eq_add_neg, zero_add, zero_add, neg_mul, neg_mul] at hc
+  have hc' : f x * g' c = g x * f' c := by rw [← neg_neg (f x * g' c), hc, neg_neg]
+  exact ⟨c, h1, h2, Field.div_eq_div_of_mul_eq hgx (hne c h1 h2) (by rw [hc', mul_comm])⟩
+
+/-- **L'Hôpital 法則（0/0 型）**：`f(a) = g(a) = 0`，`f, g` 在 `a` 附近可微，
+    `g'` 在 `a` 以外不為零，且 `f'/g' → L` ⇒ `f/g → L`。
+    （本版本要求 `f, g` 在 `a` 點也可微，比教科書版本稍強。） -/
+theorem lhopital {f g f' g' : Real → Real} {a L δ0 : Real} (hδ0 : 0 < δ0)
+    (hf : ∀ t, abs (t - a) < δ0 → HasDerivAt f t (f' t))
+    (hg : ∀ t, abs (t - a) < δ0 → HasDerivAt g t (g' t))
+    (hg' : ∀ t, t ≠ a → abs (t - a) < δ0 → g' t ≠ 0)
+    (hfa : f a = 0) (hga : g a = 0)
+    (hlim : TendsTo (fun x => f' x / g' x) a L) :
+    TendsTo (fun x => f x / g x) a L := by
+  intro ε hε
+  obtain ⟨δ1, hδ1, h1⟩ := hlim ε hε
+  refine ⟨min δ0 δ1, lt_min hδ0 hδ1, fun x hxa hd => ?_⟩
+  have hx0 : abs (x - a) < δ0 := lt_of_lt_of_le hd (min_le_left _ _)
+  have hx1 : abs (x - a) < δ1 := lt_of_lt_of_le hd (min_le_right _ _)
+  show abs (f x / g x - L) < ε
+  cases le_total a x with
+  | inl hle =>
+    obtain ⟨c, hac, hcx, hq⟩ :=
+      lhopital_right hf hg hg' hfa hga ⟨hle, Ne.symm hxa⟩ hx0
+    rw [hq]
+    exact h1 c (Ne.symm hac.right) (lt_trans (abs_sub_lt_right (le_of_lt hac) hcx) hx1)
+  | inr hle =>
+    obtain ⟨c, hxc, hca, hq⟩ := lhopital_left hf hg hg' hfa hga ⟨hle, hxa⟩ hx0
+    rw [hq]
+    exact h1 c hca.right (lt_trans (abs_sub_lt_left hxc (le_of_lt hca)) hx1)
 
 /-! ## 冪函數的導數 -/
 

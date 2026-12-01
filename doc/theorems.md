@@ -15,13 +15,13 @@
 | 2 | [`Minilib.NumberTheory`](../Minilib/NumberTheory.lean) | 9 |
 | 3 | [`Minilib.Set`](../Minilib/Set.lean) | 65 |
 | 4 | [`Minilib.Function`](../Minilib/Function.lean) | 17 |
-| 5 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 82 |
+| 5 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 83 |
 | 6 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
 | 7 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 20 |
-| 8 | [`Minilib.Order`](../Minilib/Order.lean) | 88 |
+| 8 | [`Minilib.Order`](../Minilib/Order.lean) | 93 |
 | 9 | [`Minilib.Real`](../Minilib/Real.lean) | 26 |
 | 10 | [`Minilib.Limits`](../Minilib/Limits.lean) | 51 |
-| 11 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 17 |
+| 11 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 21 |
 | 12 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 26 |
 | 13 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 15 |
 | 14 | [`Minilib.Series`](../Minilib/Series.lean) | 25 |
@@ -32,7 +32,7 @@
 | 19 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 73 |
 | 20 | [`Minilib.Complex`](../Minilib/Complex.lean) | 77 |
 
-統計：定理 649、定義 90、類別 8、結構 1、實例 20、公理 4。
+統計：定理 659、定義 90、類別 8、結構 1、實例 20、公理 4。
 
 ---
 
@@ -379,6 +379,7 @@
 | `Field.div_mul_div_cancel` | 定理 | 差商相消：`(a / b) * (b / c) = a / c`（`b ≠ 0`）。 |
 | `Field.mul_div_mul` | 定理 | `a * b / c = a / c * b`。 |
 | `Field.mul_div_assoc` | 定理 | `a * b / c = a * (b / c)`。 |
+| `Field.div_eq_div_of_mul_eq` | 定理 | 交叉相乘：`a·d = c·b`（`b, d ≠ 0`）⇒ `a/b = c/d`。 |
 
 ### 二次方程（任意域）
 
@@ -599,6 +600,11 @@
 | `LinearOrderedField.abs_inv` | 定理 | `\|x⁻¹\| = \|x\|⁻¹`（`x ≠ 0`）。 |
 | `LinearOrderedField.inv_sub_inv` | 定理 | `x⁻¹ − y⁻¹ = −(x − y)·(x⁻¹ y⁻¹)`（`x, y ≠ 0`）。 |
 | `LinearOrderedField.lt_of_add_lt_add_left` | 定理 | `a + b < a + c` ⇒ `b < c`。 |
+| `LinearOrderedField.neg_lt_neg` | 定理 | 嚴格反序：`u < v` ⇒ `−v < −u`。 |
+| `LinearOrderedField.abs_sub_le_right` | 定理 | `a ≤ t ≤ x` ⇒ `\|t − a\| ≤ \|x − a\|`。 |
+| `LinearOrderedField.abs_sub_le_left` | 定理 | `x ≤ t ≤ a` ⇒ `\|t − a\| ≤ \|x − a\|`。 |
+| `LinearOrderedField.abs_sub_lt_right` | 定理 | `a ≤ t < x` ⇒ `\|t − a\| < \|x − a\|`。 |
+| `LinearOrderedField.abs_sub_lt_left` | 定理 | `x < t ≤ a` ⇒ `\|t − a\| < \|x − a\|`。 |
 
 ---
 
@@ -751,6 +757,15 @@
 | **`RealAnalysis.monotone_of_deriv_nonneg`** | 定理 | **導數非負 ⇒ 遞增**。 |
 | **`RealAnalysis.strictMono_of_deriv_pos`** | 定理 | **導數為正 ⇒ 嚴格遞增**。 |
 | **`RealAnalysis.const_of_deriv_zero`** | 定理 | **導數為零 ⇒ 常數**。 |
+
+### Cauchy 均值定理與 L'Hôpital 法則
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`RealAnalysis.cauchy_mvt`** | 定理 | **Cauchy 均值定理**：`(f b − f a)·g'(c) = (g b − g a)·f'(c)`，`c ∈ (a, b)`。 對 `h = (f b − f a)·g − (g b − g a)·f` 用 Rolle 定理。 |
+| `RealAnalysis.lhopital_right` | 定理 | L'Hôpital 的一側（`a < x`）：存在 `c ∈ (a, x)` 使 `g x ≠ 0` 且 `f x / g x = f'(c) / g'(c)`。 |
+| `RealAnalysis.lhopital_left` | 定理 | L'Hôpital 的另一側（`x < a`）。 |
+| **`RealAnalysis.lhopital`** | 定理 | **L'Hôpital 法則（0/0 型）**：`f(a) = g(a) = 0`，`f, g` 在 `a` 附近可微， `g'` 在 `a` 以外不為零，且 `f'/g' → L` ⇒ `f/g → L`。 （本版本要求 `f, g` 在 `a` 點也可微，比教科書版本稍強。） |
 
 ### 冪函數的導數
 
