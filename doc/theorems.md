@@ -32,16 +32,17 @@
 | 19 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 26 |
 | 20 | [`Minilib.Series`](../Minilib/Series.lean) | 52 |
 | 21 | [`Minilib.Contraction`](../Minilib/Contraction.lean) | 7 |
-| 22 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
-| 23 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
-| 24 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
-| 25 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
-| 26 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
-| 27 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
-| 28 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 36 |
-| 29 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
+| 22 | [`Minilib.Exp`](../Minilib/Exp.lean) | 10 |
+| 23 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
+| 24 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
+| 25 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
+| 26 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
+| 27 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
+| 28 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
+| 29 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 36 |
+| 30 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
 
-統計：定理 860、定義 130、類別 8、結構 1、實例 23、公理 4。
+統計：定理 870、定義 130、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -1315,7 +1316,39 @@
 
 ---
 
-## 22. Minilib.PolyCalculus
+## 22. Minilib.Exp
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Exp.deriv_expTerm` | 定理 | 每一項的導數：`(xⁿ⁺¹/(n+1)!)' = xⁿ/n!`。 |
+| `Exp.deriv_partialSum_expTerm` | 定理 | 部分和的導數：`(Σ_{k<n+1} xᵏ/k!)' = Σ_{k<n} xᵏ/k!`。 |
+
+### 部分和的一致界
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Exp.expTerm_mono` | 定理 | `0 ≤ a ≤ b` ⇒ `aⁿ/n! ≤ bⁿ/n!`。 |
+| `Exp.abs_partialSum_le` | 定理 | 部分和的三角不等式。 |
+| `Exp.partialSum_le` | 定理 | 逐項 `≤` ⇒ 部分和 `≤`。 |
+| `Exp.abs_partialSum_expTerm_le` | 定理 | `\|c\| ≤ B` ⇒ `\|Σ_{k<n} cᵏ/k!\| ≤ exp B`（與 `n` 無關的界）。 |
+
+### Taylor 估計
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Exp.taylor_partialSum` | 定理 | 對部分和用二階 Taylor 定理（沿 `t ↦ x + t·h`，`t ∈ [0, 1]`）： `\|2(Pₙ₊₂(x + h) − Pₙ₊₂(x) − Pₙ₊₁(x)·h)\| ≤ exp(\|x\| + 1)·h²`（`\|h\| ≤ 1`）。 |
+
+### `exp' = exp`
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Exp.deriv_of_quadratic_bound`** | 定理 | **二次誤差 ⇒ 可微**：`\|f(x + h) − f(x) − L·h\| ≤ C·h²`（`\|h\| ≤ 1`）⇒ `f'(x) = L`。 |
+| `Exp.exp_quadratic_bound` | 定理 | `exp` 的二次估計：`\|exp(x + h) − exp x − exp x·h\| ≤ exp(\|x\| + 1)·h²`（`\|h\| ≤ 1`）。 |
+| **`Exp.deriv_exp`** | 定理 | **`exp' = exp`**。 |
+
+---
+
+## 23. Minilib.PolyCalculus
 
 ### 連續與導數
 
@@ -1348,7 +1381,7 @@
 
 ---
 
-## 23. Minilib.Geometry
+## 24. Minilib.Geometry
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1435,7 +1468,7 @@
 
 ---
 
-## 24. Minilib.VectorCalculus
+## 25. Minilib.VectorCalculus
 
 ### 平面曲線
 
@@ -1490,7 +1523,7 @@
 
 ---
 
-## 25. Minilib.FDeriv
+## 26. Minilib.FDeriv
 
 ### 一維輔助：導數 ⇔ 線性誤差界
 
@@ -1548,7 +1581,7 @@
 
 ---
 
-## 26. Minilib.Prob
+## 27. Minilib.Prob
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1589,7 +1622,7 @@
 
 ---
 
-## 27. Minilib.Stats
+## 28. Minilib.Stats
 
 ### 有限統計
 
@@ -1621,7 +1654,7 @@
 
 ---
 
-## 28. Minilib.DiscreteProb
+## 29. Minilib.DiscreteProb
 
 ### 均勻分佈：`ProbSpace` 公理的具體模型
 
@@ -1686,7 +1719,7 @@
 
 ---
 
-## 29. Minilib.Complex
+## 30. Minilib.Complex
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

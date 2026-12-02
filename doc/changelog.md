@@ -94,3 +94,4 @@
 | v0.85 | `Matrix`：**3×3 行列式乘法性** `det3_mul`——列表示 `detRows`、線性組合 `lc3`、**多線性** `detRows_lc_left/mid/right`、**交錯性** `detRows_self_left/right/outer`、交換變號 `detRows_swap_left/right`、`mul_row` |
 | v0.86 | `NumberTheory`：**Wilson 定理** `wilson`；費馬小定理的模形式 `fermat_mod`、模反元素 `invMod`（`mul_invMod`、`invMod_spec`）、布林謂詞乘積 `prodSel`（`prodSel_erase`、`prodSel_congr`）、**兩兩配對引理** `prodSel_pairing`、`fact_eq_prodSel` |
 | v0.87 | `SetTheory`：**可數性**——`Countable`、`CountableSet`、三角數 `tri`、**Cantor 配對** `pair`／`unpair` 與 `pair_bijective`、`zigzag_bijective`（`ℤ ≅ ℕ`）、`countable_prod`、**可數個可數集的併可數** `countable_iUnion`、**`Set ℕ` 不可數** `not_countable_set_nat` |
+| v0.88 | **`Exp`** 新模組——**`exp' = exp`** `deriv_exp`：逐項導數 `deriv_expTerm`、部分和導數、一致界 `abs_partialSum_expTerm_le`、Taylor 估計 `taylor_partialSum`、`exp_quadratic_bound`、**二次誤差 ⇒ 可微** `deriv_of_quadratic_bound`；roadmap 調整 v0.88–v0.91 路線並記錄 CLT／SLLN 的決定 |

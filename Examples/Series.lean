@@ -33,6 +33,9 @@ example (x : Minilib.Real) : HasSum (expTerm x) (exp x) := hasSum_exp x
 example : exp 0 = 1 := exp_zero
 example (x : Minilib.Real) (hx : 0 ≤ x) : 1 + x ≤ exp x := one_add_le_exp hx
 
+/-- **`exp' = exp`**（`Minilib.Exp`）。 -/
+example (x : Minilib.Real) : LinearOrderedField.HasDerivAt exp x (exp x) := Exp.deriv_exp x
+
 /-- **等差數列求和**（Gauss）：`2·(0 + 1 + ⋯ + n) = n(n + 1)`。 -/
 example (n : Nat) :
     2 * partialSum (fun k => natCast k) (n + 1) = natCast n * (natCast n + 1) := gauss_sum n

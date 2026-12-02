@@ -196,6 +196,11 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 
 **無新增公理。** 經由 Cauchy 判準取極限，因此依賴完備性。
 
+## 14.6 指數函數（`Minilib/Exp.lean`）
+
+**無新增公理。** `exp' = exp` 由部分和的二階 Taylor 估計與「極限保持 `≤`」推出，
+沒有建立一般的冪級數理論。
+
 ## 15. 初等數論（`Minilib/NumberTheory.lean`）
 
 **無新增公理**，只依賴 Lean core 的 `Nat`。`no_sqrt_prime`（`x² = p·y²` 無正整數解，`p` 質數）

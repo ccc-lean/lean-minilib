@@ -51,6 +51,7 @@ import Minilib
 #print axioms Minilib.Complex.quadratic_has_root
 #print axioms Minilib.RealAnalysis.heine_cantor
 #print axioms Minilib.Series.exp_summable
+#print axioms Minilib.Exp.deriv_exp
 #print axioms Minilib.Series.ratio_test_abs
 #print axioms Minilib.RealAnalysis.monotone_of_deriv_nonneg
 #print axioms Minilib.NumberTheory.no_sqrt_two

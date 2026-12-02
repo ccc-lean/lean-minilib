@@ -389,6 +389,7 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `Series.hasSum_of_ratio_le` | `summable_of_ratio_norm_eventually_le` | |
 | `Series.ratio_test_abs` | `summable_of_ratio_test_tendsto_lt_one` | Mathlib 對完備賦範群 |
 | `Series.exp` | `Real.exp` | Mathlib 由複數指數定義 |
+| `Exp.deriv_exp` | `Real.hasDerivAt_exp` | |
 | `Contraction.contraction_fixed` | `ContractingWith.exists_fixedPoint` | Mathlib 對完備度量空間 |
 | `Series.alternating_series` | `Antitone.tendsto_alternating_series_of_tendsto_zero` | |
 | `Series.cauchy_schwarz_sum` | `Finset.sum_mul_sq_le_sq_mul_sq` | |
