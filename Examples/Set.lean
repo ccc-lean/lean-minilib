@@ -152,4 +152,9 @@ example (m : Minilib.MeasureTheory.OuterMeasure Nat) : Minilib.MeasureTheory.Fin
 /-- **Lebesgue 外測度：`λ*(∅) = 0`**（v1.98）。 -/
 example : Minilib.MeasureTheory.lebOuterMeasure.μ ∅ = 0 := Minilib.MeasureTheory.lebOuter_empty
 
+/-- **`λ*([p, q]) = q − p`**（v1.100）。 -/
+example (p q : Minilib.Real) (hp : 0 ≤ p) (hpq : p ≤ q) (hq : q ≤ 1) :
+    Minilib.MeasureTheory.lebOuter (Minilib.MeasureTheory.Icc p q) = q - p :=
+  Minilib.MeasureTheory.lebOuter_Icc hp hpq hq
+
 end Examples.Set

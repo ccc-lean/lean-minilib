@@ -620,6 +620,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 
 **無新增公理**（用到完備性：Bolzano–Weierstrass；選擇公理取反例數列）。
 
+## 16.12 區間的外測度（`Minilib/IntervalLength.lean`）
+
+**無新增公理**（用到完備性）。
+
 ## 已知可再緊縮處
 
 - 環的 `right_distrib` 可由 `left_distrib`＋`mul_comm` 導出（僅在交換環中）；

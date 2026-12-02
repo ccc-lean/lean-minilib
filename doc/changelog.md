@@ -206,3 +206,4 @@
 | v1.97 | **測度論 (9)：非負二重級數。** **`DoubleSeries`** 新模組——`tri`、`le_tri`、`step`、**`enum`**、`enum_diag`、**`enum_surj`**、`partialSum_congr'`、`diag`、`partialSum_enum_tri`、`diag_sum_eq`、`partialSum_le_termwise`、`partialSum_le_of_le_index`、**`hasSum_enum_le`**。行數 20,717 → 20,842 |
 | v1.98 | **測度論 (10)：Lebesgue 外測度。** **`LebesgueOuter`** 新模組——**`exists_glb`**、`Covers`、`coverSums`、`hasSum_nonneg`、`lebOuter`、`lebOuter_spec`、`exists_cover_lt`、`lebOuter_empty`、`lebOuter_mono`、`exists_pos_weights`、**`lebOuter_iUnion_le`**、**`lebOuterMeasure`**。行數 20,842 → 21,008 |
 | v1.99 | **測度論 (11)：Heine–Borel（開覆蓋版）。** **`HeineBorelCover`** 新模組——**`finite_subcover`**。行數 21,008 → 21,059 |
+| v1.100 | **測度論 (12)：區間的外測度等於長度。** **`IntervalLength`** 新模組——`removeAt`、`partialSum_removeAt`、**`finite_cover_length`**、`le_of_forall_pos_le`、`Icc`、`single_cover`、**`lebOuter_Icc`**。行數 21,059 → 21,178 |

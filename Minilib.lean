@@ -75,6 +75,7 @@ import Minilib.CaraTheorem
 import Minilib.DoubleSeries
 import Minilib.LebesgueOuter
 import Minilib.HeineBorelCover
+import Minilib.IntervalLength
 import Minilib.FTC
 import Minilib.Substitution
 import Minilib.IntegralMVT
