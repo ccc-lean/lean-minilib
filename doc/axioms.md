@@ -113,6 +113,9 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 **無新增公理**，只依賴 `Algebra` 與 `Set`。同態、子群、核、像都是定義；
 `injective_iff_ker` 等定理只用群公理（類別欄位）。
 
+**有限群與 Lagrange 定理**（`Minilib/FiniteGroup.lean`）無新增公理；計數用 core 的 `List.countP`
+與古典可判定性，陪集等大用 core 的 `List.Perm`。
+
 **環同態與理想**（`Minilib/RingHom.lean`）同樣無新增公理；只有 `field_hom_injective`
 用排中律（`by_contra`）把「`a ≠ 0` 推出矛盾」轉成 `a = 0`。
 

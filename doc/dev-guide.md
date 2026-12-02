@@ -344,6 +344,7 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `NumberTheory.exists_prime_dvd` | `Nat.exists_prime_and_dvd` | |
 | `GroupHom.hom_one`、`hom_inv` | `map_one`、`map_inv` | Mathlib 用 `MonoidHomClass` |
 | `GroupHom.injective_iff_ker` | `MonoidHom.ker_eq_bot_iff` | |
+| `FiniteGroup.lagrange` | `Subgroup.card_subgroup_dvd_card` | Mathlib 用 `Nat.card` |
 | `RingHom.IsRingHom` | `RingHom` | Mathlib 是結構（bundled），本庫是謂詞 |
 | `RingHom.ker_isIdeal` | `RingHom.ker` | Mathlib 直接把核定義成 `Ideal` |
 | `RingHom.injective_iff_ker` | `RingHom.injective_iff_ker_eq_bot` | |

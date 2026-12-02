@@ -9,6 +9,7 @@ import Minilib.Finite
 import Minilib.Algebra
 import Minilib.GroupHom
 import Minilib.RingHom
+import Minilib.FiniteGroup
 import Minilib.Polynomial
 import Minilib.Binomial
 import Minilib.Matrix

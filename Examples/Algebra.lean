@@ -51,6 +51,15 @@ example (x y : Two) (h : e * x = e * y) : x = y := Group.mul_left_cancel e x y h
 
 /-! ### 3.1.5 群同態 -/
 
+/-- **Lagrange 定理**：有限群的子群大小整除群的大小；質數階群只有平凡子群。 -/
+example {G : Type} [Group G] (elems : List G) (he : FiniteGroup.IsEnum elems) (H : Set G)
+    (hH : GroupHom.IsSubgroup H) : FiniteGroup.card elems H ∣ elems.length :=
+  FiniteGroup.lagrange he hH
+example {G : Type} [Group G] (elems : List G) (he : FiniteGroup.IsEnum elems) (H : Set G)
+    (hH : GroupHom.IsSubgroup H) (hp : NumberTheory.Prime elems.length) :
+    FiniteGroup.card elems H = 1 ∨ FiniteGroup.card elems H = elems.length :=
+  FiniteGroup.subgroup_of_prime he hH hp
+
 /-- **同態是單射 ⇔ 核只有單位元**；核是子群。 -/
 example {G H : Type} [Group G] [Group H] (f : G → H) (hf : GroupHom.IsHom f) :
     Function.Injective f ↔ ∀ a, f a = Monoid.one → a = Monoid.one := GroupHom.injective_iff_ker hf

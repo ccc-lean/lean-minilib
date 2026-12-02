@@ -101,3 +101,4 @@
 | v0.92 | **`Integral`** 新模組（一）——分割 `lastPt`、`Fine`、左端點 Riemann 和 `rsum`、`rsum_append`、**局部估計** `rsum_local`、**加細估計** `rsum_refine`、**兩個細分割的和很接近** `rsum_close`（`mergeSort` 共同加細） |
 | v0.93 | `Integral`（二）——等分分割 `unifPts`／`unif`／`step`、`R`、**`integral`**、`R_cauchy`、`R_tendsTo`、**`integral_approx`**（任何細分割的和趨近積分）、`integral_const`、**`integral_add`**、`integral_const_mul`、**`integral_mono`**、`integral_bounds`、**`integral_add_interval`**；輔助 `rsum_add`、`rsum_const_mul`、`rsum_const`、`rsum_mono`、`rsum_concat`、`eq_zero_of_abs_le`、`abs_le_of_tendsTo` |
 | v0.94 | **`FTC`** 新模組——**第二部分** `ftc2`（每段 MVT：`rsum_mvt`）、**第一部分** `ftc1`（`integral_near`、`deriv_of_little_o`）、**分部積分** `integral_by_parts`；範例 `∫ exp`、`∫ cos` |
+| v0.95 | **`FiniteGroup`** 新模組——`IsEnum`、`card`、`perm_mul_left`、`card_translate`、`coset`、`card_coset`、`card_split`、**Lagrange 定理** `lagrange`、`subgroup_of_prime` |

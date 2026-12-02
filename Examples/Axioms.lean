@@ -84,6 +84,7 @@ import Minilib
 #print axioms Minilib.RealAnalysis.cauchy_iff
 #print axioms Minilib.Series.harmonic_diverges
 #print axioms Minilib.GroupHom.injective_iff_ker
+#print axioms Minilib.FiniteGroup.lagrange
 #print axioms Minilib.RingHom.ker_isIdeal
 #print axioms Minilib.RingHom.field_hom_injective
 #print axioms Minilib.LinearOrderedField.deriv_inverse
