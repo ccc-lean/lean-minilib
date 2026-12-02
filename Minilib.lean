@@ -73,6 +73,7 @@ import Minilib.CExp
 import Minilib.Pi
 import Minilib.Polar
 import Minilib.RootsOfUnity
+import Minilib.RootsSum
 import Minilib.TrigIneq
 import Minilib.PiBounds
 import Minilib.SinLimit

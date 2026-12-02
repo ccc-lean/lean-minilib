@@ -119,4 +119,9 @@ example : Minilib.LinearOrderedField.TendsTo (fun x => Minilib.Trig.sin x * Mini
 example (x : Minilib.Real) (h0 : 0 ≤ x) (h1 : x ≤ Minilib.Trig.halfPi) :
     x ≤ Minilib.Trig.halfPi * Minilib.Trig.sin x := Minilib.Trig.jordan h0 h1
 
+/-- **單位根之和為 0**（v1.66）。 -/
+example (n : Nat) (hn : 2 ≤ n) :
+    Minilib.Binomial.sumRange (fun k => Minilib.npow (Minilib.Complex.omega n) k) n = 0 :=
+  Minilib.Complex.sum_roots_of_unity hn
+
 end Examples.Complex

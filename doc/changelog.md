@@ -172,3 +172,4 @@
 | v1.63 | **Jordan 不等式。** **`Jordan`** 新模組——`neg_sin_convex`、**`jordan`**（`x ≤ (π/2)·sin x`）。行數 18,159 → 18,210 |
 | v1.64 | **Binet 公式。** **`Binet`** 新模組——`sqrt5`、`sqrt5_sq`、`phi`、`psi`、`two_inv`、`phi_sq`（`φ² = φ + 1`）、`phi_sub_psi`、`natCast_fib_add_two`、**`binet`**（`√5·Fₙ = φⁿ − ψⁿ`）。行數 18,210 → 18,276 |
 | v1.65 | **`Fₙ₊₁/Fₙ → φ`。** **`GoldenRatio`** 新模組——`sqrt5_bounds`、`sqrt5_pos`、**`fib_sub_phi`**（`Fₙ₊₁ − φFₙ = ψⁿ`）、`abs_psi_lt_one`、`abs_npow'`、`fib_succ_pos`、**`tendsTo_fib_ratio`**。行數 18,276 → 18,368 |
+| v1.66 | **單位根之和為 0。** **`RootsSum`** 新模組——`omega`、`omega_ne_one`、**`sum_roots_of_unity`**。行數 18,368 → 18,413 |

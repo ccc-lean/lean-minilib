@@ -106,6 +106,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Pi` | **圓周率 `π`**（`cos` 的第一個正零點的兩倍）、`sin (π/2) = 1`、`cos π = −1`、週期 `2π`、**Euler 恆等式** `e^{iπ} + 1 = 0` | 0 |
 | `Minilib.Polar` | `cos (−x) = cos x`、`[0, π]` 上 `sin ≥ 0`、**單位複數都是 `cis θ`**、**極座標** `z = \|z\| cis θ`（`0 ≤ θ < 2π`） | 0 |
 | `Minilib.RootsOfUnity` | **單位根** `cis(2πk/n)ⁿ = 1` 且 `k < n` 時兩兩不同；`(0, π)` 上 `sin > 0`、`cis` 在 `[0, 2π)` 上單射 | 0 |
+| `Minilib.RootsSum` | **單位根之和為 0**：`1 + ω + ⋯ + ωⁿ⁻¹ = 0`（`ω = cis(2π/n)`，`n ≥ 2`） | 0 |
 | `Minilib.TrigIneq` | 三角函數的基本不等式：`\|sin x\|, \|cos x\| ≤ 1`、**`\|sin x\| ≤ \|x\|`**、**`2(1 − cos x) ≤ x²`** | 0 |
 | `Minilib.PiBounds` | **`3 < π < 3.2`**：反覆積分得 `sin`、`cos` 的 Taylor 型上下界（到 `x⁶`），於是 `cos 1.5 > 0 > cos 1.6` | 0 |
 | `Minilib.SinLimit` | **`lim_{x→0} sin x / x = 1`**（`\|sin x / x − 1\| ≤ x²`） | 0 |
@@ -227,6 +228,7 @@ flowchart LR
   CExp --> Pi
   Pi --> Polar
   Polar --> RootsOfUnity
+  RootsOfUnity --> RootsSum
   Polar --> TrigIneq
   TrigIneq --> PiBounds
   PiBounds --> SinLimit
