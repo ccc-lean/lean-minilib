@@ -29,13 +29,13 @@
 | 16 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 26 |
 | 17 | [`Minilib.Series`](../Minilib/Series.lean) | 40 |
 | 18 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
-| 19 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 61 |
+| 19 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 62 |
 | 20 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
 | 21 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
 | 22 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 73 |
 | 23 | [`Minilib.Complex`](../Minilib/Complex.lean) | 78 |
 
-統計：定理 755、定義 110、類別 8、結構 1、實例 23、公理 4。
+統計：定理 756、定義 110、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -1222,6 +1222,7 @@
 | `Point.dist_comm` | 定理 |  |
 | `Point.dist_eq_zero_iff` | 定理 |  |
 | **`Point.dist_triangle`** | 定理 | **三角不等式**：`dist p r ≤ dist p q + dist q r`。 |
+| **`Point.thales`** | 定理 | **Thales 定理**：`M` 是 `AB` 的中點、`\|CM\| = \|AM\|`（`C` 在以 `AB` 為直徑的圓上）⇒ `(A − C)·(B − C) = 0`（直徑所對的圓周角是直角）。 由中線長公式得 `\|CA\|² + \|CB\|² = \|AB\|²`，再用逆畢氏定理。 |
 
 ---
 

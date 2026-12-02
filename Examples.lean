@@ -540,6 +540,10 @@ example (u : Point) : cross u zero = 0 := by
   simp only [cross, zero]
   rw [mul_zero, mul_zero, sub_self]
 
+/-- **Thales 定理**：直徑所對的圓周角是直角。 -/
+example (A B C : Point) (h : distSq C (midpoint A B) = distSq A (midpoint A B)) :
+    dot (subP A C) (subP B C) = 0 := thales A B C h
+
 /-- **中線長公式（Apollonius）**：`|PA|² + |PB|² = 2|PM|² + 2|AM|²`。 -/
 example (P A B : Point) :
     distSq P A + distSq P B = 2 * distSq P (midpoint A B) + 2 * distSq A (midpoint A B) :=

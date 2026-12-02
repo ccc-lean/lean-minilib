@@ -449,6 +449,18 @@ theorem dist_triangle (p q r : Point) : dist p r ≤ dist p q + dist q r := by
   rw [h1, h2]
   exact Real.sqrt_add_le _ _ _ _
 
+/-- **Thales 定理**：`M` 是 `AB` 的中點、`|CM| = |AM|`（`C` 在以 `AB` 為直徑的圓上）⇒
+    `(A − C)·(B − C) = 0`（直徑所對的圓周角是直角）。
+    由中線長公式得 `|CA|² + |CB|² = |AB|²`，再用逆畢氏定理。 -/
+theorem thales (A B C : Point) (h : distSq C (midpoint A B) = distSq A (midpoint A B)) :
+    dot (subP A C) (subP B C) = 0 := by
+  have h1 := apollonius C A B
+  have h2 := apollonius A A B
+  rw [distSq_self, zero_add] at h2
+  rw [h] at h1
+  rw [← h2, distSq_comm C A] at h1
+  exact pythagoras_converse A C B h1.symm
+
 end Point
 
 end Minilib
