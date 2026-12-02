@@ -47,21 +47,22 @@
 | 34 | [`Minilib.Integral`](../Minilib/Integral.lean) | 47 |
 | 35 | [`Minilib.FTC`](../Minilib/FTC.lean) | 7 |
 | 36 | [`Minilib.Fubini`](../Minilib/Fubini.lean) | 20 |
-| 37 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
-| 38 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
-| 39 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
-| 40 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
-| 41 | [`Minilib.LineIntegral`](../Minilib/LineIntegral.lean) | 7 |
-| 42 | [`Minilib.Green`](../Minilib/Green.lean) | 8 |
-| 43 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
-| 44 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
-| 45 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 45 |
-| 46 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
-| 47 | [`Minilib.CExp`](../Minilib/CExp.lean) | 22 |
-| 48 | [`Minilib.Pi`](../Minilib/Pi.lean) | 24 |
-| 49 | [`Minilib.Polar`](../Minilib/Polar.lean) | 4 |
+| 37 | [`Minilib.EVT2`](../Minilib/EVT2.lean) | 7 |
+| 38 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
+| 39 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
+| 40 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
+| 41 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
+| 42 | [`Minilib.LineIntegral`](../Minilib/LineIntegral.lean) | 7 |
+| 43 | [`Minilib.Green`](../Minilib/Green.lean) | 8 |
+| 44 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
+| 45 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
+| 46 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 45 |
+| 47 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
+| 48 | [`Minilib.CExp`](../Minilib/CExp.lean) | 22 |
+| 49 | [`Minilib.Pi`](../Minilib/Pi.lean) | 24 |
+| 50 | [`Minilib.Polar`](../Minilib/Polar.lean) | 4 |
 
-統計：定理 1209、定義 189、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1215、定義 190、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -2008,7 +2009,21 @@
 
 ---
 
-## 37. Minilib.PolyCalculus
+## 37. Minilib.EVT2
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Integral.clamp` | 定義 | 把 `x` 夾進 `[a, b]`。 |
+| `Integral.clamp_mem` | 定理 |  |
+| `Integral.clamp_eq` | 定理 |  |
+| `Integral.abs_clamp_sub` | 定理 |  |
+| `Integral.continuousAt_clamp` | 定理 | 有一致連續模 ⇒ 與 `clamp` 合成後處處連續。 |
+| **`Integral.EVT_min'`** | 定理 | **極值定理**（一致連續模版本）：`f` 在 `[a, b]` 上取得最小值。 |
+| **`Integral.exists_min_rect`** | 定理 | **矩形上的極值定理**：`g` 在 `[a, b] × [c, d]` 上一致連續 ⇒ 取得最小值。 |
+
+---
+
+## 38. Minilib.PolyCalculus
 
 ### 連續與導數
 
@@ -2041,7 +2056,7 @@
 
 ---
 
-## 38. Minilib.Geometry
+## 39. Minilib.Geometry
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2128,7 +2143,7 @@
 
 ---
 
-## 39. Minilib.VectorCalculus
+## 40. Minilib.VectorCalculus
 
 ### 平面曲線
 
@@ -2183,7 +2198,7 @@
 
 ---
 
-## 40. Minilib.FDeriv
+## 41. Minilib.FDeriv
 
 ### 一維輔助：導數 ⇔ 線性誤差界
 
@@ -2241,7 +2256,7 @@
 
 ---
 
-## 41. Minilib.LineIntegral
+## 42. Minilib.LineIntegral
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2255,7 +2270,7 @@
 
 ---
 
-## 42. Minilib.Green
+## 43. Minilib.Green
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2275,7 +2290,7 @@
 
 ---
 
-## 43. Minilib.Prob
+## 44. Minilib.Prob
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2316,7 +2331,7 @@
 
 ---
 
-## 44. Minilib.Stats
+## 45. Minilib.Stats
 
 ### 有限統計
 
@@ -2348,7 +2363,7 @@
 
 ---
 
-## 45. Minilib.DiscreteProb
+## 46. Minilib.DiscreteProb
 
 ### 均勻分佈：`ProbSpace` 公理的具體模型
 
@@ -2422,7 +2437,7 @@
 
 ---
 
-## 46. Minilib.Complex
+## 47. Minilib.Complex
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2548,7 +2563,7 @@
 
 ---
 
-## 47. Minilib.CExp
+## 48. Minilib.CExp
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2592,7 +2607,7 @@
 
 ---
 
-## 48. Minilib.Pi
+## 49. Minilib.Pi
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2623,7 +2638,7 @@
 
 ---
 
-## 49. Minilib.Polar
+## 50. Minilib.Polar
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

@@ -63,4 +63,9 @@ example (a b c d : Minilib.Real) (hab : a ≤ b) (hcd : c ≤ d) :
     integral (fun _ => integral (fun _ => (1 : Minilib.Real) - 0) c d) a b = (b - a) * (d - c) :=
   green_area hab hcd
 
+/-- **矩形上的極值定理**（v1.21）。 -/
+example (g : Minilib.Real → Minilib.Real → Minilib.Real) (a b c d : Minilib.Real) (hab : a ≤ b) (hcd : c ≤ d)
+    (hu : UnifOn2 g a b c d) : ∃ x y, a ≤ x ∧ x ≤ b ∧ c ≤ y ∧ y ≤ d ∧
+      ∀ x' y', a ≤ x' → x' ≤ b → c ≤ y' → y' ≤ d → g x y ≤ g x' y' := exists_min_rect hab hcd hu
+
 end Examples.Integral
