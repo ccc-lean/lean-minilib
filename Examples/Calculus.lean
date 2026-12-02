@@ -243,4 +243,8 @@ example (Fn : Nat → Minilib.Real → Minilib.Real) (f : Minilib.Real → Minil
     (hU : UnifConv Fn f) (hc : ∀ n, ContinuousOn (Fn n) a b) : ContinuousOn f a b :=
   continuousOn_of_unif hU hc
 
+/-- **Heine–Borel（開覆蓋版）**（v1.99）。 -/
+example (p q : Minilib.Real) (a b : Nat → Minilib.Real) (h : ∀ x, p ≤ x → x ≤ q → ∃ n, a n < x ∧ x < b n) :
+    ∃ N, ∀ x, p ≤ x → x ≤ q → ∃ n, n < N ∧ a n < x ∧ x < b n := Minilib.RealAnalysis.finite_subcover h
+
 end Examples.Calculus

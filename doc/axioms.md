@@ -616,6 +616,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 
 **無新增公理**（用到完備性：下確界、級數；選擇公理 `Classical.choose` 選覆蓋）。
 
+## 16.11 Heine–Borel（開覆蓋版）（`Minilib/HeineBorelCover.lean`）
+
+**無新增公理**（用到完備性：Bolzano–Weierstrass；選擇公理取反例數列）。
+
 ## 已知可再緊縮處
 
 - 環的 `right_distrib` 可由 `left_distrib`＋`mul_comm` 導出（僅在交換環中）；
