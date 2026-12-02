@@ -36,6 +36,7 @@ import Minilib.PolyCalculus
 import Minilib.Geometry
 import Minilib.VectorCalculus
 import Minilib.FDeriv
+import Minilib.LineIntegral
 import Minilib.ProbStat
 import Minilib.Complex
 import Minilib.CExp

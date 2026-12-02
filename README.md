@@ -57,6 +57,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Sqrt` | 平方根（由 IVT）、Cauchy–Schwarz、Minkowski 三角不等式、二次方程求根公式 | 0 |
 | `Minilib.VectorCalculus` | 平面曲線的導數、圓的切線垂直半徑、偏導數、梯度、散度、旋度、**Schwarz 定理** | 0 |
 | `Minilib.FDeriv` | 平面全微分：⇒ 偏導與連續、線性法則、**C¹ 判準**、**曲線上的鏈式法則** | 0 |
+| `Minilib.LineIntegral` | **線積分** `∫_γ F·dr`、線性、**梯度定理** `∫_γ ∇φ·dr = φ(γ(b)) − φ(γ(a))`、保守場環路積分為零、與路徑無關 | 0 |
 | `Minilib.Geometry` | 座標點、距離（平方）、內外積、共線、畢氏定理、平行四邊形定律、三角不等式、**外心存在** | 0 |
 | `Minilib.Prob` | 機率空間公理、Bayes、獨立性、Boole 不等式 | 類別欄位 |
 | `Minilib.Stats` | 有限統計：總和、平均數、變異數、`Var = E[X²] − E[X]²` | 0 |
@@ -120,6 +121,8 @@ flowchart LR
   Geometry --> VectorCalculus
   RealAnalysis --> VectorCalculus
   VectorCalculus --> FDeriv
+  FDeriv --> LineIntegral
+  FTC --> LineIntegral
   Real --> Prob
   Real --> Stats
   Prob --> DiscreteProb

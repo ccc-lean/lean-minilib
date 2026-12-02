@@ -237,6 +237,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 **曲線上的鏈式法則** `fderiv_comp_curve` 都**不需完備性**（只用導數的線性誤差界）；
 只有 **C¹ 判準** `fderiv_of_continuous_partials`（以及用它的 `fderiv_xy`）因為用了均值定理而依賴完備性。
 
+## 13.5 線積分（`Minilib/LineIntegral.lean`）
+
+**無新增公理。** 線積分是一維 Riemann 積分；梯度定理由曲線上的鏈式法則與微積分基本定理得到。
+
 ## 14. 級數（`Minilib/Series.lean`）
 
 **無新增公理。** 收斂判別都經由單調收斂定理，因此依賴完備性；

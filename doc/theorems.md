@@ -50,13 +50,14 @@
 | 37 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
 | 38 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
 | 39 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
-| 40 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
-| 41 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
-| 42 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 45 |
-| 43 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
-| 44 | [`Minilib.CExp`](../Minilib/CExp.lean) | 22 |
+| 40 | [`Minilib.LineIntegral`](../Minilib/LineIntegral.lean) | 7 |
+| 41 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
+| 42 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
+| 43 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 45 |
+| 44 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
+| 45 | [`Minilib.CExp`](../Minilib/CExp.lean) | 22 |
 
-統計：定理 1151、定義 184、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1157、定義 185、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -2204,7 +2205,21 @@
 
 ---
 
-## 40. Minilib.Prob
+## 40. Minilib.LineIntegral
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Point.lineIntegral`** | 定義 | **線積分** `∫_γ F · dr = ∫ₐᵇ F(γ(t)) · γ'(t) dt`。 |
+| `Point.lineIntegral_add` | 定理 | 線積分對向量場相加。 |
+| `Point.lineIntegral_scale` | 定理 | 線積分對向量場的常數倍。 |
+| **`Point.line_integral_grad`** | 定理 | **梯度定理**：`φ` 在曲線上每點全微分、梯度為 `F`，`γ` 的速度為 `γ'`，被積函數連續 ⇒ `∫_γ F · dr = φ(γ(b)) − φ(γ(a))`。 |
+| **`Point.line_integral_grad_closed`** | 定理 | **保守場的環路積分為零**：閉曲線 `γ(a) = γ(b)` 上 `∮ ∇φ · dr = 0`。 |
+| **`Point.line_integral_grad_indep`** | 定理 | **與路徑無關**：兩條端點相同的曲線上，保守場的線積分相等。 |
+| `Point.line_integral_xy` | 定理 | 範例：`F(x, y) = (y, x) = ∇(xy)`，沿任何（可微）曲線的線積分等於 `x y` 在端點的差。 |
+
+---
+
+## 41. Minilib.Prob
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2245,7 +2260,7 @@
 
 ---
 
-## 41. Minilib.Stats
+## 42. Minilib.Stats
 
 ### 有限統計
 
@@ -2277,7 +2292,7 @@
 
 ---
 
-## 42. Minilib.DiscreteProb
+## 43. Minilib.DiscreteProb
 
 ### 均勻分佈：`ProbSpace` 公理的具體模型
 
@@ -2351,7 +2366,7 @@
 
 ---
 
-## 43. Minilib.Complex
+## 44. Minilib.Complex
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2477,7 +2492,7 @@
 
 ---
 
-## 44. Minilib.CExp
+## 45. Minilib.CExp
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
