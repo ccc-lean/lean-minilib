@@ -49,6 +49,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.BernoulliProc` | **機率 (1)**：**Bernoulli 過程**（`Aₙ` 與由前 `n` 個決定的事件獨立）、成功數 `Sₙ`，**`P(Sₙ = k) = C(n, k) pᵏ(1 − p)ⁿ⁻ᵏ`** | 0 |
 | `Minilib.BernoulliMoments` | **機率 (2)**：二項分布的離散期望、遞迴 `E g(Sₙ₊₁) = E((1−p)g(Sₙ) + p g(Sₙ+1))`；均值、變異數 `np(1 − p)`、**四階中心動差 `≤ 3n²`** | 0 |
 | `Minilib.BernoulliMarkov` | **機率 (3)**：由成功數決定的事件可測且 `P(c(Sₙ)) = Σ [c k] P(Sₙ = k)`；**四階 Markov 不等式** `t⁴ P(\|Sₙ − np\| ≥ t) ≤ 3n²` | 0 |
+| `Minilib.StrongLLN` | **機率 (4)**：**強大數法則**（Bernoulli）——存在零測集 `N`，`x ∉ N` ⇒ `Sₙ(x)/n → p`（四階 Markov＋Borel–Cantelli） | 0 |
 | `Minilib.Function` | 單射、滿射、雙射、合成、反函數、與 `image`／`preimage` 的關係、**Cantor 定理** | 0 |
 | `Minilib.SetTheory` | **Knaster–Tarski 不動點定理**（集合版）、**Schröder–Bernstein 定理**、**可數性**（`ℕ × ℕ ≅ ℕ`、`ℤ ≅ ℕ`、可數個可數集的併可數、`Set ℕ` 不可數） | 0 |
 | `Minilib.Finite` | **鴿籠原理**：`Fin n → Fin m` 單射 ⇒ `n ≤ m`、碰撞形式 | 0 |
@@ -174,6 +175,9 @@ flowchart LR
   Binomial --> BernoulliProc
   BernoulliProc --> BernoulliMoments
   BernoulliMoments --> BernoulliMarkov
+  BernoulliMarkov --> StrongLLN
+  BorelCantelli --> StrongLLN
+  InvSquares --> StrongLLN
   CaraTheorem --> LebesgueMeasure
   LebesgueOuter --> IntervalLength
   HeineBorelCover --> IntervalLength

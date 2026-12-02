@@ -184,4 +184,12 @@ example {α : Type} {M : Minilib.MeasureTheory.SigmaAlgebra α} {m : Minilib.Mea
     t * t * t * t * m.μ (B.Ev n fun k => t ≤ Minilib.LinearOrderedField.abs (B.dev n k))
       ≤ 3 * (Minilib.natCast n * Minilib.natCast n) := B.markov4 n ht
 
+/-- **強大數法則**（v1.105）。 -/
+example {α : Type} {M : Minilib.MeasureTheory.SigmaAlgebra α} {m : Minilib.MeasureTheory.FiniteMeasure M}
+    (B : Minilib.MeasureTheory.BernoulliProc m) :
+    ∃ N, M.meas N ∧ m.μ N = 0 ∧ ∀ x, x ∉ N →
+      Minilib.LinearOrderedField.SeqTendsTo
+        (fun n => Minilib.natCast (B.cnt (n + 1) x) * Minilib.Field.inv (Minilib.natCast n + 1)) B.p :=
+  B.strong_lln
+
 end Examples.ProbStat
