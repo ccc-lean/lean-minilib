@@ -158,4 +158,10 @@ example {R : Type} [CommRing R] (A B : Matrix.Mat 2 R) :
 example {R : Type} [CommRing R] (A : Matrix.Mat 2 R) :
     A * Matrix.adj2 A = Matrix.smul (Matrix.det2 A) Matrix.one := Matrix.mul_adj2 A
 
+/-- **Cramer 法則**（2×2）：`D = ad − bc ≠ 0` 時，`x = (ed − bf)/D` 是第一式的解。 -/
+example {F : Type} [Field F] (a b c d e f : F) (h : a * d - b * c ≠ 0) :
+    a * ((e * d - b * f) * Field.inv (a * d - b * c))
+      + b * ((a * f - e * c) * Field.inv (a * d - b * c)) = e :=
+  (Matrix.cramer2 a b c d e f h).1
+
 end Examples.Algebra

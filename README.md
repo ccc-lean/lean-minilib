@@ -23,7 +23,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Algebra` | 群、環、交換環、域；`ring_ac` 迷你正規化 tactic | 類別欄位 |
 | `Minilib.GroupHom` | 群同態（保單位元、反元素）、子群、核與像是子群、**單射 ⇔ 核平凡** | 0 |
 | `Minilib.Binomial` | 二項式係數（Pascal、對稱性、`Σ C(n,k) = 2ⁿ`）、自然數倍、有限和、等比數列求和、**二項式定理**（任意交換環） | 0 |
-| `Minilib.Matrix` | 任意交換環上的 `n×n` 矩陣：有限和、乘法結合律、分配律、單位矩陣、`(AB)ᵀ = BᵀAᵀ`、跡 `tr(AB) = tr(BA)`；2×2 行列式乘法性、伴隨矩陣與反矩陣、Cayley–Hamilton；3×3 行列式 | 0 |
+| `Minilib.Matrix` | 任意交換環上的 `n×n` 矩陣：有限和、乘法結合律、分配律、單位矩陣、`(AB)ᵀ = BᵀAᵀ`、跡 `tr(AB) = tr(BA)`；2×2 行列式乘法性、伴隨矩陣與反矩陣、**Cramer 法則**、Cayley–Hamilton；3×3 行列式 | 0 |
 | `Minilib.Polynomial` | 係數串列多項式、求值同態、因式定理、`n` 次至多 `n` 根 | 0 |
 | `Minilib.Order` | 泛型線性有序域、序引理、`abs`／`min`／`max` | 類別欄位 |
 | `Minilib.Real` | 公理化實數、自然數嵌入、Archimedean、√2 | 3 |
@@ -37,7 +37,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Sqrt` | 平方根（由 IVT）、Cauchy–Schwarz、Minkowski 三角不等式、二次方程求根公式 | 0 |
 | `Minilib.VectorCalculus` | 平面曲線的導數、圓的切線垂直半徑、偏導數、梯度、散度、旋度、**Schwarz 定理** | 0 |
 | `Minilib.FDeriv` | 平面全微分：⇒ 偏導與連續、線性法則、**C¹ 判準**、**曲線上的鏈式法則** | 0 |
-| `Minilib.Geometry` | 座標點、距離（平方）、內外積、共線、畢氏定理、平行四邊形定律、三角不等式 | 0 |
+| `Minilib.Geometry` | 座標點、距離（平方）、內外積、共線、畢氏定理、平行四邊形定律、三角不等式、**外心存在** | 0 |
 | `Minilib.Prob` | 機率空間公理、Bayes、獨立性、Boole 不等式 | 類別欄位 |
 | `Minilib.Stats` | 有限統計：總和、平均數、變異數、`Var = E[X²] − E[X]²` | 0 |
 | `Minilib.DiscreteProb` | 均勻模型、n-ary 全機率、期望值、Markov、Chebyshev | 0 |
@@ -75,6 +75,7 @@ flowchart LR
   Polynomial --> PolyCalculus
   RealAnalysis --> PolyCalculus
   Sqrt --> Geometry
+  Matrix --> Geometry
   Geometry --> VectorCalculus
   RealAnalysis --> VectorCalculus
   VectorCalculus --> FDeriv
@@ -95,13 +96,13 @@ flowchart LR
 |---|---|
 | 數論 | **算術基本定理**（質因數分解存在且唯一）、**Bézout 恆等式**、**中國剩餘定理**、**費馬小定理** `p ∣ aᵖ − a`、**質數有無限多個**（Euclid）、每個 `n ≥ 2` 都有質因數、**Euclid 引理**、`x² = p·y²` 無正整數解 |
 | 集合與函數 | 德摩根律、**Knaster–Tarski 不動點定理**、**Schröder–Bernstein 定理**、**鴿籠原理**、**雙射 ⇔ 有雙邊反函數**、**Cantor 定理**（無 `α → Set α` 的滿射） |
-| 代數 | **二項式定理**（任意交換環）、**Vieta 公式**與二次式因式分解、群同態單射 ⇔ 核平凡、矩陣乘法結合律、2×2 的 `det(AB) = det A · det B` 與 **Cayley–Hamilton**、複數是域（`instance : Field Complex`）、`i² = −1`、`\|zw\| = \|z\|\|w\|`、**每個複數都有平方根**、**複係數二次方程必有根** |
+| 代數 | **二項式定理**（任意交換環）、**Vieta 公式**與二次式因式分解、群同態單射 ⇔ 核平凡、矩陣乘法結合律、2×2 的 `det(AB) = det A · det B`、**Cramer 法則**與 **Cayley–Hamilton**、複數是域（`instance : Field Complex`）、`i² = −1`、`\|zw\| = \|z\|\|w\|`、**每個複數都有平方根**、**複係數二次方程必有根** |
 | 多項式 | 求值是環同態、因式定理、`n` 次多項式至多 `n` 個根、**奇次實多項式必有實根**、實係數多項式的複數根成對 |
 | 實數 | Archimedean 性質、√2 存在、**對每個質數 p，√p 是無理數**、非負實數開方、**二次方程求根公式**（對任意域） |
 | 級數 | **幾何級數** `Σ rⁿ = 1/(1 − r)`、**調和級數發散**、**交錯級數判別法**、等差與等比數列求和、平方和與奇數和、比較判別法、絕對收斂 ⇒ 收斂、比值判別法、`exp` 收斂、`exp 0 = 1`、`1 + x ≤ exp x` |
 | 分析 | ε-δ 極限與導數（含商的求導法則、鏈式法則、反函數的導數、`(xⁿ)' = n·xⁿ⁻¹`）、夾擠定理、導數符號決定單調、**L'Hôpital 法則**、**Taylor 定理**（二階、Lagrange 餘項）、**中間值定理**、**極值定理**、Rolle、**均值定理**、**單調收斂定理**、**Bolzano–Weierstrass**、**Cauchy 判準**（收斂 ⇔ Cauchy）、**Heine–Cantor**（均勻連續）、**一維不動點定理**、**壓縮映射定理**、**Darboux 定理**（導函數的中間值性質）、連續 ⇔ 保持數列收斂、**Schwarz 定理**（混合偏導可交換）、全微分與多變數鏈式法則 |
 | 不等式 | **n 維 Cauchy–Schwarz**、三角不等式與反向三角不等式、**Jensen 不等式**（凸函數）、**Bernoulli 不等式**、Cauchy–Schwarz、Minkowski、**算幾不等式**、Markov、Chebyshev |
-| 幾何 | **畢氏定理**、**餘弦定理**、**Thales 定理**、中線長公式（Apollonius）、平行四邊形定律、距離三角不等式、圓的切線垂直半徑 |
+| 幾何 | **畢氏定理**、**餘弦定理**、**Thales 定理**、**外心存在**、中線長公式（Apollonius）、平行四邊形定律、距離三角不等式、圓的切線垂直半徑 |
 | 機率 | **Bayes 定理**、期望值的線性性、Boole 不等式、變異數的平移與縮放、全機率公式、獨立性、變異數公式 `E[X²] − E[X]²` |
 
 完整清單見 [`doc/theorems.md`](doc/theorems.md)（由原始碼自動產生）。

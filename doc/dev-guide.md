@@ -408,6 +408,7 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `Field.quadratic_eq_zero_iff` | `quadratic_eq_zero_iff` | 同樣要求給出 `s` 使判別式 `= s * s`；本庫以參數 `t = 1 + 1` 代表 2 |
 | `Field.vieta` | `vieta_formula_quadratic` | |
 | `Point.thales` | `EuclideanGeometry.Sphere.thales_theorem` | Mathlib 用角度敘述 |
+| `Point.circumcenter_exists` | `Affine.Simplex.dist_circumcenter_eq_circumradius` | Mathlib 對任意維單形 |
 | `Real.quadratic_formula` | `quadratic_eq_zero_iff` | 實數特例，`s = √D` |
 | `Complex.csqrt` | `Complex.cpow` 取 `1/2` | Mathlib 經由複數指數；本庫用實數開方的公式直接構造 |
 | `Complex.I_mul_I` | `Complex.I_mul_I` | 同名 |
@@ -418,6 +419,7 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `Matrix.det2_mul` | `Matrix.det_mul` | Mathlib 對一般 `n` |
 | `Matrix.det2_transpose`、`det3_transpose` | `Matrix.det_transpose` | |
 | `Matrix.mul_adj2` | `Matrix.mul_adjugate` | |
+| `Matrix.cramer2` | `Matrix.mulVec_cramer` | Mathlib 對一般 `n` |
 | `Matrix.trace_mul_comm` | `Matrix.trace_mul_comm` | 同名 |
 | `Matrix.cayley_hamilton2` | `Matrix.aeval_self_charpoly` | Mathlib 對一般 `n`，用特徵多項式 |
 | `Binomial.binomial` | `add_pow` | Mathlib 用 `Finset.range` 的和與 `Nat.cast` |

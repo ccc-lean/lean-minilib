@@ -84,4 +84,9 @@ example (P A B : Point) :
 example (p q r : Point) :
     distSq p r = distSq p q + distSq r q - 2 * dot (subP p q) (subP r q) := law_of_cosines p q r
 
+/-- **外心存在**：不共線的三點有一點到三頂點等距。 -/
+example (A B C : Point) (h : ¬ collinear A B C) :
+    ∃ O : Point, distSq O A = distSq O B ∧ distSq O A = distSq O C :=
+  circumcenter_exists A B C h
+
 end Examples.Geometry

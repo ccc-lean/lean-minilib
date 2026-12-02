@@ -6,9 +6,11 @@
 
 距離先以「距離平方」`distSq` 表示（多數定理不需開方）；
 v0.28 起另有真正的距離 `dist = √distSq` 與三角不等式（用 `Sqrt`）。
+v0.81 起有**外心存在**（`circumcenter_exists`，用 `Matrix.cramer2` 解中垂線方程組）。
 -/
 
 import Minilib.Sqrt
+import Minilib.Matrix
 
 set_option autoImplicit false
 
@@ -460,6 +462,51 @@ theorem thales (A B C : Point) (h : distSq C (midpoint A B) = distSq A (midpoint
   rw [h] at h1
   rw [← h2, distSq_comm C A] at h1
   exact pythagoras_converse A C B h1.symm
+
+/-! ## 外心 -/
+
+/-- 一維展開：`(a + p − b)² + (b − a)·2p = p² + (b − a)²`。 -/
+theorem sq_shift (a p b : Real) :
+    sq (a + p - b) + (b - a) * (p + p) = sq (a + p - a) + sq (b - a) := by
+  have h : a + p - a = p := by rw [add_comm a p, add_sub_cancel]
+  rw [h]; unfold sq
+  ring_ac_cancel (a * p + a * p + b * p + b * p)
+
+/-- 若 `2 (B − A)·P = |B − A|²`，則 `O = A + P` 到 `A`、`B` 等距。 -/
+theorem equidist_of_dot (A B : Point) (p1 p2 : Real)
+    (h : (B.1 - A.1) * (p1 + p1) + (B.2 - A.2) * (p2 + p2) = sq (B.1 - A.1) + sq (B.2 - A.2)) :
+    distSq ((A.1 + p1, A.2 + p2) : Point) A = distSq ((A.1 + p1, A.2 + p2) : Point) B := by
+  show sq (A.1 + p1 - A.1) + sq (A.2 + p2 - A.2) = sq (A.1 + p1 - B.1) + sq (A.2 + p2 - B.2)
+  have hx := sq_shift A.1 p1 B.1
+  have hy := sq_shift A.2 p2 B.2
+  apply add_right_cancel _ ((B.1 - A.1) * (p1 + p1) + (B.2 - A.2) * (p2 + p2))
+  calc sq (A.1 + p1 - A.1) + sq (A.2 + p2 - A.2)
+        + ((B.1 - A.1) * (p1 + p1) + (B.2 - A.2) * (p2 + p2))
+      = sq (A.1 + p1 - A.1) + sq (A.2 + p2 - A.2) + (sq (B.1 - A.1) + sq (B.2 - A.2)) := by
+        rw [h]
+    _ = (sq (A.1 + p1 - A.1) + sq (B.1 - A.1)) + (sq (A.2 + p2 - A.2) + sq (B.2 - A.2)) := by
+        ring_ac
+    _ = (sq (A.1 + p1 - B.1) + (B.1 - A.1) * (p1 + p1))
+        + (sq (A.2 + p2 - B.2) + (B.2 - A.2) * (p2 + p2)) := by rw [hx, hy]
+    _ = _ := by ring_ac
+
+/-- **三角形外心存在**：三點不共線 ⇒ 有一點到三頂點等距。 -/
+theorem circumcenter_exists (A B C : Point) (h : ¬ collinear A B C) :
+    ∃ O : Point, distSq O A = distSq O B ∧ distSq O A = distSq O C := by
+  -- 以 `u = B − A`、`v = C − A` 解 `u·Q = |u|²`、`v·Q = |v|²`，取 `O = A + Q/2`
+  have hD : (B.1 - A.1) * (C.2 - A.2) - (B.2 - A.2) * (C.1 - A.1) ≠ 0 := h
+  obtain ⟨h1, h2⟩ := Matrix.cramer2 (B.1 - A.1) (B.2 - A.2) (C.1 - A.1) (C.2 - A.2)
+    (sq (B.1 - A.1) + sq (B.2 - A.2)) (sq (C.1 - A.1) + sq (C.2 - A.2)) hD
+  generalize (sq (B.1 - A.1) + sq (B.2 - A.2)) * (C.2 - A.2)
+    - (B.2 - A.2) * (sq (C.1 - A.1) + sq (C.2 - A.2)) = X at h1 h2
+  generalize inv ((B.1 - A.1) * (C.2 - A.2) - (B.2 - A.2) * (C.1 - A.1)) = k at h1 h2
+  generalize (B.1 - A.1) * (sq (C.1 - A.1) + sq (C.2 - A.2))
+    - (sq (B.1 - A.1) + sq (B.2 - A.2)) * (C.1 - A.1) = Y at h1 h2
+  have hh : ∀ z : Real, inv 2 * z + inv 2 * z = z := fun z => by
+    rw [← right_distrib]; exact (congrArg (· * z) inv_natCast_pair).trans (one_mul z)
+  refine ⟨(A.1 + inv 2 * (X * k), A.2 + inv 2 * (Y * k)), ?_, ?_⟩
+  · exact equidist_of_dot A B _ _ (by rw [hh, hh]; exact h1)
+  · exact equidist_of_dot A C _ _ (by rw [hh, hh]; exact h2)
 
 end Point
 

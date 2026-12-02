@@ -9,6 +9,8 @@
   **乘法結合律**、分配律、`IA = AI = A`、`(AB)ᵀ = BᵀAᵀ`。
 - 小維度行列式（v0.53）：2×2 的**乘法性** `det2_mul`、**伴隨矩陣公式** `mul_adj2`、
   **反矩陣** `mul_inv2`（域上、`det ≠ 0`）、`det Aᵀ = det A`、**Cayley–Hamilton** `cayley_hamilton2`；3×3 的 Sarrus 公式 `det3` 與 `det3_transpose`。
+- **2×2 Cramer 法則**（v0.81）`cramer2`：`D = ad − bc ≠ 0` ⇒ `x = (ed − bf)/D`、`y = (af − ec)/D` 是解；
+  `cramer2_unique`：任何解都滿足 `xD = ed − bf`、`yD = af − ec`。
   3×3 乘法性用 `ring_ac` 直接展開（約 288 項）逾時，需要多線性＋交錯性，歸入一般行列式的規劃。
   一般 `n` 的行列式需要排列與交錯多線性理論，暫不做（見 `doc/roadmap.md`）。
 -/
@@ -368,6 +370,29 @@ theorem det2_transpose (A : Mat 2 R) : det2 (transpose A) = det2 A := by
 theorem mul_inv2 {F : Type} [Field F] (A : Mat 2 F) (h : det2 A ≠ 0) :
     A * smul (Field.inv (det2 A)) (adj2 A) = one := by
   rw [mul_smul, mul_adj2, smul_smul, mul_comm, Field.mul_inv_cancel _ h, one_smul]
+
+/-- 2×2 Cramer：`ax + by = e`、`cx + dy = f`、`D = ad − bc ≠ 0` ⇒ `x = (ed − bf)/D`、`y = (af − ec)/D` 是解。 -/
+theorem cramer2 {F : Type} [Field F] (a b c d e f : F) (h : a * d - b * c ≠ 0) :
+    a * ((e * d - b * f) * Field.inv (a * d - b * c)) + b * ((a * f - e * c) * Field.inv (a * d - b * c)) = e ∧
+    c * ((e * d - b * f) * Field.inv (a * d - b * c)) + d * ((a * f - e * c) * Field.inv (a * d - b * c)) = f := by
+  have key : ∀ (p q X Y t : F), p * (X * t) + q * (Y * t) = (p * X + q * Y) * t := by
+    intro p q X Y t; ring_ac
+  have h1 : a * (e * d - b * f) + b * (a * f - e * c) = e * (a * d - b * c) := by
+    ring_ac_cancel (a * b * f)
+  have h2 : c * (e * d - b * f) + d * (a * f - e * c) = f * (a * d - b * c) := by
+    ring_ac_cancel (c * d * e)
+  refine ⟨?_, ?_⟩
+  · rw [key, h1, Ring.mul_assoc, Field.mul_inv_cancel _ h, Ring.mul_one]
+  · rw [key, h2, Ring.mul_assoc, Field.mul_inv_cancel _ h, Ring.mul_one]
+
+/-- 解唯一：`ax + by = e`、`cx + dy = f` ⇒ `x·D = ed − bf`、`y·D = af − ec`。 -/
+theorem cramer2_unique {F : Type} [Field F] (a b c d e f x y : F)
+    (h1 : a * x + b * y = e) (h2 : c * x + d * y = f) :
+    x * (a * d - b * c) = e * d - b * f ∧ y * (a * d - b * c) = a * f - e * c := by
+  subst h1 h2
+  refine ⟨?_, ?_⟩
+  · ring_ac_cancel_left (b * d * y)
+  · ring_ac_cancel_left (a * c * x)
 
 end Matrix
 

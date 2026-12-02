@@ -21,7 +21,7 @@
 | 8 | [`Minilib.GroupHom`](../Minilib/GroupHom.lean) | 11 |
 | 9 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
 | 10 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 23 |
-| 11 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 49 |
+| 11 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 51 |
 | 12 | [`Minilib.Order`](../Minilib/Order.lean) | 99 |
 | 13 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
 | 14 | [`Minilib.Limits`](../Minilib/Limits.lean) | 52 |
@@ -32,7 +32,7 @@
 | 19 | [`Minilib.Series`](../Minilib/Series.lean) | 50 |
 | 20 | [`Minilib.Contraction`](../Minilib/Contraction.lean) | 7 |
 | 21 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
-| 22 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 62 |
+| 22 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
 | 23 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
 | 24 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
 | 25 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
@@ -40,7 +40,7 @@
 | 27 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 31 |
 | 28 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
 
-統計：定理 803、定義 114、類別 8、結構 1、實例 23、公理 4。
+統計：定理 808、定義 114、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -661,6 +661,8 @@
 | **`Matrix.det3_transpose`** | 定理 | **`det Aᵀ = det A`**（3×3）。 |
 | `Matrix.det2_transpose` | 定理 | `det Aᵀ = det A`（2×2）。 |
 | **`Matrix.mul_inv2`** | 定理 | **2×2 反矩陣**（域上）：`det A ≠ 0` ⇒ `A · (det A)⁻¹·adj(A) = I`。 |
+| `Matrix.cramer2` | 定理 | 2×2 Cramer：`ax + by = e`、`cx + dy = f`、`D = ad − bc ≠ 0` ⇒ `x = (ed − bf)/D`、`y = (af − ec)/D` 是解。 |
+| `Matrix.cramer2_unique` | 定理 | 解唯一：`ax + by = e`、`cx + dy = f` ⇒ `x·D = ed − bf`、`y·D = af − ec`。 |
 
 ---
 
@@ -1321,6 +1323,14 @@
 | `Point.dist_eq_zero_iff` | 定理 |  |
 | **`Point.dist_triangle`** | 定理 | **三角不等式**：`dist p r ≤ dist p q + dist q r`。 |
 | **`Point.thales`** | 定理 | **Thales 定理**：`M` 是 `AB` 的中點、`\|CM\| = \|AM\|`（`C` 在以 `AB` 為直徑的圓上）⇒ `(A − C)·(B − C) = 0`（直徑所對的圓周角是直角）。 由中線長公式得 `\|CA\|² + \|CB\|² = \|AB\|²`，再用逆畢氏定理。 |
+
+### 外心
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Point.sq_shift` | 定理 | 一維展開：`(a + p − b)² + (b − a)·2p = p² + (b − a)²`。 |
+| `Point.equidist_of_dot` | 定理 | 若 `2 (B − A)·P = \|B − A\|²`，則 `O = A + P` 到 `A`、`B` 等距。 |
+| **`Point.circumcenter_exists`** | 定理 | **三角形外心存在**：三點不共線 ⇒ 有一點到三頂點等距。 |
 
 ---
 
