@@ -39,6 +39,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.BorelCantelli` | **測度論 (4)**：**Borel–Cantelli 第一引理** `Σ μ(Aₙ) < ∞` ⇒ `μ(limsup Aₙ) = 0`；尾部級數 | 0 |
 | `Minilib.MeasureExamples` | **測度論 (5)**：**Dirac 測度**、測度的和與非負倍數、**機率測度** `μ(univ) = 1`、`P(Aᶜ) = 1 − P(A)` | 0 |
 | `Minilib.OuterMeasure` | **測度論 (6)**：**外測度**（定義在所有集合上、單調、可數次可加）；非負、有限次可加 | 0 |
+| `Minilib.Caratheodory` | **測度論 (7)**：**Carathéodory 可測集**構成代數（空集、補集、聯集、交集、差集），外測度在其上有限可加 | 0 |
 | `Minilib.Function` | 單射、滿射、雙射、合成、反函數、與 `image`／`preimage` 的關係、**Cantor 定理** | 0 |
 | `Minilib.SetTheory` | **Knaster–Tarski 不動點定理**（集合版）、**Schröder–Bernstein 定理**、**可數性**（`ℕ × ℕ ≅ ℕ`、`ℤ ≅ ℕ`、可數個可數集的併可數、`Set ℕ` 不可數） | 0 |
 | `Minilib.Finite` | **鴿籠原理**：`Fin n → Fin m` 單射 ⇒ `n ≤ m`、碰撞形式 | 0 |
@@ -154,6 +155,7 @@ flowchart LR
   MeasureCont --> BorelCantelli
   BorelCantelli --> MeasureExamples
   MeasureExamples --> OuterMeasure
+  OuterMeasure --> Caratheodory
   Series --> Measure
   Logic --> NumberTheory
   Set --> Function

@@ -201,3 +201,4 @@
 | v1.92 | **測度論 (4)：Borel–Cantelli 第一引理。** **`BorelCantelli`** 新模組——`limsupSet`、`mem_limsupSet`、`hasSum_tail`、**`borel_cantelli`**。行數 20,252 → 20,320 |
 | v1.93 | **測度論 (5)：測度的例子。** **`MeasureExamples`** 新模組——`partialSum_indicator`、**`dirac`**、`add`、`smul`、**`IsProb`**、`prob_compl`、`dirac_isProb`；並把 `QuadResidue` 中已棄用的 `if_pos`／`if_neg` 換成 `ite_eq_left`／`ite_eq_right`。行數 20,320 → 20,420 |
 | v1.94 | **測度論 (6)：外測度。** **`OuterMeasure`** 新模組——`OuterMeasure`、`nonneg`、**`union_le`**、`FiniteMeasure.toOuter`。行數 20,420 → 20,492 |
+| v1.95 | **測度論 (7)：Carathéodory 可測集。** **`Caratheodory`** 新模組——`IsCara`、`inter_union_diff`、`isCara_of_le`、`isCara_empty`、**`isCara_compl`**、`isCara_univ`、**`isCara_union`**、`isCara_inter`、`isCara_diff`、**`add_inter`**。行數 20,492 → 20,585 |

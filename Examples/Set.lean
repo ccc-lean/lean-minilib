@@ -141,4 +141,8 @@ example (x : Nat) : (Minilib.MeasureTheory.dirac x).IsProb := Minilib.MeasureThe
 example (m : Minilib.MeasureTheory.OuterMeasure Nat) (s t : Set Nat) :
     m.μ (s ∪ t) ≤ m.μ s + m.μ t := m.union_le s t
 
+/-- **Carathéodory 可測集對聯集封閉**（v1.95）。 -/
+example (m : Minilib.MeasureTheory.OuterMeasure Nat) (s t : Set Nat) (hs : m.IsCara s) (ht : m.IsCara t) :
+    m.IsCara (s ∪ t) := m.isCara_union hs ht
+
 end Examples.Set
