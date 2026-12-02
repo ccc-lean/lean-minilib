@@ -180,3 +180,4 @@
 | v1.71 | **二項式係數恆等式。** **`ChooseIdent`** 新模組——`sumN`、**`hockey_stick`**、`sumN_choose_succ`、**`sum_choose_nat`**、`sumN_shift`、`sumN_mul`、**`sum_mul_choose`**。行數 18,666 → 18,742 |
 | v1.72 | **Vandermonde 恆等式。** **`Vandermonde`** 新模組——`sumN_add`、`sumN_congr`、`sumN_zero`、**`vandermonde`**。行數 18,742 → 18,800 |
 | v1.73 | **有理根定理。** **`RationalRoot`** 新模組——`sumZ`、`sumZ_shift`、`dvd_sumZ`、`int_dvd_of_dvd_mul`、**`rational_root`**。行數 18,800 → 18,867 |
+| v1.74 | **積分判別法。** **`IntegralTest`** 新模組——`integral_self`、**`integral_test`**（`Σ f(k+1) ≤ ∫₀ⁿ f ≤ Σ f(k)`）、**`integral_test_summable`**。行數 18,867 → 18,929 |

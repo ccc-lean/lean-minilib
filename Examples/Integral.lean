@@ -110,4 +110,10 @@ example (k : Nat) : Minilib.FTC.sinI (2 * k) = Minilib.Trig.pi * Minilib.FTC.wP 
 example : Minilib.LinearOrderedField.SeqTendsTo (fun k => 2 * Minilib.FTC.wallis k) Minilib.Trig.pi :=
   Minilib.FTC.tendsTo_wallis
 
+/-- **積分判別法的不等式**（v1.74）。 -/
+example (f : Minilib.Real → Minilib.Real) (hc : ∀ b, Minilib.LinearOrderedField.ContinuousOn f 0 b)
+    (hmono : ∀ x y, 0 ≤ x → x ≤ y → f y ≤ f x) (n : Nat) :
+    Minilib.Series.partialSum (fun k => f (Minilib.natCast k + 1)) n ≤ integral f 0 (Minilib.natCast n) :=
+  (integral_test hc hmono n).1
+
 end Examples.Integral

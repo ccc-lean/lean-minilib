@@ -63,6 +63,7 @@ import Minilib.IntegralCS
 import Minilib.LogIntegral
 import Minilib.SinSqIntegral
 import Minilib.IntegralAbs
+import Minilib.IntegralTest
 import Minilib.SinPowIntegral
 import Minilib.WallisPrep
 import Minilib.Wallis
