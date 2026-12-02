@@ -406,6 +406,10 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `FTC.ftc1` | `intervalIntegral.integral_hasDerivAt_right` | |
 | `FTC.ftc2` | `intervalIntegral.integral_eq_sub_of_hasDerivAt` | |
 | `FTC.integral_by_parts` | `intervalIntegral.integral_mul_deriv_eq_deriv_mul` | |
+| `Topology.IsOpen` | `IsOpen`（`Metric.isOpen_iff`） | Mathlib 用一般拓撲空間 |
+| `Topology.continuous_iff_isOpen_preimage` | `continuous_def` | |
+| `Topology.heine_borel` | `IsCompact.tendsto_subseq` | Mathlib 用子數列 |
+| `Topology.exists_max` | `IsCompact.exists_isMaxOn` | |
 | `deriv_inverse_local` | `HasStrictDerivAt.to_localInverse` | |
 | `Contraction.contraction_fixed` | `ContractingWith.exists_fixedPoint` | Mathlib 對完備度量空間 |
 | `Series.alternating_series` | `Antitone.tendsto_alternating_series_of_tendsto_zero` | |

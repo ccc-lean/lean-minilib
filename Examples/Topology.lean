@@ -1,0 +1,34 @@
+/-
+# Examples.Topology
+
+度量拓撲的範例（同時是迴歸測試：編譯通過即所有範例成立）。
+-/
+
+import Minilib
+
+set_option autoImplicit false
+
+namespace Examples.Topology
+
+open Minilib Topology
+
+/-- 開球是開集；閉區間是閉集。 -/
+example (c r : Minilib.Real) : IsOpen (F := Minilib.Real) (fun z : Minilib.Real =>
+    LinearOrderedField.abs (z - c) < r) := isOpen_ball c r
+example (a b : Minilib.Real) : IsClosed (F := Minilib.Real) (fun x : Minilib.Real => a ≤ x ∧ x ≤ b) :=
+  isClosed_Icc a b
+
+/-- **連續 ⇔ 開集的原像是開集**。 -/
+example (f : Minilib.Real → Minilib.Real) :
+    (∀ x, LinearOrderedField.ContinuousAt f x) ↔
+      ∀ V : Set Minilib.Real, IsOpen (F := Minilib.Real) V →
+        IsOpen (F := Minilib.Real) (fun x => f x ∈ V) :=
+  continuous_iff_isOpen_preimage
+
+/-- **緊集上的最大值定理**：有界閉集上的連續函數取到最大值。 -/
+example (S : Set Minilib.Real) (hS : IsClosed (F := Minilib.Real) S) (B : Minilib.Real)
+    (hB : ∀ x, x ∈ S → LinearOrderedField.abs x ≤ B) (hne : ∃ x, x ∈ S)
+    (f : Minilib.Real → Minilib.Real) (hf : ∀ x, x ∈ S → LinearOrderedField.ContinuousAt f x) :
+    ∃ x, x ∈ S ∧ ∀ y, y ∈ S → f y ≤ f x := exists_max hS hB hne hf
+
+end Examples.Topology

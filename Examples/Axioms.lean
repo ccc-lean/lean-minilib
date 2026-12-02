@@ -63,6 +63,8 @@ import Minilib
 #print axioms Minilib.FTC.ftc1
 #print axioms Minilib.FTC.ftc2
 #print axioms Minilib.FTC.integral_by_parts
+#print axioms Minilib.Topology.continuous_iff_isOpen_preimage
+#print axioms Minilib.Topology.exists_max
 #print axioms Minilib.Series.ratio_test_abs
 #print axioms Minilib.RealAnalysis.monotone_of_deriv_nonneg
 #print axioms Minilib.NumberTheory.no_sqrt_two

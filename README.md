@@ -34,6 +34,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.RealAnalysis` | 區間歸納原理、連續 ⇒ 有界、EVT、IVT、Rolle、MVT 與其推論（單調、常數）、Cauchy 均值定理、L'Hôpital、二階 Taylor 定理、冪函數導數、Heine–Cantor、一維不動點定理、Darboux 定理（用到完備性） | 0 |
 | `Minilib.PolyCalculus` | 多項式連續、形式導數與可微、無窮遠行為、**奇次實多項式必有實根** | 0 |
 | `Minilib.Sequence` | 數列極限、`1/(n+1) → 0`、**單調收斂定理**、**Bolzano–Weierstrass**、**Cauchy 判準**、連續的數列刻劃 | 0 |
+| `Minilib.Topology` | 度量拓撲：開集、閉集、開球、**連續 ⇔ 開集原像為開**、閉集含數列極限、**Heine–Borel**（數列版）、**緊集上的最大值定理** | 0 |
 | `Minilib.Series` | 級數：比較判別法、絕對收斂 ⇒ 收斂、**比值判別法**（極限形式）、**幾何級數**、**調和級數發散**、**交錯級數判別法**；**`exp x = Σ xⁿ/n!`** | 0 |
 | `Minilib.Convex` | 凸函數：**導數遞增 ⇒ 凸**、**f'' ≥ 0 ⇒ 凸**、Jensen（兩點與中點形式） | 0 |
 | `Minilib.Exp` | 指數函數：部分和的 Taylor 估計、**`exp' = exp`**、**加法公式**、`exp > 0`、嚴格遞增；**ODE 唯一性** `f' = k·f` ⇒ `f = f(0)·e^{kx}` | 0 |
@@ -84,6 +85,7 @@ flowchart LR
   Real --> Sequence
   Limits --> Sequence
   Sequence --> Series
+  Sequence --> Topology
   Series --> Contraction
   Series --> Exp
   RealAnalysis --> Exp
@@ -123,6 +125,7 @@ flowchart LR
 | 級數 | **幾何級數** `Σ rⁿ = 1/(1 − r)`、**調和級數發散**、**交錯級數判別法**、等差與等比數列求和、平方和與奇數和、比較判別法、絕對收斂 ⇒ 收斂、**比值判別法**（`\|aₙ₊₁/aₙ\| → L < 1`）、`exp` 收斂、`exp 0 = 1`、**`exp' = exp`**、`exp(x + y) = exp x · exp y`、`1 + x ≤ exp x`、`log(xy) = log x + log y`、`log' = 1/x`、**`sin² + cos² = 1`** 與三角加法公式 |
 | 分析 | ε-δ 極限與導數（含商的求導法則、鏈式法則、反函數的導數、`(xⁿ)' = n·xⁿ⁻¹`）、夾擠定理、導數符號決定單調、**L'Hôpital 法則**、**Taylor 定理**（二階、Lagrange 餘項）、**中間值定理**、**極值定理**、Rolle、**均值定理**、**單調收斂定理**、**Bolzano–Weierstrass**、**Cauchy 判準**（收斂 ⇔ Cauchy）、**Heine–Cantor**（均勻連續）、**一維不動點定理**、**壓縮映射定理**、**Darboux 定理**（導函數的中間值性質）、連續 ⇔ 保持數列收斂、**Schwarz 定理**（混合偏導可交換）、全微分與多變數鏈式法則、**Riemann 積分**（線性、單調、區間可加）、**微積分基本定理**、分部積分 |
 | 不等式 | **n 維 Cauchy–Schwarz**、三角不等式與反向三角不等式、**Jensen 不等式**（凸函數）、**Bernoulli 不等式**、Cauchy–Schwarz、Minkowski、**算幾不等式**、Markov、Chebyshev |
+| 拓撲 | 開集與閉集、**連續 ⇔ 開集的原像是開集**、**Heine–Borel**（有界閉集中的數列有聚點在集合內）、**緊集上的最大值定理** |
 | 幾何 | **畢氏定理**、**餘弦定理**、**Thales 定理**、**外心存在**、中線長公式（Apollonius）、平行四邊形定律、距離三角不等式、圓的切線垂直半徑 |
 | 機率 | **Bayes 定理**、**二項分布的期望值 `np`**、期望值的線性性、Boole 不等式、變異數的平移與縮放、全機率公式、獨立性、變異數公式 `E[X²] − E[X]²` |
 

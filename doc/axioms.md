@@ -183,6 +183,11 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意有序域成立；
 `limsup_exists`、`bolzano_weierstrass`、`tendsTo_of_cauchy`（Cauchy ⇒ 收斂）用上確界，依賴完備性。
 
+## 11.5 度量拓撲（`Minilib/Topology.lean`）
+
+**無新增公理。** 開集對任意 `DistSpace` 定義；Heine–Borel 由 Bolzano–Weierstrass（完備性），
+緊集上的最大值用完備性取上確界、`Classical.choose` 取逼近數列。
+
 ## 12. 向量微積分（`Minilib/VectorCalculus.lean`）
 
 **無新增公理。** 曲線導數與偏導數都重用一維 `HasDerivAt`，不需完備性；

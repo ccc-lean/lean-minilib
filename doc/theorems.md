@@ -33,22 +33,23 @@
 | 20 | [`Minilib.Convex`](../Minilib/Convex.lean) | 5 |
 | 21 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 26 |
 | 22 | [`Minilib.Series`](../Minilib/Series.lean) | 52 |
-| 23 | [`Minilib.Contraction`](../Minilib/Contraction.lean) | 7 |
-| 24 | [`Minilib.Exp`](../Minilib/Exp.lean) | 20 |
-| 25 | [`Minilib.Log`](../Minilib/Log.lean) | 13 |
-| 26 | [`Minilib.Trig`](../Minilib/Trig.lean) | 20 |
-| 27 | [`Minilib.Integral`](../Minilib/Integral.lean) | 47 |
-| 28 | [`Minilib.FTC`](../Minilib/FTC.lean) | 7 |
-| 29 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
-| 30 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
-| 31 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
-| 32 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
-| 33 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
-| 34 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
-| 35 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 36 |
-| 36 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
+| 23 | [`Minilib.Topology`](../Minilib/Topology.lean) | 13 |
+| 24 | [`Minilib.Contraction`](../Minilib/Contraction.lean) | 7 |
+| 25 | [`Minilib.Exp`](../Minilib/Exp.lean) | 20 |
+| 26 | [`Minilib.Log`](../Minilib/Log.lean) | 13 |
+| 27 | [`Minilib.Trig`](../Minilib/Trig.lean) | 20 |
+| 28 | [`Minilib.Integral`](../Minilib/Integral.lean) | 47 |
+| 29 | [`Minilib.FTC`](../Minilib/FTC.lean) | 7 |
+| 30 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
+| 31 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
+| 32 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
+| 33 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
+| 34 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
+| 35 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
+| 36 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 36 |
+| 37 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
 
-統計：定理 974、定義 151、類別 8、結構 1、實例 23、公理 4。
+統計：定理 985、定義 153、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -1377,7 +1378,44 @@
 
 ---
 
-## 23. Minilib.Contraction
+## 23. Minilib.Topology
+
+### 開集
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Topology.IsOpen` | 定義 | 開集：每點 `x ∈ U` 都有 `δ > 0` 使 `dist y x < δ ⇒ y ∈ U`。 |
+| `Topology.isOpen_univ` | 定理 |  |
+| `Topology.isOpen_empty` | 定理 |  |
+| `Topology.isOpen_inter` | 定理 | 兩個開集的交是開集（取較小的半徑）。 |
+| `Topology.isOpen_iUnion` | 定理 | 任意多個開集的併是開集。 |
+| **`Topology.isOpen_ball`** | 定理 | **開球是開集**：`{z \| \|z − c\| < r}`。 |
+
+### 閉集
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Topology.IsClosed` | 定義 | 閉集：補集是開集。 |
+
+### 連續 ⇔ 開集的原像是開集
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Topology.continuous_iff_isOpen_preimage`** | 定理 | **連續 ⇔ 開集的原像是開集**。 |
+
+### 實數：閉集、Heine–Borel、緊集上的最大值
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Topology.isClosed_Icc` | 定理 | 閉區間 `[a, b]` 是閉集。 |
+| **`Topology.mem_of_tendsTo`** | 定理 | **閉集包含其中數列的極限**。 |
+| **`Topology.heine_borel`** | 定理 | **Heine–Borel（數列版）**：有界閉集中的數列有聚點，且聚點在集合內。 |
+| `Topology.lt_of_continuousAt` | 定理 | 連續點附近：`\|y − L\| < δ ⇒ f y < f L + ε`（含 `y = L`）。 |
+| **`Topology.exists_max`** | 定理 | **緊集上的最大值定理**：有界閉集 `S` 非空、`f` 在 `S` 上連續 ⇒ `f` 在 `S` 上取到最大值。 |
+
+---
+
+## 24. Minilib.Contraction
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1391,7 +1429,7 @@
 
 ---
 
-## 24. Minilib.Exp
+## 25. Minilib.Exp
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1438,7 +1476,7 @@
 
 ---
 
-## 25. Minilib.Log
+## 26. Minilib.Log
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1458,7 +1496,7 @@
 
 ---
 
-## 26. Minilib.Trig
+## 27. Minilib.Trig
 
 ### 級數和
 
@@ -1497,7 +1535,7 @@
 
 ---
 
-## 27. Minilib.Integral
+## 28. Minilib.Integral
 
 ### 分割與 Riemann 和
 
@@ -1573,7 +1611,7 @@
 
 ---
 
-## 28. Minilib.FTC
+## 29. Minilib.FTC
 
 ### 第二部分
 
@@ -1599,7 +1637,7 @@
 
 ---
 
-## 29. Minilib.PolyCalculus
+## 30. Minilib.PolyCalculus
 
 ### 連續與導數
 
@@ -1632,7 +1670,7 @@
 
 ---
 
-## 30. Minilib.Geometry
+## 31. Minilib.Geometry
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1719,7 +1757,7 @@
 
 ---
 
-## 31. Minilib.VectorCalculus
+## 32. Minilib.VectorCalculus
 
 ### 平面曲線
 
@@ -1774,7 +1812,7 @@
 
 ---
 
-## 32. Minilib.FDeriv
+## 33. Minilib.FDeriv
 
 ### 一維輔助：導數 ⇔ 線性誤差界
 
@@ -1832,7 +1870,7 @@
 
 ---
 
-## 33. Minilib.Prob
+## 34. Minilib.Prob
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1873,7 +1911,7 @@
 
 ---
 
-## 34. Minilib.Stats
+## 35. Minilib.Stats
 
 ### 有限統計
 
@@ -1905,7 +1943,7 @@
 
 ---
 
-## 35. Minilib.DiscreteProb
+## 36. Minilib.DiscreteProb
 
 ### 均勻分佈：`ProbSpace` 公理的具體模型
 
@@ -1970,7 +2008,7 @@
 
 ---
 
-## 36. Minilib.Complex
+## 37. Minilib.Complex
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

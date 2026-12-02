@@ -23,6 +23,7 @@ import Examples.PolyCalculus
 import Examples.Sequence
 import Examples.Series
 import Examples.Integral
+import Examples.Topology
 import Examples.VectorCalculus
 import Examples.FDeriv
 import Examples.Axioms

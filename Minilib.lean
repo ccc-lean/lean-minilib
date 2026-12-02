@@ -19,6 +19,7 @@ import Minilib.Sqrt
 import Minilib.Convex
 import Minilib.Sequence
 import Minilib.Series
+import Minilib.Topology
 import Minilib.Contraction
 import Minilib.Exp
 import Minilib.Log
