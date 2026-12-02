@@ -321,7 +321,7 @@ flowchart LR
 | v1.8 ✅ | **一般行列式的交錯性**：兩列相同 ⇒ `det = 0`、交換兩列變號、列運算不變。前兩列相同時沿第 0、1 列展開兩次，雙重和依 `(j, l) ↔ (l, j)` 配對相消（`sumFin_sumFin_antisymm`），任意交換環（含特徵 2）都成立。轉置不變需要沿行展開，移到之後 | `Det` | v1.2 | 實測 +248 行 |
 | v1.9 ✅ | **`det(AB) = det A · det B`**：證明多線性交錯函數由 `D(I)` 決定（展開第 0 列、列運算清掉一行、歸納到子式；符號由 `j` 次交換得 `(−1)ʲ`），再套用到 `A ↦ det(AB)`。不需要排列與 Leibniz 公式 | 新模組 `DetMul` | v1.8 | 實測 325 行 |
 | v1.10 ✅ | **Euler 定理** `a^φ(n) ≡ 1 (mod n)`：`k ↦ a·k mod n` 是與 `n` 互質剩餘的排列（core 的 `List.Perm`；反函數用 Bézout 的模反元素），乘積比較後消去；`φ(p) = p − 1`，費馬小定理成為特例 | `NumberTheory` | — | 實測 +143 行 |
-| v1.11 | **複數指數**：`cexp (x + iy) := eˣ (cos y + i sin y)`、加法公式 `cexp (z + w) = cexp z · cexp w`、**Euler 公式** `cexp (i·y) = cos y + i sin y` 並證它是 `z' = i·z`、`z(0) = 1` 的唯一解、`\|cexp(iy)\| = 1`、De Moivre、極座標 | 新模組 `CExp` | v0.91 | 200–350 |
+| v1.11 ✅ | **複數指數**：`cexp z = e^{Re z}(cos Im z + i sin Im z)`、**加法公式**、`cexp ≠ 0`、在實軸上是 `exp`、**Euler 公式** `e^{iy} = cos y + i sin y`、`\|e^{iy}\| = 1`、`\|e^z\| = e^{Re z}`、**De Moivre**、`cis` 是 `z' = i·z`、`z(0) = 1` 的唯一解（能量法）。極座標（輻角）需要 `π` 與 `cos` 的零點，移到之後 | 新模組 `CExp` | v0.91 | 實測 138 行 |
 | v1.12+ | **特徵多項式與一般 Cayley–Hamilton**（多項式矩陣上的伴隨矩陣） | `DetMul`、`Polynomial` | v1.9 | 400–700，分 2 版 |
 | v1.13+ | **線積分、矩形上的二重積分、Green 定理**（矩形區域） | 新模組 `LineIntegral` | v0.94 FTC | 400–600，分 2 版 |
 | 之後 | **代數基本定理**（d'Alembert 最小模論證） | 新模組 | 拓撲、三角函數、複數指數 | 600–1,000 |

@@ -34,3 +34,4 @@ import Minilib.VectorCalculus
 import Minilib.FDeriv
 import Minilib.ProbStat
 import Minilib.Complex
+import Minilib.CExp

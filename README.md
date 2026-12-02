@@ -58,6 +58,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Stats` | 有限統計：總和、平均數、變異數、`Var = E[X²] − E[X]²` | 0 |
 | `Minilib.DiscreteProb` | 均勻模型、n-ary 全機率、期望值、Markov、Chebyshev、**二項分布**（期望值 `np`、變異數 `np(1 − p)`）、**弱大數法則** | 0 |
 | `Minilib.Complex` | 複數域、共軛、模平方與模長（乘法性、三角不等式）、**複數平方根**、複係數二次方程有根、實係數多項式的根成對 | 0 |
+| `Minilib.CExp` | 複數指數 `cexp`：**加法公式** `e^{z+w} = e^z e^w`、**Euler 公式** `e^{iy} = cos y + i sin y`、`\|e^{iy}\| = 1`、`\|e^z\| = e^{Re z}`、**De Moivre**、`cis` 是 `z' = iz`、`z(0) = 1` 的唯一解 | 0 |
 
 上層只依賴下層：
 
@@ -118,6 +119,8 @@ flowchart LR
   Sequence --> DiscreteProb
   Sqrt --> Complex
   Polynomial --> Complex
+  Complex --> CExp
+  Trig --> CExp
 ```
 
 `Minilib.Calculus` 是匯入 `Order`、`Real`、`Limits`、`RealAnalysis` 的彙總檔；
@@ -127,9 +130,9 @@ flowchart LR
 
 | 領域 | 定理 |
 |---|---|
-| 數論 | **算術基本定理**（質因數分解存在且唯一）、**Bézout 恆等式**、**中國剩餘定理**、**費馬小定理** `p ∣ aᵖ − a`、**Wilson 定理** `(p − 1)! ≡ −1 (mod p)`、**質數有無限多個**（Euclid）、每個 `n ≥ 2` 都有質因數、**Euclid 引理**、`x² = p·y²` 無正整數解 |
+| 數論 | **算術基本定理**（質因數分解存在且唯一）、**Bézout 恆等式**、**中國剩餘定理**、**費馬小定理** `p ∣ aᵖ − a`、**Euler 定理** `a^φ(n) ≡ 1 (mod n)`、**Wilson 定理** `(p − 1)! ≡ −1 (mod p)`、**質數有無限多個**（Euclid）、每個 `n ≥ 2` 都有質因數、**Euclid 引理**、`x² = p·y²` 無正整數解 |
 | 集合與函數 | 德摩根律、**Knaster–Tarski 不動點定理**、**Schröder–Bernstein 定理**、**`ℕ × ℕ ≅ ℕ`** 與可數併、**鴿籠原理**、**雙射 ⇔ 有雙邊反函數**、**Cantor 定理**（無 `α → Set α` 的滿射） |
-| 代數 | **二項式定理**（任意交換環）、**Vieta 公式**與二次式因式分解、**Lagrange 定理**、群（環）同態單射 ⇔ 核平凡、環同態的核是理想、域只有平凡理想、矩陣乘法結合律、2×2 與 3×3 的 `det(AB) = det A · det B`、**Cramer 法則**與 **Cayley–Hamilton**、複數是域（`instance : Field Complex`）、`i² = −1`、`\|zw\| = \|z\|\|w\|`、**每個複數都有平方根**、**複係數二次方程必有根** |
+| 代數 | **二項式定理**（任意交換環）、**Vieta 公式**與二次式因式分解、**Lagrange 定理**、群（環）同態單射 ⇔ 核平凡、環同態的核是理想、域只有平凡理想、矩陣乘法結合律、一般 `n×n` 的 `det(AB) = det A · det B` 與交錯性、**Cramer 法則**與 **Cayley–Hamilton**、複數是域（`instance : Field Complex`）、`i² = −1`、`\|zw\| = \|z\|\|w\|`、**每個複數都有平方根**、**複係數二次方程必有根**、**Euler 公式** `e^{iy} = cos y + i sin y` 與 De Moivre |
 | 多項式 | 求值是環同態、因式定理、`n` 次多項式至多 `n` 個根、**奇次實多項式必有實根**、實係數多項式的複數根成對 |
 | 實數 | Archimedean 性質、√2 存在、**對每個質數 p，√p 是無理數**、非負實數開方、**二次方程求根公式**（對任意域） |
 | 級數 | **幾何級數** `Σ rⁿ = 1/(1 − r)`、**調和級數發散**、**交錯級數判別法**、等差與等比數列求和、平方和與奇數和、比較判別法、絕對收斂 ⇒ 收斂、**比值判別法**（`\|aₙ₊₁/aₙ\| → L < 1`）、`exp` 收斂、`exp 0 = 1`、**`exp' = exp`**、`exp(x + y) = exp x · exp y`、`1 + x ≤ exp x`、`log(xy) = log x + log y`、`log' = 1/x`、**`sin² + cos² = 1`** 與三角加法公式 |

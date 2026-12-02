@@ -174,6 +174,11 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 複數平方根 `csqrt`（實數 `sqrt` 的公式構造）與 **`quadratic_has_root`**（複係數二次方程有根）；
 **`conj_root`**（實係數多項式 `p(z) = 0` ⇒ `p(z̄) = 0`）。
 
+## 8.5 複數指數（`Minilib/CExp.lean`）
+
+**無新增公理。** `cexp z` 直接以 `exp`、`cos`、`sin` 定義（不用複數冪級數）；加法公式來自實指數與三角函數的加法公式，
+`cis` 的唯一性用能量法（`eq_of_deriv_zero`）。
+
 ## 9. 平方根（`Minilib/Sqrt.lean`）
 
 **無新增公理。** 平方根的存在性由中間值定理 IVT 得到，所以

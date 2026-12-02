@@ -50,8 +50,9 @@
 | 37 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
 | 38 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 45 |
 | 39 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
+| 40 | [`Minilib.CExp`](../Minilib/CExp.lean) | 22 |
 
-統計：定理 1055、定義 166、類別 8、結構 1、實例 27、公理 4。
+統計：定理 1075、定義 168、類別 8、結構 1、實例 27、公理 4。
 
 ---
 
@@ -2281,3 +2282,47 @@
 | **`Complex.conj_root`** | 定理 | **實係數多項式的根成對出現**：`p(z) = 0` ⇒ `p(z̄) = 0`。 |
 | **`Complex.inv_eq_conj`** | 定理 | **單位複數的倒數是共軛**：`\|z\| = 1` ⇒ `z⁻¹ = z̄`。 |
 | **`Complex.normSq_add_sub`** | 定理 | **複數的平行四邊形定律**：`\|z + w\|² + \|z − w\|² = 2(\|z\|² + \|w\|²)`。 |
+
+---
+
+## 40. Minilib.CExp
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Complex.cexp` | 定義 | 複數指數：`cexp z = e^{Re z}(cos Im z + i sin Im z)`。 |
+| `Complex.cis` | 定義 | `cis y = cos y + i sin y`。 |
+| `Complex.cexp_re` | 定理 |  |
+| `Complex.cexp_im` | 定理 |  |
+| `Complex.cis_re` | 定理 |  |
+| `Complex.cis_im` | 定理 |  |
+
+### 加法公式
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Complex.cexp_zero` | 定理 |  |
+| **`Complex.cexp_add`** | 定理 | **加法公式** `e^{z + w} = e^z e^w`。 |
+| `Complex.cexp_neg_mul_cexp` | 定理 |  |
+| `Complex.cexp_ne_zero` | 定理 |  |
+| `Complex.cexp_ofReal` | 定理 | 在實軸上就是實指數。 |
+| `Complex.cexp_eq` | 定理 | `e^z = e^{Re z} · cis (Im z)`。 |
+
+### Euler 公式與 De Moivre
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Complex.euler_formula`** | 定理 | **Euler 公式** `e^{iy} = cos y + i sin y`。 |
+| `Complex.cexp_I_mul` | 定理 |  |
+| `Complex.cis_add` | 定理 |  |
+| `Complex.cis_zero` | 定理 |  |
+| `Complex.normSq_cis` | 定理 | `\|e^{iy}\|² = cos² y + sin² y = 1`。 |
+| **`Complex.abs_cis`** | 定理 | **`\|e^{iy}\| = 1`**：`cis y` 在單位圓上。 |
+| **`Complex.abs_cexp`** | 定理 | **`\|e^z\| = e^{Re z}`**。 |
+| **`Complex.de_moivre`** | 定理 | **De Moivre**：`cis(n·y) = (cis y)ⁿ`。 |
+
+### `cis` 是 `z' = i·z`、`z(0) = 1` 的唯一解
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Complex.deriv_cis` | 定理 | `cis` 滿足 `z' = i·z`：實部 `cos' = −sin`、虛部 `sin' = cos`。 |
+| **`Complex.cis_unique`** | 定理 | **唯一性**：`z = f + i g` 滿足 `z' = i·z`（即 `f' = −g`、`g' = f`）且 `z(0) = 1` ⇒ `z = cis`。 能量法：`F = f − cos`、`G = g − sin` 滿足同樣的方程，`F² + G²` 的導數為零，而在 `0` 為零。 |

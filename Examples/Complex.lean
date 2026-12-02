@@ -65,4 +65,15 @@ example (z : Complex) (h : Complex.abs z = 1) : Field.inv z = conj z := inv_eq_c
 example (a b c : Complex) (ha : a ≠ 0) : ∃ x, a * x * x + b * x + c = 0 :=
   quadratic_has_root ha
 
+/-! ### 複數指數（`Minilib.CExp`，v1.11） -/
+
+/-- **Euler 公式** `e^{iy} = cos y + i sin y`；加法公式；`|e^{iy}| = 1`。 -/
+example (y : Minilib.Real) : cexp (I * ofReal y) = ofReal (Trig.cos y) + I * ofReal (Trig.sin y) :=
+  euler_formula y
+example (z w : Complex) : cexp (z + w) = cexp z * cexp w := cexp_add z w
+example (y : Minilib.Real) : abs (cexp (I * ofReal y)) = 1 := by rw [cexp_I_mul]; exact abs_cis y
+
+/-- **De Moivre**：`(cos y + i sin y)ⁿ = cos(ny) + i sin(ny)`。 -/
+example (y : Minilib.Real) (n : Nat) : npow (cis y) n = cis (Minilib.natCast n * y) := (de_moivre y n).symm
+
 end Examples.Complex
