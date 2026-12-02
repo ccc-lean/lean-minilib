@@ -17,6 +17,7 @@
 
 import Minilib.Sqrt
 import Minilib.Polynomial
+import Minilib.Grind
 
 set_option autoImplicit false
 
@@ -77,32 +78,32 @@ theorem normSq_ne_zero {z : Complex} (hz : z ≠ 0) : normSq z ≠ 0 :=
 
 /-! ## 域結構 -/
 
-/-- **複數是域**：環公理逐分量化為實數恆等式，以 `ring_ac` 正規化。 -/
+/-- **複數是域**：環公理逐分量化為實數恆等式，以 `grind` 證明。 -/
 noncomputable instance : Field Complex where
-  add_assoc a b c := ext (by simp only [add_re]; ring_ac) (by simp only [add_im]; ring_ac)
-  add_comm a b := ext (by simp only [add_re]; ring_ac) (by simp only [add_im]; ring_ac)
+  add_assoc a b c := ext (by simp only [add_re]; grind) (by simp only [add_im]; grind)
+  add_comm a b := ext (by simp only [add_re]; grind) (by simp only [add_im]; grind)
   add_zero a := ext (add_zero a.re) (add_zero a.im)
   add_left_neg a := ext (add_left_neg a.re) (add_left_neg a.im)
-  mul_assoc a b c := ext (by simp only [mul_re, mul_im]; ring_ac)
-    (by simp only [mul_re, mul_im]; ring_ac)
-  one_mul a := ext (by simp only [mul_re, one_re, one_im]; ring_ac)
-    (by simp only [mul_im, one_re, one_im]; ring_ac)
-  mul_one a := ext (by simp only [mul_re, one_re, one_im]; ring_ac)
-    (by simp only [mul_im, one_re, one_im]; ring_ac)
-  left_distrib a b c := ext (by simp only [mul_re, add_re, add_im]; ring_ac)
-    (by simp only [mul_im, add_re, add_im]; ring_ac)
-  right_distrib a b c := ext (by simp only [mul_re, add_re, add_im]; ring_ac)
-    (by simp only [mul_im, add_re, add_im]; ring_ac)
+  mul_assoc a b c := ext (by simp only [mul_re, mul_im]; grind)
+    (by simp only [mul_re, mul_im]; grind)
+  one_mul a := ext (by simp only [mul_re, one_re, one_im]; grind)
+    (by simp only [mul_im, one_re, one_im]; grind)
+  mul_one a := ext (by simp only [mul_re, one_re, one_im]; grind)
+    (by simp only [mul_im, one_re, one_im]; grind)
+  left_distrib a b c := ext (by simp only [mul_re, add_re, add_im]; grind)
+    (by simp only [mul_im, add_re, add_im]; grind)
+  right_distrib a b c := ext (by simp only [mul_re, add_re, add_im]; grind)
+    (by simp only [mul_im, add_re, add_im]; grind)
   zero_ne_one h := zero_ne_one (congrArg Complex.re h)
-  mul_comm a b := ext (by simp only [mul_re]; ring_ac) (by simp only [mul_im]; ring_ac)
+  mul_comm a b := ext (by simp only [mul_re]; grind) (by simp only [mul_im]; grind)
   inv := inv
   mul_inv_cancel z hz := by
     have hn := Field.mul_inv_cancel (normSq z) (normSq_ne_zero hz)
     apply ext
     · show z.re * (z.re * Field.inv (normSq z)) - z.im * (-z.im * Field.inv (normSq z)) = 1
-      rw [← hn]; simp only [normSq]; ring_ac
+      simp only [normSq] at hn ⊢; grind
     · show z.re * (-z.im * Field.inv (normSq z)) + z.im * (z.re * Field.inv (normSq z)) = 0
-      ring_ac_cancel (z.re * z.im * Field.inv (normSq z))
+      grind
 
 @[simp] theorem inv_re (z : Complex) : (Field.inv z).re = z.re * Field.inv (normSq z) := rfl
 @[simp] theorem inv_im (z : Complex) : (Field.inv z).im = -z.im * Field.inv (normSq z) := rfl
@@ -133,20 +134,20 @@ theorem ofReal_neg (r : Real) : ofReal (-r) = -ofReal r :=
   ext rfl (by simp only [ofReal_im, neg_im, neg_zero])
 
 theorem ofReal_mul (r s : Real) : ofReal (r * s) = ofReal r * ofReal s :=
-  ext (by simp only [ofReal_re, mul_re, ofReal_im]; ring_ac)
-    (by simp only [ofReal_im, mul_im, ofReal_re]; ring_ac)
+  ext (by simp only [ofReal_re, mul_re, ofReal_im]; grind)
+    (by simp only [ofReal_im, mul_im, ofReal_re]; grind)
 
 /-- **`i² = −1`**。 -/
 theorem I_mul_I : I * I = -1 :=
-  ext (by simp only [mul_re, I_re, I_im, neg_re, one_re]; ring_ac)
-    (by simp only [mul_im, I_re, I_im, neg_im, one_im]; ring_ac)
+  ext (by simp only [mul_re, I_re, I_im, neg_re, one_re]; grind)
+    (by simp only [mul_im, I_re, I_im, neg_im, one_im]; grind)
 
 theorem I_ne_zero : I ≠ 0 := fun h => zero_ne_one (congrArg Complex.im h).symm
 
 /-- 標準形：`z = re + im · i`。 -/
 theorem re_add_im (z : Complex) : z = ofReal z.re + ofReal z.im * I :=
-  ext (by simp only [add_re, ofReal_re, mul_re, ofReal_im, I_re, I_im]; ring_ac)
-    (by simp only [add_im, ofReal_im, mul_im, ofReal_re, I_re, I_im]; ring_ac)
+  ext (by simp only [add_re, ofReal_re, mul_re, ofReal_im, I_re, I_im]; grind)
+    (by simp only [add_im, ofReal_im, mul_im, ofReal_re, I_re, I_im]; grind)
 
 /-! ## 共軛 -/
 
@@ -161,14 +162,14 @@ theorem conj_conj (z : Complex) : conj (conj z) = z :=
   ext rfl (neg_neg z.im)
 
 theorem conj_add (z w : Complex) : conj (z + w) = conj z + conj w :=
-  ext rfl (by simp only [conj_im, add_im]; ring_ac)
+  ext rfl (by simp only [conj_im, add_im]; grind)
 
 theorem conj_neg (z : Complex) : conj (-z) = -conj z := ext rfl rfl
 
 /-- 共軛保乘法。 -/
 theorem conj_mul (z w : Complex) : conj (z * w) = conj z * conj w :=
-  ext (by simp only [conj_re, mul_re, conj_im]; ring_ac)
-    (by simp only [conj_im, mul_im, conj_re]; ring_ac)
+  ext (by simp only [conj_re, mul_re, conj_im]; grind)
+    (by simp only [conj_im, mul_im, conj_re]; grind)
 
 theorem conj_ofReal (r : Real) : conj (ofReal r) = ofReal r :=
   ext rfl (by simp only [conj_im, ofReal_im, neg_zero])
@@ -189,23 +190,23 @@ theorem conj_eq_self {z : Complex} (h : conj z = z) : z = ofReal z.re := by
 /-- **`z · conj z = |z|²`**。 -/
 theorem mul_conj (z : Complex) : z * conj z = ofReal (normSq z) := by
   apply ext
-  · simp only [mul_re, conj_re, conj_im, ofReal_re, normSq]; ring_ac
+  · simp only [mul_re, conj_re, conj_im, ofReal_re, normSq]; grind
   · show z.re * -z.im + z.im * z.re = 0
     rw [mul_neg, mul_comm z.im, add_left_neg]
 
 theorem normSq_conj (z : Complex) : normSq (conj z) = normSq z := by
-  simp only [normSq, conj_re, conj_im]; ring_ac
+  simp only [normSq, conj_re, conj_im]; grind
 
 theorem normSq_ofReal (r : Real) : normSq (ofReal r) = r * r := by
-  simp only [normSq, ofReal_re, ofReal_im]; ring_ac
+  simp only [normSq, ofReal_re, ofReal_im]; grind
 
 theorem normSq_I : normSq I = 1 := by
-  simp only [normSq, I_re, I_im]; ring_ac
+  simp only [normSq, I_re, I_im]; grind
 
 /-- **模平方乘法性**：`|zw|² = |z|²|w|²`（Brahmagupta–Fibonacci 恆等式）。 -/
 theorem normSq_mul (z w : Complex) : normSq (z * w) = normSq z * normSq w := by
   simp only [normSq, mul_re, mul_im]
-  ring_ac_cancel (z.re * z.im * w.re * w.im + z.re * z.im * w.re * w.im)
+  grind
 
 /-- 非零複數的模平方為正。 -/
 theorem normSq_pos {z : Complex} (hz : z ≠ 0) : 0 < normSq z :=
@@ -286,10 +287,8 @@ theorem csqrt_mul_self (z : Complex) : csqrt z * csqrt z = z := by
     Field.mul_inv_cancel _ (Ne.symm one_add_one_pos.right)
   have hk0 : (0 : Real) ≤ Field.inv (1 + 1) := le_of_lt (inv_pos one_add_one_pos)
   have hre := abs_re_le z
-  have hP : 0 ≤ abs z + z.re := by
-    have h := add_le_add_right (le_trans _ _ _ (neg_le_abs_self z.re) hre) z.re
-    rwa [add_left_neg] at h
-  have hM : 0 ≤ abs z - z.re := sub_nonneg (le_trans _ _ _ (le_abs_self z.re) hre)
+  have hP : 0 ≤ abs z + z.re := by grind [neg_le_abs_self z.re]
+  have hM : 0 ≤ abs z - z.re := by grind [le_abs_self z.re]
   have hPh : 0 ≤ half (abs z + z.re) := mul_nonneg hP hk0
   have hMh : 0 ≤ half (abs z - z.re) := mul_nonneg hM hk0
   apply ext
@@ -297,42 +296,22 @@ theorem csqrt_mul_self (z : Complex) : csqrt z * csqrt z = z := by
     show Real.sqrt (half (abs z + z.re)) * Real.sqrt (half (abs z + z.re))
         - imSign z * Real.sqrt (half (abs z - z.re))
           * (imSign z * Real.sqrt (half (abs z - z.re))) = z.re
-    have e : imSign z * Real.sqrt (half (abs z - z.re))
-          * (imSign z * Real.sqrt (half (abs z - z.re)))
-        = (imSign z * imSign z) * (Real.sqrt (half (abs z - z.re))
-          * Real.sqrt (half (abs z - z.re))) := by ring_ac
-    rw [e, imSign_mul_self, one_mul, Real.mul_self_sqrt hPh, Real.mul_self_sqrt hMh]
-    calc half (abs z + z.re) - half (abs z - z.re)
-        = z.re * ((1 + 1) * Field.inv (1 + 1)) := by
-          show (abs z + z.re) * Field.inv (1 + 1) - (abs z - z.re) * Field.inv (1 + 1) = _
-          ring_ac_cancel (abs z * Field.inv (1 + 1))
-      _ = z.re := by rw [hk, mul_one]
+    have e1 := imSign_mul_self z
+    have e2 := Real.mul_self_sqrt hPh
+    have e3 := Real.mul_self_sqrt hMh
+    unfold half at e2 e3 ⊢; grind
   · -- 虛部：2·sign(b)·u·w = b
     show Real.sqrt (half (abs z + z.re)) * (imSign z * Real.sqrt (half (abs z - z.re)))
         + imSign z * Real.sqrt (half (abs z - z.re)) * Real.sqrt (half (abs z + z.re)) = z.im
     have hprod : half (abs z + z.re) * half (abs z - z.re)
         = (z.im * Field.inv (1 + 1)) * (z.im * Field.inv (1 + 1)) := by
-      have hA : abs z * abs z = z.re * z.re + z.im * z.im := mul_self_abs z
-      calc half (abs z + z.re) * half (abs z - z.re)
-          = (abs z * abs z - z.re * z.re) * (Field.inv (1 + 1) * Field.inv (1 + 1)) := by
-            show (abs z + z.re) * Field.inv (1 + 1) * ((abs z - z.re) * Field.inv (1 + 1)) = _
-            ring_ac_cancel (abs z * z.re * Field.inv (1 + 1) * Field.inv (1 + 1))
-        _ = _ := by
-            rw [hA]
-            have e : z.re * z.re + z.im * z.im - z.re * z.re = z.im * z.im := by
-              ring_ac_cancel (z.re * z.re)
-            rw [e]; ring_ac
+      have hA := mul_self_abs z
+      unfold half; unfold normSq at hA; grind
     have huw : Real.sqrt (half (abs z + z.re)) * Real.sqrt (half (abs z - z.re))
         = LinearOrderedField.abs z.im * Field.inv (1 + 1) := by
       rw [← Real.sqrt_mul hPh hMh, hprod, Real.sqrt_mul_self_eq_abs,
         LinearOrderedField.abs_mul, abs_of_nonneg hk0]
-    calc Real.sqrt (half (abs z + z.re)) * (imSign z * Real.sqrt (half (abs z - z.re)))
-          + imSign z * Real.sqrt (half (abs z - z.re)) * Real.sqrt (half (abs z + z.re))
-        = imSign z * (Real.sqrt (half (abs z + z.re)) * Real.sqrt (half (abs z - z.re)))
-          * (1 + 1) := by ring_ac
-      _ = imSign z * LinearOrderedField.abs z.im * ((1 + 1) * Field.inv (1 + 1)) := by
-          rw [huw]; ring_ac
-      _ = z.im := by rw [hk, mul_one, imSign_mul_abs]
+    grind [imSign_mul_abs z]
 
 end CSqrt
 
@@ -381,9 +360,7 @@ theorem normSq_add_sub (z w : Complex) :
   show (z.re + w.re) * (z.re + w.re) + (z.im + w.im) * (z.im + w.im)
       + ((z.re + -w.re) * (z.re + -w.re) + (z.im + -w.im) * (z.im + -w.im))
     = 2 * (z.re * z.re + z.im * z.im + (w.re * w.re + w.im * w.im))
-  rw [Real.two_eq]
-  generalize z.re = a; generalize z.im = b; generalize w.re = c; generalize w.im = d
-  ring_ac_cancel (a * c + a * c + b * d + b * d)
+  grind
 
 end Complex
 

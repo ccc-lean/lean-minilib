@@ -164,19 +164,8 @@ noncomputable instance : Add Point := ⟨fun a b => (a.1 + b.1, a.2 + b.2)⟩
 /-- 內積對左加法分配。 -/
 theorem dot_add_left (u v w : Point) :
     dot (u + v) w = dot u w + dot v w := by
-  cases u with
-  | mk u1 u2 =>
-    cases v with
-    | mk v1 v2 =>
-      cases w with
-      | mk w1 w2 =>
-        show (u1 + v1) * w1 + (u2 + v2) * w2
-            = (u1 * w1 + u2 * w2) + (v1 * w1 + v2 * w2)
-        rw [right_distrib, right_distrib, add_assoc,
-          ← add_assoc (v1 * w1) (u2 * w2) (v2 * w2),
-          add_comm (v1 * w1) (u2 * w2),
-          add_assoc (u2 * w2) (v1 * w1) (v2 * w2)]
-        exact (add_assoc _ _ _).symm
+  show (u.1 + v.1) * w.1 + (u.2 + v.2) * w.2 = (u.1 * w.1 + u.2 * w.2) + (v.1 * w.1 + v.2 * w.2)
+  grind
 
 /-- 內積對右加法分配。 -/
 theorem dot_add_right (u v w : Point) :
@@ -249,7 +238,7 @@ theorem sq_sub_sub (x y z : Real) :
     sq (x - z) = sq (x - y) + sq (z - y) - 2 * ((x - y) * (z - y)) := by
   simp only [sq]
   rw [two_eq]
-  ring_ac_cancel_left (x * y + x * y + y * y + y * y + z * y + z * y)
+  grind
 
 /-- **餘弦定理（向量形式）**：`|p − r|² = |p − q|² + |r − q|² − 2 (p − q)·(r − q)`。
     `(p − q)·(r − q) = 0` 時就是畢氏定理。 -/
@@ -259,45 +248,14 @@ theorem law_of_cosines (p q r : Point) :
     = sq (p.1 - q.1) + sq (p.2 - q.2) + (sq (r.1 - q.1) + sq (r.2 - q.2))
       - 2 * ((p.1 - q.1) * (r.1 - q.1) + (p.2 - q.2) * (r.2 - q.2))
   rw [sq_sub_sub p.1 q.1 r.1, sq_sub_sub p.2 q.2 r.2]
-  ring_ac
+  grind
 
 /-- **逆畢氏定理**：距離平方相加則兩向量垂直。 -/
 theorem pythagoras_converse (p q r : Point)
     (h : distSq p r = distSq p q + distSq q r) :
     dot (subP p q) (subP r q) = 0 := by
-  have hcomp : subP p r = subP p q + pneg (subP r q) := by
-    show (p.1 - r.1, p.2 - r.2)
-        = ((p.1 - q.1) - (r.1 - q.1), (p.2 - q.2) - (r.2 - q.2))
-    rw [sub_sub_sub_cancel_right, sub_sub_sub_cancel_right]
-  rw [distSq_comm q r, distSq_eq_dot_self r q] at h
-  have h1 : distSq p r
-      = dot (subP p q) (subP p q)
-        + (-(dot (subP p q) (subP r q)) + -(dot (subP p q) (subP r q)))
-        + dot (subP r q) (subP r q) := by
-    rw [distSq_eq_dot_self p r, hcomp, dot_sub_self]
-  rw [distSq_eq_dot_self p q] at h
-  rw [h] at h1
-  have h2 : (dot (subP p q) (subP p q) + 0) + dot (subP r q) (subP r q)
-      = dot (subP p q) (subP p q) + dot (subP r q) (subP r q) := by
-    rw [add_assoc, zero_add]
-  rw [← h2] at h1
-  have h3 := add_right_cancel _ _ _ h1
-  have h4 := Ring.add_left_cancel (dot (subP p q) (subP p q)) _ _ h3
-  have hXX : dot (subP p q) (subP r q) + dot (subP p q) (subP r q) = 0 := by
-    have hXN : dot (subP p q) (subP r q)
-        = -(dot (subP p q) (subP r q)) := by
-      calc dot (subP p q) (subP r q)
-          = dot (subP p q) (subP r q) + (-(dot (subP p q) (subP r q))
-            + -(dot (subP p q) (subP r q))) := by
-              rw [← h4, Ring.add_zero]
-        _ = (dot (subP p q) (subP r q) + -(dot (subP p q) (subP r q)))
-            + -(dot (subP p q) (subP r q)) := (add_assoc (dot (subP p q) (subP r q)) (-(dot (subP p q) (subP r q))) (-(dot (subP p q) (subP r q)))).symm
-        _ = 0 + -(dot (subP p q) (subP r q)) := by
-              rw [Ring.add_right_neg]
-        _ = -(dot (subP p q) (subP r q)) := zero_add _
-    rw [hXN]
-    exact h4.symm
-  exact eq_zero_of_add_self hXX
+  simp only [distSq, dot, subP, sq] at h ⊢
+  grind
 
 /-- 純量乘法（逐分量）。 -/
 noncomputable def scale (c : Real) (u : Point) : Point := (c * u.1, c * u.2)
@@ -373,40 +331,17 @@ noncomputable def midpoint (p q : Point) : Point := scale (inv 2) (p + q)
 /-- 中點與起點的差向量是半個差向量。 -/
 theorem subP_midpoint_left (p q : Point) :
     subP p (midpoint p q) = scale (inv 2) (subP p q) := by
-  cases p with
-  | mk p1 p2 =>
-    cases q with
-    | mk q1 q2 =>
-      show (p1 - inv 2 * (p1 + q1), p2 - inv 2 * (p2 + q2))
-          = (inv 2 * (p1 - q1), inv 2 * (p2 - q2))
-      have hc : inv (2 : Real) + inv (2 : Real) = 1 := inv_natCast_pair
-      have hcomp : ∀ x y : Real, x - inv 2 * (x + y) = inv 2 * (x - y) := by
-        intro x y
-        rw [left_distrib, CommRing.sub_add_distrib, CommRing.mul_comm (inv 2) x,
-          sub_mul_self hc x, CommRing.mul_comm x (inv 2), mul_sub]
-      rw [hcomp, hcomp]
+  show (p.1 - inv 2 * (p.1 + q.1), p.2 - inv 2 * (p.2 + q.2))
+      = (inv 2 * (p.1 - q.1), inv 2 * (p.2 - q.2))
+  have hc : inv (2 : Real) + inv (2 : Real) = 1 := inv_natCast_pair
+  congr 1 <;> grind
 
 /-! ## 距離（開方） -/
 
 /-- 一維中線恆等式：`m = k(a + b)`、`k + k = 1` ⇒ `(x − a)² + (x − b)² = 2(x − m)² + 2(a − m)²`。 -/
 theorem apollonius_coord (x a b k : Real) (hk : k + k = 1) :
     sq (x - a) + sq (x - b) = 2 * sq (x - k * (a + b)) + 2 * sq (a - k * (a + b)) := by
-  generalize hm : k * (a + b) = m
-  -- 中點性質：`a − m = −(b − m)`
-  have hsum : (a - m) + (b - m) = 0 := by
-    have e : (a - m) + (b - m) = (a + b) * (1 - (k + k)) := by rw [← hm]; ring_ac
-    rw [e, hk, sub_self, mul_zero]
-  have ha : a - m = -(b - m) := neg_unique hsum
-  have e1 : x - a = (x - m) + (b - m) := by
-    have : x - a = (x - m) - (a - m) := by ring_ac_cancel_left m
-    rw [this, ha, sub_eq_add_neg, neg_neg]
-  have e2 : x - b = (x - m) - (b - m) := by ring_ac_cancel_left m
-  rw [e1, e2, ha, sq_neg]
-  generalize x - m = u
-  generalize b - m = d
-  simp only [sq]
-  rw [two_eq]
-  ring_ac_cancel (u * d + u * d)
+  simp only [sq]; grind
 
 /-- **中線長公式（Apollonius）**：`M` 是 `AB` 的中點 ⇒ `|PA|² + |PB|² = 2|PM|² + 2|AM|²`。 -/
 theorem apollonius (P A B : Point) :
@@ -417,9 +352,9 @@ theorem apollonius (P A B : Point) :
   have h1 := apollonius_coord P.1 A.1 B.1 (inv 2) inv_natCast_pair
   have h2 := apollonius_coord P.2 A.2 B.2 (inv 2) inv_natCast_pair
   have e : sq (P.1 - A.1) + sq (P.2 - A.2) + (sq (P.1 - B.1) + sq (P.2 - B.2))
-      = (sq (P.1 - A.1) + sq (P.1 - B.1)) + (sq (P.2 - A.2) + sq (P.2 - B.2)) := by ring_ac
+      = (sq (P.1 - A.1) + sq (P.1 - B.1)) + (sq (P.2 - A.2) + sq (P.2 - B.2)) := by grind
   rw [e, h1, h2]
-  ring_ac
+  grind
 
 /-- 兩點距離 `√distSq`。 -/
 noncomputable def dist (p q : Point) : Real := Real.sqrt (distSq p q)
@@ -470,30 +405,19 @@ theorem sq_shift (a p b : Real) :
     sq (a + p - b) + (b - a) * (p + p) = sq (a + p - a) + sq (b - a) := by
   have h : a + p - a = p := by rw [add_comm a p, add_sub_cancel]
   rw [h]; unfold sq
-  ring_ac_cancel (a * p + a * p + b * p + b * p)
+  grind
 
 /-- 若 `2 (B − A)·P = |B − A|²`，則 `O = A + P` 到 `A`、`B` 等距。 -/
 theorem equidist_of_dot (A B : Point) (p1 p2 : Real)
     (h : (B.1 - A.1) * (p1 + p1) + (B.2 - A.2) * (p2 + p2) = sq (B.1 - A.1) + sq (B.2 - A.2)) :
     distSq ((A.1 + p1, A.2 + p2) : Point) A = distSq ((A.1 + p1, A.2 + p2) : Point) B := by
-  show sq (A.1 + p1 - A.1) + sq (A.2 + p2 - A.2) = sq (A.1 + p1 - B.1) + sq (A.2 + p2 - B.2)
-  have hx := sq_shift A.1 p1 B.1
-  have hy := sq_shift A.2 p2 B.2
-  apply add_right_cancel _ ((B.1 - A.1) * (p1 + p1) + (B.2 - A.2) * (p2 + p2))
-  calc sq (A.1 + p1 - A.1) + sq (A.2 + p2 - A.2)
-        + ((B.1 - A.1) * (p1 + p1) + (B.2 - A.2) * (p2 + p2))
-      = sq (A.1 + p1 - A.1) + sq (A.2 + p2 - A.2) + (sq (B.1 - A.1) + sq (B.2 - A.2)) := by
-        rw [h]
-    _ = (sq (A.1 + p1 - A.1) + sq (B.1 - A.1)) + (sq (A.2 + p2 - A.2) + sq (B.2 - A.2)) := by
-        ring_ac
-    _ = (sq (A.1 + p1 - B.1) + (B.1 - A.1) * (p1 + p1))
-        + (sq (A.2 + p2 - B.2) + (B.2 - A.2) * (p2 + p2)) := by rw [hx, hy]
-    _ = _ := by ring_ac
+  simp only [distSq, sq] at h ⊢
+  grind
 
 /-- **三角形外心存在**：三點不共線 ⇒ 有一點到三頂點等距。 -/
 theorem circumcenter_exists (A B C : Point) (h : ¬ collinear A B C) :
     ∃ O : Point, distSq O A = distSq O B ∧ distSq O A = distSq O C := by
-  -- 以 `u = B − A`、`v = C − A` 解 `u·Q = |u|²`、`v·Q = |v|²`，取 `O = A + Q/2`
+  -- 以 `u = B − A`、`v = C − A` 解 `u·Q = |u|²`、`v·Q = |v|²`（Cramer），取 `O = A + Q/2`
   have hD : (B.1 - A.1) * (C.2 - A.2) - (B.2 - A.2) * (C.1 - A.1) ≠ 0 := h
   obtain ⟨h1, h2⟩ := Matrix.cramer2 (B.1 - A.1) (B.2 - A.2) (C.1 - A.1) (C.2 - A.2)
     (sq (B.1 - A.1) + sq (B.2 - A.2)) (sq (C.1 - A.1) + sq (C.2 - A.2)) hD
@@ -502,11 +426,10 @@ theorem circumcenter_exists (A B C : Point) (h : ¬ collinear A B C) :
   generalize inv ((B.1 - A.1) * (C.2 - A.2) - (B.2 - A.2) * (C.1 - A.1)) = k at h1 h2
   generalize (B.1 - A.1) * (sq (C.1 - A.1) + sq (C.2 - A.2))
     - (sq (B.1 - A.1) + sq (B.2 - A.2)) * (C.1 - A.1) = Y at h1 h2
-  have hh : ∀ z : Real, inv 2 * z + inv 2 * z = z := fun z => by
-    rw [← right_distrib]; exact (congrArg (· * z) inv_natCast_pair).trans (one_mul z)
+  have hc : inv (2 : Real) + inv (2 : Real) = 1 := inv_natCast_pair
   refine ⟨(A.1 + inv 2 * (X * k), A.2 + inv 2 * (Y * k)), ?_, ?_⟩
-  · exact equidist_of_dot A B _ _ (by rw [hh, hh]; exact h1)
-  · exact equidist_of_dot A C _ _ (by rw [hh, hh]; exact h2)
+  · exact equidist_of_dot A B _ _ (by grind)
+  · exact equidist_of_dot A C _ _ (by grind)
 
 end Point
 
