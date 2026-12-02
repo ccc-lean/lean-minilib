@@ -917,6 +917,12 @@ example (n : Nat) : partialSum (fun k => 2 * natCast k + 1) n = natCast n * natC
 example (n : Nat) : 6 * partialSum (fun k => natCast k * natCast k) (n + 1)
     = natCast n * (natCast n + 1) * (2 * natCast n + 1) := sum_sq n
 
+/-- **n 維 Cauchy–Schwarz**：`(Σ aᵢbᵢ)² ≤ (Σ aᵢ²)(Σ bᵢ²)`。 -/
+example (a b : Nat → Minilib.Real) (n : Nat) :
+    partialSum (fun k => a k * b k) n * partialSum (fun k => a k * b k) n
+      ≤ partialSum (fun k => a k * a k) n * partialSum (fun k => b k * b k) n :=
+  cauchy_schwarz_sum a b n
+
 /-- **交錯級數判別法（Leibniz）**。 -/
 example (a : Nat → Minilib.Real) (h0 : ∀ n, 0 ≤ a n) (hdec : ∀ n, a (n + 1) ≤ a n)
     (hlim : LinearOrderedField.SeqTendsTo a 0) : ∃ S, HasSum (fun k => npow (-1) k * a k) S :=
@@ -1048,4 +1054,5 @@ end Examples.FDeriv
 #print axioms Minilib.SetTheory.lfp_fixed
 #print axioms Minilib.SetTheory.schroeder_bernstein
 #print axioms Minilib.Contraction.contraction_fixed
+#print axioms Minilib.Series.cauchy_schwarz_sum
 #print axioms Minilib.Real.sqrt_two_irrational

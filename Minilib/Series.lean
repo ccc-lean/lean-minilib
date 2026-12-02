@@ -7,7 +7,7 @@
 - 收斂判別：非負且部分和有界 ⇒ 收斂；**比較判別法**；**絕對收斂 ⇒ 收斂**（拆成正部與負部）；
   **比值判別法（1/2 版）**：從某項起 `2·uₙ₊₁ ≤ uₙ`（以不變量 `Sₙ + 2uₙ` 遞減證明，不需幾何級數）。
 - **幾何級數** `Σ rⁿ = 1/(1 − r)`（`|r| < 1`，`hasSum_geom`）、**調和級數發散**（`harmonic_diverges`）、
-  **交錯級數判別法**（`alternating_series`）。
+  **交錯級數判別法**（`alternating_series`）、**n 維 Cauchy–Schwarz**（`cauchy_schwarz_sum`）。
 - **`exp x = Σ xⁿ/n!`**：收斂、`exp 0 = 1`、`x ≥ 0` 時 `exp x ≥ 1 + x`。
 
 全部建立在 `Sequence` 的單調收斂定理上，不另做 Cauchy 數列。
@@ -215,6 +215,103 @@ theorem sum_sq (n : Nat) :
     generalize natCast n = x
     rw [mul_assoc (x + 1), sum_sq_step]
     ring_ac
+
+/-! ## n 維 Cauchy–Schwarz -/
+
+theorem partialSum_add (u v : Nat → Real) (n : Nat) :
+    partialSum (fun k => u k + v k) n = partialSum u n + partialSum v n := by
+  induction n with
+  | zero => show (0 : Real) = 0 + 0; rw [add_zero]
+  | succ n ih =>
+    show partialSum (fun k => u k + v k) n + (u n + v n) = partialSum u n + u n + (partialSum v n + v n)
+    rw [ih]; ring_ac
+
+theorem partialSum_const_mul (c : Real) (u : Nat → Real) (n : Nat) :
+    partialSum (fun k => c * u k) n = c * partialSum u n := by
+  induction n with
+  | zero => show (0 : Real) = c * 0; rw [mul_zero]
+  | succ n ih =>
+    show partialSum (fun k => c * u k) n + c * u n = c * (partialSum u n + u n)
+    rw [ih, left_distrib]
+
+theorem partialSum_nonneg {u : Nat → Real} (h : ∀ k, 0 ≤ u k) (n : Nat) : 0 ≤ partialSum u n := by
+  induction n with
+  | zero => exact le_refl 0
+  | succ n ih => exact add_nonneg ih (h n)
+
+theorem partialSum_zero (n : Nat) : partialSum (fun _ => (0 : Real)) n = 0 := by
+  induction n with
+  | zero => rfl
+  | succ n ih => show partialSum (fun _ => (0 : Real)) n + 0 = 0; rw [ih, add_zero]
+
+/-- 非負項的和為零 ⇒ 前 `n` 項都是零。 -/
+theorem eq_zero_of_partialSum_eq_zero {u : Nat → Real} (h : ∀ k, 0 ≤ u k) {n : Nat}
+    (hs : partialSum u n = 0) : ∀ k, k < n → u k = 0 := by
+  induction n with
+  | zero => intro k hk; omega
+  | succ n ih =>
+    have h2 := add_eq_zero_of_nonneg (partialSum_nonneg h n) (h n) hs
+    intro k hk
+    cases Nat.lt_or_ge k n with
+    | inl hlt => exact ih h2.left k hlt
+    | inr hge => have : k = n := by omega
+                 rw [this]; exact h2.right
+
+/-- 只有前 `n` 項相等也足以讓部分和相等。 -/
+theorem partialSum_congr_lt {u v : Nat → Real} {n : Nat} (h : ∀ k, k < n → u k = v k) :
+    partialSum u n = partialSum v n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    show partialSum u n + u n = partialSum v n + v n
+    rw [ih (fun k hk => h k (by omega)), h n (Nat.lt_succ_self n)]
+
+/-- **n 維 Cauchy–Schwarz**：`(Σ aᵢbᵢ)² ≤ (Σ aᵢ²)(Σ bᵢ²)`。
+    判別式法：`Σ(aᵢt + bᵢ)² = At² + 2Bt + C ≥ 0`，取 `t = −B/A`。 -/
+theorem cauchy_schwarz_sum (a b : Nat → Real) (n : Nat) :
+    partialSum (fun k => a k * b k) n * partialSum (fun k => a k * b k) n
+      ≤ partialSum (fun k => a k * a k) n * partialSum (fun k => b k * b k) n := by
+  generalize hA : partialSum (fun k => a k * a k) n = A
+  generalize hB : partialSum (fun k => a k * b k) n = B
+  generalize hC : partialSum (fun k => b k * b k) n = C
+  have hA0 : 0 ≤ A := by rw [← hA]; exact partialSum_nonneg (fun k => sq_nonneg (a k)) n
+  have hC0 : 0 ≤ C := by rw [← hC]; exact partialSum_nonneg (fun k => sq_nonneg (b k)) n
+  -- 對所有 `t`：`A t² + (t B + t B) + C ≥ 0`
+  have hquad : ∀ t, 0 ≤ A * (t * t) + (t * B + t * B) + C := fun t => by
+    have e : partialSum (fun k => (a k * t + b k) * (a k * t + b k)) n
+        = A * (t * t) + (t * B + t * B) + C := by
+      have hpt : ∀ k, (a k * t + b k) * (a k * t + b k)
+          = (t * t) * (a k * a k) + ((t * (a k * b k) + t * (a k * b k)) + b k * b k) := fun k => by
+        ring_ac
+      rw [← hA, ← hB, ← hC, partialSum_congr (fun k => hpt k), partialSum_add,
+        partialSum_const_mul, partialSum_add, partialSum_add, partialSum_const_mul]
+      ring_ac
+    rw [← e]; exact partialSum_nonneg (fun k => sq_nonneg _) n
+  cases em (A = 0) with
+  | inl hA00 =>
+    -- `A = 0` ⇒ 每個 `aₖ = 0` ⇒ `B = 0`
+    have ha : ∀ k, k < n → a k = 0 := fun k hk =>
+      Field.sq_eq_zero (eq_zero_of_partialSum_eq_zero (fun j => sq_nonneg (a j))
+        (by rw [hA]; exact hA00) k hk)
+    have hB0 : B = 0 := by
+      rw [← hB, partialSum_congr_lt (v := fun _ => 0) (fun k hk => by rw [ha k hk, zero_mul])]
+      exact partialSum_zero n
+    rw [hB0, hA00, mul_zero, zero_mul]; exact le_refl 0
+  | inr hAne =>
+    have hApos : 0 < A := ⟨hA0, Ne.symm hAne⟩
+    have hk : A * inv A = 1 := Field.mul_inv_cancel A hAne
+    have h := hquad (-(B * inv A))
+    have e : A * (-(B * inv A) * -(B * inv A)) + (-(B * inv A) * B + -(B * inv A) * B) + C
+        = C - B * B * inv A := by
+      have e1 : A * (-(B * inv A) * -(B * inv A)) = B * B * inv A * (A * inv A) := by ring_ac
+      rw [e1, hk, mul_one]
+      ring_ac_cancel (B * B * inv A)
+    rw [e] at h
+    have h2 := mul_le_mul_right (le_of_sub_nonneg' h) (le_of_lt hApos)
+    have e2 : B * B * inv A * A = B * B := by
+      rw [mul_assoc, Field.inv_mul_cancel A hAne, mul_one]
+    rw [e2, mul_comm C A] at h2
+    exact h2
 
 /-! ## 交錯級數判別法 -/
 

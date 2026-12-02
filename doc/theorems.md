@@ -28,7 +28,7 @@
 | 15 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 27 |
 | 16 | [`Minilib.Convex`](../Minilib/Convex.lean) | 5 |
 | 17 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 26 |
-| 18 | [`Minilib.Series`](../Minilib/Series.lean) | 43 |
+| 18 | [`Minilib.Series`](../Minilib/Series.lean) | 50 |
 | 19 | [`Minilib.Contraction`](../Minilib/Contraction.lean) | 7 |
 | 20 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
 | 21 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 62 |
@@ -37,7 +37,7 @@
 | 24 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 73 |
 | 25 | [`Minilib.Complex`](../Minilib/Complex.lean) | 78 |
 
-統計：定理 779、定義 114、類別 8、結構 1、實例 23、公理 4。
+統計：定理 786、定義 114、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -1116,6 +1116,18 @@
 | `Series.six_eq` | 定理 | `6 = 1 + 1 + 1 + 1 + 1 + 1`。 |
 | `Series.sum_sq_step` | 定理 | 平方和的歸納步：`(x + 2)(2(x + 1) + 1) = x(2x + 1) + 6(x + 1)`。 |
 | **`Series.sum_sq`** | 定理 | **平方和**：`6·(0² + 1² + ⋯ + n²) = n(n + 1)(2n + 1)`。 |
+
+### n 維 Cauchy–Schwarz
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Series.partialSum_add` | 定理 |  |
+| `Series.partialSum_const_mul` | 定理 |  |
+| `Series.partialSum_nonneg` | 定理 |  |
+| `Series.partialSum_zero` | 定理 |  |
+| `Series.eq_zero_of_partialSum_eq_zero` | 定理 | 非負項的和為零 ⇒ 前 `n` 項都是零。 |
+| `Series.partialSum_congr_lt` | 定理 | 只有前 `n` 項相等也足以讓部分和相等。 |
+| **`Series.cauchy_schwarz_sum`** | 定理 | **n 維 Cauchy–Schwarz**：`(Σ aᵢbᵢ)² ≤ (Σ aᵢ²)(Σ bᵢ²)`。 判別式法：`Σ(aᵢt + bᵢ)² = At² + 2Bt + C ≥ 0`，取 `t = −B/A`。 |
 
 ### 交錯級數判別法
 

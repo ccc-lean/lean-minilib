@@ -80,3 +80,4 @@
 | v0.71 | **`Contraction`** 新模組——**壓縮映射定理**：`iter`、`npow_add`、`iter_step`、`iter_dist`、`partialSum_geom_le`、**`contraction_fixed`**（迭代收斂到不動點）、**`contraction_unique`**；`Order` 新增 `le_of_eq` |
 | v0.72 | **Darboux 定理** `darboux`（導函數具有中間值性質）；`lt_right_of_deriv_neg`、`lt_left_of_deriv_pos`；`Order` 新增 `lt_of_neg_sub_pos` |
 | v0.73 | **交錯級數判別法（Leibniz）** `alternating_series`（偶數項部分和遞增、奇數項遞減並夾住前者）；`npow_neg_one_even`、`npow_neg_one_odd` |
+| v0.74 | **n 維 Cauchy–Schwarz** `Series.cauchy_schwarz_sum`（判別式法）；`partialSum_add`、`partialSum_const_mul`、`partialSum_nonneg`、`partialSum_zero`、`eq_zero_of_partialSum_eq_zero`、`partialSum_congr_lt` |
