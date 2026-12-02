@@ -77,7 +77,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 `distSq_eq_dot_self`（`distSq p q = dot (p−q) (p−q)`）、
 `distSq_nonneg`、**`pythagoras`（畢氏定理：垂直則距離平方相加）**。
 
-## 6. 機率統計（`Minilib/ProbStat.lean`）
+## 6. 機率統計（`Prob`／`Stats`／`DiscreteProb`）
+
+機率公理全在 `Minilib/Prob.lean` 的 `ProbSpace` 類別；`Stats`（有限統計）與
+`DiscreteProb`（均勻模型、期望值、Markov、Chebyshev）都不新增公理。`Minilib/ProbStat.lean` 只是匯入彙總。
 
 機率空間為類別 `ProbSpace Ω`，欄位即公理：
 

@@ -34,8 +34,10 @@
 | 21 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 62 |
 | 22 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
 | 23 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
-| 24 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 78 |
-| 25 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
+| 24 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
+| 25 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
+| 26 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 31 |
+| 27 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
 
 統計：定理 795、定義 114、類別 8、結構 1、實例 23、公理 4。
 
@@ -1419,7 +1421,7 @@
 
 ---
 
-## 24. Minilib.ProbStat
+## 24. Minilib.Prob
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1448,23 +1450,6 @@
 | `ProbSpace.p_cond_add` | 定理 | 條件機率的可加性：`s₁ ∩ s₂ = ∅` 時 `P(s₁∪s₂ \| t) = P(s₁\|t) + P(s₂\|t)`。 |
 | `ProbSpace.p_diff` | 定理 | 差集公式：`P (s \ t) = P s − P (s ∩ t)`。 |
 
-### 均勻分佈：`ProbSpace` 公理的具體模型
-
-| 名稱 | 種類 | 說明 |
-|---|---|---|
-| `Stats.setFilter` | 定義 | 依集合過濾列表（用古典可判定性，故 `noncomputable`）。 |
-| `Stats.setFilter_cons` | 定理 |  |
-| `Stats.setFilter_empty` | 定理 | 過濾空集：什麼都留不下。 |
-| `Stats.length_setFilter_univ` | 定理 | 過濾全集：原列表不變。 |
-| `Stats.length_setFilter_union` | 定理 | 過濾不相交聯集：計數可加。 |
-| `Stats.list_length_pos` | 定理 | 非空列表長度為正。 |
-| `Stats.uniform` | 定義 | 非空列表上的均勻分佈：`P s = #{x ∈ xs \| s x} / xs.length`。 |
-| `Stats.uniform_empty` | 定理 |  |
-| `Stats.uniform_full` | 定理 |  |
-| `Stats.setFilter_ne_nil_of_mem` | 定理 | 支撐引理：`s` 命中列表中的元素，則過濾結果非空。 |
-| `Stats.uniform_pos` | 定理 | 均勻分佈：事件命中樣本點則機率嚴格為正。 |
-| **`Stats.uniformProbSpace`** | 定義 | **`ProbSpace` 公理的具體模型**：非空列表上的均勻分佈。 這證明五條公理至少是相對一致的。 |
-
 ### 獨立性
 
 | 名稱 | 種類 | 說明 |
@@ -1475,10 +1460,15 @@
 | `ProbSpace.independent_compl_right` | 定理 | 與補集事件獨立（右側）。 |
 | `ProbSpace.independent_iff_cond` | 定理 | 獨立性與條件機率的等價。 |
 
+---
+
+## 25. Minilib.Stats
+
 ### 有限統計
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
+| `Stats.list_length_pos` | 定理 | 非空列表長度為正。 |
 | `Stats.listSum` | 定義 | 列表的總和。 |
 | `Stats.listSum_append` | 定理 | 總和對串接可拆。 |
 | `Stats.listSum_nonneg` | 定理 | 全非負的列表，總和非負。 |
@@ -1501,6 +1491,26 @@
 | `Stats.mean_add_map` | 定理 | 平均數對逐點加法分配（非空）。 |
 | `Stats.mean_neg_map` | 定理 | 逐點取負的平均數為平均數取負。 |
 | `Stats.variance_eq` | 定理 | 變異數的計算公式：`variance xs = mean (map sq xs) − mean xs²` （即 E[X²] − E[X]²）。 |
+
+---
+
+## 26. Minilib.DiscreteProb
+
+### 均勻分佈：`ProbSpace` 公理的具體模型
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Stats.setFilter` | 定義 | 依集合過濾列表（用古典可判定性，故 `noncomputable`）。 |
+| `Stats.setFilter_cons` | 定理 |  |
+| `Stats.setFilter_empty` | 定理 | 過濾空集：什麼都留不下。 |
+| `Stats.length_setFilter_univ` | 定理 | 過濾全集：原列表不變。 |
+| `Stats.length_setFilter_union` | 定理 | 過濾不相交聯集：計數可加。 |
+| `Stats.uniform` | 定義 | 非空列表上的均勻分佈：`P s = #{x ∈ xs \| s x} / xs.length`。 |
+| `Stats.uniform_empty` | 定理 |  |
+| `Stats.uniform_full` | 定理 |  |
+| `Stats.setFilter_ne_nil_of_mem` | 定理 | 支撐引理：`s` 命中列表中的元素，則過濾結果非空。 |
+| `Stats.uniform_pos` | 定理 | 均勻分佈：事件命中樣本點則機率嚴格為正。 |
+| **`Stats.uniformProbSpace`** | 定義 | **`ProbSpace` 公理的具體模型**：非空列表上的均勻分佈。 這證明五條公理至少是相對一致的。 |
 
 ### n-ary 全機率公式
 
@@ -1539,7 +1549,7 @@
 
 ---
 
-## 25. Minilib.Complex
+## 27. Minilib.Complex
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

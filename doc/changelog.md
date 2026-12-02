@@ -83,3 +83,4 @@
 | v0.74 | **n 維 Cauchy–Schwarz** `Series.cauchy_schwarz_sum`（判別式法）；`partialSum_add`、`partialSum_const_mul`、`partialSum_nonneg`、`partialSum_zero`、`eq_zero_of_partialSum_eq_zero`、`partialSum_congr_lt` |
 | v0.75 | **Bézout 恆等式** `bezout`（輾轉相除，強歸納）、**中國剩餘定理** `crt`（兩個互質模數） |
 | v0.76 | 小項目：`ProbSpace.p_union_le`（Boole 不等式）、`Stats.mean_map_mul`、`mean_const_mul`、**`variance_add_const`**、**`variance_const_mul`**；`Complex.normSq_add_sub`（複數平行四邊形定律）；`GroupHom.isSubgroup_inter`（子群的交集是子群） |
+| v0.77 | **`ProbStat` 拆分**：`Prob`（機率公理、Bayes、獨立性）、`Stats`（有限統計，只依賴實數）、`DiscreteProb`（均勻模型、n-ary 全機率、期望值、Markov、Chebyshev）；`ProbStat` 改為匯入彙總檔；`list_length_pos` 移到 `Stats`。848 條定理的公理依賴逐條不變 |

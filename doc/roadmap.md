@@ -110,7 +110,9 @@ flowchart TD
 
 - [x] `Minilib/Calculus.lean` 保留為**匯入彙總檔**（import 上面四個），既有使用者不受影響。
 - [x] 每個新檔頭寫明「本檔新增哪些公理、哪些定理用到完備性」。
-- [ ] `ProbStat.lean`（v0.76 時 938 行）接近 1,000 行上限：下次再加內容前應拆成 `Prob.lean`＋`Stats.lean`。注意兩者交錯依賴（均勻模型是 `ProbSpace` 實例，n-ary 全機率用到 `Stats.listSum`），拆分時要先整理依賴方向。
+- [x] `ProbStat.lean`（938 行）已於 v0.77 拆成 `Prob`（機率公理、Bayes、獨立性）、`Stats`（有限統計，不依賴機率）、
+  `DiscreteProb`（均勻模型、n-ary 全機率、期望值、Markov、Chebyshev；依賴前兩者），`ProbStat` 保留為彙總檔。
+  848 條定理的公理依賴逐條不變。
 - [x] `Geometry`／`ProbStat`／`Complex` 改為只匯入 `Minilib.Real`（它們都不需要極限）。
 
 實測：拆分前後 464 條定理的公理依賴逐行相同；最大檔案 864 行（`ProbStat`）。

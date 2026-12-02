@@ -37,7 +37,9 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.VectorCalculus` | 平面曲線的導數、圓的切線垂直半徑、偏導數、梯度、散度、旋度、**Schwarz 定理** | 0 |
 | `Minilib.FDeriv` | 平面全微分：⇒ 偏導與連續、線性法則、**C¹ 判準**、**曲線上的鏈式法則** | 0 |
 | `Minilib.Geometry` | 座標點、距離（平方）、內外積、共線、畢氏定理、平行四邊形定律、三角不等式 | 0 |
-| `Minilib.ProbStat` | 機率空間公理、Bayes、獨立性、均勻模型、期望值、Markov／Chebyshev | 類別欄位 |
+| `Minilib.Prob` | 機率空間公理、Bayes、獨立性、Boole 不等式 | 類別欄位 |
+| `Minilib.Stats` | 有限統計：總和、平均數、變異數、`Var = E[X²] − E[X]²` | 0 |
+| `Minilib.DiscreteProb` | 均勻模型、n-ary 全機率、期望值、Markov、Chebyshev | 0 |
 | `Minilib.Complex` | 複數域、共軛、模平方與模長（乘法性、三角不等式）、**複數平方根**、複係數二次方程有根、實係數多項式的根成對 | 0 |
 
 上層只依賴下層：
@@ -74,12 +76,16 @@ flowchart LR
   Geometry --> VectorCalculus
   RealAnalysis --> VectorCalculus
   VectorCalculus --> FDeriv
-  Real --> ProbStat
+  Real --> Prob
+  Real --> Stats
+  Prob --> DiscreteProb
+  Stats --> DiscreteProb
   Sqrt --> Complex
   Polynomial --> Complex
 ```
 
-`Minilib.Calculus` 是匯入 `Order`、`Real`、`Limits`、`RealAnalysis` 的彙總檔。
+`Minilib.Calculus` 是匯入 `Order`、`Real`、`Limits`、`RealAnalysis` 的彙總檔；
+`Minilib.ProbStat` 是匯入 `Prob`、`Stats`、`DiscreteProb` 的彙總檔。
 
 ## 招牌定理
 
