@@ -192,4 +192,7 @@ example (a b : Nat → Minilib.Real) (ha : ∀ k, 0 < a k) (hb : ∀ k, 0 < b k)
         * Minilib.Log.rpow (partialSum (fun k => Minilib.Log.rpow (b k) q) (n + 1)) (Minilib.Field.inv q) :=
   Minilib.Log.holder ha hb hp hq hpq n
 
+/-- **對角線列舉是滿射**（v1.97）。 -/
+example (i j : Nat) : enum (tri (i + j) + i) = (i, j) := enum_surj i j
+
 end Examples.Series
