@@ -230,3 +230,4 @@
 | v1.121 | **複變函數 (1)：複可微與 Cauchy–Riemann。** **`ComplexDeriv`** 新模組——`abs_im_le_abs`、**`HasCDerivAt`**、`hasCDerivAt_const`、`hasCDerivAt_id`、**`hasCDerivAt_sq`**、`hasDerivAt_of_bound`、**`cauchy_riemann`**。行數 24,494 → 24,630 |
 | v1.122 | **複變函數 (2)：矩形上的 Cauchy 定理。** **`CauchyRect`** 新模組——`rectBoundary`、`double_zero`、**`cauchy_rect`**（CR 方程 ⇒ `∮ f dz` 的實部、虛部為 0）。行數 24,630 → 24,690 |
 | v1.123 | **隨機過程 (1)：簡單隨機漫步。** **`RandomWalk`** 新模組——`X`、`S`、`X_sq`、`S_eq`、**`discrete_ito`**、**`martingale_increment`**、**`E_S_sq`**。行數 24,690 → 24,778 |
+| v1.124 | **微分幾何 (2)：曲率的剛體不變性。** **`CurveRigid`** 新模組——`rotX`、`rotY`、`curvNum_rot`、`speedSq_rot`、**`curvature_rot`**、`deriv_rigid`、**`graph_curvature`**。行數 24,778 → 24,842 |

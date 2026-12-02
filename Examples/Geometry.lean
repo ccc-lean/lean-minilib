@@ -98,4 +98,10 @@ example (r t : Minilib.Real) (hr : 0 < r) :
 /-- **反演保持雙曲不變量**（v1.116）。 -/
 example : Minilib.Hyperbolic.Invariant Minilib.Hyperbolic.invert := Minilib.Hyperbolic.invert_invariant
 
+/-- **曲率在旋轉下不變**（v1.124）。 -/
+example (c s : Minilib.Real) (hcs : c * c + s * s = 1) (x' y' x'' y'' : Minilib.Real → Minilib.Real) (t : Minilib.Real) :
+    Minilib.Curve.curvature (Minilib.Curve.rotX c s x' y') (Minilib.Curve.rotY c s x' y')
+      (Minilib.Curve.rotX c s x'' y'') (Minilib.Curve.rotY c s x'' y'') t = Minilib.Curve.curvature x' y' x'' y'' t :=
+  Minilib.Curve.curvature_rot hcs x' y' x'' y'' t
+
 end Examples.Geometry

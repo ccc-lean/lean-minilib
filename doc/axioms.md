@@ -157,6 +157,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 
 **無新增公理**（用到完備性：平方根、積分）。
 
+## 5.1.5 曲率的剛體不變性（`Minilib/CurveRigid.lean`）
+
+**無新增公理。**
+
 ## 5.2 Poincaré 上半平面（`Minilib/Hyperbolic.lean`）
 
 **無新增公理。**

@@ -104,6 +104,7 @@ import Minilib.EVT2
 import Minilib.PolyCalculus
 import Minilib.Geometry
 import Minilib.PlaneCurve
+import Minilib.CurveRigid
 import Minilib.Hyperbolic
 import Minilib.VectorCalculus
 import Minilib.FDeriv
