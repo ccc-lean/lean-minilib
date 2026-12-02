@@ -28,6 +28,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.GoldenRatio` | **`Fₙ₊₁/Fₙ → φ`**（`Fₙ₊₁ − φFₙ = ψⁿ`，`\|ψ\| < 1`）、`2 < √5 < 3` | 0 |
 | `Minilib.FermatNumbers` | **Fermat 數兩兩互質**：`F₀F₁⋯Fₙ₋₁ = Fₙ − 2`（`Fₙ = 2^(2ⁿ) + 1`） | 0 |
 | `Minilib.FibGcd` | **`gcd(Fₘ, Fₙ) = F_{gcd(m, n)}`**（Fibonacci 數；沿 Euclid 演算法歸納） | 0 |
+| `Minilib.RationalRoot` | **有理根定理**：`p/q`（既約）是整係數多項式的根 ⇒ `p ∣ a₀`、`q ∣ aₙ` | 0 |
 | `Minilib.Set` | 謂詞式集合 `α → Prop`：併、交、補、差、映像、原像 | 0 |
 | `Minilib.Function` | 單射、滿射、雙射、合成、反函數、與 `image`／`preimage` 的關係、**Cantor 定理** | 0 |
 | `Minilib.SetTheory` | **Knaster–Tarski 不動點定理**（集合版）、**Schröder–Bernstein 定理**、**可數性**（`ℕ × ℕ ≅ ℕ`、`ℤ ≅ ℕ`、可數個可數集的併可數、`Set ℕ` 不可數） | 0 |
@@ -137,6 +138,7 @@ flowchart LR
   Fibonacci --> Binet
   Binet --> GoldenRatio
   Fibonacci --> FibGcd
+  NumberTheory --> RationalRoot
   NumberTheory --> FermatNumbers
   Series --> GoldenRatio
   Sqrt --> Binet

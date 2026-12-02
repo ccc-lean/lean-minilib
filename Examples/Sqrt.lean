@@ -134,4 +134,9 @@ example (m n : Nat) (h : m < n) :
 example (m n : Nat) : Nat.gcd (Minilib.NumberTheory.fib m) (Minilib.NumberTheory.fib n)
     = Minilib.NumberTheory.fib (Nat.gcd m n) := Minilib.NumberTheory.fib_gcd m n
 
+/-- **有理根定理**（v1.73）。 -/
+example (a : Nat → Int) (n : Nat) (p q : Int) (hpq : Int.gcd p q = 1)
+    (h : Minilib.NumberTheory.sumZ (fun i => a i * p ^ i * q ^ (n - i)) (n + 1) = 0) :
+    p ∣ a 0 ∧ q ∣ a n := Minilib.NumberTheory.rational_root a n hpq h
+
 end Examples.Sqrt

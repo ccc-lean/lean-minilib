@@ -179,3 +179,4 @@
 | v1.70 | **`gcd(Fₘ, Fₙ) = F_{gcd(m, n)}`。** **`FibGcd`** 新模組——`gcd_fib_add`、`gcd_fib_mod`、**`fib_gcd`**。行數 18,621 → 18,666 |
 | v1.71 | **二項式係數恆等式。** **`ChooseIdent`** 新模組——`sumN`、**`hockey_stick`**、`sumN_choose_succ`、**`sum_choose_nat`**、`sumN_shift`、`sumN_mul`、**`sum_mul_choose`**。行數 18,666 → 18,742 |
 | v1.72 | **Vandermonde 恆等式。** **`Vandermonde`** 新模組——`sumN_add`、`sumN_congr`、`sumN_zero`、**`vandermonde`**。行數 18,742 → 18,800 |
+| v1.73 | **有理根定理。** **`RationalRoot`** 新模組——`sumZ`、`sumZ_shift`、`dvd_sumZ`、`int_dvd_of_dvd_mul`、**`rational_root`**。行數 18,800 → 18,867 |
