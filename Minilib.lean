@@ -58,6 +58,7 @@ import Minilib.Cesaro
 import Minilib.JensenN
 import Minilib.Topology
 import Minilib.GenTopology
+import Minilib.CompactInterval
 import Minilib.NormedSpace
 import Minilib.InnerProduct
 import Minilib.Contraction

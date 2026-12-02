@@ -394,6 +394,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 
 **無新增公理**（選擇公理用來替每個開集選代表）。
 
+## 11.6.5 `[a, b]` 的緊緻性與子空間拓樸（`Minilib/CompactInterval.lean`）
+
+**無新增公理**（用到完備性）。
+
 ## 11.7 賦範向量空間（`Minilib/NormedSpace.lean`）
 
 **無新增公理**（類別欄位只是「什麼叫賦範空間」的定義；`ℝ` 的完備性來自完備性公理）。

@@ -45,4 +45,9 @@ example {V : Type} [Minilib.Functional.InnerVS V] (u v : V) :
       ≤ Minilib.Functional.InnerVS.inner u u * Minilib.Functional.InnerVS.inner v v :=
   Minilib.Functional.InnerVS.cauchy_schwarz u v
 
+/-- **`[a, b]` 是緊緻的**（v1.126）。 -/
+example (a b : Minilib.Real) (hab : a ≤ b) :
+    (Minilib.TopSp.metricTop Minilib.Real Minilib.Real).IsCompact (fun x => a ≤ x ∧ x ≤ b) :=
+  Minilib.TopSp.compact_Icc hab
+
 end Examples.Topology

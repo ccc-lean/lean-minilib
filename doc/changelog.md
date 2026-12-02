@@ -232,3 +232,4 @@
 | v1.123 | **隨機過程 (1)：簡單隨機漫步。** **`RandomWalk`** 新模組——`X`、`S`、`X_sq`、`S_eq`、**`discrete_ito`**、**`martingale_increment`**、**`E_S_sq`**。行數 24,690 → 24,778 |
 | v1.124 | **微分幾何 (2)：曲率的剛體不變性。** **`CurveRigid`** 新模組——`rotX`、`rotY`、`curvNum_rot`、`speedSq_rot`、**`curvature_rot`**、`deriv_rigid`、**`graph_curvature`**。行數 24,778 → 24,842 |
 | v1.125 | **非歐幾何 (2)：Möbius 變換。** **`Mobius`** 新模組——`Upper`、**`invariant_comp`**、`upper_comp`、`translate_upper`、**`mobius`**、`cancel_pos`、`sq_pos_of_mul`、`dilate_upper'`、`scale_pos`、`cc_pos`、**`mobius_upper`**、**`mobius_invariant`**、`inv_mul_inv'`、**`mobius_im`**。行數 24,842 → 24,979 |
+| v1.126 | **一般拓樸 (2)。** **`CompactInterval`** 新模組——**`compact_Icc`**（`[a, b]` 緊緻）、**`subspace`**（子空間拓樸）、`continuous_val`。行數 24,979 → 25,052 |
