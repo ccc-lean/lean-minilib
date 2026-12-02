@@ -62,6 +62,7 @@ import Minilib.CompactInterval
 import Minilib.Connected
 import Minilib.NormedSpace
 import Minilib.InnerProduct
+import Minilib.BanachFixed
 import Minilib.Contraction
 import Minilib.EIrrational
 import Minilib.VectorNorm

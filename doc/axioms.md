@@ -406,6 +406,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 
 **無新增公理**（類別欄位只是「什麼叫賦範空間」的定義；`ℝ` 的完備性來自完備性公理）。
 
+## 11.7.5 Banach 不動點定理（`Minilib/BanachFixed.lean`）
+
+**無新增公理**（用到完備性）。
+
 ## 11.8 內積空間（`Minilib/InnerProduct.lean`）
 
 **無新增公理**（類別欄位是內積空間的定義）。

@@ -91,6 +91,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.CompactInterval` | **一般拓樸 (2)**：**`[a, b]` 是緊緻的**（任意開覆蓋，上確界論證）；**子空間拓樸**與包含映射連續 | 0 |
 | `Minilib.Connected` | **一般拓樸 (3)：連通**——連通集的連續像連通、**`[a, b]` 是連通的** | 0 |
 | `Minilib.NormedSpace` | **泛函分析 (1)：賦範向量空間**——範數公理、反三角不等式、極限唯一、Cauchy、**Banach（完備）**、**有界線性算子**（Lipschitz、合成）、`ℝ` 是 Banach 空間 | 0 |
+| `Minilib.BanachFixed` | **泛函分析 (2)：Banach 空間的壓縮映射定理**——唯一不動點、迭代收斂（`‖xₙ₊ⱼ − xₙ‖ ≤ kⁿ d/(1 − k)`） | 0 |
 | `Minilib.InnerProduct` | **Hilbert 空間 (1)：內積空間**——**Cauchy–Schwarz**、平行四邊形律、Pythagoras、標準正交族的 **Bessel 不等式** | 0 |
 | `Minilib.Series` | 級數：比較判別法、絕對收斂 ⇒ 收斂、**比值判別法**（極限形式）、**幾何級數**、**調和級數發散**、**交錯級數判別法**；**`exp x = Σ xⁿ/n!`** | 0 |
 | `Minilib.InvSquares` | **`Σ 1/(k + 1)²` 收斂且和 `≤ 2`**（部分和 `≤ 2 − 1/n`：伸縮和比較＋單調收斂） | 0 |
@@ -278,6 +279,8 @@ flowchart LR
   GenTopology --> CompactInterval
   CompactInterval --> Connected
   Sequence --> NormedSpace
+  NormedSpace --> BanachFixed
+  Contraction --> BanachFixed
   NormedSpace --> InnerProduct
   DoubleSeries --> InnerProduct
   Series --> Contraction

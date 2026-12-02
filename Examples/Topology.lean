@@ -55,4 +55,11 @@ example (a b : Minilib.Real) (hab : a ≤ b) :
     Minilib.TopSp.IsConnected (Minilib.TopSp.metricTop Minilib.Real Minilib.Real) (fun x => a ≤ x ∧ x ≤ b) :=
   Minilib.TopSp.connected_Icc hab
 
+/-- **Banach 不動點定理**（v1.128）。 -/
+example {V : Type} [Minilib.Functional.NormedVS V] (hC : Minilib.Functional.NormedVS.Complete V) (T : V → V)
+    (k : Minilib.Real) (hT : ∀ u v, Minilib.Functional.NormedVS.norm (Minilib.Functional.NormedVS.sub (T u) (T v))
+      ≤ k * Minilib.Functional.NormedVS.norm (Minilib.Functional.NormedVS.sub u v)) (hk0 : 0 ≤ k) (hk1 : k < 1) (x0 : V) :
+    ∃ x, T x = x ∧ (∀ y, T y = y → y = x) ∧ Minilib.Functional.NormedVS.Tendsto (Minilib.Functional.NormedVS.iter T x0) x :=
+  Minilib.Functional.NormedVS.banach_fixed_point hC hT hk0 hk1 x0
+
 end Examples.Topology
