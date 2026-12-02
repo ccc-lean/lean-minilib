@@ -90,20 +90,21 @@
 | 77 | [`Minilib.TrigIneq`](../Minilib/TrigIneq.lean) | 8 |
 | 78 | [`Minilib.PiBounds`](../Minilib/PiBounds.lean) | 9 |
 | 79 | [`Minilib.SinLimit`](../Minilib/SinLimit.lean) | 2 |
-| 80 | [`Minilib.ExpIneq`](../Minilib/ExpIneq.lean) | 3 |
-| 81 | [`Minilib.AMGM`](../Minilib/AMGM.lean) | 6 |
-| 82 | [`Minilib.ExpGrowth`](../Minilib/ExpGrowth.lean) | 4 |
-| 83 | [`Minilib.ExpPowBound`](../Minilib/ExpPowBound.lean) | 4 |
-| 84 | [`Minilib.ELimit`](../Minilib/ELimit.lean) | 3 |
-| 85 | [`Minilib.LogGrowth`](../Minilib/LogGrowth.lean) | 1 |
-| 86 | [`Minilib.EulerGamma`](../Minilib/EulerGamma.lean) | 5 |
-| 87 | [`Minilib.EBounds`](../Minilib/EBounds.lean) | 2 |
-| 88 | [`Minilib.FactUpper`](../Minilib/FactUpper.lean) | 3 |
-| 89 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
-| 90 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
-| 91 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
+| 80 | [`Minilib.Jordan`](../Minilib/Jordan.lean) | 2 |
+| 81 | [`Minilib.ExpIneq`](../Minilib/ExpIneq.lean) | 3 |
+| 82 | [`Minilib.AMGM`](../Minilib/AMGM.lean) | 6 |
+| 83 | [`Minilib.ExpGrowth`](../Minilib/ExpGrowth.lean) | 4 |
+| 84 | [`Minilib.ExpPowBound`](../Minilib/ExpPowBound.lean) | 4 |
+| 85 | [`Minilib.ELimit`](../Minilib/ELimit.lean) | 3 |
+| 86 | [`Minilib.LogGrowth`](../Minilib/LogGrowth.lean) | 1 |
+| 87 | [`Minilib.EulerGamma`](../Minilib/EulerGamma.lean) | 5 |
+| 88 | [`Minilib.EBounds`](../Minilib/EBounds.lean) | 2 |
+| 89 | [`Minilib.FactUpper`](../Minilib/FactUpper.lean) | 3 |
+| 90 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
+| 91 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
+| 92 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
 
-統計：定理 1433、定義 213、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1435、定義 213、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -3075,7 +3076,16 @@
 
 ---
 
-## 80. Minilib.ExpIneq
+## 80. Minilib.Jordan
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Trig.neg_sin_convex` | 定理 |  |
+| **`Trig.jordan`** | 定理 | **Jordan 不等式** `x ≤ (π/2)·sin x`（`0 ≤ x ≤ π/2`）。 |
+
+---
+
+## 81. Minilib.ExpIneq
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3085,7 +3095,7 @@
 
 ---
 
-## 81. Minilib.AMGM
+## 82. Minilib.AMGM
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3098,7 +3108,7 @@
 
 ---
 
-## 82. Minilib.ExpGrowth
+## 83. Minilib.ExpGrowth
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3109,7 +3119,7 @@
 
 ---
 
-## 83. Minilib.ExpPowBound
+## 84. Minilib.ExpPowBound
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3120,7 +3130,7 @@
 
 ---
 
-## 84. Minilib.ELimit
+## 85. Minilib.ELimit
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3130,7 +3140,7 @@
 
 ---
 
-## 85. Minilib.LogGrowth
+## 86. Minilib.LogGrowth
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3138,7 +3148,7 @@
 
 ---
 
-## 86. Minilib.EulerGamma
+## 87. Minilib.EulerGamma
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3150,7 +3160,7 @@
 
 ---
 
-## 87. Minilib.EBounds
+## 88. Minilib.EBounds
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3159,7 +3169,7 @@
 
 ---
 
-## 88. Minilib.FactUpper
+## 89. Minilib.FactUpper
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3169,7 +3179,7 @@
 
 ---
 
-## 89. Minilib.PolyEst
+## 90. Minilib.PolyEst
 
 ### 模長的補充
 
@@ -3206,7 +3216,7 @@
 
 ---
 
-## 90. Minilib.FTA
+## 91. Minilib.FTA
 
 ### 冪的補充
 
@@ -3244,7 +3254,7 @@
 
 ---
 
-## 91. Minilib.Eigen
+## 92. Minilib.Eigen
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

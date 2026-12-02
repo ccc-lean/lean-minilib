@@ -115,4 +115,8 @@ example : 3 < Minilib.Trig.pi ∧ 5 * Minilib.Trig.pi < 16 :=
 example : Minilib.LinearOrderedField.TendsTo (fun x => Minilib.Trig.sin x * Minilib.Field.inv x) 0 1 :=
   Minilib.Trig.tendsTo_sin_div
 
+/-- **Jordan 不等式**（v1.63）。 -/
+example (x : Minilib.Real) (h0 : 0 ≤ x) (h1 : x ≤ Minilib.Trig.halfPi) :
+    x ≤ Minilib.Trig.halfPi * Minilib.Trig.sin x := Minilib.Trig.jordan h0 h1
+
 end Examples.Complex

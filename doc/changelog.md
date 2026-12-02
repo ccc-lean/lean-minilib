@@ -169,3 +169,4 @@
 | v1.60 | **算術–調和平均不等式。** **`AMHM`** 新模組——`add_inv_ge_two`（`a/x + x/a ≥ 2`）、`cross_sum_ge`、**`am_hm`**（`n² ≤ (Σ aₖ)(Σ 1/aₖ)`）。行數 17,963 → 18,019 |
 | v1.61 | **`e` 的估計與 `n! ≥ (n/e)ⁿ`。** **`EBounds`** 新模組——**`e_bounds`**（`8 ≤ 3e`、`6e ≤ 17`）、**`npow_le_fact_mul_exp`**（`nⁿ ≤ n!·eⁿ`）。行數 18,019 → 18,077 |
 | v1.62 | **階乘的上界。** **`FactUpper`** 新模組——`npow_mul'`、`e_mul_npow_le`（`e·(n+1)ⁿ⁺² ≤ (n+2)ⁿ⁺²`）、**`exp_mul_fact_le`**（`eⁿ·n! ≤ (n + 1)ⁿ⁺¹`）。行數 18,077 → 18,159 |
+| v1.63 | **Jordan 不等式。** **`Jordan`** 新模組——`neg_sin_convex`、**`jordan`**（`x ≤ (π/2)·sin x`）。行數 18,159 → 18,210 |

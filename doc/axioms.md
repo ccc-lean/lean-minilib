@@ -256,6 +256,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 
 **無新增公理**（用到完備性：均值定理）。
 
+## 8.7.9 Jordan 不等式（`Minilib/Jordan.lean`）
+
+**無新增公理**（用到完備性：均值定理）。
+
 ## 8.8 多項式估計（`Minilib/PolyEst.lean`）
 
 **無新增公理。**
