@@ -230,4 +230,12 @@ example (f g h : Minilib.Real → Minilib.Real) (a L : Minilib.Real)
     (hfg : ∀ x, x ≠ a → f x ≤ g x) (hgh : ∀ x, x ≠ a → g x ≤ h x)
     (hf : TendsTo f a L) (hh : TendsTo h a L) : TendsTo g a L := tendsTo_squeeze hfg hgh hf hh
 
+/-- **`n` 點 Jensen 不等式**（v1.49）。 -/
+example (f : Minilib.Real → Minilib.Real) (a b : Minilib.Real) (hf : Minilib.RealAnalysis.ConvexOn f a b)
+    (w p : Nat → Minilib.Real) (hw : ∀ k, 0 < w k) (hp : ∀ k, a ≤ p k ∧ p k ≤ b) (n : Nat)
+    (h1 : Minilib.Series.partialSum w (n + 1) = 1) :
+    f (Minilib.Series.partialSum (fun k => w k * p k) (n + 1))
+      ≤ Minilib.Series.partialSum (fun k => w k * f (p k)) (n + 1) :=
+  Minilib.RealAnalysis.jensen_n_one hf hw hp n h1
+
 end Examples.Calculus

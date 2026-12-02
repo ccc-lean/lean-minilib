@@ -60,6 +60,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.EIrrational` | **`e` 是無理數**（`N!·e` 與 `N!·Σ_{k≤N} 1/k!` 都是整數，差卻在 `(0, 1)`） | 0 |
 | `Minilib.VectorNorm` | `n` 維向量的內積與歐氏範數、Cauchy–Schwarz `\|a·b\| ≤ ‖a‖‖b‖`、**三角不等式** `‖a + b‖ ≤ ‖a‖ + ‖b‖` | 0 |
 | `Minilib.Convex` | 凸函數：**導數遞增 ⇒ 凸**、**f'' ≥ 0 ⇒ 凸**、Jensen（兩點與中點形式） | 0 |
+| `Minilib.JensenN` | **`n` 點 Jensen 不等式** `W·f(Σ wₖpₖ / W) ≤ Σ wₖ f(pₖ)`（正權重；權重和為 1 時 `f(Σ wₖpₖ) ≤ Σ wₖ f(pₖ)`） | 0 |
 | `Minilib.Exp` | 指數函數：部分和的 Taylor 估計、**`exp' = exp`**、**加法公式**、`exp > 0`、嚴格遞增；**ODE 唯一性** `f' = k·f` ⇒ `f = f(0)·e^{kx}` | 0 |
 | `Minilib.TaylorN` | **`n` 階 Taylor 定理**（Lagrange 餘項，係數用 `hᵏ/k!`）、Taylor 和的導數伸縮、`exp` 的 Taylor 誤差 | 0 |
 | `Minilib.Log` | 自然對數（`exp` 的反函數）：**`log(xy) = log x + log y`**、嚴格遞增、連續、**`log' = 1/x`** | 0 |
@@ -140,6 +141,8 @@ flowchart LR
   Limits --> RealAnalysis
   RealAnalysis --> Sqrt
   RealAnalysis --> Convex
+  Convex --> JensenN
+  Series --> JensenN
   Real --> Sequence
   Limits --> Sequence
   Sequence --> Series

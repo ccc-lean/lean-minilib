@@ -279,6 +279,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 
 **無新增公理。** 凸性由均值定理推出，因此依賴完備性。
 
+## 9.6 `n` 點 Jensen（`Minilib/JensenN.lean`）
+
+**無新增公理。**
+
 ## 10. 多項式與微積分（`Minilib/PolyCalculus.lean`）
 
 **無新增公理。** 連續、形式導數、無窮遠行為對任意有序域成立（不需完備性）；
