@@ -121,11 +121,12 @@
 | 108 | [`Minilib.EBounds`](../Minilib/EBounds.lean) | 2 |
 | 109 | [`Minilib.FactUpper`](../Minilib/FactUpper.lean) | 3 |
 | 110 | [`Minilib.ExpLimit`](../Minilib/ExpLimit.lean) | 3 |
-| 111 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
-| 112 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
-| 113 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
+| 111 | [`Minilib.Rpow`](../Minilib/Rpow.lean) | 12 |
+| 112 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
+| 113 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
+| 114 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
 
-統計：定理 1508、定義 224、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1519、定義 225、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -3431,7 +3432,26 @@
 
 ---
 
-## 111. Minilib.PolyEst
+## 111. Minilib.Rpow
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Log.rpow`** | 定義 | **實數次方** `xʸ = exp(y·log x)`（只在 `x > 0` 時有意義）。 |
+| `Log.rpow_pos` | 定理 |  |
+| `Log.log_rpow` | 定理 |  |
+| `Log.rpow_zero` | 定理 |  |
+| `Log.rpow_one` | 定理 |  |
+| `Log.one_rpow` | 定理 |  |
+| **`Log.rpow_add`** | 定理 | **`x^{y+z} = xʸ·xᶻ`**。 |
+| **`Log.rpow_mul`** | 定理 | **`(xʸ)ᶻ = x^{yz}`**。 |
+| **`Log.mul_rpow`** | 定理 | **`(xy)ᶻ = xᶻ·yᶻ`**。 |
+| `Log.rpow_natCast` | 定理 | `x^{(n : ℝ)} = xⁿ`。 |
+| `Log.rpow_le_rpow` | 定理 | `0 < x ≤ y`、`z ≥ 0` ⇒ `xᶻ ≤ yᶻ`。 |
+| `Log.rpow_neg_mul` | 定理 | `xᶻ` 與 `x^{-z}` 互為倒數。 |
+
+---
+
+## 112. Minilib.PolyEst
 
 ### 模長的補充
 
@@ -3468,7 +3488,7 @@
 
 ---
 
-## 112. Minilib.FTA
+## 113. Minilib.FTA
 
 ### 冪的補充
 
@@ -3506,7 +3526,7 @@
 
 ---
 
-## 113. Minilib.Eigen
+## 114. Minilib.Eigen
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

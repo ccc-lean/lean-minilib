@@ -174,4 +174,8 @@ example (a w : Nat → Minilib.Real) (ha : ∀ k, 0 < a k) (hw : ∀ k, 0 < w k)
     exp (partialSum (fun k => w k * Minilib.Log.log (a k)) (n + 1)) ≤ partialSum (fun k => w k * a k) (n + 1) :=
   Minilib.Log.weighted_am_gm ha hw n h1
 
+/-- **`(xʸ)ᶻ = x^{yz}`**（v1.85）。 -/
+example (x y z : Minilib.Real) : Minilib.Log.rpow (Minilib.Log.rpow x y) z = Minilib.Log.rpow x (y * z) :=
+  Minilib.Log.rpow_mul x y z
+
 end Examples.Series
