@@ -32,6 +32,7 @@ import Minilib.Binomial
 import Minilib.ChooseIdent
 import Minilib.Vandermonde
 import Minilib.CentralBinom
+import Minilib.BinomUnimodal
 import Minilib.Matrix
 import Minilib.Det
 import Minilib.DetMul
