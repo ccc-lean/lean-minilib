@@ -7,8 +7,9 @@
 度量拓撲、幾何、多變數微積分、複數、機率統計等領域的**骨幹定理**。**不依賴 Mathlib**，只用 Lean core；
 函式庫約 13,000 行、約 1,200 個宣告，適合教學、展示與離線驗證。
 
-**v1.0**：每個主要領域都有骨幹定理（見下方「招牌定理」）；v1.0 之後的計畫見
-[`doc/roadmap.md`](doc/roadmap.md) §5。
+**v1.0**：每個主要領域都有骨幹定理（見下方「招牌定理」）。
+**v1.x 引入 tactic**：v1.1 起透過 `Minilib.Grind` 的橋接使用 core 的 `grind`（環恆等式與線性不等式），
+先用它簡化既有證明，再擴充數學內容；仍不依賴 Mathlib。計畫見 [`doc/roadmap.md`](doc/roadmap.md) §5。
 
 **核心承諾：公理透明。** 整個函式庫只有 4 條公理（排中律 `em`、實數 `Real`、
 有序域結構、Dedekind 完備性）加上代數／機率類別的欄位；
@@ -33,6 +34,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Det` | **一般 `n×n` 行列式**（沿第一列 Laplace 展開）：每列線性、零列 ⇒ 0、某列乘 `c` ⇒ 行列式乘 `c`、**三角矩陣 ⇒ 對角線乘積**、`det I = 1`、與 2×2／3×3 公式一致 | 0 |
 | `Minilib.Polynomial` | 係數串列多項式、求值同態、因式定理、`n` 次至多 `n` 根 | 0 |
 | `Minilib.Order` | 泛型線性有序域、序引理、`abs`／`min`／`max` | 類別欄位 |
+| `Minilib.Grind` | 把 `CommRing`、`LinearOrderedField` 橋接到 core `grind` 的類別：任意交換環上的環恆等式、任意有序域上的線性不等式都可一行 `grind` | 0 |
 | `Minilib.Real` | 公理化實數、自然數嵌入、Archimedean、√2 | 3 |
 | `Minilib.Limits` | ε-δ 極限與連續（任意帶距離的空間 `X → F`）、導數（和、積、商、鏈式法則、反函數，一維） | 0 |
 | `Minilib.RealAnalysis` | 區間歸納原理、連續 ⇒ 有界、EVT、IVT、Rolle、MVT 與其推論（單調、常數）、Cauchy 均值定理、L'Hôpital、二階 Taylor 定理、冪函數導數、Heine–Cantor、一維不動點定理、Darboux 定理（用到完備性） | 0 |
@@ -79,6 +81,7 @@ flowchart LR
   Algebra --> Matrix
   Matrix --> Det
   Algebra --> Order
+  Order --> Grind
   Order --> Real
   Set --> Real
   Order --> Limits

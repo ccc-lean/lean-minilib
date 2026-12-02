@@ -14,9 +14,10 @@ minilib 不依賴 Mathlib。整個函式庫約 5,500 行，編譯產物（`.olea
 因為 Lean 的證明檢查只需要 **kernel + 本庫的公理與定理**。
 規模小到可以考慮讓純前端（WASM）的 Lean 檢查器離線載入。
 
-代價是：沒有 `ring`、`linarith`、`simp_arith` 這類自動化 tactic，
-也沒有 Mathlib 的數千條引理。因此每一層只挑選最重要的定理，
-證明寫法偏手工（見第 2 節）。
+代價是：沒有 Mathlib 的 `ring`、`linarith` 與數千條引理。因此每一層只挑選最重要的定理。
+v1.0 以前只用 core 的 `simp`／`omega`／`decide`，證明寫法偏手工（見第 2 節）；
+**v1.1 起允許 core 的 `grind`**（透過 `Minilib.Grind` 的橋接，同時取代 `ring` 與 `linarith`），
+使用政策見第 5 節。
 
 ### 1.2 公理透明：每層的公理是「看得見的」
 
@@ -281,28 +282,64 @@ instance : Monoid Two where
 6. **極限與導數不需要完備性。** 它們在任何有序域都成立，所以寫成泛型 `F`；
    完備性只在 √2、IVT、EVT、MVT 用到（公理稽核會列出這些定理）。
 
-## 5. 證明自動化：`ring_ac`
+## 5. 證明自動化：`grind` 與 `ring_ac`
 
-本庫沒有 `ring`。`Algebra.lean` 提供 `ring_ac`：它展開分配律、把負號推到單項式外，
+### 5.1 tactic 政策（v1.1 起）
+
+| 可以用 | 不可以用 |
+|---|---|
+| core 的 `grind`、`omega`、`simp`、`decide`、`exact?` 找到的結果 | Mathlib（任何形式） |
+| `import Lean` 寫自己的 tactic，**只放在專門的 tactic 模組** | 在一般數學模組裡 `import Lean` |
+
+`grind` 原本不認得本庫的類別。`Minilib/Grind.lean` 把它們接上 core 的類別：
+
+- `CommRing R` → `Lean.Grind.CommRing R`（環恆等式，含減法與消去）；
+- `LinearOrderedField F` → `Std.IsLinearOrder`、`Std.LawfulOrderLT`、`Lean.Grind.OrderedRing`（線性不等式）。
+
+橋接實例必須是 `@[reducible]`，否則 `grind` 會報「instance … not definitionally equal …
+when only reducible definitions and instances are reduced」。刻意不接 `Lean.Grind.Field`：
+它要求 `inv 0 = 0`，本庫的 `Field.inv` 對 `0` 沒有規定。
+
+**何時用 `grind`**
+
+1. **代數雜務**：展開、移項、消去、代入假設。例如 `(a + b) * c - b * c = a * c`、
+   3×3 行列式乘法性（`simp only [mul_apply, sumFin_three]; grind`，約 2 秒）。
+2. **線性不等式**：把幾個 `≤`／`<` 假設湊成目標（`linarith` 的工作），例如 ε-δ 證明最後的
+   `|f x − L| < ε/2 + ε/2 = ε`。
+3. **非線性的部分要給提示**：`grind` 的不等式推理是線性的，乘積的正負要當提示傳入，
+   例如 `grind [mul_nonneg ha hb]`、`grind [sq_nonneg (a - b)]`。
+4. **除法要先化掉**：用 `div` 的定義與 `mul_inv_cancel` 把 `a / b` 換成乘法，或把
+   `b * b⁻¹ = 1` 當提示。
+
+**何時不用 `grind`（關鍵論證仍明寫）**
+
+- 數學上的主要步驟要看得見：選 `δ`、取見證、歸納、套用大定理（IVT、MVT、完備性）
+  仍用 `have`／`obtain`／`refine` 明寫，`grind` 只負責每一步之間的代數與不等式。
+- 一行 `grind` 取代的若是「讀者需要看到的推導」（例如定理本身就是一條恆等式的教學示範），保留原證明。
+- **本庫文件明說「不用任何公理」的定理**不用 `grind`：`grind` 的證明會帶進 `Classical.choice`
+  （見 `axioms.md` §3.5）。若要改，先修改文件的說法。
+
+**編譯時間上限**
+
+- 全庫乾淨重建（`rm -rf .lake/build && time lake build`）的牆鐘時間不超過 v1.0 基準的 1.5 倍
+  （v1.0：約 20 秒，8 核；上限 30 秒）。每版在 `changelog.md` 記錄「行數前後」與「編譯時間前後」。
+- 單一 `grind` 呼叫應在 2 秒內；超過 5 秒的證明要拆成小引理或先 `simp only` 化簡再 `grind`。
+  不調高 `maxHeartbeats`。
+
+### 5.2 `ring_ac`（v1.0 以前的迷你正規化）
+
+`Algebra.lean` 提供 `ring_ac`：它展開分配律、把負號推到單項式外，
 再用結合律與交換律做有序改寫，讓等式兩邊化成同一個單項式和。
 
 - 它**不會消去** `x + -x`：simp 的有序改寫不會把 `t` 與 `-t` 排在一起。
   需要消去時用 **`ring_ac_cancel t`**（左邊有 `t` 與 `-t`）或
   **`ring_ac_cancel_left t`**（右邊有）：巨集在另一邊補上 `t + -t` 再 `ring_ac`。
-  `t` 可以是多項之和，一次消掉多對。例：
-  ```lean
-  theorem normSq_mul (z w : Complex) : normSq (z * w) = normSq z * normSq w := by
-    simp only [normSq, mul_re, mul_im]
-    ring_ac_cancel (z.re * z.im * w.re * w.im + z.re * z.im * w.re * w.im)
-  ```
-- 為什麼不寫真正的 `ring`：那需要 `import Lean` 寫元程式，
-  每個下游模組都會載入整個 Lean 環境，違反極小原則。
-- 適合用在逐分量的代數恆等式（例如複數的環公理每條一行）。
-- **效能注意**：`ring_ac` 用 simp 的有序改寫排序單項式，項數一多（數十項以上）或單項式裡有
-  `A 0 0`、`p.1` 這類複合式時會逾時。對策：先用 `generalize` 把複合式換成變數
-  （`Matrix.det2_mul`），或把大恆等式拆成幾個小恆等式（`Point.law_of_cosines`）。
-  約 300 項的展開超出它的能力：3×3 行列式乘法性（`Matrix.det3_mul`）改用結構化證明——
-  先證列的多線性與交錯性（每條只有十幾項），再展開成 27 個「行列式」原子。
+  `t` 可以是多項之和，一次消掉多對。
+- **效能注意**：項數一多（數十項以上）或單項式裡有 `A 0 0`、`p.1` 這類複合式時會逾時；
+  舊證明常先用 `generalize` 把複合式換成變數。`grind` 沒有這些限制。
+- **去留**：`Algebra` 在 `Grind` 之前，`Algebra` 內部仍用 `ring_ac`。v1.2 起各模組的
+  `ring_ac`／`ring_ac_cancel`／`generalize` 雜務逐步改成 `grind`；
+  最後只剩 `Algebra` 內部使用時，`ring_ac` 保留為 `Algebra` 的內部工具（不刪除，避免破壞使用者的證明，見 §7.1）。
 
 另一個常用手法是**抽出共同論證**（v0.41 再進一步：三者共同的上確界延拓抽成 `interval_induction`，`bound_extend` 與 `heine_cantor` 都由它推出）：`continuousOn_bddAbove` 與 `EVT`
 原本各自重寫同一段 sup 延拓論證（合計 300 多行），抽成 `bound_extend`

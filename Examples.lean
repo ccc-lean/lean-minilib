@@ -26,4 +26,5 @@ import Examples.Integral
 import Examples.Topology
 import Examples.VectorCalculus
 import Examples.FDeriv
+import Examples.Grind
 import Examples.Axioms

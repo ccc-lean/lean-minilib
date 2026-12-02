@@ -7,6 +7,7 @@ import Minilib.Function
 import Minilib.SetTheory
 import Minilib.Finite
 import Minilib.Algebra
+import Minilib.Grind
 import Minilib.GroupHom
 import Minilib.RingHom
 import Minilib.FiniteGroup

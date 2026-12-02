@@ -52,6 +52,16 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 - `mul_comm`：乘法交換
 - `mul_inv_cancel`：`a ≠ 0 → a * a⁻¹ = 1`
 
+## 3.5 `grind` 橋接（`Minilib/Grind.lean`，v1.1）
+
+**無新增公理。** 只把 `CommRing`、`LinearOrderedField` 接到 core 的 `Lean.Grind.CommRing`、
+`Std.IsLinearOrder`、`Std.LawfulOrderLT`、`Lean.Grind.OrderedRing`，所有欄位都由本庫的類別欄位證出。
+
+注意：`grind` 產生的證明會用到 Lean 標準的 `propext`、`Classical.choice`、`Quot.sound`
+（都在 `scripts/AxiomAudit.lean` 的白名單內）。因此一條原本「不用任何公理」的定理改用 `grind` 後，
+`#print axioms` 會多出 `Classical.choice`。本文件**明說「不用任何公理」的定理**
+（例如 `SetTheory` 的可數性配對）刻意不改用 `grind`，見 `dev-guide.md` §5。
+
 ## 4. 微積分（`Order`／`Real`／`Limits`／`RealAnalysis`）
 
 微積分層分成四個檔案（`Minilib/Calculus.lean` 只是匯入彙總）。
