@@ -106,6 +106,7 @@ import Minilib.Geometry
 import Minilib.PlaneCurve
 import Minilib.CurveRigid
 import Minilib.Hyperbolic
+import Minilib.Mobius
 import Minilib.VectorCalculus
 import Minilib.FDeriv
 import Minilib.LineIntegral

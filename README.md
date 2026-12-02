@@ -155,6 +155,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.PlaneCurve` | **微分幾何 (1)：平面曲線**——速率、弧長、曲率 `κ = (x'y'' − y'x'')/|γ'|³`；**圓的曲率 `1/r`**、圓弧長 `rθ`、直線曲率 0 | 0 |
 | `Minilib.CurveRigid` | **微分幾何 (2)**：**曲率在剛體運動下不變**（旋轉保持 `x'y'' − y'x''` 與 `\|γ'\|`）；函數圖形的曲率 `f''/(1 + f'²)^{3/2}` | 0 |
 | `Minilib.Hyperbolic` | **非歐幾何 (1)：Poincaré 上半平面**——不變量 `\|z − w\|²/(Im z · Im w)` 在平移、伸縮、**反演 `z ↦ −1/z`** 下不變（生成 Möbius 群） | 0 |
+| `Minilib.Mobius` | **非歐幾何 (2)**：**一般 Möbius 變換** `(az + b)/(cz + d)`（`ad − bc = 1`）保持上半平面與雙曲不變量；`Im M(z) = Im z/\|cz + d\|²` | 0 |
 | `Minilib.Prob` | 機率空間公理、Bayes、獨立性、Boole 不等式 | 類別欄位 |
 | `Minilib.Stats` | 有限統計：總和、平均數、變異數、`Var = E[X²] − E[X]²` | 0 |
 | `Minilib.DiscreteProb` | 均勻模型、n-ary 全機率、期望值、Markov、Chebyshev、**二項分布**（期望值 `np`、變異數 `np(1 − p)`）、**弱大數法則** | 0 |
@@ -339,6 +340,7 @@ flowchart LR
   Substitution --> PlaneCurve
   PlaneCurve --> CurveRigid
   Geometry --> Hyperbolic
+  Hyperbolic --> Mobius
   Matrix --> Geometry
   Geometry --> VectorCalculus
   RealAnalysis --> VectorCalculus

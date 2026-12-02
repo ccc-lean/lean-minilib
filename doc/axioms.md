@@ -165,6 +165,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 
 **無新增公理。**
 
+## 5.3 Möbius 變換（`Minilib/Mobius.lean`）
+
+**無新增公理。**
+
 ## 6. 機率統計（`Prob`／`Stats`／`DiscreteProb`）
 
 機率公理全在 `Minilib/Prob.lean` 的 `ProbSpace` 類別；`Stats`（有限統計）與

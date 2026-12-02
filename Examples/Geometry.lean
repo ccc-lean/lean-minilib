@@ -104,4 +104,8 @@ example (c s : Minilib.Real) (hcs : c * c + s * s = 1) (x' y' x'' y'' : Minilib.
       (Minilib.Curve.rotX c s x'' y'') (Minilib.Curve.rotY c s x'' y'') t = Minilib.Curve.curvature x' y' x'' y'' t :=
   Minilib.Curve.curvature_rot hcs x' y' x'' y'' t
 
+/-- **Möbius 變換保持雙曲不變量**（v1.125）。 -/
+example (a b c d : Minilib.Real) (h : a * d - b * c = 1) :
+    Minilib.Hyperbolic.Invariant (Minilib.Hyperbolic.mobius a b c d) := Minilib.Hyperbolic.mobius_invariant h
+
 end Examples.Geometry
