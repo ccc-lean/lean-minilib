@@ -14,7 +14,7 @@
   二階版 `Σ k(k − 1)·C(n+2, k)·aᵏ·bⁿ⁺²⁻ᵏ = (n+2)(n+1)·a²·(a + b)ⁿ`（`sum_nsmul2_term`，變異數的核心）。
 -/
 
-import Minilib.Algebra
+import Minilib.Grind
 
 set_option autoImplicit false
 
@@ -118,7 +118,7 @@ theorem sumRange_add (f g : Nat → R) (n : Nat) :
   | zero => show (0 : R) = 0 + 0; rw [add_zero]
   | succ n ih =>
     show sumRange (fun k => f k + g k) n + (f n + g n) = sumRange f n + f n + (sumRange g n + g n)
-    rw [ih]; ring_ac
+    rw [ih]; grind
 
 theorem mul_sumRange (c : R) (f : Nat → R) (n : Nat) :
     c * sumRange f n = sumRange (fun k => c * f k) n := by
@@ -143,7 +143,7 @@ theorem geom_sum (r : R) (n : Nat) :
   | zero => show (1 - r) * 0 = 1 - One.one; rw [mul_zero, show (One.one : R) = 1 from rfl, sub_self]
   | succ n ih =>
     rw [sumRange_succ, left_distrib, ih, npow_succ]
-    ring_ac_cancel (npow r n)
+    grind
 
 /-! ## 二項式定理 -/
 
@@ -210,7 +210,7 @@ theorem binomial (a b : R) (n : Nat) : npow (a + b) n = sumRange (term a b n) (n
       congr 1
       exact sumRange_congr (fun k _ => htk k)
     rw [hL, ih, hA, hB, hR, hYn]
-    ring_ac
+    grind
 
 /-- `1ⁿ = 1`。 -/
 theorem one_npow (n : Nat) : npow (1 : R) n = 1 := by

@@ -16,7 +16,7 @@
 需要真次數時，把多項式寫成 `q ++ [k]`（`k ≠ 0`），次數就是 `q.length`。
 -/
 
-import Minilib.Algebra
+import Minilib.Grind
 
 set_option autoImplicit false
 
@@ -81,14 +81,14 @@ theorem eval_add (p q : Poly R) (x : R) : eval (add p q) x = eval p x + eval q x
     | nil => simp only [add, eval_nil, add_zero]
     | cons b q =>
       show eval ((a + b) :: add p q) x = _
-      simp only [eval_cons, ih]; ring_ac
+      simp only [eval_cons, ih]; grind
 
 theorem eval_smul (c : R) (p : Poly R) (x : R) : eval (smul c p) x = c * eval p x := by
   induction p with
   | nil => simp only [smul, eval_nil, mul_zero]
   | cons a p ih =>
     show eval (c * a :: smul c p) x = _
-    simp only [eval_cons, ih]; ring_ac
+    simp only [eval_cons, ih]; grind
 
 /-- **求值保乘法**：`(p·q)(x) = p(x)·q(x)`。 -/
 theorem eval_mul (p q : Poly R) (x : R) : eval (mul p q) x = eval p x * eval q x := by
@@ -96,7 +96,7 @@ theorem eval_mul (p q : Poly R) (x : R) : eval (mul p q) x = eval p x * eval q x
   | nil => simp only [mul, eval_nil, zero_mul]
   | cons a p ih =>
     show eval (add (smul a q) ((0 : R) :: mul p q)) x = _
-    simp only [eval_add, eval_smul, eval_cons, ih]; ring_ac
+    simp only [eval_add, eval_smul, eval_cons, ih]; grind
 
 /-! ## 因式定理 -/
 
@@ -133,7 +133,7 @@ theorem eval_eq_divLin (p : Poly R) (a x : R) :
       generalize hq : divLin (b :: p) a = q at ih
       generalize hr : eval (b :: p : Poly R) a = r at ih
       rw [eval_cons c (b :: p) x, ih, eval_cons, eval_cons c (b :: p) a, hr]
-      ring_ac_cancel_left (a * r)
+      grind
 
 /-- **因式定理**：`p(a) = 0` 則 `x − a` 整除 `p`。 -/
 theorem factor_of_root {p : Poly R} {a : R} (h : eval p a = 0) :

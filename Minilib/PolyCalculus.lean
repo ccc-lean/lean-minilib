@@ -50,7 +50,7 @@ theorem deriv_eval (p : Poly F) (a : F) :
     have h := deriv_add (deriv_const c a) (deriv_mul (deriv_id a) ih)
     have he : 0 + (1 * eval p a + a * eval (derivPoly p) a) = eval (derivPoly (c :: p)) a := by
       show _ = eval (add p ((0 : F) :: derivPoly p)) a
-      rw [eval_add, eval_cons]; ring_ac
+      rw [eval_add, eval_cons]; grind
     rw [he] at h
     exact h
 
@@ -112,7 +112,7 @@ theorem step_pos_atBot {g : F → F} (c : F) (hg : PosAtBot g) :
   have h1 : x * g x ≤ x * m := mul_le_mul_of_nonpos hx0 (hM x hxM)
   have h2 : x * m ≤ -1 - c := mul_le_of_le_div hm (le_trans _ _ _ hx (min_le_right _ _))
   have h3 := add_le_add_left (le_trans _ _ _ h1 h2) c
-  have he : c + (-1 - c) = -1 := by ring_ac_cancel c
+  have he : c + (-1 - c) = -1 := by grind
   rwa [he] at h3
 
 /-- Horner 一步在 `−∞` 端翻號：`g` 最終為負 ⇒ `c + x·g` 最終 `≥ 1`。 -/
@@ -126,7 +126,7 @@ theorem step_neg_atBot {g : F → F} (c : F) (hg : NegAtBot g) :
   have h2 : x * m ≤ c - 1 := mul_le_of_le_div hm (le_trans _ _ _ hx (min_le_right _ _))
   have h3 : 1 - c ≤ x * -m := by
     have h := neg_le_neg h2
-    have e1 : -(c - 1) = 1 - c := by ring_ac
+    have e1 : -(c - 1) = 1 - c := by grind
     rwa [e1, ← mul_neg] at h
   have h4 := add_le_add_left (le_trans _ _ _ h3 h1) c
   rwa [add_comm c (1 - c), Ring.sub_add_cancel] at h4

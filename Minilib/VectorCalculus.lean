@@ -42,9 +42,9 @@ theorem curve_line (p v : Point) (t : Real) :
     HasCurveDeriv (fun s => p + scale s v) t v := by
   refine ⟨?_, ?_⟩
   · exact deriv_eq_of (deriv_add (deriv_const p.1 t) (deriv_mul (deriv_id t) (deriv_const v.1 t)))
-      (by ring_ac)
+      (by grind)
   · exact deriv_eq_of (deriv_add (deriv_const p.2 t) (deriv_mul (deriv_id t) (deriv_const v.2 t)))
-      (by ring_ac)
+      (by grind)
 
 /-- 速度對加法線性。 -/
 theorem curve_add {γ η : Real → Point} {t : Real} {v w : Point}
@@ -62,7 +62,7 @@ theorem curve_dot {γ η : Real → Point} {t : Real} {v w : Point}
     (hγ : HasCurveDeriv γ t v) (hη : HasCurveDeriv η t w) :
     HasDerivAt (fun s => dot (γ s) (η s)) t (dot v (η t) + dot (γ t) w) :=
   deriv_eq_of (deriv_add (deriv_mul hγ.left hη.left) (deriv_mul hγ.right hη.right))
-    (by simp only [dot]; ring_ac)
+    (by simp only [dot]; grind)
 
 /-- 導數唯一。 -/
 theorem deriv_unique {f : Real → Real} {a d d' : Real} (h : HasDerivAt f a d)
@@ -116,14 +116,14 @@ theorem grad_add {f g : Point → Real} {p a b : Point} (hf : HasGrad f p a) (hg
 /-- 梯度的乘積法則：`∇(fg) = g·∇f + f·∇g`。 -/
 theorem grad_mul {f g : Point → Real} {p a b : Point} (hf : HasGrad f p a) (hg : HasGrad g p b) :
     HasGrad (fun q => f q * g q) p (scale (g p) a + scale (f p) b) :=
-  ⟨deriv_eq_of (deriv_mul hf.left hg.left) (by show _ = g p * a.1 + f p * b.1; ring_ac; rfl),
-    deriv_eq_of (deriv_mul hf.right hg.right) (by show _ = g p * a.2 + f p * b.2; ring_ac; rfl)⟩
+  ⟨deriv_eq_of (deriv_mul hf.left hg.left) (by show _ = g (p.1, p.2) * a.1 + f (p.1, p.2) * b.1; grind),
+    deriv_eq_of (deriv_mul hf.right hg.right) (by show _ = g (p.1, p.2) * a.2 + f (p.1, p.2) * b.2; grind)⟩
 
 /-- 例：`∇(xy) = (y, x)`。 -/
 theorem grad_xy (p : Point) : HasGrad (fun q => q.1 * q.2) p (p.2, p.1) := by
   have h := grad_mul (grad_fst p) (grad_snd p)
-  exact ⟨deriv_eq_of h.left (by show p.2 * 1 + p.1 * 0 = p.2; ring_ac),
-    deriv_eq_of h.right (by show p.2 * 0 + p.1 * 1 = p.1; ring_ac)⟩
+  exact ⟨deriv_eq_of h.left (by show p.2 * 1 + p.1 * 0 = p.2; grind),
+    deriv_eq_of h.right (by show p.2 * 0 + p.1 * 1 = p.1; grind)⟩
 
 /-- 例：恆等場 `F(q) = q` 的散度是 `2`。 -/
 theorem div_id (p : Point) : HasDiv (fun q => q) p (1 + 1) :=
@@ -131,7 +131,7 @@ theorem div_id (p : Point) : HasDiv (fun q => q) p (1 + 1) :=
 
 /-- 例：旋轉場 `F(x, y) = (−y, x)` 的旋度是 `2`。 -/
 theorem curl_rot (p : Point) : HasCurl (fun q => (-q.2, q.1)) p (1 + 1) :=
-  ⟨1, -1, deriv_id p.1, deriv_neg (deriv_id p.2), by ring_ac⟩
+  ⟨1, -1, deriv_id p.1, deriv_neg (deriv_id p.2), by grind⟩
 
 /-! ## Schwarz 定理（混合偏導可交換） -/
 
@@ -192,8 +192,8 @@ theorem secondDiff_xy {f fx fxy : Point → Real} {p : Point} {r h : Real}
   obtain ⟨η, hη1, hη2, hψ⟩ := mvt_mul (g := fun t => fx (ξ, t)) (g' := fun t => fxy (ξ, t))
     (hlt p.2) (fun y h1 h2 => hfxy (ξ, y) (box ξ y hξ1' hξ2' h1 h2))
   refine ⟨ξ, η, hξ1, hξ2, hη1, hη2, ?_⟩
-  have e1 : p.1 + h - p.1 = h := by ring_ac_cancel p.1
-  have e2 : p.2 + h - p.2 = h := by ring_ac_cancel p.2
+  have e1 : p.1 + h - p.1 = h := by grind
+  have e2 : p.2 + h - p.2 = h := by grind
   rw [e1] at hφ
   rw [e2] at hψ
   have hD : secondDiff f p h
@@ -226,13 +226,13 @@ theorem secondDiff_yx {f fy fyx : Point → Real} {p : Point} {r h : Real}
   obtain ⟨ξ, hξ1, hξ2, hψ⟩ := mvt_mul (g := fun s => fy (s, η)) (g' := fun s => fyx (s, η))
     (hlt p.1) (fun x h1 h2 => hfyx (x, η) (box x η h1 h2 hη1' hη2'))
   refine ⟨ξ, η, hξ1, hξ2, hη1, hη2, ?_⟩
-  have e1 : p.1 + h - p.1 = h := by ring_ac_cancel p.1
-  have e2 : p.2 + h - p.2 = h := by ring_ac_cancel p.2
+  have e1 : p.1 + h - p.1 = h := by grind
+  have e2 : p.2 + h - p.2 = h := by grind
   rw [e2] at hφ
   rw [e1] at hψ
   have hD : secondDiff f p h
       = (f (p.1 + h, p.2 + h) - f (p.1, p.2 + h)) - (f (p.1 + h, p.2) - f (p.1, p.2)) := by
-    unfold secondDiff; ring_ac
+    unfold secondDiff; grind
   rw [hD, hφ]
   show (fy (p.1 + h, η) - fy (p.1, η)) * h = _
   rw [hψ]
@@ -281,7 +281,7 @@ theorem schwarz {f fx fy fxy fyx : Point → Real} {p : Point} {r : Real} (hr : 
   have e1 := h1 _ (ne ξ η a1) (near ξ η δ1 a1 a2 a3 a4 hh1)
   have e2 := h2 _ (ne ξ' η' b1) (near ξ' η' δ2 b1 b2 b3 b4 hh2)
   have hsplit : fxy p - fyx p = -(fxy (ξ, η) - fxy p) + (fyx (ξ', η') - fyx p) := by
-    rw [heq]; ring_ac_cancel_left (fyx (ξ', η'))
+    rw [heq]; grind
   rw [hsplit]
   refine lt_of_le_of_lt (abs_triangle _ _) ?_
   rw [abs_neg]

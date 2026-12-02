@@ -182,7 +182,7 @@ theorem fderiv_continuousAt {f : Point → Real} {p g : Point} (hf : HasFDerivAt
   have hq1 : boxDist q p < δ := lt_of_lt_of_le hq (min_le_left _ _)
   have hq2 : boxDist q p < ε / (1 + (abs g.1 + abs g.2)) := lt_of_lt_of_le hq (min_le_right _ _)
   have hsplit : f q - f p = (f q - f p - dot g (subP q p)) + dot g (subP q p) := by
-    ring_ac_cancel_left (dot g (subP q p))
+    grind
   show abs (f q - f p) < ε
   rw [hsplit]
   refine lt_of_le_of_lt (abs_triangle _ _) ?_
@@ -229,7 +229,7 @@ theorem fderiv_add {f h : Point → Real} {p a b : Point}
   have e : f q + h q - (f p + h p) - dot (a + b) (subP q p)
       = (f q - f p - dot a (subP q p)) + (h q - h p - dot b (subP q p)) := by
     show _ - ((a.1 + b.1) * (q.1 - p.1) + (a.2 + b.2) * (q.2 - p.2)) = _ - (a.1 * (q.1 - p.1) + a.2 * (q.2 - p.2)) + (_ - (b.1 * (q.1 - p.1) + b.2 * (q.2 - p.2)))
-    ring_ac
+    grind
   show abs (f q + h q - (f p + h p) - dot (a + b) (subP q p)) ≤ ε * boxDist q p
   rw [e]
   refine le_trans _ _ _ (abs_triangle _ _) ?_
@@ -246,7 +246,7 @@ theorem fderiv_const_mul (c : Real) {f : Point → Real} {p a : Point}
   refine ⟨δ, hδ, fun q hq => ?_⟩
   have e : c * f q - c * f p - dot (scale c a) (subP q p) = c * (f q - f p - dot a (subP q p)) := by
     show _ - (c * a.1 * (q.1 - p.1) + c * a.2 * (q.2 - p.2)) = c * (_ - (a.1 * (q.1 - p.1) + a.2 * (q.2 - p.2)))
-    ring_ac
+    grind
   show abs (c * f q - c * f p - dot (scale c a) (subP q p)) ≤ ε * boxDist q p
   rw [e, abs_mul]
   have h1 := mul_le_mul_left (hb q hq) (abs c) (abs_nonneg c)
@@ -307,10 +307,10 @@ theorem fderiv_of_continuous_partials {f fx fy : Point → Real} {p : Point} {r 
     have e1' : f q - f (p.1, q.2) = fx (c1, q.2) * (q.1 - p.1) := e1
     have e2' : f (p.1, q.2) - f p = fy (p.1, c2) * (q.2 - p.2) := e2
     have e3 : f q - f p = (f q - f (p.1, q.2)) + (f (p.1, q.2) - f p) := by
-      ring_ac_cancel_left (f (p.1, q.2))
+      grind
     rw [e3, e1', e2']
     show _ - (fx p * (q.1 - p.1) + fy p * (q.2 - p.2)) = _
-    ring_ac
+    grind
   rw [hsplit]
   refine le_trans _ _ _ (abs_triangle _ _) ?_
   rw [abs_mul, abs_mul]
@@ -342,7 +342,7 @@ theorem lip_of_hasDerivAt {φ : Real → Real} {t d : Real} (h : HasDerivAt φ t
   obtain ⟨δ, hδ, hb⟩ := bound_of_hasDerivAt h 1 zero_lt_one
   refine ⟨δ, hδ, fun s hs => ?_⟩
   have e : φ s - φ t = (φ s - φ t - d * (s - t)) + d * (s - t) := by
-    ring_ac_cancel_left (d * (s - t))
+    grind
   rw [e]
   refine le_trans _ _ _ (abs_triangle _ _) ?_
   rw [abs_mul, Ring.right_distrib, one_mul, add_comm (abs d * abs (s - t))]
@@ -361,10 +361,10 @@ theorem curve_lip {γ : Real → Point} {t : Real} {v : Point} (hγ : HasCurveDe
   have hv1 := abs_nonneg v.1
   have hv2 := abs_nonneg v.2
   have hB1 : abs v.1 + 1 ≤ abs v.1 + abs v.2 + (1 + 1) := by
-    have e : abs v.1 + abs v.2 + (1 + 1) = (abs v.1 + 1) + (abs v.2 + 1) := by ring_ac
+    have e : abs v.1 + abs v.2 + (1 + 1) = (abs v.1 + 1) + (abs v.2 + 1) := by grind
     rw [e]; exact le_add_of_nonneg_right (add_nonneg hv2 zero_le_one)
   have hB2 : abs v.2 + 1 ≤ abs v.1 + abs v.2 + (1 + 1) := by
-    have e : abs v.1 + abs v.2 + (1 + 1) = (abs v.1 + 1) + (abs v.2 + 1) := by ring_ac
+    have e : abs v.1 + abs v.2 + (1 + 1) = (abs v.1 + 1) + (abs v.2 + 1) := by grind
     rw [e]; exact le_add_of_nonneg_left (add_nonneg hv1 zero_le_one)
   exact max_le (le_trans _ _ _ k1 (mul_le_mul_right hB1 hst))
     (le_trans _ _ _ k2 (mul_le_mul_right hB2 hst))
@@ -383,7 +383,7 @@ theorem curve_lin {γ : Real → Point} {t : Real} {v : Point} (hγ : HasCurveDe
   have e : dot g (subP (γ s) (γ t)) - dot g v * (s - t)
       = g.1 * ((γ s).1 - (γ t).1 - v.1 * (s - t)) + g.2 * ((γ s).2 - (γ t).2 - v.2 * (s - t)) := by
     show g.1 * ((γ s).1 - (γ t).1) + g.2 * ((γ s).2 - (γ t).2) - (g.1 * v.1 + g.2 * v.2) * (s - t) = _
-    ring_ac
+    grind
   rw [e]
   refine le_trans _ _ _ (abs_triangle _ _) ?_
   rw [abs_mul, abs_mul]
@@ -391,7 +391,7 @@ theorem curve_lin {γ : Real → Point} {t : Real} {v : Point} (hγ : HasCurveDe
   have t2 := mul_le_mul_left k2 _ (abs_nonneg g.2)
   have ts := add_le_add t1 t2
   have e2 : abs g.1 * (η * abs (s - t)) + abs g.2 * (η * abs (s - t))
-      = (abs g.1 + abs g.2) * η * abs (s - t) := by ring_ac
+      = (abs g.1 + abs g.2) * η * abs (s - t) := by grind
   rwa [e2] at ts
 
 /-- **曲線上的鏈式法則**：`f` 在 `γ(t)` 全微分、`γ` 在 `t` 可微 ⇒
@@ -438,7 +438,7 @@ theorem fderiv_comp_curve {f : Point → Real} {γ : Real → Point} {t : Real} 
   have e : f (γ s) - f (γ t) - dot g v * (s - t)
       = (f (γ s) - f (γ t) - dot g (subP (γ s) (γ t)))
         + (dot g (subP (γ s) (γ t)) - dot g v * (s - t)) := by
-    ring_ac_cancel_left (dot g (subP (γ s) (γ t)))
+    grind
   show abs (f (γ s) - f (γ t) - dot g v * (s - t)) ≤ ε * abs (s - t)
   rw [e]
   refine le_trans _ _ _ (abs_triangle _ _) ?_

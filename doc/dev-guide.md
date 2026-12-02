@@ -341,9 +341,9 @@ when only reducible definitions and instances are reduced」。刻意不接 `Lea
   `t` 可以是多項之和，一次消掉多對。
 - **效能注意**：項數一多（數十項以上）或單項式裡有 `A 0 0`、`p.1` 這類複合式時會逾時；
   舊證明常先用 `generalize` 把複合式換成變數。`grind` 沒有這些限制。
-- **去留**：`Algebra` 在 `Grind` 之前，`Algebra` 內部仍用 `ring_ac`。v1.2 起各模組的
-  `ring_ac`／`ring_ac_cancel`／`generalize` 雜務逐步改成 `grind`；
-  最後只剩 `Algebra` 內部使用時，`ring_ac` 保留為 `Algebra` 的內部工具（不刪除，避免破壞使用者的證明，見 §7.1）。
+- **去留（v1.7 決定）**：v1.2–v1.7 已把 `Grind` 之後各模組的 `ring_ac`／`ring_ac_cancel`／`generalize`
+  雜務全部改成 `grind`。`ring_ac` 只剩 `Algebra`、`Order` 內部使用（這兩層在 `Grind` 之前，不能用 `grind`），
+  **保留**這三個巨集：它們是公開 API（§7.1），而且不需要任何 Lean 標準公理以外的東西。新證明一律用 `grind`。
 
 另一個常用手法是**抽出共同論證**（v0.41 再進一步：三者共同的上確界延拓抽成 `interval_induction`，`bound_extend` 與 `heine_cantor` 都由它推出）：`continuousOn_bddAbove` 與 `EVT`
 原本各自重寫同一段 sup 延拓論證（合計 300 多行），抽成 `bound_extend`

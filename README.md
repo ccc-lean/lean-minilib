@@ -70,8 +70,8 @@ flowchart LR
   NumberTheory --> Sqrt
   Binomial --> NumberTheory
   Logic --> Algebra
-  Algebra --> Polynomial
-  Algebra --> Binomial
+  Grind --> Polynomial
+  Grind --> Binomial
   Algebra --> GroupHom
   Set --> GroupHom
   Algebra --> RingHom

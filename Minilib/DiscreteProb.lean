@@ -293,7 +293,7 @@ theorem listSum_map_add (xs : List α) (f g : α → Real) :
   | cons x xs ih =>
     show f x + g x + listSum (xs.map fun x => f x + g x)
       = f x + listSum (xs.map f) + (g x + listSum (xs.map g))
-    rw [ih]; ring_ac
+    rw [ih]; grind
 
 /-- 常數倍的總和（任意樣本型別）。 -/
 theorem listSum_map_const_mul (xs : List α) (c : Real) (f : α → Real) :
@@ -413,7 +413,7 @@ theorem variance_add_const {xs : List Real} (hne : xs ≠ []) (c : Real) :
   apply mean_congr hne
   intro x _
   show Ring.sq (x + c - (mean xs + c)) = Ring.sq (x - mean xs)
-  congr 1; ring_ac_cancel c
+  congr 1; grind
 
 /-- **變異數的縮放**：`Var(cX) = c²·Var(X)`。 -/
 theorem variance_const_mul (xs : List Real) (c : Real) :
@@ -425,7 +425,7 @@ theorem variance_const_mul (xs : List Real) (c : Real) :
   apply List.map_congr_left
   intro x _
   show Ring.sq (c * x - c * mean xs) = c * c * Ring.sq (x - mean xs)
-  unfold Ring.sq; ring_ac
+  unfold Ring.sq; grind
 
 end Chebyshev
 
@@ -512,23 +512,12 @@ theorem binom_var (n : Nat) (p : Real) :
       = natCast (k * (k - 1)) * binomPmf n p k
         + (1 + -(natCast n * p + natCast n * p)) * (natCast k * binomPmf n p k)
         + natCast n * p * (natCast n * p) * binomPmf n p k := fun k => by
-    have e := natCast_sq_eq k
-    generalize natCast (k * (k - 1)) = A at e ⊢
-    generalize (natCast k : Real) = K at e ⊢
-    generalize (natCast n : Real) = N
-    generalize binomPmf n p k = q
-    rw [show (K - N * p) * (K - N * p) * q = K * K * q + -(N * p + N * p) * K * q + N * p * (N * p) * q
-      by ring_ac, ← e]
-    ring_ac
+    have := natCast_sq_eq k
+    grind
   rw [sumRange_congr (fun k _ => hpt k), sumRange_add, sumRange_add, ← mul_sumRange, ← mul_sumRange,
     binom_fact2, binom_mean, binomPmf_sum, mul_one]
-  have e := natCast_sq_eq n
-  generalize natCast (n * (n - 1)) = A at e ⊢
-  generalize (natCast n : Real) = N at e ⊢
-  -- `A = N² − N`
-  have hA : A = N * N + -N := by rw [← e]; ring_ac_cancel_left N
-  rw [hA]
-  ring_ac_cancel (N * N * (p * p) + N * N * (p * p))
+  have := natCast_sq_eq n
+  grind
 
 /-- 逐項 `≤` ⇒ 有限和 `≤`。 -/
 theorem sumRange_le {f g : Nat → Real} (h : ∀ k, f k ≤ g k) (n : Nat) : sumRange f n ≤ sumRange g n := by
@@ -575,7 +564,7 @@ theorem weak_lln {p ε : Real} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hε : 0 < ε) (n
   have e1 : inv (natCast (n + 1)) * (natCast (n + 1) * ε * (natCast (n + 1) * ε) * devProb (n + 1) p ε)
       = natCast (n + 1) * (ε * ε) * devProb (n + 1) p ε := by
     rw [show natCast (n + 1) * ε * (natCast (n + 1) * ε) * devProb (n + 1) p ε
-        = natCast (n + 1) * (natCast (n + 1) * (ε * ε) * devProb (n + 1) p ε) by ring_ac,
+        = natCast (n + 1) * (natCast (n + 1) * (ε * ε) * devProb (n + 1) p ε) by grind,
       ← mul_assoc, Field.inv_mul_cancel _ (Ne.symm hN.right), one_mul]
   have e2 : inv (natCast (n + 1)) * (natCast (n + 1) * p * (1 - p)) = p * (1 - p) := by
     rw [mul_assoc (natCast (n + 1)), ← mul_assoc, Field.inv_mul_cancel _ (Ne.symm hN.right), one_mul]
@@ -593,11 +582,9 @@ theorem weak_lln_tendsTo {p ε : Real} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hε : 0 
       (le_of_lt (mul_pos (inv_pos hεε) (inv_pos hN)))
     have e : natCast (n + 1) * (ε * ε) * devProb (n + 1) p ε * (inv (ε * ε) * inv (natCast (n + 1)))
         = devProb (n + 1) p ε := by
-      generalize devProb (n + 1) p ε = P
-      rw [show natCast (n + 1) * (ε * ε) * P * (inv (ε * ε) * inv (natCast (n + 1)))
-          = P * ((ε * ε) * inv (ε * ε)) * (natCast (n + 1) * inv (natCast (n + 1))) by ring_ac,
-        Field.mul_inv_cancel _ (Ne.symm hεε.right), Field.mul_inv_cancel _ (Ne.symm hN.right),
-        mul_one, mul_one]
+      have := Field.mul_inv_cancel _ (Ne.symm hεε.right)
+      have := Field.mul_inv_cancel _ (Ne.symm hN.right)
+      grind
     rw [e] at h
     refine le_trans _ _ _ h (le_of_eq ?_)
     exact (mul_assoc (p * (1 - p)) (inv (ε * ε)) (inv (natCast n + 1))).symm
@@ -611,4 +598,5 @@ theorem weak_lln_tendsTo {p ε : Real} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hε : 0 
   exact seq_squeeze hnn hupper (seq_const 0) hw
 
 end Stats
+
 end Minilib

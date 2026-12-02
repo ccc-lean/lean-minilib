@@ -295,7 +295,21 @@ flowchart LR
 | v1.4 ✅ | **實數、平方根、凸函數**的不等式雜務：`natCast` 引理、Archimedean、√2 存在性、Minkowski、算幾、凸性判準 | `Real`、`Sqrt`、`Convex` | 實測 −278 行（`Real` 492 → 259）；`Convex` 3.3 → 0.7 秒 |
 | v1.5 ✅ | **ε-δ 雜務**：極限與連續的四則、Fermat、IVT、Rolle、MVT、Darboux、Heine–Cantor、數列、級數、壓縮映射 | `Limits`、`RealAnalysis`、`Sequence`、`Series`、`Contraction` | 實測 −548 行（`Limits` 823 → 567、`RealAnalysis` 814 → 583） |
 | v1.6 ✅ | **`exp`／`log`／三角函數、Riemann 積分、FTC、`Topology.exists_max`** | `Exp`、`Log`、`Trig`、`Integral`、`FTC`、`Topology` | 實測只 −30 行：這些模組寫於 v0.88–v0.98，結構已緊湊；剩下的長證明（`rsum_refine`）主要是串列推理，`grind` 幫不上 |
-| v1.7 | **其餘模組**（向量微積分、全微分、離散機率、數論、多項式、`Algebra` 以外的 `ring_ac`）；全庫掃一次 `ring_ac`，決定其去留（見 `dev-guide.md` §5.2）；總結簡化階段 | 其餘 | 簡化階段總計目標 −10%～−15% |
+| v1.7 ✅ | **其餘模組**：數論（`choose_absorb`、Bézout、CRT 去掉 `generalize`）、離散機率（`binom_var`、弱大數法則）、機率（`p_union` 45 → 10 行）、向量微積分、全微分、多項式；`Binomial`、`Polynomial` 改依賴 `Grind`。`ring_ac` 只剩 `Algebra`、`Order` 內部使用（兩者在 `Grind` 之前），保留 | 其餘 | 實測 −71 行 |
+
+**簡化階段總結（v1.1–v1.7）**
+
+| 指標 | v1.0 | v1.7 | 變化 |
+|---|---|---|---|
+| 函式庫行數 | 12,983 | 11,998 | −985（−7.6%；含新增的 `Grind` 模組 +163） |
+| 乾淨重建（牆鐘，8 核） | 19.9 秒 | 8.4 秒 | −58% |
+| 最慢的模組 | `Matrix` 8.9 秒 | `Limits` 1.9 秒 | |
+| `ring_ac` 使用處 | 254 | 29（只在 `Algebra`、`Order`） | |
+
+總行數只降 7.6%，因為 v0.86 以後的模組本來就緊湊、定義與敘述佔了大半；
+但**長證明**縮短很多：`IVT` 112 → 38 行、`rolle` 115 → 40、`fermat` 103 → 30、`archimedean` 71 → 20、
+`sqrt2_not_lt` 75 → 15、`pythagoras_converse` 37 → 5、`p_union` 45 → 10。
+編譯時間主要省在大型代數展開（`Matrix`、`Geometry`）：`grind` 的環正規化比 `ring_ac` 的 simp 有序改寫快得多。
 
 不改的：`Order`（在 `Grind` 之前，是橋接本身的依據）、`Algebra`（`ring_ac` 的家）、
 本庫文件明說「不用任何公理」的定理（例如 `SetTheory` 的可數性配對，見 `axioms.md` §3.5）。
@@ -318,7 +332,7 @@ flowchart LR
 |---|---|---|
 | 測度論、Lebesgue 積分 | 不做 | **仍不做。** 測度論的難處在概念層（σ-代數、可數可加、外測度與 Carathéodory 延拓、廣義實數），不是代數或不等式雜務；`grind` 幫不上大忙，規模仍是數千行，與「精簡」定位不符 |
 | 強大數法則 | 不做 | 仍不做（需要測度論） |
-| 中央極限定理（de Moivre–Laplace） | 先不做 | 簡化階段結束後再評估：Stirling 與局部極限定理的估計主要是不等式雜務，`grind` 可能把 2,000–3,000 行的估計降到約 1,500 行。v1.7 時依實測的縮減比例決定 |
+| 中央極限定理（de Moivre–Laplace） | 先不做 | **v1.7 實測後：仍先不做。** 不等式雜務型的長證明縮短 50–70%，估計可降到 1,000–1,500 行；但它還需要瑕積分與 Gauss 積分（Wallis）兩塊新的分析地基，排在擴充清單之後，v1.13 之後再評估 |
 
 ### 不做
 

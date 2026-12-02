@@ -164,22 +164,12 @@ theorem choose_absorb : ∀ (n k : Nat), (k + 1) * choose (n + 1) (k + 1) = (n +
     have ih := choose_absorb n 0
     rw [choose_succ_succ (n + 1) 0, choose_zero_right]
     rw [choose_zero_right] at ih
-    generalize choose (n + 1) (0 + 1) = Z at *
-    omega
+    grind
   | n + 1, k + 1 => by
     have ih1 := choose_absorb n k
     have ih2 := choose_absorb n (k + 1)
     rw [choose_succ_succ (n + 1) (k + 1), choose_succ_succ n k] at *
-    generalize choose n k = X at *
-    generalize choose n (k + 1) = Y at *
-    generalize choose (n + 1) (k + 1 + 1) = W at *
-    simp only [Nat.mul_add, Nat.add_mul] at *
-    generalize k * X = kX at *
-    generalize k * Y = kY at *
-    generalize k * W = kW at *
-    generalize n * X = nX at *
-    generalize n * Y = nY at *
-    omega
+    grind
 
 /-- `p` 質數、`0 < k < p` ⇒ **`p ∣ C(p, k)`**（吸收恆等式＋Euclid 引理）。 -/
 theorem prime_dvd_choose {p k : Nat} (hp : Prime p) (hk0 : 0 < k) (hkp : k < p) :
@@ -252,10 +242,8 @@ theorem add_one_pow_prime {p : Nat} (hp : Prime p) (x : Int) :
       show nsmul (choose (m + 1) (m + 1)) (npow x (m + 1) * npow 1 (m + 1 - (m + 1))) = _
       rw [choose_self, nsmul_one, npow_one_left, npow_int]; exact Int.mul_one _
     rw [← npow_int, hb, h0, hp']
-    generalize sumRange (fun k => term x 1 (m + 1) (k + 1)) m = M
-    generalize x ^ (m + 1) = P
-    show 1 + (M + P) = P + 1 + M
-    omega
+    show 1 + (_ + _) = _
+    grind
 
 /-- **費馬小定理**：`p` 質數 ⇒ `p ∣ aᵖ − a`（對每個自然數 `a`）。
     對 `a` 歸納：`(a+1)ᵖ − (a+1) = M + (aᵖ − a)`，`M` 是二項式展開的中間項。 -/
@@ -269,8 +257,7 @@ theorem fermat_little {p : Nat} (hp : Prime p) (a : Nat) : (p : Int) ∣ (a : In
     obtain ⟨M, hM, hpow⟩ := add_one_pow_prime hp (a : Int)
     have e : ((a + 1 : Nat) : Int) ^ p - ((a + 1 : Nat) : Int) = M + ((a : Int) ^ p - a) := by
       rw [Int.natCast_add, show ((1 : Nat) : Int) = 1 from rfl, hpow]
-      generalize (a : Int) ^ p = P
-      omega
+      grind
     rw [e]
     exact Int.dvd_add hM ih
 
@@ -383,10 +370,7 @@ theorem bezout (a : Nat) : ∀ b : Nat, ∃ x y : Int, x * a + y * b = (Nat.gcd 
         omega
       refine ⟨y' - x' * ((b / a : Nat) : Int), x', ?_⟩
       rw [← h', hmod]
-      generalize ((b / a : Nat) : Int) = q
-      generalize (a : Int) = A
-      generalize (b : Int) = B
-      ring_ac
+      grind
 
 /-- **中國剩餘定理**（兩個模數）：`gcd(m, n) = 1` ⇒ 對任意整數 `a, b`，
     存在 `x` 使 `m ∣ x − a` 且 `n ∣ x − b`。取 `x = a·v·n + b·u·m`（`u·m + v·n = 1`）。 -/
@@ -394,16 +378,8 @@ theorem crt {m n : Nat} (h : Nat.gcd m n = 1) (a b : Int) :
     ∃ x : Int, (m : Int) ∣ x - a ∧ (n : Int) ∣ x - b := by
   obtain ⟨u, v, huv⟩ := bezout m n
   rw [h] at huv
-  generalize (m : Int) = M at huv ⊢
-  generalize (n : Int) = N at huv ⊢
-  refine ⟨a * v * N + b * u * M, ⟨b * u - a * u, ?_⟩, ⟨a * v - b * v, ?_⟩⟩
-  · -- `x − a = a(vN − 1) + buM = M(bu − au)`
-    have e : a * v * N + b * u * M - a = a * (v * N - 1) + b * u * M := by ring_ac
-    rw [e, show v * N - 1 = -(u * M) by omega]
-    ring_ac
-  · have e : a * v * N + b * u * M - b = a * v * N + b * (u * M - 1) := by ring_ac
-    rw [e, show u * M - 1 = -(v * N) by omega]
-    ring_ac
+  -- `x − a = a(vN − 1) + buM = M(bu − au)`，`x − b` 同理
+  refine ⟨a * v * n + b * u * m, ⟨b * u - a * u, ?_⟩, ⟨a * v - b * v, ?_⟩⟩ <;> grind
 
 /-! ## Wilson 定理 -/
 

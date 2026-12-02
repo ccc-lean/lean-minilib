@@ -76,49 +76,14 @@ theorem p_mono {s t : Set Ω} (hsub : s ⊆ t) : P s ≤ P t := by
 
 /-- 容斥公式：`P (s ∪ t) = P s + P t − P (s ∩ t)`。 -/
 theorem p_union (s t : Set Ω) : P (s ∪ t) = P s + P t - P (s ∩ t) := by
-  have hsplit : s ∪ t = s ∪ (t \ s) := by
-    refine Set.ext fun a => ?_
-    constructor
-    · intro h
-      cases h with
-      | inl hs => exact Or.inl hs
-      | inr ht =>
-        cases em (a ∈ s) with
-        | inl hs => exact Or.inl hs
-        | inr hns => exact Or.inr ⟨ht, hns⟩
-    · intro h
-      cases h with
-      | inl hs => exact Or.inl hs
-      | inr hd => exact Or.inr hd.left
-  have hdisj1 : Set.Disjoint s (t \ s) := by
-    intro a hpair
-    have hp : a ∈ t ∧ ¬ a ∈ s := hpair.right
-    exact hp.right hpair.left
-  have h1 : P (s ∪ t) = P s + P (t \ s) := by
-    rw [hsplit]
-    exact (p_add s (t \ s) hdisj1).symm
-  have hsplit2 : t = (s ∩ t) ∪ (t \ s) := by
-    refine Set.ext fun a => ?_
-    constructor
-    · intro h
-      cases em (a ∈ s) with
-      | inl hs => exact Or.inl ⟨hs, h⟩
-      | inr hns => exact Or.inr ⟨h, hns⟩
-    · intro h
-      cases h with
-      | inl hst => exact hst.right
-      | inr hd => exact hd.left
-  have hdisj2 : Set.Disjoint (s ∩ t) (t \ s) := by
-    intro a hpair
-    have hp1 : a ∈ s ∧ a ∈ t := hpair.left
-    have hp2 : a ∈ t ∧ ¬ a ∈ s := hpair.right
-    exact hp2.right hp1.left
-  have h2 : P t = P (s ∩ t) + P (t \ s) := by
-    have hp := (p_add (s ∩ t) (t \ s) hdisj2).symm
-    rw [← hsplit2] at hp
-    exact hp
-  have h3 : P (t \ s) = P t - P (s ∩ t) := eq_sub_of_add_eq h2.symm
-  rw [h1, h3, sub_eq_add_neg, ← add_assoc, ← sub_eq_add_neg]
+  -- `s ∪ t = s ⊔ (t \ s)`、`t = (s ∩ t) ⊔ (t \ s)`（不交併）
+  have h1 := p_add s (t \ s) (fun a (h : a ∈ s ∧ a ∈ t ∧ ¬ a ∈ s) => h.2.2 h.1)
+  have h2 := p_add (s ∩ t) (t \ s) (fun a (h : (a ∈ s ∧ a ∈ t) ∧ a ∈ t ∧ ¬ a ∈ s) => h.2.2 h.1.1)
+  rw [show s ∪ (t \ s) = s ∪ t from Set.ext fun a =>
+    show a ∈ s ∨ (a ∈ t ∧ ¬ a ∈ s) ↔ a ∈ s ∨ a ∈ t by grind] at h1
+  rw [show (s ∩ t) ∪ (t \ s) = t from Set.ext fun a =>
+    show (a ∈ s ∧ a ∈ t) ∨ (a ∈ t ∧ ¬ a ∈ s) ↔ a ∈ t by grind] at h2
+  grind
 
 /-- **Boole 不等式（聯集上界）**：`P(s ∪ t) ≤ P s + P t`。 -/
 theorem p_union_le (s t : Set Ω) : P (s ∪ t) ≤ P s + P t := by

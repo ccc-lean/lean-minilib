@@ -250,7 +250,7 @@ theorem bernoulli {x : Real} (hx : -1 ≤ x) (n : Nat) : 1 + natCast n * x ≤ n
     rw [← npow_succ] at h
     refine le_trans _ _ _ ?_ h
     have e : (1 + natCast n * x) * (1 + x) = 1 + (natCast n + 1) * x + natCast n * (x * x) := by
-      ring_ac
+      grind
     rw [e]
     exact le_add_of_nonneg_right (mul_nonneg (natCast_nonneg n) (sq_nonneg x))
 
