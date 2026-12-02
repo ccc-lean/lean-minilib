@@ -10,6 +10,7 @@ import Minilib.GoldenRatio
 import Minilib.FermatNumbers
 import Minilib.FibGcd
 import Minilib.RationalRoot
+import Minilib.Mersenne
 import Minilib.Set
 import Minilib.Function
 import Minilib.SetTheory

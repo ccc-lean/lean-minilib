@@ -144,4 +144,8 @@ example (n x y : Nat) (hy : y ≠ 0)
     (h : Minilib.natCast x * Minilib.Field.inv (Minilib.natCast y) = sqrt (Minilib.natCast n)) :
     ∃ r, n = r * r := sqrt_irrational hy h
 
+/-- **`2ⁿ − 1` 是質數 ⇒ `n` 是質數**（v1.80）。 -/
+example (n : Nat) (hp : Minilib.NumberTheory.Prime (2 ^ n - 1)) : Minilib.NumberTheory.Prime n :=
+  Minilib.NumberTheory.prime_of_mersenne hp
+
 end Examples.Sqrt
