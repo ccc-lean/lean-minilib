@@ -224,6 +224,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 
 **無新增公理**（用到完備性：中間值定理）。
 
+## 8.7.5 單位根（`Minilib/RootsOfUnity.lean`）
+
+**無新增公理**（用到完備性）。
+
 ## 8.8 多項式估計（`Minilib/PolyEst.lean`）
 
 **無新增公理。**

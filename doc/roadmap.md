@@ -377,7 +377,7 @@ flowchart LR
 | v1.31 ✅ | **`−1` 是模 `p` 的平方 ⇔ `p ≡ 1 (mod 4)`**（反方向由費馬小定理）；推論：**`4k + 1` 型質數有無限多個**（`(2·n!)² + 1` 的質因數） | `TwoSquares`、`NumberTheory` | 實測 97 行 |
 | v1.32 ✅ | **`4k + 3` 型質數有無限多個**（Euclid 式：`4·n! − 1` 有 `4k + 3` 型質因數） | `NumberTheory` | 實測 58 行 |
 | v1.33 ✅ | **積分均值定理** `∫ₐᵇ f = f(c)(b − a)`（極值定理＋中間值定理）；`∫ₐᵇ xⁿ = (bⁿ⁺¹ − aⁿ⁺¹)/(n + 1)` | `Integral`、`RealAnalysis`、`FTC` | 實測 61 行 |
-| v1.34 | **單位根**：`cis(2πk/n)ⁿ = 1`，且 `k < n` 時兩兩不同（`cis` 在 `[0, 2π)` 上單射） | `Pi`、`Polar`、`CExp` | 100–150 |
+| v1.34 ✅ | **單位根**：`cis(2πk/n)ⁿ = 1`，且 `k < n` 時兩兩不同（`cis` 在 `[0, 2π)` 上單射） | `Pi`、`Polar`、`CExp` | 實測 104 行 |
 | v1.35 | **`n` 維 Cauchy–Schwarz 與三角不等式**（`Fin n → ℝ`，Lagrange 恆等式） | `Matrix`（`sumFin`）、`Sqrt` | 80–150 |
 | v1.36 | **三角函數的基本不等式**：`\|sin\|, \|cos\| ≤ 1`、`sin x ≤ x`、`1 − x²/2 ≤ cos x`（`x ≥ 0`） | `Trig`、`RealAnalysis` | 50–100 |
 

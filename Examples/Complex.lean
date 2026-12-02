@@ -98,4 +98,9 @@ example (n : Nat) (A : Matrix.Mat (n + 1) Complex) :
     ∃ l : Complex, Matrix.det (n + 1) (fun i j => (if i = j then l else 0) - A i j) = 0 :=
   Matrix.exists_eigenvalue A
 
+/-- **單位根**（v1.34）：`cis(2πk/n)ⁿ = 1`。 -/
+example (n k : Nat) (hn : 0 < n) :
+    npow (cis (Minilib.natCast k * (Trig.pi + Trig.pi) * Field.inv (Minilib.natCast n))) n = 1 :=
+  root_of_unity hn k
+
 end Examples.Complex

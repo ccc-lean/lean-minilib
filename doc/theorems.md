@@ -70,11 +70,12 @@
 | 57 | [`Minilib.CExp`](../Minilib/CExp.lean) | 22 |
 | 58 | [`Minilib.Pi`](../Minilib/Pi.lean) | 24 |
 | 59 | [`Minilib.Polar`](../Minilib/Polar.lean) | 4 |
-| 60 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
-| 61 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
-| 62 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
+| 60 | [`Minilib.RootsOfUnity`](../Minilib/RootsOfUnity.lean) | 6 |
+| 61 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
+| 62 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
+| 63 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
 
-統計：定理 1317、定義 200、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1323、定義 200、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -2808,7 +2809,20 @@
 
 ---
 
-## 60. Minilib.PolyEst
+## 60. Minilib.RootsOfUnity
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Complex.cis_nat_mul_two_pi` | 定理 | `cis(2πk) = 1`。 |
+| **`Complex.root_of_unity`** | 定理 | **`cis(2πk/n)ⁿ = 1`**。 |
+| `Complex.sin_pos_of_lt_pi` | 定理 | `(0, π)` 上 `sin > 0`。 |
+| `Complex.eq_zero_of_cis_eq_one` | 定理 | `cis d = 1`、`0 ≤ d < 2π` ⇒ `d = 0`。 |
+| **`Complex.cis_injOn`** | 定理 | **`cis` 在 `[0, 2π)` 上單射**。 |
+| **`Complex.roots_distinct`** | 定理 | **`n` 個單位根兩兩不同**。 |
+
+---
+
+## 61. Minilib.PolyEst
 
 ### 模長的補充
 
@@ -2845,7 +2859,7 @@
 
 ---
 
-## 61. Minilib.FTA
+## 62. Minilib.FTA
 
 ### 冪的補充
 
@@ -2883,7 +2897,7 @@
 
 ---
 
-## 62. Minilib.Eigen
+## 63. Minilib.Eigen
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
