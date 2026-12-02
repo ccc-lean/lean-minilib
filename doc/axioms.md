@@ -291,6 +291,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 **無新增公理。** `exp' = exp` 由部分和的二階 Taylor 估計與「極限保持 `≤`」推出，
 沒有建立一般的冪級數理論。
 
+## 14.6.5 `n` 階 Taylor 定理（`Minilib/TaylorN.lean`）
+
+**無新增公理**（用到完備性：Rolle 定理）。
+
 ## 14.7 對數（`Minilib/Log.lean`）
 
 **無新增公理。** `log y` 以 `Classical.choose` 取 `exp x = y` 的解（存在性由 IVT）；

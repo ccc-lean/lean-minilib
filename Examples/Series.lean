@@ -96,4 +96,9 @@ example (f : Minilib.Real → Minilib.Real) (k x0 : Minilib.Real) (hk0 : 0 ≤ k
 /-- **`e` 是無理數**（v1.24）：`q·e ≠ p`。 -/
 example (p q : Nat) (hq : 0 < q) : natCast q * Series.e ≠ natCast p := Series.e_irrational p q hq
 
+/-- **`n` 階 Taylor 定理**（v1.30）：`e^x − Σ_{k ≤ n} xᵏ/k! = e^ξ xⁿ⁺¹/(n + 1)!`。 -/
+example (x : Minilib.Real) (hx : 0 < x) (n : Nat) :
+    ∃ ξ, 0 < ξ ∧ ξ < x ∧ exp x - partialSum (expTerm x) (n + 1) = exp ξ * expTerm x (n + 1) :=
+  Exp.exp_taylor hx n
+
 end Examples.Series

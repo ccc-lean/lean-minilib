@@ -32,6 +32,7 @@ import Minilib.Topology
 import Minilib.Contraction
 import Minilib.EIrrational
 import Minilib.Exp
+import Minilib.TaylorN
 import Minilib.Log
 import Minilib.Trig
 import Minilib.Integral
