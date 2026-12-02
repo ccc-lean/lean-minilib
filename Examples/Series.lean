@@ -168,4 +168,10 @@ example (a : Nat → Minilib.Real) (L : Minilib.Real) (ha : Minilib.LinearOrdere
 example (x : Minilib.Real) : Minilib.LinearOrderedField.SeqTendsTo (Minilib.Log.compoundSeq x) (exp x) :=
   Minilib.Log.tendsTo_compound x
 
+/-- **加權算幾不等式**（v1.82）。 -/
+example (a w : Nat → Minilib.Real) (ha : ∀ k, 0 < a k) (hw : ∀ k, 0 < w k) (n : Nat)
+    (h1 : partialSum w (n + 1) = 1) :
+    exp (partialSum (fun k => w k * Minilib.Log.log (a k)) (n + 1)) ≤ partialSum (fun k => w k * a k) (n + 1) :=
+  Minilib.Log.weighted_am_gm ha hw n h1
+
 end Examples.Series

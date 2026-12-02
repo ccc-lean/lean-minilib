@@ -188,3 +188,4 @@
 | v1.79 | **`∫ exp` 與 `∫ log`。** **`ExpLogIntegral`** 新模組——**`integral_exp`**（`∫ₐᵇ eˣ = eᵇ − eᵃ`）、`deriv_xlogx`、**`integral_log`**（`∫₁ˣ log = x log x − x + 1`）。行數 19,186 → 19,229 |
 | v1.80 | **Mersenne／Fermat 質數的必要條件。** **`Mersenne`** 新模組——`sub_one_dvd_pow_sub_one`、**`prime_of_mersenne`**、`add_one_dvd_pow_odd_int`、`add_one_dvd_pow_odd`、**`fermat_prime_odd_factor`**。行數 19,229 → 19,314 |
 | v1.81 | **Fibonacci 求和。** **`FibSums`** 新模組——**`sum_fib`**、**`sum_fib_sq`**、**`fib_odd`**（`F₂ₙ₊₁ = Fₙ² + Fₙ₊₁²`）。行數 19,314 → 19,356 |
+| v1.82 | **加權算幾不等式。** **`WeightedAMGM`** 新模組——**`weighted_am_gm`**（`exp(Σ wₖ log aₖ) ≤ Σ wₖ aₖ`）。行數 19,356 → 19,404 |

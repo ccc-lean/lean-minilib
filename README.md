@@ -83,6 +83,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Log` | 自然對數（`exp` 的反函數）：**`log(xy) = log x + log y`**、嚴格遞增、連續、**`log' = 1/x`** | 0 |
 | `Minilib.ExpIneq` | 指數與對數的基本不等式：對所有實數 **`1 + x ≤ exp x`**、**`log y ≤ y − 1`**、`1 − 1/y ≤ log y` | 0 |
 | `Minilib.AMGM` | **`n` 元算幾不等式** `Π aᵢ ≤ ((Σ aᵢ)/n)ⁿ`（Pólya 的證法：`aᵢ ≤ A·exp(aᵢ/A − 1)` 相乘） | 0 |
+| `Minilib.WeightedAMGM` | **加權算幾不等式** `Π aₖ^{wₖ} = exp(Σ wₖ log aₖ) ≤ Σ wₖ aₖ`（`Σ wₖ = 1`） | 0 |
 | `Minilib.ExpGrowth` | **指數成長勝過多項式**：`x` 夠大時 `xⁿ ≤ ε·exp x`（`exp x ≥ xⁿ⁺¹/(n + 1)!`） | 0 |
 | `Minilib.ExpPowBound` | **`(1 + x/n)ⁿ ≤ exp x`**（複利不超過連續複利）、`(exp y)ⁿ = exp(n·y)` | 0 |
 | `Minilib.ELimit` | **`(1 + 1/n)ⁿ → e`**（`e(1 − 1/(n + 1)) ≤ (1 + 1/n)ⁿ ≤ e`） | 0 |
@@ -218,6 +219,8 @@ flowchart LR
   Exp --> Log
   Log --> ExpIneq
   ExpIneq --> AMGM
+  ExpIneq --> WeightedAMGM
+  JensenN --> WeightedAMGM
   AMGM --> ExpGrowth
   ExpGrowth --> ExpPowBound
   ExpPowBound --> ELimit

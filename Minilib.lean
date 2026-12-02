@@ -94,6 +94,7 @@ import Minilib.SinLimit
 import Minilib.Jordan
 import Minilib.ExpIneq
 import Minilib.AMGM
+import Minilib.WeightedAMGM
 import Minilib.ExpGrowth
 import Minilib.ExpPowBound
 import Minilib.ELimit
