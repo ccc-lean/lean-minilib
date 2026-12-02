@@ -25,7 +25,7 @@
 | 12 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
 | 13 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 29 |
 | 14 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 64 |
-| 15 | [`Minilib.Det`](../Minilib/Det.lean) | 19 |
+| 15 | [`Minilib.Det`](../Minilib/Det.lean) | 43 |
 | 16 | [`Minilib.Order`](../Minilib/Order.lean) | 100 |
 | 17 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
 | 18 | [`Minilib.Limits`](../Minilib/Limits.lean) | 53 |
@@ -50,7 +50,7 @@
 | 37 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 45 |
 | 38 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
 
-統計：定理 1004、定義 157、類別 8、結構 1、實例 27、公理 4。
+統計：定理 1026、定義 159、類別 8、結構 1、實例 27、公理 4。
 
 ---
 
@@ -868,6 +868,50 @@
 | **`Matrix.det_upper_triangular`** | 定理 | **上三角矩陣的行列式是對角線的乘積**。 |
 | **`Matrix.det_scale_row`** | 定理 | **某一列乘上 `c`，行列式也乘上 `c`**。 |
 | `Matrix.det_three` | 定理 |  |
+
+### 交錯性的準備：符號、跳號、和的配對
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Matrix.npow_neg_one_succ` | 定理 |  |
+| `Matrix.npow_neg_one_add` | 定理 |  |
+| `Matrix.skip_val` | 定理 |  |
+| `Matrix.skip_ne` | 定理 |  |
+| `Matrix.unskip` | 定義 | `skip` 的反函數（`l ≠ j` 時）：`l < j` 時是 `l`，否則是 `l − 1`。 |
+| `Matrix.unskip_val` | 定理 |  |
+| `Matrix.unskip_skip` | 定理 |  |
+| `Matrix.skip_skip_unskip` | 定理 | 刪去兩行的順序無關：`skip j ∘ skip (unskip j l) = skip l ∘ skip (unskip l j)`（`j ≠ l`）。 |
+| `Matrix.sumFin_skip` | 定理 | `Σ_l G l = G j + Σ_k G (skip j k)`。 |
+| **`Matrix.sumFin_sumFin_antisymm`** | 定理 | **配對消去**：`F` 反對稱且對角線為零 ⇒ `Σⱼ Σₗ F j l = 0`（不需要 `2 ≠ 0`）。 |
+
+### 前兩列相同 ⇒ 行列式為零
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Matrix.minor_minor_unskip` | 定理 | 連刪兩行（兩種順序）得到同一個子式。 |
+| `Matrix.sign_unskip` | 定理 | 兩次展開的符號反對稱：`(−1)^{j + j'} = −(−1)^{l + l'}`（`j' = unskip j l`、`l' = unskip l j`）。 |
+| **`Matrix.det_eq_zero_of_row01`** | 定理 | **前兩列相同 ⇒ 行列式為零**：沿第 0、1 列展開兩次成雙重和 `Σⱼ Σₗ F j l`， 其中 `F j l = ±A₀ⱼ A₀ₗ·det(刪去第 0、1 列與第 j、l 行)`；`F` 反對稱，配對消去。 |
+
+### 交換兩列
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Matrix.swapRows` | 定義 | 交換第 `p`、`q` 列。 |
+| `Matrix.updateRow_comm` | 定理 |  |
+| `Matrix.det_update_row_add` | 定理 | 某列換成兩向量之和，行列式相加（`det_update_row` 取 `c = 1`）。 |
+| **`Matrix.det_swapRows_of_alt`** | 定理 | **交錯 ⇒ 交換兩列變號**（只用多線性）：`0 = D(u+v, u+v) = D(u,v) + D(v,u)`。 |
+| `Matrix.minor_rows_eq` | 定理 | 第 `i + 1`、`j + 1` 列相同 ⇒ 每個子式的第 `i`、`j` 列相同。 |
+| `Matrix.minor_swapRows` | 定理 | 交換第 `p + 1`、`q + 1` 列，子式也交換第 `p`、`q` 列。 |
+| `Matrix.neg_sumFin` | 定理 |  |
+| `Matrix.det_swapRows_succ` | 定理 | 交換第 `p + 1`、`q + 1` 列（第 0 列不動）：若較小的行列式交錯，則變號。 |
+
+### 交錯性
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Matrix.det_eq_zero_of_rows_eq`** | 定理 | **兩列相同 ⇒ 行列式為零**（一般 `n`，任意交換環）。 對 `n` 歸納：兩列都不是第 0 列時，每個子式都有兩列相同； 其中一列是第 0 列時，先把另一列換到第 1 列（變號），再用 `det_eq_zero_of_row01`。 |
+| **`Matrix.det_swapRows`** | 定理 | **交換兩列，行列式變號**。 |
+| **`Matrix.det_add_mul_row`** | 定理 | **把某列的 `c` 倍加到另一列，行列式不變**（列運算）。 |
 
 ---
 

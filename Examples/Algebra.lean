@@ -186,6 +186,16 @@ example {R : Type} [CommRing R] (n : Nat) (A : Matrix.Mat n R)
     (h : ∀ i j : Fin n, j.val < i.val → A i j = 0) :
     Matrix.det n A = Matrix.prodFin n (fun i => A i i) := Matrix.det_upper_triangular n A h
 
+/-- **交錯性**（v1.8）：兩列相同 ⇒ `det = 0`；交換兩列變號；列運算不改變行列式。
+    對任意交換環成立（包括特徵 2，例如 `ℤ/2ℤ`）。 -/
+example {R : Type} [CommRing R] (n : Nat) (A : Matrix.Mat n R) (p q : Fin n) (h : p ≠ q)
+    (heq : A p = A q) : Matrix.det n A = 0 := Matrix.det_eq_zero_of_rows_eq n A p q h heq
+example {R : Type} [CommRing R] (n : Nat) (A : Matrix.Mat n R) (p q : Fin n) (h : p ≠ q) :
+    Matrix.det n (Matrix.swapRows A p q) = -Matrix.det n A := Matrix.det_swapRows n A h
+example {R : Type} [CommRing R] (n : Nat) (A : Matrix.Mat n R) (p q : Fin n) (h : p ≠ q) (c : R) :
+    Matrix.det n (Matrix.updateRow A p (fun k => c * A q k + A p k)) = Matrix.det n A :=
+  Matrix.det_add_mul_row n A h c
+
 /-- **3×3 行列式乘法性**。 -/
 example {R : Type} [CommRing R] (A B : Matrix.Mat 3 R) :
     Matrix.det3 (A * B) = Matrix.det3 A * Matrix.det3 B := Matrix.det3_mul A B

@@ -142,6 +142,7 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 ## 6.7 一般行列式（`Minilib/Det.lean`）
 
 **無新增公理。** 行列式以 Laplace 展開遞迴定義；`det_three` 直接由定義展開（`show` 化成多項式）。
+交錯性（v1.8）只用多線性與有限和的配對消去，不需要「`2 ≠ 0`」，所以對特徵 2 的環也成立。
 
 ## 7. 多項式（`Minilib/Polynomial.lean`）
 
