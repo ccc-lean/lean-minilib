@@ -89,4 +89,10 @@ example (A B C : Point) (h : ¬ collinear A B C) :
     ∃ O : Point, distSq O A = distSq O B ∧ distSq O A = distSq O C :=
   circumcenter_exists A B C h
 
+/-- **圓的曲率是 `1/r`**（v1.115）。 -/
+example (r t : Minilib.Real) (hr : 0 < r) :
+    Minilib.Curve.curvature (fun s => -(r * Minilib.Trig.sin s)) (fun s => r * Minilib.Trig.cos s)
+      (fun s => -(r * Minilib.Trig.cos s)) (fun s => -(r * Minilib.Trig.sin s)) t = inv r :=
+  Minilib.Curve.circle_curvature hr t
+
 end Examples.Geometry

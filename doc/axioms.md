@@ -153,6 +153,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 `distSq_eq_dot_self`（`distSq p q = dot (p−q) (p−q)`）、
 `distSq_nonneg`、**`pythagoras`（畢氏定理：垂直則距離平方相加）**。
 
+## 5.1 平面曲線（`Minilib/PlaneCurve.lean`）
+
+**無新增公理**（用到完備性：平方根、積分）。
+
 ## 6. 機率統計（`Prob`／`Stats`／`DiscreteProb`）
 
 機率公理全在 `Minilib/Prob.lean` 的 `ProbSpace` 類別；`Stats`（有限統計）與

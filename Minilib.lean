@@ -98,6 +98,7 @@ import Minilib.Fubini
 import Minilib.EVT2
 import Minilib.PolyCalculus
 import Minilib.Geometry
+import Minilib.PlaneCurve
 import Minilib.VectorCalculus
 import Minilib.FDeriv
 import Minilib.LineIntegral
