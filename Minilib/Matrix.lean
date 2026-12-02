@@ -11,7 +11,9 @@
   **反矩陣** `mul_inv2`（域上、`det ≠ 0`）、`det Aᵀ = det A`、**Cayley–Hamilton** `cayley_hamilton2`；3×3 的 Sarrus 公式 `det3` 與 `det3_transpose`。
 - **2×2 Cramer 法則**（v0.81）`cramer2`：`D = ad − bc ≠ 0` ⇒ `x = (ed − bf)/D`、`y = (af − ec)/D` 是解；
   `cramer2_unique`：任何解都滿足 `xD = ed − bf`、`yD = af − ec`。
-  3×3 乘法性用 `ring_ac` 直接展開（約 288 項）逾時，需要多線性＋交錯性，歸入一般行列式的規劃。
+- **3×3 行列式乘法性**（v0.85）`det3_mul`：直接展開（約 288 項）會讓 `ring_ac` 逾時，
+  改證列的**多線性**（`detRows_lc_left` 等）與**交錯性**（兩列相同為 0、交換兩列變號），
+  再把 `AB` 的每列寫成 `B` 各列的線性組合展開成 27 項——一般行列式理論的試點。
   一般 `n` 的行列式需要排列與交錯多線性理論，暫不做（見 `doc/roadmap.md`）。
 -/
 
@@ -364,6 +366,91 @@ theorem det3_transpose (A : Mat 3 R) : det3 (transpose A) = det3 A := by
 /-- `det Aᵀ = det A`（2×2）。 -/
 theorem det2_transpose (A : Mat 2 R) : det2 (transpose A) = det2 A := by
   show A 0 0 * A 1 1 - A 1 0 * A 0 1 = A 0 0 * A 1 1 - A 0 1 * A 1 0
+  ring_ac
+
+/-! ## 3×3 行列式的乘法性：多線性＋交錯性 -/
+
+/-- 以三個列向量 `u, v, w` 表示的 3×3 行列式（`det3 A = detRows (A 0) (A 1) (A 2)`）。 -/
+def detRows (u v w : Fin 3 → R) : R :=
+  u 0 * (v 1 * w 2 - v 2 * w 1) - u 1 * (v 0 * w 2 - v 2 * w 0) + u 2 * (v 0 * w 1 - v 1 * w 0)
+
+theorem det3_eq_detRows (A : Mat 3 R) : det3 A = detRows (A 0) (A 1) (A 2) := rfl
+
+/-- 三個列向量的線性組合 `a·x + b·y + c·z`。 -/
+def lc3 (a b c : R) (x y z : Fin 3 → R) : Fin 3 → R := fun j => a * x j + b * y j + c * z j
+
+/-- **多線性**（第一列）：把三個 2×2 子式當成常數，只剩一次式。 -/
+theorem detRows_lc_left (a b c : R) (x y z v w : Fin 3 → R) :
+    detRows (lc3 a b c x y z) v w = a * detRows x v w + b * detRows y v w + c * detRows z v w := by
+  show (a * x 0 + b * y 0 + c * z 0) * (v 1 * w 2 - v 2 * w 1)
+      - (a * x 1 + b * y 1 + c * z 1) * (v 0 * w 2 - v 2 * w 0)
+      + (a * x 2 + b * y 2 + c * z 2) * (v 0 * w 1 - v 1 * w 0) = _
+  unfold detRows
+  generalize v 1 * w 2 - v 2 * w 1 = m0
+  generalize v 0 * w 2 - v 2 * w 0 = m1
+  generalize v 0 * w 1 - v 1 * w 0 = m2
+  generalize x 0 = x0; generalize x 1 = x1; generalize x 2 = x2
+  generalize y 0 = y0; generalize y 1 = y1; generalize y 2 = y2
+  generalize z 0 = z0; generalize z 1 = z1; generalize z 2 = z2
+  ring_ac
+
+/-- **交錯性**：兩列相同 ⇒ 行列式為 0。 -/
+theorem detRows_self_left (u w : Fin 3 → R) : detRows u u w = 0 := by
+  unfold detRows; ring_ac_cancel (u 0 * u 1 * w 2 + u 0 * u 2 * w 1 + u 1 * u 2 * w 0)
+
+theorem detRows_self_right (u v : Fin 3 → R) : detRows u v v = 0 := by
+  unfold detRows; ring_ac_cancel (u 0 * v 1 * v 2 + u 1 * v 0 * v 2 + u 2 * v 0 * v 1)
+
+theorem detRows_self_outer (u v : Fin 3 → R) : detRows u v u = 0 := by
+  unfold detRows; ring_ac_cancel (u 0 * u 2 * v 1 + u 0 * u 1 * v 2 + u 1 * u 2 * v 0)
+
+/-- 交換兩列變號。 -/
+theorem detRows_swap_left (u v w : Fin 3 → R) : detRows v u w = -detRows u v w := by
+  unfold detRows; ring_ac
+
+theorem detRows_swap_right (u v w : Fin 3 → R) : detRows u w v = -detRows u v w := by
+  unfold detRows; ring_ac
+
+/-- **多線性**（第二列）：交換到第一列再換回來。 -/
+theorem detRows_lc_mid (a b c : R) (u x y z w : Fin 3 → R) :
+    detRows u (lc3 a b c x y z) w = a * detRows u x w + b * detRows u y w + c * detRows u z w := by
+  rw [detRows_swap_left, detRows_lc_left, detRows_swap_left x, detRows_swap_left y,
+    detRows_swap_left z]
+  ring_ac
+
+/-- **多線性**（第三列）。 -/
+theorem detRows_lc_right (a b c : R) (u v x y z : Fin 3 → R) :
+    detRows u v (lc3 a b c x y z) = a * detRows u v x + b * detRows u v y + c * detRows u v z := by
+  rw [detRows_swap_right, detRows_lc_mid, detRows_swap_right u x, detRows_swap_right u y,
+    detRows_swap_right u z]
+  ring_ac
+
+/-- `AB` 的第 `i` 列是 `B` 各列以 `A` 的第 `i` 列為係數的線性組合。 -/
+theorem mul_row (A B : Mat 3 R) (i : Fin 3) : (A * B) i = lc3 (A i 0) (A i 1) (A i 2) (B 0) (B 1) (B 2) := by
+  funext j
+  rw [mul_apply, sumFin_three]; rfl
+
+/-- **3×3 行列式乘法性**：`det(AB) = det A · det B`。
+    把 `AB` 的每一列寫成 `B` 各列的線性組合，用多線性展開成 27 項；
+    兩列相同的 21 項為 0，其餘 6 項依排列的正負號化成 `± det B`。 -/
+theorem det3_mul (A B : Mat 3 R) : det3 (A * B) = det3 A * det3 B := by
+  rw [det3_eq_detRows, mul_row, mul_row, mul_row]
+  simp only [detRows_lc_left, detRows_lc_mid, detRows_lc_right,
+    detRows_self_left, detRows_self_right, detRows_self_outer, mul_zero, add_zero, zero_add]
+  have p1 : detRows (B 0) (B 2) (B 1) = -detRows (B 0) (B 1) (B 2) := detRows_swap_right _ _ _
+  have p2 : detRows (B 1) (B 0) (B 2) = -detRows (B 0) (B 1) (B 2) := detRows_swap_left _ _ _
+  have p3 : detRows (B 1) (B 2) (B 0) = detRows (B 0) (B 1) (B 2) := by
+    rw [detRows_swap_right, detRows_swap_left, detRows_swap_right, neg_neg]
+  have p4 : detRows (B 2) (B 0) (B 1) = detRows (B 0) (B 1) (B 2) := by
+    rw [detRows_swap_left, detRows_swap_right, detRows_swap_left, neg_neg]
+  have p5 : detRows (B 2) (B 1) (B 0) = -detRows (B 0) (B 1) (B 2) := by
+    rw [detRows_swap_left, detRows_swap_right, detRows_swap_left, detRows_swap_right, neg_neg]
+  rw [p1, p2, p3, p4, p5, ← det3_eq_detRows B, det3_eq_detRows A]
+  generalize det3 B = d
+  unfold detRows
+  generalize A 0 0 = a00; generalize A 0 1 = a01; generalize A 0 2 = a02
+  generalize A 1 0 = a10; generalize A 1 1 = a11; generalize A 1 2 = a12
+  generalize A 2 0 = a20; generalize A 2 1 = a21; generalize A 2 2 = a22
   ring_ac
 
 /-- **2×2 反矩陣**（域上）：`det A ≠ 0` ⇒ `A · (det A)⁻¹·adj(A) = I`。 -/

@@ -63,6 +63,7 @@ import Minilib
 #print axioms Minilib.RealAnalysis.lhopital
 #print axioms Minilib.Matrix.mul_assoc
 #print axioms Minilib.Matrix.det2_mul
+#print axioms Minilib.Matrix.det3_mul
 #print axioms Minilib.Matrix.cramer2
 #print axioms Minilib.Point.circumcenter_exists
 #print axioms Minilib.Point.apollonius

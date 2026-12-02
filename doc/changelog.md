@@ -91,3 +91,4 @@
 | v0.82 | `Series`：**比值判別法**一般版 `hasSum_of_ratio_le`（`uₙ₊₁ ≤ r·uₙ`、`r < 1`；不變量 `(1 − r)Sₙ + uₙ` 遞減）、**極限形式** `ratio_test`（正項）與 `ratio_test_abs`（`\|aₙ₊₁\|/\|aₙ\| → L < 1`） |
 | v0.83 | `DiscreteProb`：**二項分布** `binomPmf`、`binomPmf_nonneg`、`binomPmf_sum`、**期望值** `binom_mean`（`np`）；`Binomial`：**吸收恆等式** `succ_mul_choose`、`nsmul_eq_mul`、`nsmul_mul`、`sum_nsmul_term`；`npow_nonneg` 從 `Series` 移到 `Order`（泛型） |
 | v0.84 | **`RingHom`** 新模組——環同態 `IsRingHom`（`hom_zero`、`hom_neg`、`hom_sub`、合成）、理想 `IsIdeal`（`ideal_neg`、交集、含 `1` 即全環）、**核是理想** `ker_isIdeal`、**單射 ⇔ 核平凡** `injective_iff_ker`、主理想 `span_isIdeal`、**域只有平凡理想** `field_ideal`、`field_hom_injective`；範例：複數共軛是環同態 |
+| v0.85 | `Matrix`：**3×3 行列式乘法性** `det3_mul`——列表示 `detRows`、線性組合 `lc3`、**多線性** `detRows_lc_left/mid/right`、**交錯性** `detRows_self_left/right/outer`、交換變號 `detRows_swap_left/right`、`mul_row` |

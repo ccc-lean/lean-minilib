@@ -22,7 +22,7 @@
 | 9 | [`Minilib.RingHom`](../Minilib/RingHom.lean) | 16 |
 | 10 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
 | 11 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 27 |
-| 12 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 51 |
+| 12 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 64 |
 | 13 | [`Minilib.Order`](../Minilib/Order.lean) | 100 |
 | 14 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
 | 15 | [`Minilib.Limits`](../Minilib/Limits.lean) | 52 |
@@ -41,7 +41,7 @@
 | 28 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 36 |
 | 29 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
 
-統計：定理 831、定義 119、類別 8、結構 1、實例 23、公理 4。
+統計：定理 842、定義 121、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -703,6 +703,24 @@
 | `Matrix.det3` | 定義 | 3×3 行列式（Sarrus 公式）。 |
 | **`Matrix.det3_transpose`** | 定理 | **`det Aᵀ = det A`**（3×3）。 |
 | `Matrix.det2_transpose` | 定理 | `det Aᵀ = det A`（2×2）。 |
+
+### 3×3 行列式的乘法性：多線性＋交錯性
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Matrix.detRows` | 定義 | 以三個列向量 `u, v, w` 表示的 3×3 行列式（`det3 A = detRows (A 0) (A 1) (A 2)`）。 |
+| `Matrix.det3_eq_detRows` | 定理 |  |
+| `Matrix.lc3` | 定義 | 三個列向量的線性組合 `a·x + b·y + c·z`。 |
+| **`Matrix.detRows_lc_left`** | 定理 | **多線性**（第一列）：把三個 2×2 子式當成常數，只剩一次式。 |
+| **`Matrix.detRows_self_left`** | 定理 | **交錯性**：兩列相同 ⇒ 行列式為 0。 |
+| `Matrix.detRows_self_right` | 定理 |  |
+| `Matrix.detRows_self_outer` | 定理 |  |
+| `Matrix.detRows_swap_left` | 定理 | 交換兩列變號。 |
+| `Matrix.detRows_swap_right` | 定理 |  |
+| **`Matrix.detRows_lc_mid`** | 定理 | **多線性**（第二列）：交換到第一列再換回來。 |
+| **`Matrix.detRows_lc_right`** | 定理 | **多線性**（第三列）。 |
+| `Matrix.mul_row` | 定理 | `AB` 的第 `i` 列是 `B` 各列以 `A` 的第 `i` 列為係數的線性組合。 |
+| **`Matrix.det3_mul`** | 定理 | **3×3 行列式乘法性**：`det(AB) = det A · det B`。 把 `AB` 的每一列寫成 `B` 各列的線性組合，用多線性展開成 27 項； 兩列相同的 21 項為 0，其餘 6 項依排列的正負號化成 `± det B`。 |
 | **`Matrix.mul_inv2`** | 定理 | **2×2 反矩陣**（域上）：`det A ≠ 0` ⇒ `A · (det A)⁻¹·adj(A) = I`。 |
 | `Matrix.cramer2` | 定理 | 2×2 Cramer：`ax + by = e`、`cx + dy = f`、`D = ad − bc ≠ 0` ⇒ `x = (ed − bf)/D`、`y = (af − ec)/D` 是解。 |
 | `Matrix.cramer2_unique` | 定理 | 解唯一：`ax + by = e`、`cx + dy = f` ⇒ `x·D = ed − bf`、`y·D = af − ec`。 |
