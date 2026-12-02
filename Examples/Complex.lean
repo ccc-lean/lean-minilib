@@ -111,4 +111,8 @@ example (x : Minilib.Real) : LinearOrderedField.abs (Minilib.Trig.sin x) ≤ Lin
 example : 3 < Minilib.Trig.pi ∧ 5 * Minilib.Trig.pi < 16 :=
   ⟨Minilib.Trig.three_lt_pi, Minilib.Trig.pi_lt⟩
 
+/-- **`lim_{x→0} sin x / x = 1`**（v1.47）。 -/
+example : Minilib.LinearOrderedField.TendsTo (fun x => Minilib.Trig.sin x * Minilib.Field.inv x) 0 1 :=
+  Minilib.Trig.tendsTo_sin_div
+
 end Examples.Complex

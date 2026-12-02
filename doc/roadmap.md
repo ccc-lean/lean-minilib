@@ -416,7 +416,7 @@ flowchart LR
 
 | 版本 | 內容 | 接起來的層 | 估計行數 |
 |---|---|---|---|
-| v1.47 | **`lim_{x→0} sin x / x = 1`**：`1 − x²/6 ≤ sin x / x ≤ 1`（v1.39 的 `sin_ge3`）＋夾擠 | `PiBounds`、`Limits` | 40–80 |
+| v1.47 ✅ | **`lim_{x→0} sin x / x = 1`**：`1 − x²/6 ≤ sin x / x ≤ 1`（v1.39 的 `sin_ge3`）＋夾擠 | `PiBounds`、`Limits` | 實測 69 行 |
 | v1.48 | **Nicomachus 定理** `1³ + 2³ + ⋯ + n³ = (1 + 2 + ⋯ + n)²` | `Series`（`sum_sq` 同型） | 20–50 |
 | v1.49 | **`n` 點 Jensen 不等式**（凸函數、非負權重和為 1）：對點數歸納，用兩點形式 | `Convex` | 80–150 |
 

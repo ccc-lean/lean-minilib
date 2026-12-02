@@ -248,6 +248,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 
 **無新增公理**（用到完備性：均值定理）。
 
+## 8.7.8 `sin x / x → 1`（`Minilib/SinLimit.lean`）
+
+**無新增公理**（用到完備性：均值定理）。
+
 ## 8.8 多項式估計（`Minilib/PolyEst.lean`）
 
 **無新增公理。**

@@ -79,15 +79,16 @@
 | 66 | [`Minilib.RootsOfUnity`](../Minilib/RootsOfUnity.lean) | 6 |
 | 67 | [`Minilib.TrigIneq`](../Minilib/TrigIneq.lean) | 8 |
 | 68 | [`Minilib.PiBounds`](../Minilib/PiBounds.lean) | 9 |
-| 69 | [`Minilib.ExpIneq`](../Minilib/ExpIneq.lean) | 3 |
-| 70 | [`Minilib.AMGM`](../Minilib/AMGM.lean) | 6 |
-| 71 | [`Minilib.ExpGrowth`](../Minilib/ExpGrowth.lean) | 4 |
-| 72 | [`Minilib.ExpPowBound`](../Minilib/ExpPowBound.lean) | 4 |
-| 73 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
-| 74 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
-| 75 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
+| 69 | [`Minilib.SinLimit`](../Minilib/SinLimit.lean) | 2 |
+| 70 | [`Minilib.ExpIneq`](../Minilib/ExpIneq.lean) | 3 |
+| 71 | [`Minilib.AMGM`](../Minilib/AMGM.lean) | 6 |
+| 72 | [`Minilib.ExpGrowth`](../Minilib/ExpGrowth.lean) | 4 |
+| 73 | [`Minilib.ExpPowBound`](../Minilib/ExpPowBound.lean) | 4 |
+| 74 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
+| 75 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
+| 76 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
 
-統計：定理 1379、定義 205、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1381、定義 205、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -2934,7 +2935,16 @@
 
 ---
 
-## 69. Minilib.ExpIneq
+## 69. Minilib.SinLimit
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Trig.sin_div_bound` | 定理 | `x ≠ 0` ⇒ `\|sin x / x − 1\| ≤ x²`。 |
+| **`Trig.tendsTo_sin_div`** | 定理 | **`lim_{x→0} sin x / x = 1`**。 |
+
+---
+
+## 70. Minilib.ExpIneq
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2944,7 +2954,7 @@
 
 ---
 
-## 70. Minilib.AMGM
+## 71. Minilib.AMGM
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2957,7 +2967,7 @@
 
 ---
 
-## 71. Minilib.ExpGrowth
+## 72. Minilib.ExpGrowth
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2968,7 +2978,7 @@
 
 ---
 
-## 72. Minilib.ExpPowBound
+## 73. Minilib.ExpPowBound
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2979,7 +2989,7 @@
 
 ---
 
-## 73. Minilib.PolyEst
+## 74. Minilib.PolyEst
 
 ### 模長的補充
 
@@ -3016,7 +3026,7 @@
 
 ---
 
-## 74. Minilib.FTA
+## 75. Minilib.FTA
 
 ### 冪的補充
 
@@ -3054,7 +3064,7 @@
 
 ---
 
-## 75. Minilib.Eigen
+## 76. Minilib.Eigen
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

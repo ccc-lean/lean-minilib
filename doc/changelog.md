@@ -153,3 +153,4 @@
 | v1.44 | **`Σ 1/k²` 收斂。** **`InvSquares`** 新模組——`invSq`、`invSq_nonneg`、`partialSum_invSq_le`（前 `m + 1` 項和 `≤ 2 − 1/(m + 1)`）、**`invSq_summable`**。行數 16,904 → 16,970 |
 | v1.45 | **Fibonacci 數。** **`Fibonacci`** 新模組——`fib`、`fib_add_two`、**`cassini`**（`F(n)F(n+2) − F(n+1)² = (−1)ⁿ⁺¹`）、**`fib_coprime`**、`fib_add`（加法公式）。行數 16,970 → 17,028 |
 | v1.46 | **`(1 + x/n)ⁿ ≤ exp x`。** **`ExpPowBound`** 新模組——`npow_le_npow`、`npow_exp`、`one_add_npow_le_exp`、**`compound_le_exp`**。行數 17,028 → 17,078 |
+| v1.47 | **`sin x / x → 1`。** **`SinLimit`** 新模組——`sin_div_bound`（`\|sin x / x − 1\| ≤ x²`）、**`tendsTo_sin_div`**。行數 17,078 → 17,147 |
