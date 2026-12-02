@@ -196,6 +196,10 @@ example {R : Type} [CommRing R] (n : Nat) (A : Matrix.Mat n R) (p q : Fin n) (h 
     Matrix.det n (Matrix.updateRow A p (fun k => c * A q k + A p k)) = Matrix.det n A :=
   Matrix.det_add_mul_row n A h c
 
+/-- **一般 `n×n` 行列式乘法性**（v1.9）。 -/
+example {R : Type} [CommRing R] (n : Nat) (A B : Matrix.Mat n R) :
+    Matrix.det n (A * B) = Matrix.det n A * Matrix.det n B := Matrix.det_mul n A B
+
 /-- **3×3 行列式乘法性**。 -/
 example {R : Type} [CommRing R] (A B : Matrix.Mat 3 R) :
     Matrix.det3 (A * B) = Matrix.det3 A * Matrix.det3 B := Matrix.det3_mul A B

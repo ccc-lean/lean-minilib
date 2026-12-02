@@ -144,6 +144,11 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 **無新增公理。** 行列式以 Laplace 展開遞迴定義；`det_three` 直接由定義展開（`show` 化成多項式）。
 交錯性（v1.8）只用多線性與有限和的配對消去，不需要「`2 ≠ 0`」，所以對特徵 2 的環也成立。
 
+## 6.8 行列式乘法性（`Minilib/DetMul.lean`）
+
+**無新增公理。** 多線性交錯函數的唯一性對 `n` 歸納（展開第 0 列、清掉一行、遞迴到子式）；
+`det(AB) = det A · det B` 由 `A ↦ det(AB)` 的多線性與交錯性得到。不用排列與 Leibniz 公式。
+
 ## 7. 多項式（`Minilib/Polynomial.lean`）
 
 **無新增公理**，只依賴 `Algebra`。交換環 `R` 上的多項式為係數串列
