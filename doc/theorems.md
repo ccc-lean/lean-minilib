@@ -73,13 +73,14 @@
 | 60 | [`Minilib.Polar`](../Minilib/Polar.lean) | 4 |
 | 61 | [`Minilib.RootsOfUnity`](../Minilib/RootsOfUnity.lean) | 6 |
 | 62 | [`Minilib.TrigIneq`](../Minilib/TrigIneq.lean) | 8 |
-| 63 | [`Minilib.ExpIneq`](../Minilib/ExpIneq.lean) | 3 |
-| 64 | [`Minilib.AMGM`](../Minilib/AMGM.lean) | 6 |
-| 65 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
-| 66 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
-| 67 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
+| 63 | [`Minilib.PiBounds`](../Minilib/PiBounds.lean) | 9 |
+| 64 | [`Minilib.ExpIneq`](../Minilib/ExpIneq.lean) | 3 |
+| 65 | [`Minilib.AMGM`](../Minilib/AMGM.lean) | 6 |
+| 66 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
+| 67 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
+| 68 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
 
-統計：定理 1345、定義 203、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1354、定義 203、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -2856,7 +2857,23 @@
 
 ---
 
-## 63. Minilib.ExpIneq
+## 63. Minilib.PiBounds
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Trig.deriv_mul_id` | 定理 | 乘上 `t` 的導數（單項式的導數一層一層堆）。 |
+| `Trig.sin_ge3` | 定理 | `6 sin x ≥ 6x − x³`（`x ≥ 0`）。 |
+| `Trig.cos_le4` | 定理 | `24 cos x ≤ 24 − 12x² + x⁴`（`x ≥ 0`）。 |
+| `Trig.sin_le5` | 定理 | `120 sin x ≤ 120x − 20x³ + x⁵`（`x ≥ 0`）。 |
+| `Trig.cos_ge6` | 定理 | `720 cos x ≥ 720 − 360x² + 30x⁴ − x⁶`（`x ≥ 0`）。 |
+| `Trig.one_lt_halfPi` | 定理 |  |
+| `Trig.cos_nonpos_of` | 定理 | `π/2 ≤ y ≤ π/2 + π` ⇒ `cos y ≤ 0`。 |
+| **`Trig.three_lt_pi`** | 定理 | **`3 < π`**。 |
+| **`Trig.pi_lt`** | 定理 | **`π < 3.2`**（`5π < 16`）。 |
+
+---
+
+## 64. Minilib.ExpIneq
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2866,7 +2883,7 @@
 
 ---
 
-## 64. Minilib.AMGM
+## 65. Minilib.AMGM
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2879,7 +2896,7 @@
 
 ---
 
-## 65. Minilib.PolyEst
+## 66. Minilib.PolyEst
 
 ### 模長的補充
 
@@ -2916,7 +2933,7 @@
 
 ---
 
-## 66. Minilib.FTA
+## 67. Minilib.FTA
 
 ### 冪的補充
 
@@ -2954,7 +2971,7 @@
 
 ---
 
-## 67. Minilib.Eigen
+## 68. Minilib.Eigen
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

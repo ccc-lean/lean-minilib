@@ -57,6 +57,7 @@ import Minilib.Pi
 import Minilib.Polar
 import Minilib.RootsOfUnity
 import Minilib.TrigIneq
+import Minilib.PiBounds
 import Minilib.ExpIneq
 import Minilib.AMGM
 import Minilib.PolyEst

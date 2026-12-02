@@ -83,6 +83,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Polar` | `cos (−x) = cos x`、`[0, π]` 上 `sin ≥ 0`、**單位複數都是 `cis θ`**、**極座標** `z = \|z\| cis θ`（`0 ≤ θ < 2π`） | 0 |
 | `Minilib.RootsOfUnity` | **單位根** `cis(2πk/n)ⁿ = 1` 且 `k < n` 時兩兩不同；`(0, π)` 上 `sin > 0`、`cis` 在 `[0, 2π)` 上單射 | 0 |
 | `Minilib.TrigIneq` | 三角函數的基本不等式：`\|sin x\|, \|cos x\| ≤ 1`、**`\|sin x\| ≤ \|x\|`**、**`2(1 − cos x) ≤ x²`** | 0 |
+| `Minilib.PiBounds` | **`3 < π < 3.2`**：反覆積分得 `sin`、`cos` 的 Taylor 型上下界（到 `x⁶`），於是 `cos 1.5 > 0 > cos 1.6` | 0 |
 | `Minilib.PolyEst` | 複係數多項式的估計：`\|p(z)\| ≤ Σ\|aᵢ\|Rⁱ`、Lipschitz 估計、`\|p\|` 在矩形上一致連續、**`\|p(z)\| → ∞`** | 0 |
 | `Minilib.FTA` | 複數 `k` 次方根、多項式平移、**d'Alembert 引理**、**代數基本定理**（次數 `≥ 1` 的複係數多項式有根） | 0 |
 | `Minilib.Eigen` | **每個複方陣都有特徵值**：`χ_A` 首一，由代數基本定理有根 `λ`，`det(λI − A) = 0`，`λI − A` 不可逆 | 0 |
@@ -179,6 +180,7 @@ flowchart LR
   Pi --> Polar
   Polar --> RootsOfUnity
   Polar --> TrigIneq
+  TrigIneq --> PiBounds
   FTC --> Substitution
   FTC --> IntegralMVT
   Pi --> Substitution

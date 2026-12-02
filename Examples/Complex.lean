@@ -107,4 +107,8 @@ example (n k : Nat) (hn : 0 < n) :
 example (x : Minilib.Real) : LinearOrderedField.abs (Minilib.Trig.sin x) ≤ LinearOrderedField.abs x :=
   Minilib.Trig.abs_sin_le x
 
+/-- **`3 < π < 3.2`**（v1.39）。 -/
+example : 3 < Minilib.Trig.pi ∧ 5 * Minilib.Trig.pi < 16 :=
+  ⟨Minilib.Trig.three_lt_pi, Minilib.Trig.pi_lt⟩
+
 end Examples.Complex

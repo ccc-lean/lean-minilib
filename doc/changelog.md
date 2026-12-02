@@ -145,3 +145,4 @@
 | v1.36 | **三角函數的基本不等式。** **`TrigIneq`** 新模組——`abs_sin_le_one`、`abs_cos_le_one`、`cos_le_one`、`neg_one_le_cos`、`ge_of_deriv_nonneg`、`sin_bounds`、**`abs_sin_le`**（`\|sin x\| ≤ \|x\|`）、**`one_sub_cos_le`**（`2(1 − cos x) ≤ x²`）。行數 16,360 → 16,433 |
 | v1.37 | **指數與對數的基本不等式。** **`ExpIneq`** 新模組——**`add_one_le_exp`**（對所有實數 `1 + x ≤ exp x`）、**`log_le_sub_one`**、`one_sub_inv_le_log`。行數 16,433 → 16,479 |
 | v1.38 | **`n` 元算幾不等式。** **`AMGM`** 新模組——`prodR`、`prodR_nonneg`、`npow_pos`、`prod_le_exp`、`partialSum_affine`、**`am_gm_n`**（`Π aᵢ ≤ ((Σ aᵢ)/n)ⁿ`）。行數 16,479 → 16,569 |
+| v1.39 | **`π` 的估計。** **`PiBounds`** 新模組——`deriv_mul_id`、`sin_ge3`、`cos_le4`、`sin_le5`、`cos_ge6`（`sin`、`cos` 到 `x⁶` 的上下界）、`one_lt_halfPi`、`cos_nonpos_of`、**`three_lt_pi`**、**`pi_lt`**（`5π < 16`）。行數 16,569 → 16,684 |
