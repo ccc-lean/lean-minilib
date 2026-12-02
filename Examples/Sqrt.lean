@@ -97,4 +97,8 @@ example (n : Nat) : ∃ p, n < p ∧ NumberTheory.Prime p ∧ p % 4 = 1 :=
 example (n : Nat) : ∃ p, n < p ∧ NumberTheory.Prime p ∧ p % 4 = 3 :=
   NumberTheory.exists_prime_mod_four_three n
 
+/-- **`x² ≡ 1 (mod p)` ⇒ `x ≡ ±1`**（v1.42）。 -/
+example (p x : Nat) (hp : Minilib.NumberTheory.Prime p) (h : x * x % p = 1) :
+    x % p = 1 ∨ x % p = p - 1 := Minilib.NumberTheory.sq_eq_one_mod hp h
+
 end Examples.Sqrt

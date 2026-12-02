@@ -148,3 +148,4 @@
 | v1.39 | **`π` 的估計。** **`PiBounds`** 新模組——`deriv_mul_id`、`sin_ge3`、`cos_le4`、`sin_le5`、`cos_ge6`（`sin`、`cos` 到 `x⁶` 的上下界）、`one_lt_halfPi`、`cos_nonpos_of`、**`three_lt_pi`**、**`pi_lt`**（`5π < 16`）。行數 16,569 → 16,684 |
 | v1.40 | **積分的 Cauchy–Schwarz。** **`IntegralCS`** 新模組——`continuousOn_mul`、`continuousOn_const_mul`、`continuousOn_add`、`quad_nonneg`、`nonneg_of_pos_mul`、**`integral_cauchy_schwarz`**。行數 16,684 → 16,758 |
 | v1.41 | **指數成長勝過多項式。** **`ExpGrowth`** 新模組——`expTerm_eq`、`expTerm_one_pos`、`expTerm_le_exp`、**`npow_le_eps_exp`**（`x` 夠大時 `xⁿ ≤ ε·exp x`）。行數 16,758 → 16,819 |
+| v1.42 | **模質數的 `±1`。** **`SqrtOneMod`** 新模組——**`sq_eq_one_mod`**（`x² ≡ 1 (mod p)` ⇒ `x ≡ ±1`）、**`pow_half_mod`**（`a^((p−1)/2) ≡ ±1`）。行數 16,819 → 16,868 |
