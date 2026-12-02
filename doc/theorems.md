@@ -111,11 +111,12 @@
 | 98 | [`Minilib.EulerGamma`](../Minilib/EulerGamma.lean) | 5 |
 | 99 | [`Minilib.EBounds`](../Minilib/EBounds.lean) | 2 |
 | 100 | [`Minilib.FactUpper`](../Minilib/FactUpper.lean) | 3 |
-| 101 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
-| 102 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
-| 103 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
+| 101 | [`Minilib.ExpLimit`](../Minilib/ExpLimit.lean) | 3 |
+| 102 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
+| 103 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
+| 104 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
 
-統計：定理 1479、定義 221、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1481、定義 222、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -3319,7 +3320,17 @@
 
 ---
 
-## 101. Minilib.PolyEst
+## 101. Minilib.ExpLimit
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Log.compoundSeq` | 定義 | `(1 + x/(n + 1))ⁿ⁺¹`。 |
+| `Log.compoundSeq_bounds` | 定理 | `\|x\| ≤ m` ⇒ `(1 − x·y)·eˣ ≤ (1 + y)ᵐ ≤ eˣ`，`y = x/m`。 |
+| **`Log.tendsTo_compound`** | 定理 | **`(1 + x/n)ⁿ → eˣ`**。 |
+
+---
+
+## 102. Minilib.PolyEst
 
 ### 模長的補充
 
@@ -3356,7 +3367,7 @@
 
 ---
 
-## 102. Minilib.FTA
+## 103. Minilib.FTA
 
 ### 冪的補充
 
@@ -3394,7 +3405,7 @@
 
 ---
 
-## 103. Minilib.Eigen
+## 104. Minilib.Eigen
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

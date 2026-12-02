@@ -82,6 +82,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.ExpGrowth` | **指數成長勝過多項式**：`x` 夠大時 `xⁿ ≤ ε·exp x`（`exp x ≥ xⁿ⁺¹/(n + 1)!`） | 0 |
 | `Minilib.ExpPowBound` | **`(1 + x/n)ⁿ ≤ exp x`**（複利不超過連續複利）、`(exp y)ⁿ = exp(n·y)` | 0 |
 | `Minilib.ELimit` | **`(1 + 1/n)ⁿ → e`**（`e(1 − 1/(n + 1)) ≤ (1 + 1/n)ⁿ ≤ e`） | 0 |
+| `Minilib.ExpLimit` | **`(1 + x/n)ⁿ → eˣ`**（對所有實數 `x`；`(1 − x²/n)eˣ ≤ (1 + x/n)ⁿ ≤ eˣ`） | 0 |
 | `Minilib.LogGrowth` | **對數成長慢於線性**：`x` 夠大時 `log x ≤ ε·x` | 0 |
 | `Minilib.EulerGamma` | **Euler–Mascheroni 常數存在**：`Hₙ − log(n + 1)` 遞增且 `≤ 1`，收斂到 `γ ∈ [0, 1]`；`log(n + 1) ≤ Hₙ ≤ 1 + log n` | 0 |
 | `Minilib.Trig` | `sin`、`cos`（級數定義）、有界係數級數的**逐項微分**、**`sin' = cos`**、**`cos' = −sin`**、**`sin² + cos² = 1`**、**加法公式** | 0 |
@@ -208,6 +209,7 @@ flowchart LR
   AMGM --> ExpGrowth
   ExpGrowth --> ExpPowBound
   ExpPowBound --> ELimit
+  FactUpper --> ExpLimit
   ExpGrowth --> LogGrowth
   ExpIneq --> EulerGamma
   TrigIneq --> ExpIneq

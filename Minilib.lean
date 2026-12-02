@@ -95,6 +95,7 @@ import Minilib.LogGrowth
 import Minilib.EulerGamma
 import Minilib.EBounds
 import Minilib.FactUpper
+import Minilib.ExpLimit
 import Minilib.PolyEst
 import Minilib.FTA
 import Minilib.Eigen

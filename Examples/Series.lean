@@ -164,4 +164,8 @@ example (a : Nat → Minilib.Real) (L : Minilib.Real) (ha : Minilib.LinearOrdere
     Minilib.LinearOrderedField.SeqTendsTo (fun n => partialSum a (n + 1) * Minilib.Field.inv (Minilib.natCast n + 1)) L :=
   cesaro ha
 
+/-- **`(1 + x/n)ⁿ → eˣ`**（v1.75）。 -/
+example (x : Minilib.Real) : Minilib.LinearOrderedField.SeqTendsTo (Minilib.Log.compoundSeq x) (exp x) :=
+  Minilib.Log.tendsTo_compound x
+
 end Examples.Series
