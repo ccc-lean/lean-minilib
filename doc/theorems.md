@@ -97,11 +97,12 @@
 | 84 | [`Minilib.ELimit`](../Minilib/ELimit.lean) | 3 |
 | 85 | [`Minilib.LogGrowth`](../Minilib/LogGrowth.lean) | 1 |
 | 86 | [`Minilib.EulerGamma`](../Minilib/EulerGamma.lean) | 5 |
-| 87 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
-| 88 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
-| 89 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
+| 87 | [`Minilib.EBounds`](../Minilib/EBounds.lean) | 2 |
+| 88 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
+| 89 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
+| 90 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
 
-統計：定理 1428、定義 213、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1430、定義 213、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -3148,7 +3149,16 @@
 
 ---
 
-## 87. Minilib.PolyEst
+## 87. Minilib.EBounds
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Series.e_bounds`** | 定理 | **`8/3 ≤ e ≤ 17/6`**（寫成 `8 ≤ 3e`、`6e ≤ 17`）。 |
+| **`Series.npow_le_fact_mul_exp`** | 定理 | **`nⁿ ≤ n!·eⁿ`**，即 `n! ≥ (n/e)ⁿ`。 |
+
+---
+
+## 88. Minilib.PolyEst
 
 ### 模長的補充
 
@@ -3185,7 +3195,7 @@
 
 ---
 
-## 88. Minilib.FTA
+## 89. Minilib.FTA
 
 ### 冪的補充
 
@@ -3223,7 +3233,7 @@
 
 ---
 
-## 89. Minilib.Eigen
+## 90. Minilib.Eigen
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

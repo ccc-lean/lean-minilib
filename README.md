@@ -60,6 +60,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.QMAM` | **平方平均 ≥ 算術平均** `(Σ aₖ)² ≤ n·Σ aₖ²` | 0 |
 | `Minilib.AMHM` | **算術–調和平均不等式** `n² ≤ (Σ aₖ)(Σ 1/aₖ)`（`aₖ > 0`） | 0 |
 | `Minilib.EIrrational` | **`e` 是無理數**（`N!·e` 與 `N!·Σ_{k≤N} 1/k!` 都是整數，差卻在 `(0, 1)`） | 0 |
+| `Minilib.EBounds` | **`e` 的估計** `8/3 ≤ e ≤ 17/6`（`2 < e < 3`）、**`n! ≥ (n/e)ⁿ`** | 0 |
 | `Minilib.VectorNorm` | `n` 維向量的內積與歐氏範數、Cauchy–Schwarz `\|a·b\| ≤ ‖a‖‖b‖`、**三角不等式** `‖a + b‖ ≤ ‖a‖ + ‖b‖` | 0 |
 | `Minilib.Convex` | 凸函數：**導數遞增 ⇒ 凸**、**f'' ≥ 0 ⇒ 凸**、Jensen（兩點與中點形式） | 0 |
 | `Minilib.JensenN` | **`n` 點 Jensen 不等式** `W·f(Σ wₖpₖ / W) ≤ Σ wₖ f(pₖ)`（正權重；權重和為 1 時 `f(Σ wₖpₖ) ≤ Σ wₖ f(pₖ)`） | 0 |
@@ -163,6 +164,8 @@ flowchart LR
   Sequence --> Topology
   Series --> Contraction
   Series --> EIrrational
+  EIrrational --> EBounds
+  ExpGrowth --> EBounds
   Series --> VectorNorm
   Sqrt --> VectorNorm
   NumberTheory --> EIrrational

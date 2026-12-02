@@ -147,4 +147,7 @@ example (a : Nat → Minilib.Real) (ha : ∀ k, 0 < a k) (n : Nat) :
     Minilib.natCast n * Minilib.natCast n ≤ partialSum a n * partialSum (fun k => Minilib.Field.inv (a k)) n :=
   am_hm ha n
 
+/-- **`8/3 ≤ e ≤ 17/6`**（v1.61）。 -/
+example : 8 ≤ 3 * Minilib.Series.e ∧ 6 * Minilib.Series.e ≤ 17 := e_bounds
+
 end Examples.Series

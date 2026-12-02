@@ -167,3 +167,4 @@
 | v1.58 | **Wallis 乘積。** **`Wallis`** 新模組——`wallis`、`inv_cancel_pos`、`wQ_eq`、`le_of_mul_le_mul_pos`、`wallis_bounds`（`π(2k+1)/(2k+2) ≤ 2W_k ≤ π`）、**`tendsTo_wallis`**。行數 17,785 → 17,876 |
 | v1.59 | **Euler–Mascheroni 常數存在。** **`EulerGamma`** 新模組——`log_succ_bounds`（`1/(m+1) ≤ log(m+1) − log m ≤ 1/m`）、`harm_le_log`、`log_le_harm`、`gammaSeq`、**`euler_gamma`**。行數 17,876 → 17,963 |
 | v1.60 | **算術–調和平均不等式。** **`AMHM`** 新模組——`add_inv_ge_two`（`a/x + x/a ≥ 2`）、`cross_sum_ge`、**`am_hm`**（`n² ≤ (Σ aₖ)(Σ 1/aₖ)`）。行數 17,963 → 18,019 |
+| v1.61 | **`e` 的估計與 `n! ≥ (n/e)ⁿ`。** **`EBounds`** 新模組——**`e_bounds`**（`8 ≤ 3e`、`6e ≤ 17`）、**`npow_le_fact_mul_exp`**（`nⁿ ≤ n!·eⁿ`）。行數 18,019 → 18,077 |
