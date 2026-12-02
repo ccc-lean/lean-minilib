@@ -60,6 +60,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 
 **無新增公理。**
 
+## 2.15 Binet 公式（`Minilib/Binet.lean`）
+
+**無新增公理**（用到完備性：平方根）。
+
 ## 3. 代數（`Minilib/Algebra.lean`）
 
 類別（class）欄位即為該結構的公理清單：

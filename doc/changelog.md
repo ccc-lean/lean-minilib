@@ -170,3 +170,4 @@
 | v1.61 | **`e` 的估計與 `n! ≥ (n/e)ⁿ`。** **`EBounds`** 新模組——**`e_bounds`**（`8 ≤ 3e`、`6e ≤ 17`）、**`npow_le_fact_mul_exp`**（`nⁿ ≤ n!·eⁿ`）。行數 18,019 → 18,077 |
 | v1.62 | **階乘的上界。** **`FactUpper`** 新模組——`npow_mul'`、`e_mul_npow_le`（`e·(n+1)ⁿ⁺² ≤ (n+2)ⁿ⁺²`）、**`exp_mul_fact_le`**（`eⁿ·n! ≤ (n + 1)ⁿ⁺¹`）。行數 18,077 → 18,159 |
 | v1.63 | **Jordan 不等式。** **`Jordan`** 新模組——`neg_sin_convex`、**`jordan`**（`x ≤ (π/2)·sin x`）。行數 18,159 → 18,210 |
+| v1.64 | **Binet 公式。** **`Binet`** 新模組——`sqrt5`、`sqrt5_sq`、`phi`、`psi`、`two_inv`、`phi_sq`（`φ² = φ + 1`）、`phi_sub_psi`、`natCast_fib_add_two`、**`binet`**（`√5·Fₙ = φⁿ − ψⁿ`）。行數 18,210 → 18,276 |

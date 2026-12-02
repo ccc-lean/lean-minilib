@@ -24,6 +24,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.WilsonIff` | **Wilson 定理的逆**：`n ≥ 2` 時 **`n` 是質數 ⇔ `n ∣ (n − 1)! + 1`** | 0 |
 | `Minilib.Fibonacci` | **Fibonacci 數**：**Cassini 恆等式** `F(n)F(n+2) − F(n+1)² = (−1)ⁿ⁺¹`、相鄰兩項互質、加法公式 | 0 |
 | `Minilib.Nicomachus` | **Nicomachus 定理** `1³ + 2³ + ⋯ + n³ = (1 + 2 + ⋯ + n)²` | 0 |
+| `Minilib.Binet` | **Binet 公式** `√5·Fₙ = φⁿ − ψⁿ`（黃金比 `φ = (1 + √5)/2`，`φ² = φ + 1`） | 0 |
 | `Minilib.Set` | 謂詞式集合 `α → Prop`：併、交、補、差、映像、原像 | 0 |
 | `Minilib.Function` | 單射、滿射、雙射、合成、反函數、與 `image`／`preimage` 的關係、**Cantor 定理** | 0 |
 | `Minilib.SetTheory` | **Knaster–Tarski 不動點定理**（集合版）、**Schröder–Bernstein 定理**、**可數性**（`ℕ × ℕ ≅ ℕ`、`ℤ ≅ ℕ`、可數個可數集的併可數、`Set ℕ` 不可數） | 0 |
@@ -125,6 +126,8 @@ flowchart LR
   NumberTheory --> WilsonIff
   NumberTheory --> Fibonacci
   NumberTheory --> Nicomachus
+  Fibonacci --> Binet
+  Sqrt --> Binet
   Binomial --> NumberTheory
   Logic --> Algebra
   Grind --> Polynomial

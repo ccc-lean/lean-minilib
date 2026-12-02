@@ -116,4 +116,8 @@ example (n : Nat) : Minilib.NumberTheory.cubeSum n
     = Minilib.NumberTheory.triSum n * Minilib.NumberTheory.triSum n :=
   Minilib.NumberTheory.nicomachus n
 
+/-- **Binet 公式**（v1.64）。 -/
+example (n : Nat) : sqrt5 * Minilib.natCast (Minilib.NumberTheory.fib n) = Minilib.npow phi n - Minilib.npow psi n :=
+  binet n
+
 end Examples.Sqrt

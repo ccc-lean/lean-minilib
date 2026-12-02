@@ -5,6 +5,7 @@ import Minilib.NumberTheory
 import Minilib.WilsonIff
 import Minilib.Fibonacci
 import Minilib.Nicomachus
+import Minilib.Binet
 import Minilib.Set
 import Minilib.Function
 import Minilib.SetTheory
