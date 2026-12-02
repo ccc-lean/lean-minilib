@@ -128,4 +128,10 @@ example (M : Minilib.MeasureTheory.SigmaAlgebra Nat) (m : Minilib.MeasureTheory.
     Minilib.LinearOrderedField.SeqTendsTo (fun n => m.μ (A n)) (m.μ (Minilib.MeasureTheory.iUnion A)) :=
   m.tendsTo_mono hA h
 
+/-- **Borel–Cantelli 第一引理**（v1.92）。 -/
+example (M : Minilib.MeasureTheory.SigmaAlgebra Nat) (m : Minilib.MeasureTheory.FiniteMeasure M)
+    (A : Nat → Set Nat) (hA : ∀ n, M.meas (A n)) (S : Minilib.Real)
+    (hS : Minilib.Series.HasSum (fun n => m.μ (A n)) S) :
+    m.μ (Minilib.MeasureTheory.limsupSet A) = 0 := m.borel_cantelli hA hS
+
 end Examples.Set
