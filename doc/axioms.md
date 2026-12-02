@@ -32,6 +32,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 **無新增公理。** 鴿籠原理（單射形式）對籠子數歸納，完全構造性；
 碰撞形式 `pigeonhole` 用排中律（`by_contra`）從「不單射」得到兩個撞在一起的點。
 
+## 2.8 二平方和（`Minilib/TwoSquares.lean`）
+
+**無新增公理。** 用 Wilson 定理與鴿籠原理（Thue 引理）；整數運算沿用 Lean core 的 `Int`。
+
 ## 3. 代數（`Minilib/Algebra.lean`）
 
 類別（class）欄位即為該結構的公理清單：

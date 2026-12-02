@@ -64,6 +64,11 @@ example : (NumberTheory.fact 6 + 1) % 7 = 0 := by decide
 example (a n : Nat) (h : Nat.gcd a n = 1) : (n : Int) ∣ (a : Int) ^ NumberTheory.totient n - 1 :=
   NumberTheory.euler h
 example : NumberTheory.totient 10 = 4 := by decide
+
+/-- **Fermat 二平方和定理**（v1.25）：`p ≡ 1 (mod 4)` 質數 ⇒ `p = a² + b²`；例：`13 = 2² + 3²`。 -/
+example (p : Nat) (hp : NumberTheory.Prime p) (h : p % 4 = 1) : ∃ a b : Nat, a * a + b * b = p :=
+  NumberTheory.two_squares hp h
+example : 2 * 2 + 3 * 3 = 13 := by decide
 example (p : Nat) (hp : NumberTheory.Prime p) : NumberTheory.totient p = p - 1 :=
   NumberTheory.totient_prime hp
 

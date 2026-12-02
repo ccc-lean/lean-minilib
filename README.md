@@ -25,6 +25,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Function` | 單射、滿射、雙射、合成、反函數、與 `image`／`preimage` 的關係、**Cantor 定理** | 0 |
 | `Minilib.SetTheory` | **Knaster–Tarski 不動點定理**（集合版）、**Schröder–Bernstein 定理**、**可數性**（`ℕ × ℕ ≅ ℕ`、`ℤ ≅ ℕ`、可數個可數集的併可數、`Set ℕ` 不可數） | 0 |
 | `Minilib.Finite` | **鴿籠原理**：`Fin n → Fin m` 單射 ⇒ `n ≤ m`、碰撞形式 | 0 |
+| `Minilib.TwoSquares` | **Fermat 二平方和定理**：質數 `p ≡ 1 (mod 4)` 是兩平方數之和（Wilson 定理給 `x² ≡ −1`，Thue 引理用鴿籠原理） | 0 |
 | `Minilib.Algebra` | 群、環、交換環、域；`ring_ac` 迷你正規化 tactic | 類別欄位 |
 | `Minilib.GroupHom` | 群同態（保單位元、反元素）、子群、核與像是子群、**單射 ⇔ 核平凡** | 0 |
 | `Minilib.FiniteGroup` | 有限群（列舉串列）、陪集與 `H` 一樣大、**Lagrange 定理**、質數階群的子群 | 0 |
@@ -117,6 +118,8 @@ flowchart LR
   Series --> Contraction
   Series --> EIrrational
   NumberTheory --> EIrrational
+  NumberTheory --> TwoSquares
+  Finite --> TwoSquares
   Series --> Exp
   RealAnalysis --> Exp
   Exp --> Log
@@ -163,7 +166,7 @@ flowchart LR
 
 | 領域 | 定理 |
 |---|---|
-| 數論 | **算術基本定理**（質因數分解存在且唯一）、**Bézout 恆等式**、**中國剩餘定理**、**費馬小定理** `p ∣ aᵖ − a`、**Euler 定理** `a^φ(n) ≡ 1 (mod n)`、**Wilson 定理** `(p − 1)! ≡ −1 (mod p)`、**質數有無限多個**（Euclid）、每個 `n ≥ 2` 都有質因數、**Euclid 引理**、`x² = p·y²` 無正整數解 |
+| 數論 | **算術基本定理**（質因數分解存在且唯一）、**Bézout 恆等式**、**中國剩餘定理**、**費馬小定理** `p ∣ aᵖ − a`、**Euler 定理** `a^φ(n) ≡ 1 (mod n)`、**Wilson 定理** `(p − 1)! ≡ −1 (mod p)`、**Fermat 二平方和定理**、**質數有無限多個**（Euclid）、每個 `n ≥ 2` 都有質因數、**Euclid 引理**、`x² = p·y²` 無正整數解 |
 | 集合與函數 | 德摩根律、**Knaster–Tarski 不動點定理**、**Schröder–Bernstein 定理**、**`ℕ × ℕ ≅ ℕ`** 與可數併、**鴿籠原理**、**雙射 ⇔ 有雙邊反函數**、**Cantor 定理**（無 `α → Set α` 的滿射） |
 | 代數 | **二項式定理**（任意交換環）、**Vieta 公式**與二次式因式分解、**Lagrange 定理**、群（環）同態單射 ⇔ 核平凡、環同態的核是理想、域只有平凡理想、矩陣乘法結合律、一般 `n×n` 的 `det(AB) = det A · det B`、交錯性、`det Aᵀ = det A`、伴隨矩陣、**Cramer 法則**、**Cayley–Hamilton**（一般 `n`）、複數是域（`instance : Field Complex`）、`i² = −1`、`\|zw\| = \|z\|\|w\|`、**每個複數都有平方根**、**複係數二次方程必有根**、**代數基本定理**、**Euler 公式** `e^{iy} = cos y + i sin y` 與 De Moivre、**Euler 恆等式** `e^{iπ} + 1 = 0` |
 | 多項式 | 求值是環同態、因式定理、`n` 次多項式至多 `n` 個根、**奇次實多項式必有實根**、實係數多項式的複數根成對 |
