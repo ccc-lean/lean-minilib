@@ -149,4 +149,7 @@ example (m : Minilib.MeasureTheory.OuterMeasure Nat) (s t : Set Nat) (hs : m.IsC
 example (m : Minilib.MeasureTheory.OuterMeasure Nat) : Minilib.MeasureTheory.FiniteMeasure m.caraSigma :=
   m.toMeasure
 
+/-- **Lebesgue 外測度：`λ*(∅) = 0`**（v1.98）。 -/
+example : Minilib.MeasureTheory.lebOuterMeasure.μ ∅ = 0 := Minilib.MeasureTheory.lebOuter_empty
+
 end Examples.Set

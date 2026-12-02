@@ -612,6 +612,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 
 **無新增公理**（用到完備性：單調收斂）。
 
+## 16.10 Lebesgue 外測度（`Minilib/LebesgueOuter.lean`）
+
+**無新增公理**（用到完備性：下確界、級數；選擇公理 `Classical.choose` 選覆蓋）。
+
 ## 已知可再緊縮處
 
 - 環的 `right_distrib` 可由 `left_distrib`＋`mul_comm` 導出（僅在交換環中）；

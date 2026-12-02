@@ -42,6 +42,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Caratheodory` | **測度論 (7)**：**Carathéodory 可測集**構成代數（空集、補集、聯集、交集、差集），外測度在其上有限可加 | 0 |
 | `Minilib.CaraTheorem` | **測度論 (8)**：**Carathéodory 定理**——可測集構成 σ-代數、外測度限制在上面是測度（`caraSigma`、`toMeasure`） | 0 |
 | `Minilib.DoubleSeries` | **測度論 (9)**：**非負二重級數**——沿對角線列舉 `ℕ×ℕ`（每一對恰好一次），`Σᵢ Σⱼ uᵢⱼ = S` ⇒ 列舉後收斂且和 `≤ S` | 0 |
+| `Minilib.LebesgueOuter` | **測度論 (10)**：**`[0, 1]` 上的 Lebesgue 外測度**（開區間覆蓋總長的下確界）；下確界存在、可數次可加 | 0 |
 | `Minilib.Function` | 單射、滿射、雙射、合成、反函數、與 `image`／`preimage` 的關係、**Cantor 定理** | 0 |
 | `Minilib.SetTheory` | **Knaster–Tarski 不動點定理**（集合版）、**Schröder–Bernstein 定理**、**可數性**（`ℕ × ℕ ≅ ℕ`、`ℤ ≅ ℕ`、可數個可數集的併可數、`Set ℕ` 不可數） | 0 |
 | `Minilib.Finite` | **鴿籠原理**：`Fin n → Fin m` 單射 ⇒ `n ≤ m`、碰撞形式 | 0 |
@@ -160,6 +161,8 @@ flowchart LR
   OuterMeasure --> Caratheodory
   Caratheodory --> CaraTheorem
   Series --> DoubleSeries
+  DoubleSeries --> LebesgueOuter
+  OuterMeasure --> LebesgueOuter
   MeasureCont --> CaraTheorem
   Series --> Measure
   Logic --> NumberTheory
