@@ -379,7 +379,7 @@ flowchart LR
 | v1.33 ✅ | **積分均值定理** `∫ₐᵇ f = f(c)(b − a)`（極值定理＋中間值定理）；`∫ₐᵇ xⁿ = (bⁿ⁺¹ − aⁿ⁺¹)/(n + 1)` | `Integral`、`RealAnalysis`、`FTC` | 實測 61 行 |
 | v1.34 ✅ | **單位根**：`cis(2πk/n)ⁿ = 1`，且 `k < n` 時兩兩不同（`cis` 在 `[0, 2π)` 上單射） | `Pi`、`Polar`、`CExp` | 實測 104 行 |
 | v1.35 ✅ | **`n` 維 Cauchy–Schwarz 與三角不等式**（`Fin n → ℝ`，Lagrange 恆等式） | `Matrix`（`sumFin`）、`Sqrt` | 實測 69 行 |
-| v1.36 | **三角函數的基本不等式**：`\|sin\|, \|cos\| ≤ 1`、`sin x ≤ x`、`1 − x²/2 ≤ cos x`（`x ≥ 0`） | `Trig`、`RealAnalysis` | 50–100 |
+| v1.36 ✅ | **三角函數的基本不等式**：`\|sin\|, \|cos\| ≤ 1`、`sin x ≤ x`、`1 − x²/2 ≤ cos x`（`x ≥ 0`） | `Trig`、`RealAnalysis` | 實測 73 行 |
 
 #### 重新評估：有了 tactic 之後
 

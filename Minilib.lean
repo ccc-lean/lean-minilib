@@ -56,6 +56,7 @@ import Minilib.CExp
 import Minilib.Pi
 import Minilib.Polar
 import Minilib.RootsOfUnity
+import Minilib.TrigIneq
 import Minilib.PolyEst
 import Minilib.FTA
 import Minilib.Eigen

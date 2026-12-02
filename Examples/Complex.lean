@@ -103,4 +103,8 @@ example (n k : Nat) (hn : 0 < n) :
     npow (cis (Minilib.natCast k * (Trig.pi + Trig.pi) * Field.inv (Minilib.natCast n))) n = 1 :=
   root_of_unity hn k
 
+/-- **`|sin x| ≤ |x|`**（v1.36）。 -/
+example (x : Minilib.Real) : LinearOrderedField.abs (Minilib.Trig.sin x) ≤ LinearOrderedField.abs x :=
+  Minilib.Trig.abs_sin_le x
+
 end Examples.Complex

@@ -72,11 +72,12 @@
 | 59 | [`Minilib.Pi`](../Minilib/Pi.lean) | 24 |
 | 60 | [`Minilib.Polar`](../Minilib/Polar.lean) | 4 |
 | 61 | [`Minilib.RootsOfUnity`](../Minilib/RootsOfUnity.lean) | 6 |
-| 62 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
-| 63 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
-| 64 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
+| 62 | [`Minilib.TrigIneq`](../Minilib/TrigIneq.lean) | 8 |
+| 63 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
+| 64 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
+| 65 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
 
-統計：定理 1329、定義 202、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1337、定義 202、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -2838,7 +2839,22 @@
 
 ---
 
-## 62. Minilib.PolyEst
+## 62. Minilib.TrigIneq
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Trig.abs_sin_le_one` | 定理 |  |
+| `Trig.abs_cos_le_one` | 定理 |  |
+| `Trig.cos_le_one` | 定理 |  |
+| `Trig.neg_one_le_cos` | 定理 |  |
+| `Trig.ge_of_deriv_nonneg` | 定理 | 導數非負 ⇒ `g(x) ≥ g(0)`（`x ≥ 0`）。 |
+| `Trig.sin_bounds` | 定理 | `x ≥ 0` ⇒ `−x ≤ sin x ≤ x`。 |
+| **`Trig.abs_sin_le`** | 定理 | **`\|sin x\| ≤ \|x\|`**。 |
+| **`Trig.one_sub_cos_le`** | 定理 | **`2(1 − cos x) ≤ x²`**。 |
+
+---
+
+## 63. Minilib.PolyEst
 
 ### 模長的補充
 
@@ -2875,7 +2891,7 @@
 
 ---
 
-## 63. Minilib.FTA
+## 64. Minilib.FTA
 
 ### 冪的補充
 
@@ -2913,7 +2929,7 @@
 
 ---
 
-## 64. Minilib.Eigen
+## 65. Minilib.Eigen
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
