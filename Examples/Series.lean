@@ -142,4 +142,9 @@ example (a : Nat → Minilib.Real) (n : Nat) :
 example : ∃ γ, Minilib.LinearOrderedField.SeqTendsTo Minilib.Log.gammaSeq γ ∧ 0 ≤ γ ∧ γ ≤ 1 :=
   Minilib.Log.euler_gamma
 
+/-- **`n² ≤ (Σ aₖ)(Σ 1/aₖ)`**（v1.60）。 -/
+example (a : Nat → Minilib.Real) (ha : ∀ k, 0 < a k) (n : Nat) :
+    Minilib.natCast n * Minilib.natCast n ≤ partialSum a n * partialSum (fun k => Minilib.Field.inv (a k)) n :=
+  am_hm ha n
+
 end Examples.Series

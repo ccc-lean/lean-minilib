@@ -330,6 +330,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 
 **無新增公理。**
 
+## 14.3.7 算術–調和平均（`Minilib/AMHM.lean`）
+
+**無新增公理。**
+
 ## 14.4 `e` 是無理數（`Minilib/EIrrational.lean`）
 
 **無新增公理**（用到完備性：`exp` 的和）。
