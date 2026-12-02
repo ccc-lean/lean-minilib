@@ -12,7 +12,7 @@
 Fermat 引理、`ContinuousAt`／`ContinuousOn`。
 -/
 
-import Minilib.Order
+import Minilib.Grind
 
 set_option autoImplicit false
 
@@ -50,127 +50,60 @@ def TendsTo (f : X → F) (a : X) (L : F) : Prop :=
   ∀ ε, 0 < ε → ∃ δ, 0 < δ ∧ ∀ x, x ≠ a → dist x a < δ → abs (f x - L) < ε
 
 /-- 常函數的極限。 -/
-theorem lim_const (c : F) (a : X) : TendsTo (fun _ : X => c) a c := by
-  intro ε hε
-  refine ⟨1, zero_lt_one, ?_⟩
-  intro x _ _
-  show abs (c - c) < ε
-  rw [Ring.sub_self, abs_of_nonneg (le_refl 0)]
-  exact hε
+theorem lim_const (c : F) (a : X) : TendsTo (fun _ : X => c) a c := fun ε hε =>
+  ⟨1, zero_lt_one, fun _ _ _ => by show abs (c - c) < ε; grind [abs]⟩
 
 /-- 極限對加法封閉（ε/2 與 `min`）。 -/
 theorem lim_add {f g : X → F} {a : X} {L M : F}
     (hf : TendsTo f a L) (hg : TendsTo g a M) :
     TendsTo (fun x => f x + g x) a (L + M) := by
   intro ε hε
-  have hh : 0 < half ε := half_pos hε
-  cases hf (half ε) hh with
-  | intro δ1 h1 =>
-    cases hg (half ε) hh with
-    | intro δ2 h2 =>
-      refine ⟨min δ1 δ2, lt_min h1.left h2.left, ?_⟩
-      intro x hx hd
-      have hd1 : dist x a < δ1 := lt_of_lt_of_le hd (min_le_left δ1 δ2)
-      have hd2 : dist x a < δ2 := lt_of_lt_of_le hd (min_le_right δ1 δ2)
-      have hfε : abs (f x - L) < half ε := h1.right x hx hd1
-      have hgε : abs (g x - M) < half ε := h2.right x hx hd2
-      have hsum : abs (f x - L) + abs (g x - M) < half ε + half ε :=
-        add_lt_add_of_lt_of_le hfε (le_of_lt hgε)
-      rw [half_add] at hsum
-      have htri : abs (f x + g x - (L + M)) ≤
-          abs (f x - L) + abs (g x - M) := by
-        rw [CommRing.add_sub_add]
-        exact abs_triangle (f x - L) (g x - M)
-      exact lt_of_le_of_lt htri hsum
+  obtain ⟨δ1, hδ1, h1⟩ := hf (half ε) (half_pos hε)
+  obtain ⟨δ2, hδ2, h2⟩ := hg (half ε) (half_pos hε)
+  refine ⟨min δ1 δ2, lt_min hδ1 hδ2, fun x hx hd => ?_⟩
+  have := h1 x hx (lt_of_lt_of_le hd (min_le_left _ _))
+  have := h2 x hx (lt_of_lt_of_le hd (min_le_right _ _))
+  have := half_add ε
+  show abs (f x + g x - (L + M)) < ε
+  grind [abs]
 
 /-- 極限對取負封閉。 -/
 theorem lim_neg {f : X → F} {a : X} {L : F} (hf : TendsTo f a L) :
     TendsTo (fun x => -f x) a (-L) := by
   intro ε hε
-  cases hf ε hε with
-  | intro δ hδ =>
-    refine ⟨δ, hδ.left, ?_⟩
-    intro x hx hd
-    have hx' := hδ.right x hx hd
-    have heq : -f x - -L = -(f x - L) := by
-      rw [Ring.neg_sub, Ring.sub_eq_add_neg, Ring.neg_neg]
-    rw [heq, abs_neg]
-    exact hx'
+  obtain ⟨δ, hδ, h⟩ := hf ε hε
+  exact ⟨δ, hδ, fun x hx hd => by have := h x hx hd; show abs (-f x - -L) < ε; grind [abs]⟩
 
 /-- 極限對乘法封閉（局部有界＋兩個 ε/2）。 -/
 theorem lim_mul {f g : X → F} {a : X} {L M : F}
     (hf : TendsTo f a L) (hg : TendsTo g a M) :
     TendsTo (fun x => f x * g x) a (L * M) := by
   intro ε hε
-  have hKpos : 0 < abs M + 1 := lt_of_le_of_lt (abs_nonneg M) (lt_add_one (abs M))
-  have hK'pos : 0 < abs L + 1 := lt_of_le_of_lt (abs_nonneg L) (lt_add_one (abs L))
-  have hεf : 0 < half ε / (abs M + 1) := div_pos (half_pos hε) hKpos
-  have hεg : 0 < half ε / (abs L + 1) := div_pos (half_pos hε) hK'pos
-  cases hf (half ε / (abs M + 1)) hεf with
-  | intro δ1 h1 =>
-    cases hg (half ε / (abs L + 1)) hεg with
-    | intro δ2 h2 =>
-      cases hg 1 zero_lt_one with
-      | intro δ0 h0 =>
-        refine ⟨min δ0 (min δ1 δ2),
-          lt_min h0.left (lt_min h1.left h2.left), ?_⟩
-        intro x hx hd
-        have hd0 : dist x a < δ0 :=
-          lt_of_lt_of_le hd (min_le_left δ0 (min δ1 δ2))
-        have hd12 : dist x a < min δ1 δ2 :=
-          lt_of_lt_of_le hd (min_le_right δ0 (min δ1 δ2))
-        have hd1 : dist x a < δ1 :=
-          lt_of_lt_of_le hd12 (min_le_left δ1 δ2)
-        have hd2 : dist x a < δ2 :=
-          lt_of_lt_of_le hd12 (min_le_right δ1 δ2)
-        have hgM1 : abs (g x - M) < 1 := h0.right x hx hd0
-        have hfx : abs (f x - L) < half ε / (abs M + 1) := h1.right x hx hd1
-        have hgx : abs (g x - M) < half ε / (abs L + 1) := h2.right x hx hd2
-        have hgK : abs (g x) ≤ abs M + 1 := by
-          have htri : abs (g x) ≤ abs (g x - M) + abs M := by
-            calc abs (g x) = abs ((g x - M) + M) :=
-                  congrArg abs (Ring.sub_add_cancel (g x) M).symm
-              _ ≤ abs (g x - M) + abs M := abs_triangle _ _
-          have hlt : abs (g x - M) + abs M < 1 + abs M :=
-            add_lt_add_right hgM1 (abs M)
-          have hh := lt_of_le_of_lt htri hlt
-          rw [Ring.add_comm 1 (abs M)] at hh
-          exact le_of_lt hh
-        have hterm1 : abs (f x - L) * abs (g x) < half ε := by
-          have hle : abs (f x - L) * abs (g x) ≤
-              abs (f x - L) * (abs M + 1) :=
-            mul_le_mul_left hgK (abs (f x - L)) (abs_nonneg (f x - L))
-          have hlt : abs (f x - L) * (abs M + 1) <
-              (half ε / (abs M + 1)) * (abs M + 1) :=
-            mul_lt_mul_right hfx hKpos
-          have hh := lt_of_le_of_lt hle hlt
-          rwa [div_mul_cancel (half ε) (abs M + 1) (Ne.symm hKpos.right)] at hh
-        have hterm2 : abs L * abs (g x - M) < half ε := by
-          have hLK : abs L ≤ abs L + 1 := le_add_of_nonneg_right zero_le_one
-          have hle : abs L * abs (g x - M) ≤
-              (abs L + 1) * abs (g x - M) :=
-            mul_le_mul_right hLK (abs_nonneg (g x - M))
-          have hlt : (abs L + 1) * abs (g x - M) <
-              (abs L + 1) * (half ε / (abs L + 1)) :=
-            mul_lt_mul_left hgx hK'pos
-          have hh := lt_of_le_of_lt hle hlt
-          rwa [CommRing.mul_comm (abs L + 1) (half ε / (abs L + 1)),
-            div_mul_cancel (half ε) (abs L + 1) (Ne.symm hK'pos.right)] at hh
-        have hdecomp : f x * g x - L * M =
-            (f x - L) * g x + L * (g x - M) := by
-          rw [Ring.sub_mul, Ring.mul_sub, Ring.sub_add_sub_cancel]
-        have htri : abs (f x * g x - L * M) ≤
-            abs (f x - L) * abs (g x) + abs L * abs (g x - M) := by
-          calc abs (f x * g x - L * M)
-              = abs ((f x - L) * g x + L * (g x - M)) := by rw [hdecomp]
-            _ ≤ abs ((f x - L) * g x) + abs (L * (g x - M)) :=
-                abs_triangle _ _
-            _ = abs (f x - L) * abs (g x) + abs L * abs (g x - M) := by
-                rw [abs_mul, abs_mul]
-        have hsum : abs (f x - L) * abs (g x) + abs L * abs (g x - M) < ε := by
-          have hh := add_lt_add_of_lt_of_le hterm1 (le_of_lt hterm2)
-          rwa [half_add] at hh
-        exact lt_of_le_of_lt htri hsum
+  have hKpos : 0 < abs M + 1 := by have := abs_nonneg M; grind
+  have hK'pos : 0 < abs L + 1 := by have := abs_nonneg L; grind
+  obtain ⟨δ1, hδ1, h1⟩ := hf (half ε / (abs M + 1)) (div_pos (half_pos hε) hKpos)
+  obtain ⟨δ2, hδ2, h2⟩ := hg (half ε / (abs L + 1)) (div_pos (half_pos hε) hK'pos)
+  obtain ⟨δ0, hδ0, h0⟩ := hg 1 zero_lt_one
+  refine ⟨min δ0 (min δ1 δ2), lt_min hδ0 (lt_min hδ1 hδ2), fun x hx hd => ?_⟩
+  have hd12 := lt_of_lt_of_le hd (min_le_right _ _)
+  have hgM1 := h0 x hx (lt_of_lt_of_le hd (min_le_left _ _))
+  have hfx := h1 x hx (lt_of_lt_of_le hd12 (min_le_left _ _))
+  have hgx := h2 x hx (lt_of_lt_of_le hd12 (min_le_right _ _))
+  -- `|g x| ≤ |M| + 1`（局部有界）
+  have hgK : abs (g x) ≤ abs M + 1 := by
+    have := abs_triangle (g x - M) M; rw [Ring.sub_add_cancel] at this; grind
+  -- `|fg − LM| ≤ |f − L|·|g| + |L|·|g − M|`，兩項各 `< ε/2`
+  have htri := abs_triangle ((f x - L) * g x) (L * (g x - M))
+  rw [show (f x - L) * g x + L * (g x - M) = f x * g x - L * M by grind, abs_mul, abs_mul] at htri
+  have := mul_le_mul_left hgK (abs (f x - L)) (abs_nonneg _)
+  have := mul_lt_mul_right hfx hKpos
+  have := mul_le_mul_right (show abs L ≤ abs L + 1 by grind) (abs_nonneg (g x - M))
+  have := mul_lt_mul_left hgx hK'pos
+  have := div_mul_cancel (half ε) (abs M + 1) (Ne.symm hKpos.right)
+  have := div_mul_cancel (half ε) (abs L + 1) (Ne.symm hK'pos.right)
+  have := half_add ε
+  show abs (f x * g x - L * M) < ε
+  grind
 
 /-- 恆等函數的極限。 -/
 theorem lim_id (a : F) : TendsTo (fun x : F => x) a a := by
@@ -194,20 +127,12 @@ theorem tendsTo_comp {f : X → F} {h : F → F} {a : X} {b L : F}
     (hf : TendsTo f a b) (hh : TendsTo h b L) (hval : h b = L) :
     TendsTo (fun x => h (f x)) a L := by
   intro ε hε
-  cases hh ε hε with
-  | intro δ hδ =>
-    cases hf δ hδ.left with
-    | intro η hη =>
-      refine ⟨η, hη.left, ?_⟩
-      intro x hx hxd
-      have hfy : abs (f x - b) < δ := hη.right x hx hxd
-      cases em (f x = b) with
-      | inl heq =>
-        change abs (h (f x) - L) < ε
-        rw [heq, hval, Ring.sub_self, abs_of_nonneg (le_refl 0)]
-        exact hε
-      | inr hne =>
-        exact hδ.right (f x) hne hfy
+  obtain ⟨δ, hδ, h1⟩ := hh ε hε
+  obtain ⟨η, hη, h2⟩ := hf δ hδ
+  refine ⟨η, hη, fun x hx hxd => ?_⟩
+  by_cases heq : f x = b
+  · show abs (h (f x) - L) < ε; rw [heq, hval]; grind [abs]
+  · exact h1 (f x) heq (h2 x hx hxd)
 
 /-- 極限的函數替換（在 `a` 之外相等）。 -/
 theorem tendsTo_congr {f g : X → F} {a : X} {L : F}
@@ -225,23 +150,9 @@ theorem tendsTo_congr {f g : X → F} {a : X} {L : F}
 theorem tendsTo_eventually_pos {f : X → F} {a : X} {L : F}
     (hL : 0 < L) (hf : TendsTo f a L) :
     ∃ δ, 0 < δ ∧ ∀ x, x ≠ a → dist x a < δ → 0 < f x := by
-  have hhalf : 0 < half L := half_pos hL
-  cases hf (half L) hhalf with
-  | intro δ hδ =>
-    refine ⟨δ, hδ.left, ?_⟩
-    intro x hx hd
-    have hlt : abs (f x - L) < half L := hδ.right x hx hd
-    have hle : -(half L) ≤ f x - L := (abs_le.mp (le_of_lt hlt)).left
-    have hLhalf : L - half L = half L := by
-      apply Ring.add_right_cancel (L - half L) (half L) (half L)
-      rw [Ring.sub_add_cancel]
-      exact (half_add L).symm
-    have hge : half L ≤ f x := by
-      have hh := add_le_add_right hle L
-      rw [Ring.add_comm (-(half L)) L, ← Ring.sub_eq_add_neg,
-        Ring.sub_add_cancel, hLhalf] at hh
-      exact hh
-    exact lt_of_lt_of_le hhalf hge
+  obtain ⟨δ, hδ, h⟩ := hf (half L) (half_pos hL)
+  have := half_add L
+  exact ⟨δ, hδ, fun x hx hd => by have := h x hx hd; grind [abs]⟩
 
 /-- `a` 不是孤立點：任意近處都有異於 `a` 的點（極限唯一性需要）。 -/
 def NotIsolated (F : Type) [LinearOrderedField F] {X : Type} [DistSpace X F] (a : X) : Prop :=
@@ -250,17 +161,9 @@ def NotIsolated (F : Type) [LinearOrderedField F] {X : Type} [DistSpace X F] (a 
 /-- 有序域中沒有孤立點（取 `a + δ/2`）。 -/
 theorem notIsolated_self (a : F) : NotIsolated F a := by
   intro δ hδ
-  have hδhalf : 0 < half δ := half_pos hδ
-  refine ⟨a + half δ, ?_, ?_⟩
-  · intro heq
-    have hh : a + half δ = a + 0 := by rw [heq, Ring.add_zero]
-    exact absurd (Ring.add_left_cancel a (half δ) 0 hh) (Ne.symm hδhalf.right)
-  · show abs (a + half δ - a) < δ
-    have hxa : a + half δ - a = half δ := by
-      apply Ring.add_right_cancel (a := a)
-      rw [Ring.sub_add_cancel, Ring.add_comm (half δ) a]
-    rw [hxa, abs_of_nonneg (le_of_lt hδhalf)]
-    exact half_lt_self hδ
+  have := half_pos hδ
+  have := half_lt_self hδ
+  exact ⟨a + half δ, by grind, by show abs (a + half δ - a) < δ; grind [abs]⟩
 
 /-- 只在 `a` 附近相等就能替換函數。 -/
 theorem tendsTo_congr_near {f g : X → F} {a : X} {L : F} {δ0 : F} (hδ0 : 0 < δ0)
@@ -284,18 +187,9 @@ theorem lim_inv {g : X → F} {a : X} {L : F} (hg : TendsTo g a L) (hL : L ≠ 0
   have e1 := h1 x hx (lt_of_lt_of_le hd (min_le_left _ _))
   have e2 := h2 x hx (lt_of_lt_of_le hd (min_le_right _ _))
   -- `|g x| > |L|/2`
-  have hgx : half (abs L) < abs (g x) := by
-    have htri : abs L ≤ abs (g x - L) + abs (g x) := by
-      have e : L = -(g x - L) + g x := by ring_ac_cancel_left (g x)
-      calc abs L = abs (-(g x - L) + g x) := by rw [← e]
-        _ ≤ abs (-(g x - L)) + abs (g x) := abs_triangle _ _
-        _ = abs (g x - L) + abs (g x) := by rw [abs_neg]
-    have h3 := lt_of_le_of_lt htri (add_lt_add_right e1 (abs (g x)))
-    have h4 : half (abs L) + half (abs L) < half (abs L) + abs (g x) := by
-      rw [half_add]; exact h3
-    exact lt_of_add_lt_add_left h4
+  have hgx : half (abs L) < abs (g x) := by have := half_add (abs L); grind [abs]
   have hgpos : 0 < abs (g x) := lt_trans hH hgx
-  have hgne : g x ≠ 0 := fun h0 => (Ne.symm hgpos.right) (by rw [h0, abs_of_nonneg (le_refl 0)])
+  have hgne : g x ≠ 0 := fun h0 => by rw [h0] at hgpos; grind [abs]
   show abs (inv (g x) - inv L) < ε
   rw [inv_sub_inv hgne hL, abs_mul, abs_neg, abs_mul, abs_inv hgne, abs_inv hL]
   have hle : inv (abs (g x)) ≤ inv (half (abs L)) := inv_le_inv hH (le_of_lt hgx)
@@ -307,42 +201,22 @@ theorem lim_inv {g : X → F} {a : X} {L : F} (hg : TendsTo g a L) (hL : L ≠ 0
       < ε * abs L * half (abs L) * (inv (half (abs L)) * inv (abs L)) :=
     mul_lt_mul_right e2 hK
   have s3 : ε * abs L * half (abs L) * (inv (half (abs L)) * inv (abs L)) = ε := by
-    have e : ε * abs L * half (abs L) * (inv (half (abs L)) * inv (abs L))
-        = ε * (abs L * inv (abs L)) * (half (abs L) * inv (half (abs L))) := by ring_ac
-    rw [e, Field.mul_inv_cancel _ (Ne.symm hA.right), Field.mul_inv_cancel _ (Ne.symm hH.right),
-      mul_one, mul_one]
+    have := Field.mul_inv_cancel _ (Ne.symm hA.right)
+    have := Field.mul_inv_cancel _ (Ne.symm hH.right)
+    grind
   rw [← s3]
   exact lt_of_le_of_lt s1 s2
 
 /-- 若 `L < M`，則 `f` 不可能同時趨近 `L` 與 `M`（`a` 非孤立點）。 -/
 theorem lim_lt_lim_false_of {f : X → F} {a : X} {L M : F} (ha : NotIsolated F a)
     (hLM : L < M) (hL : TendsTo f a L) (hM : TendsTo f a M) : False := by
-  have hd : 0 < M - L := sub_pos hLM
-  let ε : F := half (M - L)
-  have hε : 0 < ε := half_pos hd
-  have hεε : ε + ε = M - L := half_add (M - L)
-  obtain ⟨δ1, h1⟩ := hL ε hε
-  obtain ⟨δ2, h2⟩ := hM ε hε
-  obtain ⟨x, hxne, hxd⟩ := ha (min δ1 δ2) (lt_min h1.left h2.left)
-  have hLx : abs (f x - L) < ε := h1.right x hxne (lt_of_lt_of_le hxd (min_le_left δ1 δ2))
-  have hMx : abs (f x - M) < ε := h2.right x hxne (lt_of_lt_of_le hxd (min_le_right δ1 δ2))
-  have hupper0 : f x - L < ε :=
-    lt_of_le_of_lt (le_abs_self (f x - L)) hLx
-  have hupper : f x < L + ε := by
-    have hh := add_lt_add_right hupper0 L
-    rwa [Ring.sub_add_cancel, Ring.add_comm ε L] at hh
-  have hMbound := abs_le.mp (le_of_lt hMx)
-  have hlower : M - ε ≤ f x := by
-    have hh := add_le_add_left hMbound.left M
-    rw [Ring.add_comm M (f x - M), Ring.sub_add_cancel] at hh
-    rwa [← Ring.sub_eq_add_neg] at hh
-  have hLMeq : (L + ε) + ε = M := by
-    rw [Ring.add_assoc L ε ε, hεε, Ring.add_comm L (M - L), Ring.sub_add_cancel]
-  have hmid : L + ε = M - ε := by
-    rw [← hLMeq, Ring.add_sub_cancel]
-  have hcontra : M - ε < M - ε :=
-    lt_of_le_of_lt hlower (by rw [hmid] at hupper; exact hupper)
-  exact lt_irrefl (M - ε) hcontra
+  have := half_add (M - L)
+  obtain ⟨δ1, hδ1, h1⟩ := hL _ (half_pos (sub_pos hLM))
+  obtain ⟨δ2, hδ2, h2⟩ := hM _ (half_pos (sub_pos hLM))
+  obtain ⟨x, hxne, hxd⟩ := ha (min δ1 δ2) (lt_min hδ1 hδ2)
+  have := h1 x hxne (lt_of_lt_of_le hxd (min_le_left δ1 δ2))
+  have := h2 x hxne (lt_of_lt_of_le hxd (min_le_right δ1 δ2))
+  grind [abs]
 
 /-- 一維版本（有序域上自動非孤立）。 -/
 theorem lim_lt_lim_false {f : F → F} {a L M : F}
@@ -352,15 +226,10 @@ theorem lim_lt_lim_false {f : F → F} {a L M : F}
 /-- **極限唯一**（`a` 非孤立點）。 -/
 theorem lim_unique_of {f : X → F} {a : X} {L M : F} (ha : NotIsolated F a)
     (hL : TendsTo f a L) (hM : TendsTo f a M) : L = M := by
+  refine by_contra fun hne => ?_
   cases le_total L M with
-  | inl hle =>
-    cases em (L = M) with
-    | inl heq => exact heq
-    | inr hne => exact False.elim (lim_lt_lim_false_of ha ⟨hle, hne⟩ hL hM)
-  | inr hle =>
-    cases em (M = L) with
-    | inl heq => exact heq.symm
-    | inr hne => exact False.elim (lim_lt_lim_false_of ha ⟨hle, hne⟩ hM hL)
+  | inl hle => exact lim_lt_lim_false_of ha ⟨hle, hne⟩ hL hM
+  | inr hle => exact lim_lt_lim_false_of ha ⟨hle, Ne.symm hne⟩ hM hL
 
 /-- 極限唯一（一維）。 -/
 theorem lim_unique {f : F → F} {a L M : F}
@@ -531,7 +400,7 @@ theorem deriv_inv {f : F → F} {a f' : F} (hf : HasDerivAt f a f') (ha : f a �
     exact lt_irrefl _ this
   show -((f x - f a) / (x - a)) * (inv (f x) * inv (f a)) = (inv (f x) - inv (f a)) / (x - a)
   rw [inv_sub_inv hfx ha, div_eq_mul_inv, div_eq_mul_inv]
-  ring_ac
+  grind
 
 /-- **商的求導法則**：`(f/g)' = (f'g − fg')/g²`（`g(a) ≠ 0`）。 -/
 theorem deriv_div {f g : F → F} {a f' g' : F} (hf : HasDerivAt f a f') (hg : HasDerivAt g a g')
@@ -539,7 +408,7 @@ theorem deriv_div {f g : F → F} {a f' g' : F} (hf : HasDerivAt f a f') (hg : H
     HasDerivAt (fun x => f x / g x) a ((f' * g a - f a * g') * (inv (g a) * inv (g a))) := by
   refine deriv_eq_of (deriv_mul hf (deriv_inv hg ha)) ?_
   have e : (f' * g a - f a * g') * (inv (g a) * inv (g a))
-      = f' * (g a * inv (g a)) * inv (g a) + f a * (-g' * (inv (g a) * inv (g a))) := by ring_ac
+      = f' * (g a * inv (g a)) * inv (g a) + f a * (-g' * (inv (g a) * inv (g a))) := by grind
   rw [e, Field.mul_inv_cancel _ ha, mul_one]
 
 /-- **Fermat 引理**：內點取得局部極大且可微，則導數為零。 -/
@@ -547,136 +416,38 @@ theorem fermat {f : F → F} {c f' : F}
     (hmax : ∃ δ, 0 < δ ∧ ∀ y, abs (y - c) < δ → f y ≤ f c)
     (hf : HasDerivAt f c f') : f' = 0 := by
   refine by_contra fun hne => ?_
-  have htri : f' < 0 ∨ 0 < f' := by
-    cases le_total 0 f' with
-    | inl h0 =>
-      refine Or.inr ⟨h0, ?_⟩
-      intro hz
-      exact hne hz.symm
-    | inr h0 =>
-      cases em (f' = 0) with
-      | inl heq => exact False.elim (hne heq)
-      | inr hn => exact Or.inl ⟨h0, hn⟩
-  let q : F → F := fun x => (f x - f c) / (x - c)
-  have hq : TendsTo q c f' := hf
-  cases hmax with
-  | intro δ2 hδ2 =>
-  cases htri with
+  obtain ⟨δ2, hδ2, hmax⟩ := hmax
+  -- 差商在 `c` 附近與 `f'` 同號（取 `ε = |f'|`）；在與 `f'` 同側的 `x = c ± δ/2` 處得 `f x > f c`
+  obtain ⟨δ1, hδ1, h1⟩ := hf (abs f') (abs_pos_of_ne hne)
+  have hδ : 0 < min δ1 δ2 := lt_min hδ1 hδ2
+  have := half_pos hδ
+  have := half_lt_self hδ
+  have := min_le_left δ1 δ2
+  have := min_le_right δ1 δ2
+  have key : ∀ x, abs (x - c) < min δ1 δ2 → 0 < (f x - f c) / (x - c) * (x - c) → False :=
+    fun x hx hpos => by
+      have hxc : x - c ≠ 0 := fun h => by rw [h, Ring.mul_zero] at hpos; exact lt_irrefl _ hpos
+      rw [div_mul_cancel _ _ hxc] at hpos
+      have := hmax x (by grind); grind
+  cases le_total f' 0 with
   | inl hneg =>
-    have hneg' : 0 < -f' := neg_pos_of_neg hneg
-    have hqn : TendsTo (fun x => -q x) c (-f') := lim_neg hq
-    cases tendsTo_eventually_pos hneg' hqn with
-    | intro δ1 h1 =>
-      let δ : F := min δ1 δ2
-      have hδpos : 0 < δ := lt_min h1.left hδ2.left
-      let x : F := c - half δ
-      have hxsub : x - c = -(half δ) := by
-        dsimp [x]
-        rw [Ring.sub_eq_add_neg, Ring.sub_eq_add_neg]
-        rw [Ring.add_assoc, Ring.add_comm (-half δ) (-c),
-          ← Ring.add_assoc, Ring.add_right_neg, Ring.zero_add]
-      have hxsubne : x - c ≠ 0 := by
-        rw [hxsub]
-        intro h0
-        have hz : half δ = 0 := by
-          rw [← Ring.neg_neg (half δ), h0, Ring.neg_zero]
-        exact (half_pos hδpos).right hz.symm
-      have hxne : x ≠ c := by
-        intro heq
-        exact hxsubne (by rw [heq, Ring.sub_self])
-      have hxabs : abs (x - c) < δ := by
-        rw [hxsub, abs_neg, abs_of_nonneg (le_of_lt (half_pos hδpos))]
-        exact half_lt_self hδpos
-      have hxd1 : abs (x - c) < δ1 :=
-        lt_of_lt_of_le hxabs (min_le_left δ1 δ2)
-      have hxd2 : abs (x - c) < δ2 :=
-        lt_of_lt_of_le hxabs (min_le_right δ1 δ2)
-      have hposq : 0 < -q x := h1.right x hxne hxd1
-      have hqle : q x ≤ 0 := by
-        have hh := neg_le_neg hposq.left
-        rwa [Ring.neg_neg, Ring.neg_zero] at hh
-      have hqne : q x ≠ 0 := by
-        intro h0
-        have hz : -q x = 0 := by rw [h0, Ring.neg_zero]
-        exact hposq.right hz.symm
-      have hqxneg : q x < 0 := ⟨hqle, hqne⟩
-      have hxneg : x - c < 0 := by
-        rw [hxsub]
-        exact neg_neg_of_pos (half_pos hδpos)
-      have hprod : 0 < q x * (x - c) := mul_pos_of_neg hqxneg hxneg
-      have hsub : q x * (x - c) = f x - f c :=
-        div_mul_cancel (f x - f c) (x - c) hxsubne
-      rw [hsub] at hprod
-      have hgt : f c < f x := by
-        have hh := add_lt_add_right hprod (f c)
-        rwa [Ring.zero_add, Ring.sub_add_cancel] at hh
-      exact lt_irrefl (f c) (lt_of_lt_of_le hgt (hδ2.right x hxd2))
+    have hq : abs ((f (c - half (min δ1 δ2)) - f c) / (c - half (min δ1 δ2) - c) - f') < abs f' :=
+      h1 _ (by grind) (by show abs (c - half (min δ1 δ2) - c) < δ1; grind [abs])
+    exact key (c - half (min δ1 δ2)) (by grind [abs]) (mul_pos_of_neg (by grind [abs]) (by grind))
   | inr hpos =>
-    cases tendsTo_eventually_pos hpos hq with
-    | intro δ1 h1 =>
-      let δ : F := min δ1 δ2
-      have hδpos : 0 < δ := lt_min h1.left hδ2.left
-      let x : F := c + half δ
-      have hxsub : x - c = half δ := by
-        dsimp [x]
-        apply Ring.add_right_cancel (a := c)
-        rw [Ring.sub_add_cancel, Ring.add_comm (half δ) c]
-      have hxsubne : x - c ≠ 0 := by
-        rw [hxsub]
-        intro h0
-        exact (half_pos hδpos).right h0.symm
-      have hxne : x ≠ c := by
-        intro heq
-        exact hxsubne (by rw [heq, Ring.sub_self])
-      have hxabs : abs (x - c) < δ := by
-        rw [hxsub, abs_of_nonneg (le_of_lt (half_pos hδpos))]
-        exact half_lt_self hδpos
-      have hxd1 : abs (x - c) < δ1 :=
-        lt_of_lt_of_le hxabs (min_le_left δ1 δ2)
-      have hxd2 : abs (x - c) < δ2 :=
-        lt_of_lt_of_le hxabs (min_le_right δ1 δ2)
-      have hqx : 0 < q x := h1.right x hxne hxd1
-      have hxpos : 0 < x - c := by rw [hxsub]; exact half_pos hδpos
-      have hprod : 0 < q x * (x - c) := mul_pos hqx hxpos
-      have hsub : q x * (x - c) = f x - f c :=
-        div_mul_cancel (f x - f c) (x - c) hxsubne
-      rw [hsub] at hprod
-      have hgt : f c < f x := by
-        have hh := add_lt_add_right hprod (f c)
-        rwa [Ring.zero_add, Ring.sub_add_cancel] at hh
-      exact lt_irrefl (f c) (lt_of_lt_of_le hgt (hδ2.right x hxd2))
+    have hq : abs ((f (c + half (min δ1 δ2)) - f c) / (c + half (min δ1 δ2) - c) - f') < abs f' :=
+      h1 _ (by grind) (by show abs (c + half (min δ1 δ2) - c) < δ1; grind [abs])
+    exact key (c + half (min δ1 δ2)) (by grind [abs]) (mul_pos (by grind [abs]) (by grind))
 
 /-- 全域上界在內點成為局部上界。 -/
 theorem local_max_of_global {f : F → F} {a b c M : F}
     (hac : a < c) (hcb : c < b)
     (hM : ∀ y, a ≤ y → y ≤ b → f y ≤ M) (hcM : f c = M) :
     ∃ δ, 0 < δ ∧ ∀ y, abs (y - c) < δ → f y ≤ f c := by
-  let δ : F := min (c - a) (b - c)
-  have hδpos : 0 < δ := lt_min (sub_pos hac) (sub_pos hcb)
-  refine ⟨δ, hδpos, ?_⟩
-  intro y hy
-  cases le_total c y with
-  | inl hcy =>
-    have h1 : y - c < δ := by
-      rw [abs_of_nonneg (sub_nonneg hcy)] at hy
-      exact hy
-    have hyb : y < b := by
-      have h2 := lt_of_lt_of_le h1 (min_le_right (c - a) (b - c))
-      have h3 := add_lt_add_right h2 c
-      have h4 : (y - c) + c = y := Ring.sub_add_cancel y c
-      have h5 : (b - c) + c = b := Ring.sub_add_cancel b c
-      rwa [h4, h5] at h3
-    rw [hcM]
-    exact hM y (le_trans a c y (le_of_lt hac) hcy) (le_of_lt hyb)
-  | inr hyc =>
-    have h1 : c - y < δ := by
-      rw [abs_sub_of_le hyc] at hy
-      exact hy
-    have hay : a < y := by
-      have h2 := lt_of_lt_of_le h1 (min_le_left (c - a) (b - c))
-      exact lt_of_sub_lt_sub h2
-    rw [hcM]
-    exact hM y (le_of_lt hay) (le_trans y c b hyc (le_of_lt hcb))
+  refine ⟨min (c - a) (b - c), lt_min (sub_pos hac) (sub_pos hcb), fun y hy => ?_⟩
+  have := min_le_left (c - a) (b - c)
+  have := min_le_right (c - a) (b - c)
+  rw [hcM]; exact hM y (by grind [abs]) (by grind [abs])
 
 /-! ### 連續性（第 5 步） -/
 
@@ -735,24 +506,11 @@ theorem continuousAt_comp {f : X → F} {g : F → F} {a : X}
 theorem continuousAt_local_bound {f : X → F} {x : X}
     (hx : ContinuousAt f x) :
     ∃ δ, 0 < δ ∧ ∃ M, ∀ y, dist y x < δ → f y ≤ M := by
-  cases hx 1 zero_lt_one with
-  | intro δ hδ =>
-    refine ⟨δ, hδ.left, abs (f x) + 1, ?_⟩
-    intro y hy
-    have hM : f x ≤ abs (f x) + 1 :=
-      le_trans (f x) (abs (f x)) (abs (f x) + 1)
-        (le_abs_self (f x)) (le_add_of_nonneg_right zero_le_one)
-    cases em (y = x) with
-    | inl hyx => rw [hyx]; exact hM
-    | inr hyx =>
-      have hlt : abs (f y - f x) < 1 := hδ.right y hyx hy
-      have h1 : f y - f x < 1 := lt_of_le_of_lt (le_abs_self _) hlt
-      have h2 : f y < f x + 1 := by
-        have hh := add_lt_add_right h1 (f x)
-        rw [Ring.sub_add_cancel, Ring.add_comm 1 (f x)] at hh
-        exact hh
-      exact le_of_lt (lt_of_lt_of_le h2
-        (add_le_add_right (le_abs_self (f x)) 1))
+  obtain ⟨δ, hδ, h⟩ := hx 1 zero_lt_one
+  refine ⟨δ, hδ, abs (f x) + 1, fun y hy => ?_⟩
+  by_cases hyx : y = x
+  · rw [hyx]; grind [abs]
+  · have := h y hyx hy; grind [abs]
 
 /-- **局部正間隙**：若 `f x < M` 且 `f` 在 `x` 連續，則在 `x` 附近
     `f` 被某個嚴格小於 `M` 的常數 `C` 控制。 -/
@@ -760,27 +518,13 @@ theorem continuousAt_gap {f : X → F} {x : X} {M : F}
     (hx : ContinuousAt f x) (hxM : f x < M) :
     ∃ δ, 0 < δ ∧ ∃ C, C < M ∧ ∀ y, dist y x < δ → f y ≤ C := by
   have hpos : 0 < M - f x := sub_pos hxM
-  have hhalf : 0 < half (M - f x) := half_pos hpos
-  cases hx (half (M - f x)) hhalf with
-  | intro δ hδ =>
-    refine ⟨δ, hδ.left, f x + half (M - f x), ?_, ?_⟩
-    · have hh := add_lt_add_left (half_lt_self hpos) (f x)
-      rw [Ring.add_comm (f x) (M - f x), Ring.sub_add_cancel] at hh
-      exact hh
-    · intro y hy
-      have hC : f x ≤ f x + half (M - f x) :=
-        le_add_of_nonneg_right (le_of_lt hhalf)
-      cases em (y = x) with
-      | inl hyx => rw [hyx]; exact hC
-      | inr hyx =>
-        have hlt : abs (f y - f x) < half (M - f x) := hδ.right y hyx hy
-        have h1 : f y - f x < half (M - f x) :=
-          lt_of_le_of_lt (le_abs_self _) hlt
-        have h2 : f y < f x + half (M - f x) := by
-          have hh := add_lt_add_right h1 (f x)
-          rw [Ring.sub_add_cancel, Ring.add_comm (half (M - f x)) (f x)] at hh
-          exact hh
-        exact le_of_lt h2
+  obtain ⟨δ, hδ, h⟩ := hx (half (M - f x)) (half_pos hpos)
+  have := half_pos hpos
+  have := half_lt_self hpos
+  refine ⟨δ, hδ, f x + half (M - f x), by grind, fun y hy => ?_⟩
+  by_cases hyx : y = x
+  · rw [hyx]; grind
+  · have := h y hyx hy; grind [abs]
 
 /-- 可微 ⇒ 連續。 -/
 theorem continuousAt_of_deriv {f : F → F} {a f' : F}

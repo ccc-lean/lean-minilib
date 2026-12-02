@@ -131,6 +131,7 @@ instance : Add (Mat n R) := ⟨add⟩
 instance : Mul (Mat n R) := ⟨mul⟩
 
 theorem add_apply (A B : Mat n R) (i j : Fin n) : (A + B) i j = A i j + B i j := rfl
+
 theorem mul_apply (A B : Mat n R) (i j : Fin n) :
     (A * B) i j = sumFin n (fun k => A i k * B k j) := rfl
 

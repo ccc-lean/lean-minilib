@@ -122,6 +122,7 @@ noncomputable def I : Complex := ⟨0, 1⟩
 @[simp] theorem I_im : I.im = 1 := rfl
 
 theorem ofReal_zero : ofReal 0 = 0 := rfl
+
 theorem ofReal_one : ofReal 1 = 1 := rfl
 
 theorem ofReal_inj {r s : Real} (h : ofReal r = ofReal s) : r = s :=

@@ -308,7 +308,11 @@ when only reducible definitions and instances are reduced」。刻意不接 `Lea
    `|f x − L| < ε/2 + ε/2 = ε`。
 3. **非線性的部分要給提示**：`grind` 的不等式推理是線性的，乘積的正負要當提示傳入，
    例如 `grind [mul_nonneg ha hb]`、`grind [sq_nonneg (a - b)]`。
-4. **除法要先化掉**：用 `div` 的定義與 `mul_inv_cancel` 把 `a / b` 換成乘法，或把
+4. **絕對值與 `min`／`max`**：`grind [abs]`、`grind [LinearOrderedField.min]` 讓 `grind` 展開定義、
+   對 `if` 分情況。ε-δ 證明的收尾通常是「把幾個 `abs (… − …) < ε/2` 的假設與 `half_add ε` 放進脈絡，
+   再 `grind [abs]`」。**注意**：每個 `abs` 都會分成兩種情況，脈絡中帶 `abs` 的假設一多就會指數爆炸
+   （v1.5 曾有一個呼叫要 5 秒）；這時先用 `abs_triangle` 把目標化成線性的，再用不帶 `[abs]` 的 `grind`。
+5. **除法要先化掉**：用 `div` 的定義與 `mul_inv_cancel` 把 `a / b` 換成乘法，或把
    `b * b⁻¹ = 1` 當提示。
 
 **何時不用 `grind`（關鍵論證仍明寫）**

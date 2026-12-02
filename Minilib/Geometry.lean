@@ -233,6 +233,7 @@ theorem parallelogram (u w : Point) :
     CommRing.add_add_left (dot u u) (dot u w + dot u w)
       (-(dot u w) + -(dot u w)),
     CommRing.pair_neg_pair (dot u w), Ring.add_zero]
+
 /-- 一維的餘弦定理恆等式：`(x − z)² = (x − y)² + (z − y)² − 2(x − y)(z − y)`。 -/
 theorem sq_sub_sub (x y z : Real) :
     sq (x - z) = sq (x - y) + sq (z - y) - 2 * ((x - y) * (z - y)) := by

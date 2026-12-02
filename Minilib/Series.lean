@@ -86,7 +86,7 @@ theorem partialSum_sub (u v : Nat → Real) (n : Nat) :
   | succ n ih =>
     show partialSum (fun k => u k - v k) n + (u n - v n)
       = partialSum u n + u n - (partialSum v n + v n)
-    rw [ih]; ring_ac
+    rw [ih]; grind
 
 /-- **非負且部分和有界 ⇒ 收斂**（單調收斂定理）。 -/
 theorem hasSum_of_nonneg_bdd {u : Nat → Real} (h0 : ∀ n, 0 ≤ u n)
@@ -118,13 +118,9 @@ theorem hasSum_of_abs {u : Nat → Real} {T : Real}
     fun n => max_le (neg_le_abs_self _) (abs_nonneg _)
   obtain ⟨P, hP, _⟩ := hasSum_of_le hpos0 hposle habs
   obtain ⟨Q, hQ, _⟩ := hasSum_of_le hneg0 hnegle habs
-  have hsplit : ∀ n, max (u n) 0 - max (-u n) 0 = u n := by
-    intro n
-    cases le_total 0 (u n) with
-    | inl h =>
-      rw [max_eq_left h, max_eq_right (neg_nonpos h), sub_zero]
-    | inr h =>
-      rw [max_eq_right h, max_eq_left (neg_nonneg h), sub_eq_add_neg, zero_add, neg_neg]
+  have hsplit : ∀ n, max (u n) 0 - max (-u n) 0 = u n := fun n => by
+    grind [LinearOrderedField.max]
+
   refine ⟨P - Q, ?_⟩
   have h := seq_add hP (seq_neg hQ)
   intro ε hε
@@ -179,13 +175,8 @@ theorem hasSum_of_ratio_le {u : Nat → Real} {r : Real} (h0 : ∀ n, 0 ≤ u n)
       have e : (1 - r) * partialSum u (N + (k + 1)) + u (N + (k + 1))
           = (1 - r) * partialSum u (N + k) + ((1 - r) * u (N + k) + u (N + k + 1)) := by
         show (1 - r) * (partialSum u (N + k) + u (N + k)) + u (N + k + 1) = _
-        ring_ac
-      have e2 : (1 - r) * u (N + k) + r * u (N + k) = u (N + k) := by
-        ring_ac_cancel (r * u (N + k))
-      rw [e]
-      refine le_trans _ _ _ (add_le_add_left (add_le_add_left h1 _) _) ?_
-      rw [e2]
-      exact ih
+        grind
+      rw [e]; grind
   -- `c·Sₙ ≤ B` ⇒ `Sₙ ≤ B·c⁻¹`
   have hdiv : ∀ x B : Real, (1 - r) * x ≤ B → x ≤ inv (1 - r) * B := by
     intro x B h
@@ -238,7 +229,7 @@ theorem gauss_sum (n : Nat) :
       = natCast (n + 1) * (natCast (n + 1) + 1)
     rw [left_distrib, ih]
     show natCast n * (natCast n + 1) + 2 * (natCast n + 1) = (natCast n + 1) * (natCast n + 1 + 1)
-    rw [two_eq]; ring_ac
+    rw [two_eq]; grind
 
 /-- **奇數和**：`1 + 3 + ⋯ + (2n − 1) = n²`。 -/
 theorem sum_odd (n : Nat) : partialSum (fun k => 2 * natCast k + 1) n = natCast n * natCast n := by
@@ -249,7 +240,7 @@ theorem sum_odd (n : Nat) : partialSum (fun k => 2 * natCast k + 1) n = natCast 
       = (natCast n + 1) * (natCast n + 1)
     rw [ih, two_eq]
     generalize natCast n = x
-    ring_ac
+    grind
 
 /-- `6 = 1 + 1 + 1 + 1 + 1 + 1`。 -/
 theorem six_eq : (6 : Real) = 1 + 1 + 1 + 1 + 1 + 1 := by
@@ -260,7 +251,7 @@ theorem six_eq : (6 : Real) = 1 + 1 + 1 + 1 + 1 + 1 := by
 /-- 平方和的歸納步：`(x + 2)(2(x + 1) + 1) = x(2x + 1) + 6(x + 1)`。 -/
 theorem sum_sq_step (x : Real) :
     (x + 1 + 1) * (2 * (x + 1) + 1) = x * (2 * x + 1) + 6 * (x + 1) := by
-  rw [six_eq, two_eq]; ring_ac
+  rw [six_eq, two_eq]; grind
 
 /-- **平方和**：`6·(0² + 1² + ⋯ + n²) = n(n + 1)(2n + 1)`。 -/
 theorem sum_sq (n : Nat) :
@@ -277,7 +268,7 @@ theorem sum_sq (n : Nat) :
     rw [left_distrib, ih]
     generalize natCast n = x
     rw [mul_assoc (x + 1), sum_sq_step]
-    ring_ac
+    grind
 
 /-! ## n 維 Cauchy–Schwarz -/
 
@@ -287,7 +278,7 @@ theorem partialSum_add (u v : Nat → Real) (n : Nat) :
   | zero => show (0 : Real) = 0 + 0; rw [add_zero]
   | succ n ih =>
     show partialSum (fun k => u k + v k) n + (u n + v n) = partialSum u n + u n + (partialSum v n + v n)
-    rw [ih]; ring_ac
+    rw [ih]; grind
 
 theorem partialSum_const_mul (c : Real) (u : Nat → Real) (n : Nat) :
     partialSum (fun k => c * u k) n = c * partialSum u n := by
@@ -345,10 +336,10 @@ theorem cauchy_schwarz_sum (a b : Nat → Real) (n : Nat) :
         = A * (t * t) + (t * B + t * B) + C := by
       have hpt : ∀ k, (a k * t + b k) * (a k * t + b k)
           = (t * t) * (a k * a k) + ((t * (a k * b k) + t * (a k * b k)) + b k * b k) := fun k => by
-        ring_ac
+        grind
       rw [← hA, ← hB, ← hC, partialSum_congr (fun k => hpt k), partialSum_add,
         partialSum_const_mul, partialSum_add, partialSum_add, partialSum_const_mul]
-      ring_ac
+      grind
     rw [← e]; exact partialSum_nonneg (fun k => sq_nonneg _) n
   cases em (A = 0) with
   | inl hA00 =>
@@ -361,20 +352,12 @@ theorem cauchy_schwarz_sum (a b : Nat → Real) (n : Nat) :
       exact partialSum_zero n
     rw [hB0, hA00, mul_zero, zero_mul]; exact le_refl 0
   | inr hAne =>
-    have hApos : 0 < A := ⟨hA0, Ne.symm hAne⟩
-    have hk : A * inv A = 1 := Field.mul_inv_cancel A hAne
-    have h := hquad (-(B * inv A))
-    have e : A * (-(B * inv A) * -(B * inv A)) + (-(B * inv A) * B + -(B * inv A) * B) + C
-        = C - B * B * inv A := by
-      have e1 : A * (-(B * inv A) * -(B * inv A)) = B * B * inv A * (A * inv A) := by ring_ac
-      rw [e1, hk, mul_one]
-      ring_ac_cancel (B * B * inv A)
-    rw [e] at h
-    have h2 := mul_le_mul_right (le_of_sub_nonneg' h) (le_of_lt hApos)
-    have e2 : B * B * inv A * A = B * B := by
-      rw [mul_assoc, Field.inv_mul_cancel A hAne, mul_one]
-    rw [e2, mul_comm C A] at h2
-    exact h2
+    -- 取 `t = −B/A`：`0 ≤ A·(A t² + 2tB + C) = AC − B²`
+    have h := mul_nonneg hA0 (hquad (-(B * inv A)))
+    have hk := Field.mul_inv_cancel A hAne
+    have e : A * (A * (-(B * inv A) * -(B * inv A)) + (-(B * inv A) * B + -(B * inv A) * B) + C)
+        = A * C - B * B := by grind
+    rw [e] at h; grind
 
 /-! ## 交錯級數判別法 -/
 
@@ -405,12 +388,7 @@ theorem alternating_series {a : Nat → Real} (h0 : ∀ n, 0 ≤ a n) (hdec : �
     rw [show 2 * (n + 1) = 2 * n + 1 + 1 by omega]
     show partialSum u (2 * n + 1) + npow (-1) (2 * n + 1) * a (2 * n + 1) = _
     rw [hO, npow_neg_one_odd, neg_mul, one_mul]; rfl
-  have hEmono : ∀ n, E n ≤ E (n + 1) := fun n => by
-    rw [hE]
-    refine le_of_sub_nonneg' ?_
-    have e : E n + a (2 * n) - a (2 * n + 1) - E n = a (2 * n) - a (2 * n + 1) := by
-      ring_ac_cancel (E n)
-    rw [e]; exact sub_nonneg (hdec (2 * n))
+  have hEmono : ∀ n, E n ≤ E (n + 1) := fun n => by rw [hE]; have := hdec (2 * n); grind
   -- 上界：`E n ≤ E n + a(2n) = S(2n + 1) ≤ S(1) = a 0`
   have hObound : ∀ n, E n + a (2 * n) ≤ a 0 := by
     intro n
@@ -419,15 +397,8 @@ theorem alternating_series {a : Nat → Real} (h0 : ∀ n, 0 ≤ a n) (hdec : �
     | succ n ih =>
       refine le_trans _ _ _ ?_ ih
       rw [hE, show 2 * (n + 1) = 2 * n + 1 + 1 by omega]
-      have h1 := hdec (2 * n + 1)
-      have e : E n + a (2 * n) - a (2 * n + 1) + a (2 * n + 1 + 1)
-          = E n + a (2 * n) + (a (2 * n + 1 + 1) - a (2 * n + 1)) := by ring_ac
-      rw [e]
-      have h2 : a (2 * n + 1 + 1) - a (2 * n + 1) ≤ 0 := by
-        have := add_le_add_right h1 (-a (2 * n + 1))
-        rwa [add_right_neg, ← sub_eq_add_neg] at this
-      have := add_le_add_left h2 (E n + a (2 * n))
-      rwa [add_zero] at this
+      have := hdec (2 * n + 1)
+      grind
   obtain ⟨L, hL, _⟩ := monotone_convergence hEmono
     ⟨a 0, fun n => le_trans _ _ _ (le_add_of_nonneg_right (h0 (2 * n))) (hObound n)⟩
   -- `a(2n) → 0`
@@ -456,8 +427,8 @@ noncomputable def expTerm (x : Real) : Nat → Real
   | 0 => 1
   | n + 1 => expTerm x n * x * inv (natCast n + 1)
 
-theorem natCast_succ_pos (n : Nat) : (0 : Real) < natCast n + 1 :=
-  lt_of_le_of_lt (natCast_nonneg n) (lt_add_one _)
+theorem natCast_succ_pos (n : Nat) : (0 : Real) < natCast n + 1 := by
+  have := natCast_nonneg n; grind
 
 /-- `x ≥ 0` ⇒ 每項非負。 -/
 theorem expTerm_nonneg {x : Real} (hx : 0 ≤ x) (n : Nat) : 0 ≤ expTerm x n := by
@@ -491,7 +462,7 @@ theorem expTerm_ratio {y : Real} (hy : 0 ≤ y) :
   have e : expTerm y (n + 1) + expTerm y (n + 1)
       = expTerm y n * ((y + y) * inv (natCast n + 1)) := by
     show expTerm y n * y * inv (natCast n + 1) + expTerm y n * y * inv (natCast n + 1) = _
-    ring_ac
+    grind
   rw [e]
   have h := mul_le_mul_left hq (expTerm y n) (expTerm_nonneg hy n)
   rwa [mul_one] at h
@@ -569,7 +540,7 @@ theorem npow_tendsto_zero {s : Real} (h0 : 0 ≤ s) (h1 : s < 1) :
   rw [hshift] at h2
   have hLs : L = s * L := seq_unique h2 (seq_const_mul s hL)
   have hprod : L * (1 - s) = 0 := by
-    have e : L * (1 - s) = L - s * L := by ring_ac
+    have e : L * (1 - s) = L - s * L := by grind
     rw [e, ← hLs, sub_self]
   cases Field.mul_eq_zero _ _ hprod with
   | inl h => rw [h] at hL; exact hL
@@ -583,7 +554,7 @@ theorem partialSum_geom (r : Real) (n : Nat) :
   | succ n ih =>
     show (partialSum (fun k => npow r k) n + npow r n) * (1 - r) = 1 - npow r (n + 1)
     rw [right_distrib, ih, npow_succ]
-    ring_ac_cancel (npow r n)
+    grind
 
 /-- **幾何級數**：`|r| < 1` ⇒ `Σ rⁿ = 1/(1 − r)`。 -/
 theorem hasSum_geom {r : Real} (hr : LinearOrderedField.abs r < 1) :
@@ -646,7 +617,7 @@ theorem harm_double {n : Nat} (hn : 1 ≤ n) :
   refine le_trans _ _ _ ?_ (le_partialSum hlow)
   have e : natCast n * Field.inv (natCast n + natCast n) = Field.inv (1 + 1) := by
     have h := Field.div_eq_div_of_mul_eq (Ne.symm h2n.right) (Ne.symm one_add_one_pos.right)
-      (show natCast n * (1 + 1) = (1 : Real) * (natCast n + natCast n) by ring_ac)
+      (show natCast n * (1 + 1) = (1 : Real) * (natCast n + natCast n) by grind)
     rw [div_eq_mul_inv, div_eq_mul_inv, one_mul] at h
     exact h
   rw [e]; exact le_refl _
@@ -676,7 +647,7 @@ theorem harmonic_diverges : ¬ ∃ S, HasSum harm S := by
   have h1 : S < natCast k * Field.inv (1 + 1) := by
     have h := mul_lt_mul_right hk hc
     have e : (S + S) * Field.inv (1 + 1) = S := by
-      have : (S + S) * Field.inv (1 + 1) = S * ((1 + 1) * Field.inv (1 + 1)) := by ring_ac
+      have : (S + S) * Field.inv (1 + 1) = S * ((1 + 1) * Field.inv (1 + 1)) := by grind
       rw [this, Field.mul_inv_cancel _ (Ne.symm one_add_one_pos.right), mul_one]
     rwa [e] at h
   have h2 := lt_of_lt_of_le h1 (le_trans _ _ _ (le_add_of_nonneg_left zero_le_one) (harm_pow_two k))

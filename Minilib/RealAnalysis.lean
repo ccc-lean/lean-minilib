@@ -46,13 +46,13 @@ theorem interval_induction {a b : Real} (hab : a ≤ b) (P : Real → Prop) (h0 
   -- `s = b`：否則 `t = min b (s + δ/2) > s` 也滿足 `P`，與 `s` 為上界矛盾
   have hbs : b ≤ s := by
     refine by_contra fun hnot => ?_
-    have hsltb : s < b := lt_of_not_ge hnot
-    have hst' : s < min b (s + half δ) := lt_min hsltb (lt_add_of_pos (half_pos hδ))
-    have htδ : min b (s + half δ) < s + δ :=
-      lt_of_le_of_lt (min_le_right _ _) (add_lt_add_left (half_lt_self hδ) s)
-    have hPt := hext _ (le_of_lt hst') (min_le_left _ _) htδ
-    exact lt_irrefl s (lt_of_lt_of_le hst'
-      (hs.left _ ⟨le_trans _ _ _ hSA (le_of_lt hst'), min_le_left _ _, hPt⟩))
+    have := half_pos hδ
+    have := half_lt_self hδ
+    have hst' : s < min b (s + half δ) := lt_min (lt_of_not_ge hnot) (by grind)
+    have hPt := hext _ (le_of_lt hst') (min_le_left _ _)
+      (lt_of_le_of_lt (min_le_right _ _) (by grind))
+    have := hs.left _ ⟨le_trans _ _ _ hSA (le_of_lt hst'), min_le_left _ _, hPt⟩
+    grind
   exact hext b hSB (le_refl b) (lt_of_le_of_lt hbs hsδ)
 
 /-- **有界延拓原理**：若 `[a,b]` 的每一點附近都有「好」的上界，
@@ -120,13 +120,9 @@ theorem EVT {f : Real → Real} {a b : Real}
 theorem EVT_min {f : Real → Real} {a b : Real}
     (hab : a ≤ b) (hcont : ContinuousOn f a b) :
     ∃ x, a ≤ x ∧ x ≤ b ∧ ∀ y, a ≤ y → y ≤ b → f x ≤ f y := by
-  cases EVT (f := fun x => -f x) hab
-    (fun x hx hy => continuousAt_neg (hcont x hx hy)) with
-  | intro x hx =>
-    refine ⟨x, hx.left, hx.right.left, ?_⟩
-    intro y hay hyb
-    have hh := neg_le_neg (hx.right.right y hay hyb)
-    rwa [Ring.neg_neg, Ring.neg_neg] at hh
+  obtain ⟨x, hax, hxb, hx⟩ := EVT (f := fun x => -f x) hab
+    (fun x hx hy => continuousAt_neg (hcont x hx hy))
+  exact ⟨x, hax, hxb, fun y hay hyb => by have := hx y hay hyb; grind⟩
 
 /-- **Rolle 定理**：`g` 在 `[a,b]` 連續、在 `(a,b)` 可微且 `g a = g b`，
     則存在內點 `c` 使 `g' c = 0`。 -/
@@ -135,115 +131,42 @@ theorem rolle {g g' : Real → Real} {a b : Real}
     (hdiff : ∀ x, a < x → x < b → HasDerivAt g x (g' x))
     (hend : g a = g b) :
     ∃ c, a < c ∧ c < b ∧ g' c = 0 := by
-  cases EVT hab.left hcont with
-  | intro xM hxM =>
-    cases EVT_min hab.left hcont with
-    | intro xm hxm =>
-      have hM : ∀ y, a ≤ y → y ≤ b → g y ≤ g xM := hxM.right.right
-      have hm : ∀ y, a ≤ y → y ≤ b → g xm ≤ g y := hxm.right.right
-      cases em (g xm = g xM) with
-      | inl heqconst =>
-        let c : Real := a + half (b - a)
-        have hba : 0 < b - a := sub_pos hab
-        have hca : a < c := by
-          dsimp [c]
-          have hh := add_lt_add_left (half_pos hba) a
-          rwa [Ring.add_zero] at hh
-        have hcb : c < b := by
-          dsimp [c]
-          have hh := add_lt_add_left (half_lt_self hba) a
-          rw [Ring.add_comm a (b - a), Ring.sub_add_cancel] at hh
-          exact hh
-        have hconst : ∀ y, a ≤ y → y ≤ b → g y = g xM := by
-          intro y hay hyb
-          have h1 : g xm ≤ g y := hm y hay hyb
-          have h2 : g y ≤ g xM := hM y hay hyb
-          rw [heqconst] at h1
-          exact le_antisymm (g y) (g xM) h2 h1
-        have hcM : g c = g xM := hconst c (le_of_lt hca) (le_of_lt hcb)
-        have hzero : HasDerivAt g c 0 := by
-          unfold HasDerivAt
-          intro ε hε
-          let δ : Real := min (c - a) (b - c)
-          have hδpos : 0 < δ := lt_min (sub_pos hca) (sub_pos hcb)
-          refine ⟨δ, hδpos, ?_⟩
-          intro x hx hd
-          have hxab : a ≤ x ∧ x ≤ b := by
-            constructor
-            · cases le_total c x with
-              | inl hcx => exact le_trans a c x (le_of_lt hca) hcx
-              | inr hxc =>
-                have h1 : c - x < δ := by
-                  rw [dist_eq_abs, abs_sub_of_le hxc] at hd
-                  exact hd
-                have h2 := lt_of_lt_of_le h1 (min_le_left (c - a) (b - c))
-                exact le_of_lt (lt_of_sub_lt_sub h2)
-            · cases le_total c x with
-              | inl hcx =>
-                have h1 : x - c < δ := by
-                  rw [dist_eq_abs, abs_of_nonneg (sub_nonneg hcx)] at hd
-                  exact hd
-                have h2 := lt_of_lt_of_le h1 (min_le_right (c - a) (b - c))
-                have h3 := add_lt_add_right h2 c
-                have h4 : (x - c) + c = x := Ring.sub_add_cancel x c
-                have h5 : (b - c) + c = b := Ring.sub_add_cancel b c
-                exact le_of_lt (by rwa [h4, h5] at h3)
-              | inr hxc => exact le_trans x c b hxc (le_of_lt hcb)
-          have hgx : g x = g c := by
-            rw [hconst x hxab.left hxab.right, hcM]
-          change abs ((g x - g c) / (x - c) - 0) < ε
-          have hq0 : (g x - g c) / (x - c) = 0 := by
-            rw [hgx, Ring.sub_self, Field.div_eq_mul_inv, Ring.zero_mul]
-          rw [hq0]
-          rw [Ring.sub_self, abs_of_nonneg (le_refl 0)]
-          exact hε
-        have hder := hdiff c hca hcb
-        exact ⟨c, hca, hcb, lim_unique hder hzero⟩
-      | inr hneconst =>
-        have hmax : g a = g xM ∨ g a < g xM := by
-          have hle : g a ≤ g xM := hM a (le_refl a) (le_of_lt hab)
-          cases em (g a = g xM) with
-          | inl heq => exact Or.inl heq
-          | inr hne => exact Or.inr ⟨hle, hne⟩
-        cases hmax with
-        | inl heqmax =>
-          have hltmin : g xm < g a := by
-            have hle : g xm ≤ g a := hm a (le_refl a) (le_of_lt hab)
-            refine ⟨hle, ?_⟩
-            intro heq
-            exact hneconst (heq.trans heqmax)
-          have hxma : a < xm := by
-            refine ⟨hxm.left, ?_⟩
-            intro heq
-            exact hltmin.right (by rw [heq])
-          have hxmb : xm < b := by
-            refine ⟨hxm.right.left, ?_⟩
-            intro heq
-            exact hltmin.right (by rw [heq]; exact hend.symm)
-          have hMneg : ∀ y, a ≤ y → y ≤ b → -g y ≤ -g xm := by
-            intro y hay hyb
-            exact neg_le_neg (hm y hay hyb)
-          have hloc := local_max_of_global (f := fun y => -g y)
-            hxma hxmb hMneg rfl
-          have hderneg : HasDerivAt (fun y => -g y) xm (-(g' xm)) :=
-            deriv_neg (hdiff xm hxma hxmb)
-          have hzero := fermat hloc hderneg
-          have hg' : g' xm = 0 := by
-            have hh := congrArg Neg.neg hzero
-            rwa [Ring.neg_neg, Ring.neg_zero] at hh
-          exact ⟨xm, hxma, hxmb, hg'⟩
-        | inr hltM =>
-          have hxMa : a < xM := by
-            refine ⟨hxM.left, ?_⟩
-            intro heq
-            exact hltM.right (by rw [heq])
-          have hxMb : xM < b := by
-            refine ⟨hxM.right.left, ?_⟩
-            intro heq
-            exact hltM.right (by rw [heq]; exact hend)
-          have hloc := local_max_of_global hxMa hxMb hM rfl
-          have hzero := fermat hloc (hdiff xM hxMa hxMb)
-          exact ⟨xM, hxMa, hxMb, hzero⟩
+  obtain ⟨xM, haM, hMb, hM⟩ := EVT hab.left hcont
+  obtain ⟨xm, ham, hmb, hm⟩ := EVT_min hab.left hcont
+  have := hM a (le_refl a) (le_of_lt hab)
+  have := hm a (le_refl a) (le_of_lt hab)
+  by_cases hmax : g a < g xM
+  · -- 最大值大於端點值：在內點取得，用 Fermat 引理
+    have hxMa : a < xM := ⟨haM, fun h => by rw [← h] at hmax; exact lt_irrefl _ hmax⟩
+    have hxMb : xM < b := ⟨hMb, fun h => by rw [h, ← hend] at hmax; exact lt_irrefl _ hmax⟩
+    exact ⟨xM, hxMa, hxMb, fermat (local_max_of_global hxMa hxMb hM rfl) (hdiff xM hxMa hxMb)⟩
+  by_cases hmin : g xm < g a
+  · -- 最小值小於端點值：`−g` 在內點取得最大值
+    have hxma : a < xm := ⟨ham, fun h => by rw [← h] at hmin; exact lt_irrefl _ hmin⟩
+    have hxmb : xm < b := ⟨hmb, fun h => by rw [h, hend] at hmin; exact lt_irrefl _ hmin⟩
+    have hz := fermat (local_max_of_global (f := fun y => -g y) hxma hxmb
+      (fun y hay hyb => neg_le_neg (hm y hay hyb)) rfl) (deriv_neg (hdiff xm hxma hxmb))
+    exact ⟨xm, hxma, hxmb, by grind⟩
+  -- 否則 `g` 是常數：在中點 `c` 差商恆為 0
+  have hconst : ∀ y, a ≤ y → y ≤ b → g y = g a := fun y hay hyb => by
+    have := hM y hay hyb; have := hm y hay hyb; grind
+  have hba : 0 < b - a := sub_pos hab
+  have := half_pos hba
+  have := half_lt_self hba
+  obtain ⟨c, hc⟩ : ∃ c, c = a + half (b - a) := ⟨_, rfl⟩
+  have hca : a < c := by grind
+  have hcb : c < b := by grind
+  have hzero : HasDerivAt g c 0 := by
+    intro ε hε
+    refine ⟨min (c - a) (b - c), lt_min (sub_pos hca) (sub_pos hcb), fun x _ hd => ?_⟩
+    have := min_le_left (c - a) (b - c)
+    have := min_le_right (c - a) (b - c)
+    change abs (x - c) < _ at hd
+    have hgx := hconst x (by grind [abs]) (by grind [abs])
+    have hgc := hconst c (le_of_lt hca) (le_of_lt hcb)
+    change abs ((g x - g c) / (x - c) - 0) < ε
+    rw [hgx, hgc, Ring.sub_self, Field.div_eq_mul_inv, Ring.zero_mul]; grind [abs]
+  exact ⟨c, hca, hcb, lim_unique (hdiff c hca hcb) hzero⟩
 
 /-- **均值定理（MVT）**：`f` 在 `[a,b]` 連續、在 `(a,b)` 可微，則存在內點
     `c` 使 `f' c = (f b − f a)/(b − a)`。 -/
@@ -251,45 +174,16 @@ theorem MVT {f f' : Real → Real} {a b : Real}
     (hab : a < b) (hcont : ContinuousOn f a b)
     (hdiff : ∀ x, a < x → x < b → HasDerivAt f x (f' x)) :
     ∃ c, a < c ∧ c < b ∧ f' c = (f b - f a) / (b - a) := by
-  let k : Real := (f b - f a) / (b - a)
-  let g : Real → Real := fun x => f x - k * x
-  let g' : Real → Real := fun x => f' x - k
-  have hba_ne : b - a ≠ 0 := by
-    intro h
-    exact hab.right (Ring.sub_eq_zero h).symm
-  have hk : k * (b - a) = f b - f a := by
-    dsimp [k]
-    exact div_mul_cancel (f b - f a) (b - a) hba_ne
-  have hmul : k * b - k * a = f b - f a := by
-    rw [← Ring.mul_sub k b a]
-    exact hk
-  have hgend : g a = g b := by
-    dsimp [g]
-    apply Ring.add_right_cancel (f a - k * a) (k * b) (f b - k * b)
-    have hL : (f a - k * a) + k * b = f a + (k * b - k * a) := by
-      rw [Ring.sub_eq_add_neg, Ring.add_assoc,
-        Ring.add_comm (-(k * a)) (k * b), ← Ring.sub_eq_add_neg]
-    rw [hL, Ring.sub_add_cancel, hmul]
-    rw [Ring.add_comm (f a) (f b - f a), Ring.sub_add_cancel]
-  have hcontg : ContinuousOn g a b := by
-    intro x hax hxb
-    dsimp [g]
-    exact continuousAt_sub (hcont x hax hxb)
-      (continuousAt_const_mul k (continuousAt_id x))
-  have hdiffg : ∀ x, a < x → x < b → HasDerivAt g x (g' x) := by
-    intro x hax hxb
-    dsimp [g, g']
-    have hkder : HasDerivAt (fun y => k * y) x k := by
-      simpa [Ring.mul_one] using deriv_const_mul k (deriv_id x)
-    exact deriv_sub (hdiff x hax hxb) hkder
-  cases rolle hab hcontg hdiffg hgend with
-  | intro c hc =>
-    refine ⟨c, hc.left, hc.right.left, ?_⟩
-    have hzero : g' c = 0 := hc.right.right
-    dsimp [g'] at hzero
-    have hh := congrArg (fun z => z + k) hzero
-    rw [Ring.sub_add_cancel, Ring.zero_add] at hh
-    exact hh
+  -- 對 `g(x) = f(x) − kx`（`k` 為割線斜率）用 Rolle 定理
+  obtain ⟨k, hk⟩ : ∃ k, k = (f b - f a) / (b - a) := ⟨_, rfl⟩
+  have hkm : k * (b - a) = f b - f a := by
+    rw [hk]; exact div_mul_cancel _ _ (Ne.symm (sub_pos hab).right)
+  obtain ⟨c, hac, hcb, hc⟩ := rolle (g := fun x => f x - k * x) (g' := fun x => f' x - k) hab
+    (fun x hax hxb => continuousAt_sub (hcont x hax hxb) (continuousAt_const_mul k (continuousAt_id x)))
+    (fun x hax hxb => deriv_eq_of (deriv_sub (hdiff x hax hxb) (deriv_const_mul k (deriv_id x)))
+      (by grind))
+    (by show f a - k * a = f b - k * b; grind)
+  exact ⟨c, hac, hcb, by rw [← hk]; exact sub_eq_zero hc⟩
 
 /-! ## 均值定理的推論 -/
 
@@ -313,13 +207,11 @@ theorem monotone_of_deriv_nonneg {f f' : Real → Real} {a b : Real} (hcont : Co
     (hpos : ∀ t, a < t → t < b → 0 ≤ f' t) :
     ∀ x y, a ≤ x → x ≤ y → y ≤ b → f x ≤ f y := by
   intro x y hax hxy hyb
-  cases em (x = y) with
-  | inl he => rw [he]; exact le_refl _
-  | inr hne =>
-    obtain ⟨c, hac, hcb, hc⟩ := mvt_sub hcont hdiff hax ⟨hxy, hne⟩ hyb
-    have h0 : 0 ≤ f y - f x := by rw [hc]; exact mul_nonneg (hpos c hac hcb) (sub_nonneg hxy)
-    have h1 := add_le_add_right h0 (f x)
-    rwa [zero_add, Ring.sub_add_cancel] at h1
+  by_cases hne : x = y
+  · rw [hne]; exact le_refl _
+  · obtain ⟨c, hac, hcb, hc⟩ := mvt_sub hcont hdiff hax ⟨hxy, hne⟩ hyb
+    have := mul_nonneg (hpos c hac hcb) (sub_nonneg hxy)
+    grind
 
 /-- **導數為正 ⇒ 嚴格遞增**。 -/
 theorem strictMono_of_deriv_pos {f f' : Real → Real} {a b : Real} (hcont : ContinuousOn f a b)
@@ -328,9 +220,8 @@ theorem strictMono_of_deriv_pos {f f' : Real → Real} {a b : Real} (hcont : Con
     ∀ x y, a ≤ x → x < y → y ≤ b → f x < f y := by
   intro x y hax hxy hyb
   obtain ⟨c, hac, hcb, hc⟩ := mvt_sub hcont hdiff hax hxy hyb
-  have h0 : 0 < f y - f x := by rw [hc]; exact mul_pos (hpos c hac hcb) (sub_pos hxy)
-  have h1 := add_lt_add_right h0 (f x)
-  rwa [zero_add, Ring.sub_add_cancel] at h1
+  have := mul_pos (hpos c hac hcb) (sub_pos hxy)
+  grind
 
 /-- **導數為零 ⇒ 常數**。 -/
 theorem const_of_deriv_zero {f f' : Real → Real} {a b : Real} (hcont : ContinuousOn f a b)
@@ -354,17 +245,13 @@ theorem cauchy_mvt {f g f' g' : Real → Real} {a b : Real} (hab : a < b)
     (hf : ∀ x, a < x → x < b → HasDerivAt f x (f' x))
     (hg : ∀ x, a < x → x < b → HasDerivAt g x (g' x)) :
     ∃ c, a < c ∧ c < b ∧ (f b - f a) * g' c = (g b - g a) * f' c := by
-  have hha : (f b - f a) * g a - (g b - g a) * f a = f b * g a - g b * f a := by
-    ring_ac_cancel (f a * g a)
-  have hhb : (f b - f a) * g b - (g b - g a) * f b = f b * g a - g b * f a := by
-    ring_ac_cancel (f b * g b)
   obtain ⟨c, hac, hcb, hc⟩ := rolle (g := fun x => (f b - f a) * g x - (g b - g a) * f x)
     (g' := fun x => (f b - f a) * g' x - (g b - g a) * f' x) hab
     (fun x h1 h2 => continuousAt_sub (continuousAt_const_mul _ (hgc x h1 h2))
       (continuousAt_const_mul _ (hfc x h1 h2)))
     (fun x h1 h2 => deriv_sub (deriv_const_mul _ (hg x h1 h2)) (deriv_const_mul _ (hf x h1 h2)))
     (by show (f b - f a) * g a - (g b - g a) * f a = (f b - f a) * g b - (g b - g a) * f b
-        rw [hha, hhb])
+        grind)
   exact ⟨c, hac, hcb, sub_eq_zero hc⟩
 
 /-- L'Hôpital 的一側（`a < x`）：存在 `c ∈ (a, x)` 使 `g x ≠ 0` 且 `f x / g x = f'(c) / g'(c)`。 -/
@@ -413,8 +300,8 @@ theorem lhopital_left {f g f' g' : Real → Real} {a x δ0 : Real}
   obtain ⟨c, h1, h2, hc⟩ := cauchy_mvt hxa (hcont f f' hf) (hcont g g' hg)
     (fun t h1 h2 => hf t (hin t (le_of_lt h1) (le_of_lt h2)))
     (fun t h1 h2 => hg t (hin t (le_of_lt h1) (le_of_lt h2)))
-  rw [hfa, hga, sub_eq_add_neg, sub_eq_add_neg, zero_add, zero_add, neg_mul, neg_mul] at hc
-  have hc' : f x * g' c = g x * f' c := by rw [← neg_neg (f x * g' c), hc, neg_neg]
+  rw [hfa, hga] at hc
+  have hc' : f x * g' c = g x * f' c := by grind
   exact ⟨c, h1, h2, Field.div_eq_div_of_mul_eq hgx (hne c h1 h2) (by rw [hc', mul_comm])⟩
 
 /-- **L'Hôpital 法則（0/0 型）**：`f(a) = g(a) = 0`，`f, g` 在 `a` 附近可微，
@@ -472,16 +359,14 @@ theorem taylor2 {f f' f'' : Real → Real} {a x : Real} (hax : a < x)
   have hga : g a = 0 := by
     show f x - f a - f' a * (x - a) - M * ((x - a) * (x - a)) = 0
     rw [hMD]; exact sub_self N
-  have hgx : g x = 0 := by
-    show f x - f x - f' x * (x - x) - M * ((x - x) * (x - x)) = 0
-    rw [sub_self, sub_self, mul_zero, mul_zero, mul_zero, sub_self, sub_self]
+  have hgx : g x = 0 := by show f x - f x - f' x * (x - x) - M * ((x - x) * (x - x)) = 0; grind
   obtain ⟨ξ, h1, h2, hξ⟩ := rolle hax (fun t ha hb => continuousAt_of_deriv (hg t ha hb))
     (fun t ha hb => hg t (le_of_lt ha) (le_of_lt hb)) (by rw [hga, hgx])
   -- `g'(ξ) = (x − ξ)(2M − f''(ξ)) = 0`，而 `x − ξ ≠ 0`
   have hfac : g' ξ = (x - ξ) * (M + M - f'' ξ) := by
     show 0 - f' ξ - (f'' ξ * (x - ξ) + f' ξ * (0 - 1)) - M * ((0 - 1) * (x - ξ) + (x - ξ) * (0 - 1))
       = (x - ξ) * (M + M - f'' ξ)
-    ring_ac_cancel (f' ξ)
+    grind
   rw [hfac] at hξ
   have hxξ : x - ξ ≠ 0 := Ne.symm (sub_pos h2).right
   have h2M : M + M = f'' ξ := by
@@ -491,7 +376,7 @@ theorem taylor2 {f f' f'' : Real → Real} {a x : Real} (hax : a < x)
   refine ⟨ξ, h1, h2, ?_⟩
   show 2 * N = _
   rw [← hMD, ← h2M, two_eq]
-  ring_ac
+  grind
 
 /-! ## 冪函數的導數 -/
 
@@ -507,13 +392,11 @@ theorem deriv_npow (n : Nat) (a : Real) :
     show natCast n * npow a (n - 1) * a + npow a n * 1 = (natCast n + 1) * npow a n
     cases n with
     | zero =>
-      show natCast 0 * npow a 0 * a + npow a 0 * 1 = (natCast 0 + 1) * npow a 0
-      show (0 : Real) * npow a 0 * a + npow a 0 * 1 = ((0 : Real) + 1) * npow a 0
-      rw [zero_mul, zero_mul, zero_add, zero_add, mul_one, one_mul]
+      show (0 : Real) * npow a 0 * a + npow a 0 * 1 = ((0 : Real) + 1) * npow a 0; grind
     | succ m =>
       show natCast (m + 1) * npow a m * a + npow a (m + 1) * 1
         = (natCast (m + 1) + 1) * (npow a m * a)
-      rw [npow_succ]; ring_ac
+      rw [npow_succ]; grind
 
 /-- **中間值定理**：`f` 在 `[a,b]` 連續、`f a ≤ c ≤ f b`，則存在 `x ∈ [a,b]` 使 `f x = c`。 -/
 theorem IVT {f : Real → Real} {a b c : Real}
@@ -523,110 +406,34 @@ theorem IVT {f : Real → Real} {a b c : Real}
   let S : Set Real := fun x => a ≤ x ∧ x ≤ b ∧ f x ≤ c
   have hSne : ∃ x, x ∈ S := ⟨a, le_refl a, hab, hfa⟩
   have hSbd : ∃ B, ∀ x ∈ S, x ≤ B := ⟨b, fun x hx => hx.right.left⟩
-  cases completeness S hSne hSbd with
-  | intro s hs =>
-    have hSA : a ≤ s := hs.left a ⟨le_refl a, hab, hfa⟩
-    have hSB : s ≤ b := hs.right b (fun x hx => hx.right.left)
-    have hfsle : f s ≤ c := by
-      refine by_contra fun hnot => ?_
-      have hcfs : c < f s := by
-        have hle : c ≤ f s := by
-          cases le_total (f s) c with
-          | inl h => exact absurd h hnot
-          | inr h => exact h
-        refine ⟨hle, ?_⟩
-        intro hceq
-        exact hnot (by rw [hceq]; exact le_refl (f s))
-      have hcsT : TendsTo f s (f s) := hcont s hSA hSB
-      cases hcsT (f s - c) (sub_pos hcfs) with
-      | intro δ hδ =>
-        cases exists_lt_of_sup hδ.left hSne hSbd hs with
-        | intro x hx =>
-          have hxS : x ∈ S := hx.left
-          have hxlt : s - δ < x := hx.right
-          have hfx : f x ≤ c := hxS.right.right
-          have hxs : x ≤ s := hs.left x hxS
-          have hxne : x ≠ s := by
-            intro heq
-            have hfsx : f s = f x := by rw [heq]
-            exact lt_irrefl c (lt_of_lt_of_le hcfs (by rw [hfsx]; exact hfx))
-          have hxd : abs (x - s) < δ := by
-            rw [abs_sub_of_le hxs]
-            have h1 := add_lt_add_right hxlt δ
-            rw [Ring.sub_add_cancel] at h1
-            have h2 := add_lt_add_right h1 (-x)
-            rw [Ring.add_assoc, Ring.add_comm δ (-x), ← Ring.add_assoc,
-              Ring.add_right_neg, Ring.zero_add] at h2
-            rwa [← Ring.sub_eq_add_neg] at h2
-          have hlt2 := hδ.right x hxne hxd
-          have hle1 : f s - c ≤ f s - f x := by
-            have hh := add_le_add_left (neg_le_neg hfx) (f s)
-            rwa [← Ring.sub_eq_add_neg, ← Ring.sub_eq_add_neg] at hh
-          have hle2 : f s - f x ≤ abs (f x - f s) := by
-            have heq : f s - f x = -(f x - f s) := by
-              rw [Ring.neg_sub, Ring.sub_eq_add_neg, Ring.add_comm]
-            rw [heq]
-            exact neg_le_abs_self (f x - f s)
-          exact lt_irrefl (f s - c)
-            (lt_of_le_of_lt hle1 (lt_of_le_of_lt hle2 hlt2))
-    have hcfsle : c ≤ f s := by
-      refine by_contra fun hnot => ?_
-      have hfsc : f s < c := by
-        have hle : f s ≤ c := by
-          cases le_total (f s) c with
-          | inl h => exact h
-          | inr h => exact absurd h hnot
-        refine ⟨hle, ?_⟩
-        intro hceq
-        exact hnot (by rw [hceq]; exact le_refl c)
-      have hcsT : TendsTo f s (f s) := hcont s hSA hSB
-      cases hcsT (c - f s) (sub_pos hfsc) with
-      | intro δ hδ =>
-        cases em (s = b) with
-        | inl hsb =>
-          have hcle : c ≤ f s := by
-            rw [← hsb] at hfc
-            exact hfc
-          exact lt_irrefl c (lt_of_le_of_lt hcle hfsc)
-        | inr hne =>
-          have hsltb : s < b := ⟨hSB, hne⟩
-          have hdpos : 0 < min (b - s) δ := lt_min (sub_pos hsltb) hδ.left
-          let x : Real := s + half (min (b - s) δ)
-          have hsx : s < x := by
-            dsimp [x]
-            have hh := add_lt_add_left (half_pos hdpos) s
-            rwa [Ring.add_zero] at hh
-          have hxne : x ≠ s := by
-            intro h
-            exact lt_irrefl s (by rwa [h] at hsx)
-          have hxbound : x ≤ b := by
-            dsimp [x]
-            have h1 := add_lt_add_left (half_lt_self hdpos) s
-            have h2 := add_le_add_left (min_le_left (b - s) δ) s
-            have h3 : s + (b - s) = b := by
-              rw [Ring.add_comm s (b - s), Ring.sub_add_cancel]
-            have h2' : s + min (b - s) δ ≤ b := by rwa [h3] at h2
-            exact le_of_lt (lt_of_lt_of_le h1 h2')
-          have hxd : abs (x - s) < δ := by
-            have hxsub : x - s = half (min (b - s) δ) := by
-              dsimp [x]
-              apply Ring.add_right_cancel (a := s)
-              rw [Ring.sub_add_cancel, Ring.add_comm (half (min (b - s) δ)) s]
-            rw [hxsub, abs_of_nonneg (le_of_lt (half_pos hdpos))]
-            exact lt_of_lt_of_le (half_lt_self hdpos) (min_le_right (b - s) δ)
-          have hlt2 := hδ.right x hxne hxd
-          have h1 : f x - f s < c - f s :=
-            lt_of_le_of_lt (le_abs_self (f x - f s)) hlt2
-          have hfxc : f x ≤ c := by
-            have hh := add_lt_add_right h1 (f s)
-            have hx' : (f x - f s) + f s = f x := Ring.sub_add_cancel (f x) (f s)
-            have hc' : (c - f s) + f s = c := Ring.sub_add_cancel c (f s)
-            rw [hx', hc'] at hh
-            exact le_of_lt hh
-          have hxS : x ∈ S :=
-            ⟨le_trans a s x hSA (le_of_lt hsx), hxbound, hfxc⟩
-          exact lt_irrefl s (lt_of_lt_of_le hsx (hs.left x hxS))
-    exact ⟨s, hSA, hSB, le_antisymm (f s) c hfsle hcfsle⟩
+  obtain ⟨s, hs⟩ := completeness S hSne hSbd
+  have hSA : a ≤ s := hs.left a ⟨le_refl a, hab, hfa⟩
+  have hSB : s ≤ b := hs.right b (fun x hx => hx.right.left)
+  -- `f s > c` 不可能：`s` 左側附近有 `S` 的點 `x`（`f x ≤ c`），與連續矛盾
+  have hfsle : f s ≤ c := by
+    refine le_of_not_lt fun hcfs => ?_
+    obtain ⟨δ, hδ, hc⟩ := hcont s hSA hSB (f s - c) (sub_pos hcfs)
+    obtain ⟨x, hxS, hxlt⟩ := exists_lt_of_sup hδ hSne hSbd hs
+    have hfx : f x ≤ c := hxS.right.right
+    have := hs.left x hxS
+    have hxne : x ≠ s := fun h => by rw [h] at hfx; exact lt_irrefl _ (lt_of_lt_of_le hcfs hfx)
+    have := hc x hxne (by show abs (x - s) < δ; grind [abs])
+    grind [abs]
+  -- `f s < c` 不可能：`s < b`，右側的 `s + δ/2` 仍在 `S` 裡
+  have hcfsle : c ≤ f s := by
+    refine le_of_not_lt fun hfsc => ?_
+    obtain ⟨δ, hδ, hc⟩ := hcont s hSA hSB (c - f s) (sub_pos hfsc)
+    have hsb : s < b := ⟨hSB, fun h => by rw [h] at hfsc; exact lt_irrefl _ (lt_of_lt_of_le hfsc hfc)⟩
+    have hm : 0 < min (b - s) δ := lt_min (sub_pos hsb) hδ
+    have := half_pos hm
+    have := half_lt_self hm
+    have := min_le_left (b - s) δ
+    have := min_le_right (b - s) δ
+    obtain ⟨x, hx⟩ : ∃ x, x = s + half (min (b - s) δ) := ⟨_, rfl⟩
+    have := hc x (by grind) (by show abs (x - s) < δ; grind [abs])
+    have := hs.left x ⟨by grind, by grind, by grind [abs]⟩
+    grind
+  exact ⟨s, hSA, hSB, le_antisymm (f s) c hfsle hcfsle⟩
 
 /-! ## Darboux 定理 -/
 
@@ -635,47 +442,35 @@ theorem lt_right_of_deriv_neg {g : Real → Real} {a b d : Real} (hab : a < b)
     (hg : HasDerivAt g a d) (hd : d < 0) : ∃ t, a < t ∧ t ≤ b ∧ g t < g a := by
   obtain ⟨δ, hδ, hq⟩ := tendsTo_eventually_pos (neg_pos_of_neg hd) (lim_neg hg)
   have hm : 0 < min δ (b - a) := lt_min hδ (sub_pos hab)
-  let t := a + half (min δ (b - a))
-  have hta : t - a = half (min δ (b - a)) := by show a + _ - a = _; ring_ac_cancel a
-  have htpos : 0 < t - a := by rw [hta]; exact half_pos hm
-  have htb : t ≤ b := by
-    have h1 : t - a ≤ b - a := by
-      rw [hta]; exact le_trans _ _ _ (le_of_lt (half_lt_self hm)) (min_le_right _ _)
-    have := add_le_add_right h1 a
-    rwa [Ring.sub_add_cancel, Ring.sub_add_cancel] at this
-  have hdist : abs (t - a) < δ := by
-    rw [abs_of_nonneg (le_of_lt htpos), hta]
-    exact lt_of_lt_of_le (half_lt_self hm) (min_le_left _ _)
-  have hneg := hq t (fun h => (Ne.symm htpos.right) (by rw [h, sub_self])) hdist
+  have := half_pos hm
+  have := half_lt_self hm
+  have := min_le_left δ (b - a)
+  have := min_le_right δ (b - a)
+  obtain ⟨t, ht⟩ : ∃ t, t = a + half (min δ (b - a)) := ⟨_, rfl⟩
+  have hta : t - a ≠ 0 := by grind
+  have hneg : 0 < -((g t - g a) / (t - a)) :=
+    hq t (fun h => hta (by rw [h]; grind)) (by show abs (t - a) < δ; grind [abs])
   -- `−(g t − g a)/(t − a) > 0` 且 `t − a > 0` ⇒ `g t − g a < 0`
-  have hprod : 0 < -((g t - g a) / (t - a)) * (t - a) := mul_pos hneg htpos
-  rw [neg_mul, div_mul_cancel _ _ (Ne.symm htpos.right)] at hprod
-  exact ⟨t, lt_of_sub_pos htpos, htb, lt_of_neg_sub_pos hprod⟩
+  have hprod := mul_pos hneg (show 0 < t - a by grind)
+  rw [neg_mul, div_mul_cancel _ _ hta] at hprod
+  exact ⟨t, by grind, by grind, by grind⟩
 
 /-- 對稱版本：`g'(b) > 0` ⇒ `b` 左側某點的函數值比 `g b` 小。 -/
 theorem lt_left_of_deriv_pos {g : Real → Real} {a b d : Real} (hab : a < b)
     (hg : HasDerivAt g b d) (hd : 0 < d) : ∃ t, a ≤ t ∧ t < b ∧ g t < g b := by
   obtain ⟨δ, hδ, hq⟩ := tendsTo_eventually_pos hd hg
   have hm : 0 < min δ (b - a) := lt_min hδ (sub_pos hab)
-  let t := b - half (min δ (b - a))
-  have hbt : b - t = half (min δ (b - a)) := by show b - (b - _) = _; exact sub_sub_self _ _
-  have hbtpos : 0 < b - t := by rw [hbt]; exact half_pos hm
-  have hat : a ≤ t := by
-    have h1 : b - t ≤ b - a := by
-      rw [hbt]; exact le_trans _ _ _ (le_of_lt (half_lt_self hm)) (min_le_right _ _)
-    have h2 := add_le_add_right (add_le_add_left h1 (-b)) (t + a)
-    have e1 : -b + (b - t) + (t + a) = a := by ring_ac_cancel (b + t)
-    have e2 : -b + (b - a) + (t + a) = t := by ring_ac_cancel (a + b)
-    rwa [e1, e2] at h2
-  have hdist : abs (t - b) < δ := by
-    rw [abs_sub_of_le (le_of_lt (lt_of_sub_pos hbtpos)), hbt]
-    exact lt_of_lt_of_le (half_lt_self hm) (min_le_left _ _)
-  have htne : t ≠ b := fun h => (Ne.symm hbtpos.right) (by rw [h, sub_self])
-  have hpos := hq t htne hdist
-  have hprod : 0 < (g t - g b) / (t - b) * (b - t) := mul_pos hpos hbtpos
-  have htb0 : t - b ≠ 0 := fun h => htne (sub_eq_zero h)
-  rw [sub_swap b t, mul_neg, div_mul_cancel _ _ htb0] at hprod
-  exact ⟨t, hat, lt_of_sub_pos hbtpos, lt_of_neg_sub_pos hprod⟩
+  have := half_pos hm
+  have := half_lt_self hm
+  have := min_le_left δ (b - a)
+  have := min_le_right δ (b - a)
+  obtain ⟨t, ht⟩ : ∃ t, t = b - half (min δ (b - a)) := ⟨_, rfl⟩
+  have htb : t - b ≠ 0 := by grind
+  have hpos : 0 < (g t - g b) / (t - b) :=
+    hq t (fun h => htb (by rw [h]; grind)) (by show abs (t - b) < δ; grind [abs])
+  have hprod := mul_pos hpos (show 0 < b - t by grind)
+  rw [show b - t = -(t - b) by grind, mul_neg, div_mul_cancel _ _ htb] at hprod
+  exact ⟨t, by grind, by grind, by grind⟩
 
 /-- **Darboux 定理**：導函數具有中間值性質（即使不連續）。
     `f` 在 `[a, b]` 上可微、`f'(a) < c < f'(b)` ⇒ 存在 `x ∈ (a, b)` 使 `f'(x) = c`。
@@ -693,7 +488,7 @@ theorem darboux {f f' : Real → Real} {a b c : Real} (hab : a < b)
   have hxa : a < x0 := by
     refine ⟨hax, fun he => ?_⟩
     obtain ⟨t, hat, htb, hlt⟩ := lt_right_of_deriv_neg hab (hg a (le_refl a) (le_of_lt hab))
-      (by have := add_lt_add_right hca (-c); rwa [add_right_neg, ← sub_eq_add_neg] at this)
+      (by grind)
     have := hmin t (le_of_lt hat) htb
     rw [← he] at this
     exact lt_irrefl _ (lt_of_lt_of_le hlt this)
@@ -709,9 +504,7 @@ theorem darboux {f f' : Real → Real} {a b c : Real} (hab : a < b)
   have hloc := local_max_of_global (f := fun x => -g x) (M := -g x0) hxa hxb'
     (fun y h1 h2 => neg_le_neg (hmin y h1 h2)) rfl
   have hz := fermat hloc (deriv_neg (hg x0 (le_of_lt hxa) (le_of_lt hxb')))
-  refine ⟨x0, hxa, hxb', ?_⟩
-  have h0 : f' x0 - c = 0 := by rw [← neg_neg (f' x0 - c), hz, neg_zero]
-  exact sub_eq_zero h0
+  exact ⟨x0, hxa, hxb', by grind⟩
 
 /-! ## 一維不動點定理 -/
 
@@ -719,10 +512,7 @@ theorem darboux {f f' : Real → Real} {a b c : Real} (hab : a < b)
     對 `h(x) = x − f(x)` 用中間值定理：`h(a) ≤ 0 ≤ h(b)`。 -/
 theorem fixed_point {f : Real → Real} {a b : Real} (hab : a ≤ b) (hcont : ContinuousOn f a b)
     (hmap : ∀ x, a ≤ x → x ≤ b → a ≤ f x ∧ f x ≤ b) : ∃ c, a ≤ c ∧ c ≤ b ∧ f c = c := by
-  have ha : a - f a ≤ 0 := by
-    have h := (hmap a (le_refl a) hab).left
-    have := add_le_add_right h (-f a)
-    rwa [add_right_neg, ← sub_eq_add_neg] at this
+  have ha : a - f a ≤ 0 := by have := (hmap a (le_refl a) hab).left; grind
   have hb : 0 ≤ b - f b := sub_nonneg (hmap b hab (le_refl b)).right
   obtain ⟨c, hac, hcb, hc⟩ := IVT (f := fun x => x - f x) (c := 0) hab
     (fun x h1 h2 => continuousAt_sub (continuousAt_id x) (hcont x h1 h2)) ha hb
@@ -740,26 +530,7 @@ def UniformContinuousOn (f : Real → Real) (a b : Real) : Prop :=
 theorem near_pair {s d x y z t : Real} (hx : s - d < x) (hxz : x ≤ z) (hyt : y ≤ t)
     (hzt : z ≤ t) (ht : t < s + d) (hyz : abs (y - z) < d) (hd : 0 < d) :
     abs (y - s) < d + d ∧ abs (z - s) < d + d := by
-  have hdd : s + d < s + (d + d) := add_lt_add_left (lt_add_of_pos hd) s
-  have hsub : s - (d + d) < s - d := by
-    have := add_lt_add_left (neg_neg_of_pos hd) (s + -d)
-    have e : s + -d + -d = s - (d + d) := by ring_ac
-    rwa [add_zero, e, ← sub_eq_add_neg] at this
-  have hz_lo : s - (d + d) < z := lt_of_lt_of_le (lt_trans hsub hx) hxz
-  have hy_lo : s - (d + d) < y := by
-    have h1 : z - y < d := lt_of_le_of_lt (by rw [sub_swap]; exact neg_le_abs_self _) hyz
-    have h2 : z - d < y := by
-      have := add_lt_add_right h1 (y - d)
-      have e1 : z - y + (y - d) = z - d := by ring_ac_cancel y
-      have e2 : d + (y - d) = y := by ring_ac_cancel d
-      rwa [e1, e2] at this
-    have h3 : s - (d + d) < z - d := by
-      have := add_lt_add_right (lt_of_lt_of_le hx hxz) (-d)
-      have e1 : s - d + -d = s - (d + d) := by ring_ac
-      rwa [e1, ← sub_eq_add_neg] at this
-    exact lt_trans h3 h2
-  exact ⟨abs_sub_lt_of_lt hy_lo (lt_trans (lt_of_le_of_lt hyt ht) hdd),
-    abs_sub_lt_of_lt hz_lo (lt_trans (lt_of_le_of_lt hzt ht) hdd)⟩
+  constructor <;> grind [abs]
 
 /-- **Heine–Cantor 定理**：在閉區間 `[a,b]` 上連續的實函數均勻連續。
     以 `P x =`「`[a, x]` 上存在共同的 `δ`」套用 `interval_induction`：
@@ -779,22 +550,22 @@ theorem heine_cantor {f : Real → Real} {a b : Real} (hab : a ≤ b)
     -- 在 `s` 的連續性：`|w − s| < δ₀ ⇒ |f w − f s| < ε/2`
     obtain ⟨δ0, hδ0, hc0⟩ := hcont s hsa hsb (half ε) (half_pos hε)
     have hc : ∀ w, abs (w - s) < δ0 → abs (f w - f s) < half ε := fun w hw => by
-      cases em (w = s) with
-      | inl he => rw [he]; exact abs_sub_self_lt (half_pos hε)
-      | inr hne => exact hc0 w hne hw
+      by_cases he : w = s
+      · rw [he]; exact abs_sub_self_lt (half_pos hε)
+      · exact hc0 w he hw
     have hd : 0 < half δ0 := half_pos hδ0
     refine ⟨half δ0, hd, fun x hxlt _ _ ⟨δx, hδx, hbx⟩ t _ _ htlt => ?_⟩
     refine ⟨min δx (half δ0), lt_min hδx hd, fun y z hay hyt haz hzt hyz => ?_⟩
     have hyz' : abs (y - z) < half δ0 := lt_of_lt_of_le hyz (min_le_right _ _)
     -- 兩點都在 `s` 附近時，經由 `f s` 估計
-    have hnear : abs (y - s) < δ0 → abs (z - s) < δ0 → abs (f y - f z) < ε := by
-      intro h1 h2
-      have e : f y - f z = (f y - f s) + -(f z - f s) := by ring_ac_cancel_left (f s)
-      rw [e]
-      refine lt_of_le_of_lt (abs_triangle _ _) ?_
-      rw [abs_neg]
-      have := add_lt_add_of_lt_of_le (hc y h1) (le_of_lt (hc z h2))
-      rwa [half_add] at this
+    have hnear : abs (y - s) < δ0 → abs (z - s) < δ0 → abs (f y - f z) < ε := fun h1 h2 => by
+      have h := abs_triangle (f y - f s) (-(f z - f s))
+      rw [abs_neg, show f y - f s + -(f z - f s) = f y - f z by grind] at h
+      have := hc y h1
+      have := hc z h2
+      have := half_add ε
+      grind
+
     cases le_total y x with
     | inl hyx =>
       cases le_total z x with

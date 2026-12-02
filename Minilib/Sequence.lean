@@ -43,23 +43,19 @@ theorem seq_add {u v : Nat → F} {L M : F} (hu : SeqTendsTo u L) (hv : SeqTends
   intro ε hε
   obtain ⟨N1, h1⟩ := hu (half ε) (half_pos hε)
   obtain ⟨N2, h2⟩ := hv (half ε) (half_pos hε)
-  refine ⟨(N1 + N2), fun n hn => ?_⟩
-  have hs := add_lt_add_of_lt_of_le (h1 n (by omega)) (le_of_lt (h2 n (by omega)))
-  rw [half_add] at hs
+  refine ⟨N1 + N2, fun n hn => ?_⟩
+  have := h1 n (by omega)
+  have := h2 n (by omega)
+  have := half_add ε
   show abs (u n + v n - (L + M)) < ε
-  rw [CommRing.add_sub_add]
-  exact lt_of_le_of_lt (abs_triangle _ _) hs
+  grind [abs]
 
 /-- 負的極限。 -/
 theorem seq_neg {u : Nat → F} {L : F} (hu : SeqTendsTo u L) :
     SeqTendsTo (fun n => -u n) (-L) := by
   intro ε hε
   obtain ⟨N, h⟩ := hu ε hε
-  refine ⟨N, fun n hn => ?_⟩
-  have he : -u n - -L = -(u n - L) := by ring_ac
-  show abs (-u n - -L) < ε
-  rw [he, abs_neg]
-  exact h n hn
+  exact ⟨N, fun n hn => by have := h n hn; show abs (-u n - -L) < ε; grind [abs]⟩
 
 /-- 輔助：`L < M` 時不可能同時收斂到 `L` 與 `M`。 -/
 theorem seq_lt_false {u : Nat → F} {L M : F} (hLM : L < M)
@@ -67,15 +63,10 @@ theorem seq_lt_false {u : Nat → F} {L M : F} (hLM : L < M)
   have hd : 0 < half (M - L) := half_pos (sub_pos hLM)
   obtain ⟨N1, h1⟩ := hL _ hd
   obtain ⟨N2, h2⟩ := hM _ hd
-  have hn1 := h1 ((N1 + N2)) (by omega)
-  have hn2 := h2 ((N1 + N2)) (by omega)
-  have he : M - L = (u (N1 + N2) - L) + -(u (N1 + N2) - M) := by
-    ring_ac_cancel_left (u (N1 + N2))
-  have htri := abs_triangle (u (N1 + N2) - L) (-(u (N1 + N2) - M))
-  rw [← he, abs_neg, abs_of_nonneg (le_of_lt (sub_pos hLM))] at htri
-  have hs := add_lt_add_of_lt_of_le hn1 (le_of_lt hn2)
-  rw [half_add] at hs
-  exact lt_irrefl _ (lt_of_le_of_lt htri hs)
+  have := h1 (N1 + N2) (by omega)
+  have := h2 (N1 + N2) (by omega)
+  have := half_add (M - L)
+  grind [abs]
 
 /-- **數列極限唯一**。 -/
 theorem seq_unique {u : Nat → F} {L M : F} (hL : SeqTendsTo u L) (hM : SeqTendsTo u M) :
@@ -89,15 +80,15 @@ theorem seq_unique {u : Nat → F} {L M : F} (hL : SeqTendsTo u L) (hM : SeqTend
 theorem seq_const_mul (c : F) {u : Nat → F} {L : F} (hu : SeqTendsTo u L) :
     SeqTendsTo (fun n => c * u n) (c * L) := by
   intro ε hε
-  have hK : 0 < abs c + 1 := lt_of_le_of_lt (abs_nonneg c) (lt_add_one _)
+  have hK : 0 < abs c + 1 := by have := abs_nonneg c; grind
   obtain ⟨N, hN⟩ := hu (ε / (abs c + 1)) (div_pos hε hK)
   refine ⟨N, fun n hn => ?_⟩
   show abs (c * u n - c * L) < ε
   rw [← Ring.mul_sub, abs_mul]
-  have h1 := mul_le_mul_right (le_of_lt (lt_add_one (abs c))) (abs_nonneg (u n - L))
-  refine lt_of_le_of_lt h1 ?_
-  have h2 := mul_lt_mul_left (hN n hn) hK
-  rwa [CommRing.mul_comm (abs c + 1) (ε / _), div_mul_cancel _ _ (Ne.symm hK.right)] at h2
+  have := mul_le_mul_right (show abs c ≤ abs c + 1 by grind) (abs_nonneg (u n - L))
+  have := mul_lt_mul_left (hN n hn) hK
+  have := div_mul_cancel ε _ (Ne.symm hK.right)
+  grind
 
 /-- 平移：`uₙ → L` ⇒ `uₙ₊₁ → L`。 -/
 theorem seq_shift {u : Nat → F} {L : F} (hu : SeqTendsTo u L) :
@@ -144,9 +135,9 @@ theorem continuousAt_seq {f : F → F} {a : F} (hf : ContinuousAt f a) {u : Nat 
   obtain ⟨δ, hδ, hfδ⟩ := hf ε hε
   obtain ⟨N, hN⟩ := hu δ hδ
   refine ⟨N, fun n hn => ?_⟩
-  cases em (u n = a) with
-  | inl h => show abs (f (u n) - f a) < ε; rw [h]; exact abs_sub_self_lt hε
-  | inr h => exact hfδ (u n) h (hN n hn)
+  by_cases h : u n = a
+  · show abs (f (u n) - f a) < ε; rw [h]; exact abs_sub_self_lt hε
+  · exact hfδ (u n) h (hN n hn)
 
 /-! ## Cauchy 數列 -/
 
@@ -159,12 +150,10 @@ theorem cauchy_of_tendsTo {u : Nat → F} {L : F} (hu : SeqTendsTo u L) : IsCauc
   intro ε hε
   obtain ⟨N, hN⟩ := hu (half ε) (half_pos hε)
   refine ⟨N, fun m n hm hn => ?_⟩
-  have e : u m - u n = (u m - L) + -(u n - L) := by ring_ac_cancel_left L
-  rw [e]
-  refine lt_of_le_of_lt (abs_triangle _ _) ?_
-  rw [abs_neg]
-  have := add_lt_add_of_lt_of_le (hN m hm) (le_of_lt (hN n hn))
-  rwa [half_add] at this
+  have := hN m hm
+  have := hN n hn
+  have := half_add ε
+  grind [abs]
 
 /-- 前 `n + 1` 項絕對值的最大值。 -/
 noncomputable def runMax (u : Nat → F) : Nat → F
@@ -190,13 +179,8 @@ theorem cauchy_bounded {u : Nat → F} (hu : IsCauchy u) : ∃ B, ∀ n, abs (u 
   | inl hlt => exact le_trans _ _ _ (le_runMax u (Nat.le_of_lt hlt)) (le_max_left _ _)
   | inr hge =>
     refine le_trans _ _ _ ?_ (le_max_right _ _)
-    have e : u n = (u n - u N) + u N := (Ring.sub_add_cancel _ _).symm
-    have h1 : abs (u n) ≤ abs (u n - u N) + abs (u N) := by
-      calc abs (u n) = abs ((u n - u N) + u N) := by rw [← e]
-        _ ≤ abs (u n - u N) + abs (u N) := abs_triangle _ _
-    refine le_trans _ _ _ h1 ?_
-    rw [add_comm (abs (u N)) 1]
-    exact add_le_add_right (le_of_lt (hN n N hge (Nat.le_refl N))) _
+    have := hN n N hge (Nat.le_refl N)
+    grind [abs]
 
 end LinearOrderedField
 
@@ -211,15 +195,15 @@ theorem seq_inv_nat : SeqTendsTo (fun n => inv (natCast n + 1)) 0 := by
   refine ⟨N, fun n hn => ?_⟩
   have hd : inv ε < natCast n + 1 :=
     lt_trans (lt_of_lt_of_le hN (natCast_le_natCast hn)) (lt_add_one _)
-  have hdpos : 0 < natCast n + 1 := lt_of_le_of_lt (natCast_nonneg n) (lt_add_one _)
+  have hdpos : 0 < natCast n + 1 := by have := natCast_nonneg n; grind
   have hle : inv (natCast n + 1) ≤ ε := by
     have h := inv_le_inv (inv_pos hε) (le_of_lt hd)
     rwa [Field.inv_inv ε (Ne.symm hε.right)] at h
-  have hlt : inv (natCast n + 1) < ε := ⟨hle, fun heq => hd.right (by
-    rw [← heq, Field.inv_inv _ (Ne.symm hdpos.right)])⟩
+  have hne : inv (natCast n + 1) ≠ ε := fun heq => hd.right (by
+    rw [← heq, Field.inv_inv _ (Ne.symm hdpos.right)])
+  have := inv_pos hdpos
   show abs (inv (natCast n + 1) - 0) < ε
-  rw [sub_zero, abs_of_nonneg (le_of_lt (inv_pos hdpos))]
-  exact hlt
+  grind [abs]
 
 /-- **單調收斂定理**：遞增且有上界的實數列收斂（極限為上確界，且是一個上界）。 -/
 theorem monotone_convergence {u : Nat → Real} (hmono : ∀ n, u n ≤ u (n + 1))
@@ -243,12 +227,10 @@ theorem antitone_convergence {u : Nat → Real} (hanti : ∀ n, u (n + 1) ≤ u 
   obtain ⟨B, hB⟩ := hbd
   obtain ⟨L, hL, hub⟩ := monotone_convergence (u := fun n => -u n)
     (fun n => neg_le_neg (hanti n)) ⟨-B, fun n => neg_le_neg (hB n)⟩
-  refine ⟨-L, ?_, fun n => ?_⟩
-  · have h := seq_neg hL
-    simp only [neg_neg] at h
-    exact h
-  · have h := neg_le_neg (hub n)
-    rwa [neg_neg] at h
+  refine ⟨-L, ?_, fun n => by have := hub n; grind⟩
+  have h := seq_neg hL
+  simp only [neg_neg] at h
+  exact h
 
 /-- **連續的數列刻劃（反方向）**：若每個收斂到 `a` 的數列 `uₙ` 都使 `f(uₙ) → f(a)`，
     則 `f` 在 `a` 連續。反證：不連續時對每個 `n` 取 `|xₙ − a| < 1/(n+1)` 而
@@ -328,22 +310,14 @@ theorem tendsTo_of_cauchy {u : Nat → Real} (hu : IsCauchy u) : ∃ L, SeqTends
   obtain ⟨N, hN⟩ := hu (half ε) hh
   obtain ⟨N', hN'⟩ := hb (half ε) hh
   refine ⟨N, fun n hn => ?_⟩
-  -- 下界：有 `m ≥ N` 使 `u m > L − ε/2`，而 `|uₙ − uₘ| < ε/2`
+  -- 下界：有 `m ≥ N` 使 `u m > L − ε/2`；上界：`u_{N+N'} < L + ε/2`；兩者都與 `uₙ` 相差 `< ε/2`
   obtain ⟨m, hm, hlo⟩ := ha (half ε) hh N
-  have h1 : L - ε < u n := by
-    have hd := lt_of_abs_sub_lt_lo (hN n m hn hm)
-    have e : L - half ε - half ε = L - ε := by
-      rw [sub_eq_add_neg, sub_eq_add_neg, sub_eq_add_neg, add_assoc, ← neg_add, half_add]
-    rw [← e]
-    exact lt_trans (add_lt_add_right hlo (-half ε)) (by rw [← sub_eq_add_neg]; exact hd)
-  -- 上界：取 `k ≥ N, N'`，`u k < L + ε/2`，而 `|uₙ − u_k| < ε/2`
-  have h2 : u n < L + ε := by
-    have hk := hN' (N + N') (Nat.le_add_left N' N)
-    have hd := lt_of_abs_sub_lt_hi (hN n (N + N') hn (Nat.le_add_right N N'))
-    have e : L + half ε + half ε = L + ε := by rw [add_assoc, half_add]
-    rw [← e]
-    exact lt_trans hd (add_lt_add_right hk (half ε))
-  exact abs_sub_lt_of_lt h1 h2
+  have := hN n m hn hm
+  have := hN' (N + N') (Nat.le_add_left N' N)
+  have := hN n (N + N') hn (Nat.le_add_right N N')
+  have := half_add ε
+  show abs (u n - L) < ε
+  grind [abs]
 
 /-- **Cauchy 判準**：實數列收斂 ⇔ 是 Cauchy 數列。 -/
 theorem cauchy_iff {u : Nat → Real} : IsCauchy u ↔ ∃ L, SeqTendsTo u L :=
