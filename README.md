@@ -98,13 +98,13 @@ flowchart LR
 
 | 文件 | 內容 |
 |---|---|
-| [`doc/tutorial.md`](doc/tutorial.md) | 逐層設計導向的教程 |
 | [`doc/theorems.md`](doc/theorems.md) | 已證明定理總覽（由 `scripts/gen_theorems.py` 自動產生） |
 | [`doc/axioms.md`](doc/axioms.md) | 各層公理清單 |
 | [`doc/dev-guide.md`](doc/dev-guide.md) | 設計想法、證明方法、貢獻流程、命名慣例、Mathlib 對照 |
-| [`doc/QA.md`](doc/QA.md) | 問答（外延性、羅素悖論…） |
 | [`doc/roadmap.md`](doc/roadmap.md) | 路線圖：現況、原則與階段規劃 |
 | [`doc/changelog.md`](doc/changelog.md) | 版本歷史 |
+
+教程與問答（`tutorial.md`、`QA.md`）已移到另一個專案 `lean-minilib-books`，本庫只保留程式碼與參考文件。
 
 ## 使用
 
@@ -116,9 +116,7 @@ import Minilib
 ```
 
 閱讀程式碼時，建議用 VS Code 安裝 Lean 4 擴充套件，打開 `Minilib/*.lean`，
-游標停在證明中的任一位置，Infoview 就會顯示當下的目標與變數：
-
-![](doc/img/LeanInfoView.png)
+游標停在證明中的任一位置，Infoview 就會顯示當下的目標與變數。
 
 沒有安裝環境時，可以把單一檔案貼到 [live.lean-lang.org](https://live.lean-lang.org/) 試用。
 
