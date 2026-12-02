@@ -63,6 +63,12 @@ theorem mul_nonneg {a b : F} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a * b := by
   have h := mul_le_mul_right ha hb
   rwa [zero_mul] at h
 
+/-- 非負數的冪非負。 -/
+theorem npow_nonneg {s : F} (h0 : 0 ≤ s) (n : Nat) : 0 ≤ npow s n := by
+  induction n with
+  | zero => exact zero_le_one
+  | succ n ih => exact mul_nonneg ih h0
+
 /-- 正數相乘為正。 -/
 theorem mul_pos {a b : F} (ha : 0 < a) (hb : 0 < b) : 0 < a * b := by
   refine ⟨mul_nonneg ha.left hb.left, ?_⟩

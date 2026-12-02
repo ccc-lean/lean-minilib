@@ -9,6 +9,8 @@
 - **等比數列求和**（`geom_sum`）：`(1 − r)·Σ_{k<n} rᵏ = 1 − rⁿ`。
 - **對稱性** `C(n, k) = C(n, n − k)`（`choose_symm`）、**二項式係數和** `Σ C(n, k) = 2ⁿ`（`sum_choose`）。
 - **二項式定理**（`binomial`）：`(a + b)ⁿ = Σ_{k=0}^{n} C(n, k)·aᵏ·bⁿ⁻ᵏ`。
+- **吸收恆等式** `(k + 1)·C(n + 1, k + 1) = (n + 1)·C(n, k)`（`succ_mul_choose`）與
+  `Σ k·C(n+1, k)·aᵏ·bⁿ⁺¹⁻ᵏ = (n+1)·a·(a + b)ⁿ`（`sum_nsmul_term`，二項分布期望值的核心）。
 -/
 
 import Minilib.Algebra
@@ -223,6 +225,54 @@ theorem sum_choose (n : Nat) :
   intro k _
   show nsmul (choose n k) (1 : R) = nsmul (choose n k) (npow 1 k * npow 1 (n - k))
   rw [one_npow, one_npow, Ring.mul_one]
+
+/-! ## 吸收恆等式與平均 -/
+
+/-- **吸收恆等式**：`(k + 1)·C(n + 1, k + 1) = (n + 1)·C(n, k)`。 -/
+theorem succ_mul_choose : ∀ (n k : Nat), (k + 1) * choose (n + 1) (k + 1) = (n + 1) * choose n k
+  | 0, 0 => rfl
+  | 0, k + 1 => by
+    rw [choose_eq_zero_of_lt (show 1 < k + 2 by omega), choose_eq_zero_of_lt (Nat.succ_pos k), Nat.mul_zero, Nat.mul_zero]
+  | n + 1, 0 => by
+    rw [choose_succ_succ, choose_zero_right]
+    have h := succ_mul_choose n 0
+    rw [choose_zero_right] at h
+    omega
+  | n + 1, k + 1 => by
+    rw [choose_succ_succ (n + 1) (k + 1), Nat.mul_add,
+      show (k + 1 + 1) * choose (n + 1) (k + 1)
+        = (k + 1) * choose (n + 1) (k + 1) + choose (n + 1) (k + 1) by rw [Nat.succ_mul],
+      succ_mul_choose n k, succ_mul_choose n (k + 1), choose_succ_succ n k]
+    rw [Nat.succ_mul (n + 1), Nat.mul_add]
+    omega
+
+/-- `m·x = (m·1)·x`。 -/
+theorem nsmul_eq_mul (m : Nat) (x : R) : nsmul m x = nsmul m 1 * x := by
+  induction m with
+  | zero => show (0 : R) = 0 * x; exact (zero_mul x).symm
+  | succ m ih =>
+    show nsmul m x + x = (nsmul m 1 + 1) * x
+    rw [ih, right_distrib, one_mul]
+
+/-- `(ab)·x = a·(b·x)`。 -/
+theorem nsmul_mul (a b : Nat) (x : R) : nsmul (a * b) x = nsmul a (nsmul b x) := by
+  induction a with
+  | zero => rw [Nat.zero_mul]; rfl
+  | succ a ih =>
+    rw [Nat.succ_mul, nsmul_add, ih]; rfl
+
+/-- **二項式的「平均」恆等式**：`Σ k·C(n+1, k)·aᵏ·bⁿ⁺¹⁻ᵏ = (n+1)·a·(a + b)ⁿ`。 -/
+theorem sum_nsmul_term (a b : R) (n : Nat) :
+    sumRange (fun k => nsmul k (term a b (n + 1) k)) (n + 2)
+      = nsmul (n + 1) (a * npow (a + b) n) := by
+  rw [sumRange_shift, nsmul_zero, zero_add, binomial, nsmul_eq_mul, mul_sumRange,
+    mul_sumRange]
+  apply sumRange_congr
+  intro j _
+  show nsmul (j + 1) (nsmul (choose (n + 1) (j + 1)) (npow a (j + 1) * npow b (n + 1 - (j + 1))))
+    = nsmul (n + 1) 1 * (a * nsmul (choose n j) (npow a j * npow b (n - j)))
+  rw [← nsmul_mul, succ_mul_choose, nsmul_mul, nsmul_eq_mul (n + 1),
+    show n + 1 - (j + 1) = n - j by omega, ← mul_npow, mul_assoc, ← mul_nsmul, ← mul_nsmul]
 
 end Binomial
 

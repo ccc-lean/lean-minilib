@@ -555,11 +555,6 @@ theorem abs_npow (x : Real) (n : Nat) :
   | zero => show LinearOrderedField.abs (One.one : Real) = One.one; exact abs_of_nonneg zero_le_one
   | succ n ih => rw [npow_succ, npow_succ, LinearOrderedField.abs_mul, ih]
 
-theorem npow_nonneg {s : Real} (h0 : 0 ≤ s) (n : Nat) : 0 ≤ npow s n := by
-  induction n with
-  | zero => exact zero_le_one
-  | succ n ih => exact mul_nonneg ih h0
-
 /-- `0 ≤ s < 1` ⇒ `sⁿ → 0`：遞減有界收斂到 `L`，且 `L = s·L`，所以 `L = 0`。 -/
 theorem npow_tendsto_zero {s : Real} (h0 : 0 ≤ s) (h1 : s < 1) :
     SeqTendsTo (fun n => npow s n) 0 := by

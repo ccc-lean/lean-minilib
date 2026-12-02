@@ -89,3 +89,4 @@
 | v0.80 | **`Finite`** 新模組——**鴿籠原理**：`pigeonhole_nat`（對籠子數歸納，拿掉最後一隻鴿子的籠子）、`Fin.le_of_injective`、`Fin.not_injective_succ`、碰撞形式 `pigeonhole` |
 | v0.81 | `Matrix`：**2×2 Cramer 法則** `cramer2`、`cramer2_unique`；`Geometry`：**外心存在** `circumcenter_exists`（以 Cramer 解兩條中垂線方程組，`sq_shift`、`equidist_of_dot`）；`Geometry` 改匯入 `Matrix` |
 | v0.82 | `Series`：**比值判別法**一般版 `hasSum_of_ratio_le`（`uₙ₊₁ ≤ r·uₙ`、`r < 1`；不變量 `(1 − r)Sₙ + uₙ` 遞減）、**極限形式** `ratio_test`（正項）與 `ratio_test_abs`（`\|aₙ₊₁\|/\|aₙ\| → L < 1`） |
+| v0.83 | `DiscreteProb`：**二項分布** `binomPmf`、`binomPmf_nonneg`、`binomPmf_sum`、**期望值** `binom_mean`（`np`）；`Binomial`：**吸收恆等式** `succ_mul_choose`、`nsmul_eq_mul`、`nsmul_mul`、`sum_nsmul_term`；`npow_nonneg` 從 `Series` 移到 `Order`（泛型） |

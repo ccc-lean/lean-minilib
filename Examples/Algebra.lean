@@ -134,6 +134,10 @@ example {R : Type} [CommRing R] (n : Nat) :
     Binomial.sumRange (fun k => Binomial.nsmul (Binomial.choose n k) (1 : R)) (n + 1)
       = npow (1 + 1 : R) n := Binomial.sum_choose n
 
+/-- 吸收恆等式：`(k + 1)·C(n + 1, k + 1) = (n + 1)·C(n, k)`。 -/
+example (n k : Nat) : (k + 1) * Binomial.choose (n + 1) (k + 1) = (n + 1) * Binomial.choose n k :=
+  Binomial.succ_mul_choose n k
+
 /-- Pascal 三角形：`C(4, 2) = 6`。 -/
 example : Binomial.choose 4 2 = 6 := rfl
 

@@ -150,4 +150,11 @@ example (xs : List Nat) (f g : Nat → Minilib.Real) :
     expectation xs (fun x => f x + g x) = expectation xs f + expectation xs g :=
   expectation_add xs f g
 
+/-- **二項分布**：機率總和為 1，期望值 `np`。 -/
+example (n : Nat) (p : Minilib.Real) : Binomial.sumRange (binomPmf n p) (n + 1) = 1 :=
+  binomPmf_sum n p
+example (n : Nat) (p : Minilib.Real) :
+    Binomial.sumRange (fun k => natCast k * binomPmf n p k) (n + 1) = natCast n * p :=
+  binom_mean n p
+
 end Examples.ProbStat

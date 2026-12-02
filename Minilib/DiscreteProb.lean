@@ -7,10 +7,12 @@
 - **n-ary 全機率公式** `p_total_list`。
 - **期望值** `expectation` 與其線性性、**Markov 不等式**、**Chebyshev 不等式**、
   平均數平移、變異數的平移與縮放。
+- **二項分布** `binomPmf`：機率非負、總和為 1（二項式定理）、**期望值 `np`**（`binom_mean`，用吸收恆等式）。
 -/
 
 import Minilib.Prob
 import Minilib.Stats
+import Minilib.Binomial
 
 set_option autoImplicit false
 
@@ -427,4 +429,49 @@ end Chebyshev
 
 end Stats
 
+/-! ## 二項分布 -/
+
+namespace Stats
+
+open Ring CommRing Field LinearOrderedField Real Binomial
+
+/-- **二項分布** `B(n, p)` 的機率質量：`P(X = k) = C(n, k)·pᵏ·(1 − p)ⁿ⁻ᵏ`。 -/
+noncomputable def binomPmf (n : Nat) (p : Real) (k : Nat) : Real := term p (1 - p) n k
+
+/-- `natCast m = m·1`。 -/
+theorem natCast_eq_nsmul (m : Nat) : natCast m = nsmul m (1 : Real) := by
+  induction m with
+  | zero => rfl
+  | succ m ih => show natCast m + 1 = nsmul m 1 + 1; rw [ih]
+
+/-- `0 ≤ p ≤ 1` ⇒ 每個機率非負。 -/
+theorem binomPmf_nonneg {p : Real} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (n k : Nat) :
+    0 ≤ binomPmf n p k := by
+  show 0 ≤ nsmul (choose n k) (npow p k * npow (1 - p) (n - k))
+  rw [nsmul_eq_mul, ← natCast_eq_nsmul]
+  exact mul_nonneg (natCast_nonneg _)
+    (mul_nonneg (npow_nonneg hp0 k) (npow_nonneg (sub_nonneg hp1) (n - k)))
+
+/-- 機率總和為 1：`Σ_k C(n, k)·pᵏ·(1 − p)ⁿ⁻ᵏ = (p + (1 − p))ⁿ = 1`（二項式定理）。 -/
+theorem binomPmf_sum (n : Nat) (p : Real) : sumRange (binomPmf n p) (n + 1) = 1 := by
+  show sumRange (term p (1 - p) n) (n + 1) = 1
+  rw [← binomial, add_comm, sub_add_cancel, one_npow]
+
+/-- **二項分布的期望值** `E[X] = Σ_k k·P(X = k) = np`。 -/
+theorem binom_mean (n : Nat) (p : Real) :
+    sumRange (fun k => natCast k * binomPmf n p k) (n + 1) = natCast n * p := by
+  cases n with
+  | zero =>
+    show (0 : Real) + natCast 0 * binomPmf 0 p 0 = natCast 0 * p
+    rw [show natCast 0 = (0 : Real) from rfl, zero_mul, zero_mul, add_zero]
+  | succ m =>
+    have h := sum_nsmul_term p (1 - p) m
+    rw [add_comm p (1 - p), sub_add_cancel, one_npow, mul_one] at h
+    rw [natCast_eq_nsmul, ← nsmul_eq_mul, ← h]
+    apply sumRange_congr
+    intro k _
+    show natCast k * term p (1 - p) (m + 1) k = nsmul k (term p (1 - p) (m + 1) k)
+    rw [natCast_eq_nsmul, ← nsmul_eq_mul]
+
+end Stats
 end Minilib

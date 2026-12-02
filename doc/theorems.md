@@ -20,16 +20,16 @@
 | 7 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 87 |
 | 8 | [`Minilib.GroupHom`](../Minilib/GroupHom.lean) | 11 |
 | 9 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
-| 10 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 23 |
+| 10 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 27 |
 | 11 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 51 |
-| 12 | [`Minilib.Order`](../Minilib/Order.lean) | 99 |
+| 12 | [`Minilib.Order`](../Minilib/Order.lean) | 100 |
 | 13 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
 | 14 | [`Minilib.Limits`](../Minilib/Limits.lean) | 52 |
 | 15 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 26 |
 | 16 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 27 |
 | 17 | [`Minilib.Convex`](../Minilib/Convex.lean) | 5 |
 | 18 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 26 |
-| 19 | [`Minilib.Series`](../Minilib/Series.lean) | 53 |
+| 19 | [`Minilib.Series`](../Minilib/Series.lean) | 52 |
 | 20 | [`Minilib.Contraction`](../Minilib/Contraction.lean) | 7 |
 | 21 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
 | 22 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
@@ -37,10 +37,10 @@
 | 24 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
 | 25 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
 | 26 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
-| 27 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 31 |
+| 27 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 36 |
 | 28 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
 
-統計：定理 811、定義 114、類別 8、結構 1、實例 23、公理 4。
+統計：定理 819、定義 115、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -584,6 +584,15 @@
 | `Binomial.one_npow` | 定理 | `1ⁿ = 1`。 |
 | **`Binomial.sum_choose`** | 定理 | **二項式係數和**：`Σ_{k=0}^{n} C(n, k) = 2ⁿ`（在任意交換環中，`2 = 1 + 1`）。 |
 
+### 吸收恆等式與平均
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Binomial.succ_mul_choose`** | 定理 | **吸收恆等式**：`(k + 1)·C(n + 1, k + 1) = (n + 1)·C(n, k)`。 |
+| `Binomial.nsmul_eq_mul` | 定理 | `m·x = (m·1)·x`。 |
+| `Binomial.nsmul_mul` | 定理 | `(ab)·x = a·(b·x)`。 |
+| **`Binomial.sum_nsmul_term`** | 定理 | **二項式的「平均」恆等式**：`Σ k·C(n+1, k)·aᵏ·bⁿ⁺¹⁻ᵏ = (n+1)·a·(a + b)ⁿ`。 |
+
 ---
 
 ## 11. Minilib.Matrix
@@ -679,6 +688,7 @@
 | `LinearOrderedField.neg_nonneg` | 定理 | 非正數的相反數非負。 |
 | `LinearOrderedField.mul_le_mul_right` | 定理 | 右乘法保序（由左乘法保序與交換律）。 |
 | `LinearOrderedField.mul_nonneg` | 定理 | 非負數相乘非負。 |
+| `LinearOrderedField.npow_nonneg` | 定理 | 非負數的冪非負。 |
 | `LinearOrderedField.mul_pos` | 定理 | 正數相乘為正。 |
 | `LinearOrderedField.add_nonneg` | 定理 | 非負數相加非負。 |
 | `LinearOrderedField.le_add_of_nonneg_right` | 定理 | 右加非負數不改變大小。 |
@@ -1190,7 +1200,6 @@
 | 名稱 | 種類 | 說明 |
 |---|---|---|
 | `Series.abs_npow` | 定理 | `\|xⁿ\| = \|x\|ⁿ`。 |
-| `Series.npow_nonneg` | 定理 |  |
 | `Series.npow_tendsto_zero` | 定理 | `0 ≤ s < 1` ⇒ `sⁿ → 0`：遞減有界收斂到 `L`，且 `L = s·L`，所以 `L = 0`。 |
 | `Series.partialSum_geom` | 定理 | 有限幾何和：`(Σ_{k<n} rᵏ)·(1 − r) = 1 − rⁿ`。 |
 | **`Series.hasSum_geom`** | 定理 | **幾何級數**：`\|r\| < 1` ⇒ `Σ rⁿ = 1/(1 − r)`。 |
@@ -1575,6 +1584,16 @@
 | `Stats.mean_const_mul` | 定理 | `mean(c·x) = c·mean(x)`。 |
 | **`Stats.variance_add_const`** | 定理 | **變異數平移不變**：`Var(X + c) = Var(X)`。 |
 | **`Stats.variance_const_mul`** | 定理 | **變異數的縮放**：`Var(cX) = c²·Var(X)`。 |
+
+### 二項分布
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Stats.binomPmf`** | 定義 | **二項分布** `B(n, p)` 的機率質量：`P(X = k) = C(n, k)·pᵏ·(1 − p)ⁿ⁻ᵏ`。 |
+| `Stats.natCast_eq_nsmul` | 定理 | `natCast m = m·1`。 |
+| `Stats.binomPmf_nonneg` | 定理 | `0 ≤ p ≤ 1` ⇒ 每個機率非負。 |
+| `Stats.binomPmf_sum` | 定理 | 機率總和為 1：`Σ_k C(n, k)·pᵏ·(1 − p)ⁿ⁻ᵏ = (p + (1 − p))ⁿ = 1`（二項式定理）。 |
+| **`Stats.binom_mean`** | 定理 | **二項分布的期望值** `E[X] = Σ_k k·P(X = k) = np`。 |
 
 ---
 

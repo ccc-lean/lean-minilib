@@ -428,6 +428,7 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `Binomial.choose` | `Nat.choose` | 同樣是 Pascal 遞迴 |
 | `Binomial.choose_symm` | `Nat.choose_symm` | |
 | `Binomial.sum_choose` | `Nat.sum_range_choose` | |
+| `Binomial.succ_mul_choose` | `Nat.add_one_mul_choose_eq` | |
 | `Binomial.geom_sum` | `mul_neg_geom_sum` | 同樣是無除法形式 |
 | `Series.gauss_sum` | `Finset.sum_range_id_mul_two` | |
 | `Point.apollonius` | `EuclideanGeometry.dist_sq_add_dist_sq_eq_two_mul_dist_midpoint_sq_add_half_dist_sq` | Mathlib 寫成 `2PM² + AB²/2` |
@@ -450,3 +451,4 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `ProbSpace.p_union_le` | `MeasureTheory.measure_union_le` | Mathlib 對外測度 |
 | `Stats.markov` | `MeasureTheory.mul_meas_ge_le_integral` | |
 | `Stats.chebyshev` | `ProbabilityTheory.meas_ge_le_variance_div_sq` | |
+| `Stats.binom_mean` | `ProbabilityTheory.integral_of_hasLaw_binomial` | Mathlib 用測度與積分 |

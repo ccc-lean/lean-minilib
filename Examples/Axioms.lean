@@ -37,6 +37,7 @@ import Minilib
 #print axioms Minilib.RealAnalysis.rolle
 #print axioms Minilib.RealAnalysis.MVT
 #print axioms Minilib.ProbSpace.p_compl
+#print axioms Minilib.Stats.binom_mean
 #print axioms Minilib.Real.sqrt_add_le
 #print axioms Minilib.RealAnalysis.odd_degree_root
 #print axioms Minilib.Poly.card_roots_le
