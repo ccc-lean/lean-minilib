@@ -118,4 +118,8 @@ example (birthMonth : Fin 13 → Fin 12) : ∃ i j, i ≠ j ∧ birthMonth i = b
 example (M : Minilib.MeasureTheory.SigmaAlgebra Nat) (A : Nat → Set Nat) (hA : ∀ n, M.meas (A n)) :
     M.meas (Minilib.MeasureTheory.iInter A) := M.iInter_meas A hA
 
+/-- **測度的單調性**（v1.90）。 -/
+example (M : Minilib.MeasureTheory.SigmaAlgebra Nat) (m : Minilib.MeasureTheory.FiniteMeasure M)
+    (s t : Set Nat) (hs : M.meas s) (ht : M.meas t) (h : s ⊆ t) : m.μ s ≤ m.μ t := m.mono hs ht h
+
 end Examples.Set

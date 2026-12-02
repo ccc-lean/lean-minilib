@@ -34,6 +34,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Perfect` | **因數和 `σ`** 與 **完全數（Euclid）**：`2ᵏ⁺¹ − 1` 質數 ⇒ `σ(2ᵏ(2ᵏ⁺¹ − 1)) = 2·2ᵏ(2ᵏ⁺¹ − 1)`；`σ(2ᵏq) = (2ᵏ⁺¹ − 1)(1 + q)` | 0 |
 | `Minilib.Set` | 謂詞式集合 `α → Prop`：併、交、補、差、映像、原像 | 0 |
 | `Minilib.SigmaAlgebra` | **測度論 (1)**：**σ-代數**（含全集、對補集與可數聯集封閉）；可數聯集／交集 `iUnion`、`iInter`；空集、有限聯集／交集、差集、可數交集可測 | 0 |
+| `Minilib.Measure` | **測度論 (2)**：**有限測度**（可數可加）；有限可加、單調、`μ(B \ A) = μB − μA`、次可加 | 0 |
 | `Minilib.Function` | 單射、滿射、雙射、合成、反函數、與 `image`／`preimage` 的關係、**Cantor 定理** | 0 |
 | `Minilib.SetTheory` | **Knaster–Tarski 不動點定理**（集合版）、**Schröder–Bernstein 定理**、**可數性**（`ℕ × ℕ ≅ ℕ`、`ℤ ≅ ℕ`、可數個可數集的併可數、`Set ℕ` 不可數） | 0 |
 | `Minilib.Finite` | **鴿籠原理**：`Fin n → Fin m` 單射 ⇒ `n ≤ m`、碰撞形式 | 0 |
@@ -144,6 +145,8 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 flowchart LR
   Logic --> Set
   Set --> SigmaAlgebra
+  SigmaAlgebra --> Measure
+  Series --> Measure
   Logic --> NumberTheory
   Set --> Function
   Function --> SetTheory
