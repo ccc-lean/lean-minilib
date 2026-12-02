@@ -392,6 +392,10 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `Exp.deriv_exp` | `Real.hasDerivAt_exp` | |
 | `Exp.exp_add` | `Real.exp_add` | |
 | `Exp.exp_pos` | `Real.exp_pos` | |
+| `Log.log` | `Real.log` | Mathlib 對 `x ≤ 0` 取 `log \|x\|`，本庫取 `0` |
+| `Log.log_mul` | `Real.log_mul` | |
+| `Log.deriv_log` | `Real.hasDerivAt_log` | |
+| `deriv_inverse_local` | `HasStrictDerivAt.to_localInverse` | |
 | `Contraction.contraction_fixed` | `ContractingWith.exists_fixedPoint` | Mathlib 對完備度量空間 |
 | `Series.alternating_series` | `Antitone.tendsto_alternating_series_of_tendsto_zero` | |
 | `Series.cauchy_schwarz_sum` | `Finset.sum_mul_sq_le_sq_mul_sq` | |

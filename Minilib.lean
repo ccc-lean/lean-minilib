@@ -19,6 +19,7 @@ import Minilib.Sequence
 import Minilib.Series
 import Minilib.Contraction
 import Minilib.Exp
+import Minilib.Log
 import Minilib.PolyCalculus
 import Minilib.Geometry
 import Minilib.VectorCalculus

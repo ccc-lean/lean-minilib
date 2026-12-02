@@ -787,27 +787,36 @@ theorem continuousAt_of_deriv {f : F → F} {a f' : F}
     (hf : HasDerivAt f a f') : ContinuousAt f a :=
   deriv_continuous hf
 
-/-- **反函數的導數**：`g` 是 `f` 的右反函數（`f(g y) = y`）、`g(f a) = a`、`g` 在 `f a` 連續、
+/-- **反函數的導數**（局部版）：在 `f a` 附近 `f(g y) = y`、`g(f a) = a`、`g` 在 `f a` 連續、
     `f'(a) ≠ 0` ⇒ `g'(f a) = 1/f'(a)`。
     差商 `(g y − a)/(y − f a)` 等於 `f` 的差商在 `g y` 處的倒數；由 `f(g y) = y` 可知
-    `y ≠ f a ⇒ g y ≠ a`，所以不必另設單射。 -/
-theorem deriv_inverse {f g : F → F} {a f' : F} (hf : HasDerivAt f a f') (hf' : f' ≠ 0)
-    (hfg : ∀ y, f (g y) = y) (hga : g (f a) = a) (hgc : ContinuousAt g (f a)) :
-    HasDerivAt g (f a) (inv f') := by
-  have hne : ∀ y, y ≠ f a → g y ≠ a := fun y hy h => hy (by rw [← hfg y, h])
+    `y ≠ f a ⇒ g y ≠ a`，所以不必另設單射。只在 `f a` 附近成立即可（例如 `log` 只定義在正數上）。 -/
+theorem deriv_inverse_local {f g : F → F} {a f' r : F} (hf : HasDerivAt f a f') (hf' : f' ≠ 0)
+    (hr : 0 < r) (hfg : ∀ y, abs (y - f a) < r → f (g y) = y) (hga : g (f a) = a)
+    (hgc : ContinuousAt g (f a)) : HasDerivAt g (f a) (inv f') := by
+  have hne : ∀ y, y ≠ f a → abs (y - f a) < r → g y ≠ a :=
+    fun y hy hyr h => hy (by rw [← hfg y hyr, h])
   -- `f` 的差商在 `g y` 處取值，當 `y → f a` 時趨近 `f'`
   have hcomp : TendsTo (fun y => (f (g y) - f a) / (g y - a)) (f a) f' := by
     intro ε hε
     obtain ⟨δ, hδ, hb⟩ := hf ε hε
     obtain ⟨η, hη, hc⟩ := hgc δ hδ
-    refine ⟨η, hη, fun y hy hd => ?_⟩
-    have h1 : abs (g y - a) < δ := by have := hc y hy hd; rwa [hga] at this
-    exact hb (g y) (hne y hy) h1
-  refine tendsTo_congr (fun y hy => ?_) (lim_inv hcomp hf')
-  have hd1 : g y - a ≠ 0 := fun h => hne y hy (sub_eq_zero h)
-  have hd2 : f (g y) - f a ≠ 0 := fun h => hy (by rw [← hfg y]; exact sub_eq_zero h)
+    refine ⟨min η r, lt_min hη hr, fun y hy hd => ?_⟩
+    have h1 : abs (g y - a) < δ := by
+      have := hc y hy (lt_of_lt_of_le hd (min_le_left _ _)); rwa [hga] at this
+    exact hb (g y) (hne y hy (lt_of_lt_of_le hd (min_le_right _ _))) h1
+  refine tendsTo_congr_near hr (fun y hy hyr => ?_) (lim_inv hcomp hf')
+  have hd1 : g y - a ≠ 0 := fun h => hne y hy hyr (sub_eq_zero h)
+  have hd2 : f (g y) - f a ≠ 0 := fun h => hy (by rw [← hfg y hyr]; exact sub_eq_zero h)
   show inv ((f (g y) - f a) / (g y - a)) = (g y - g (f a)) / (y - f a)
-  rw [hga, ← div_eq_inv_div hd1 hd2, hfg y]
+  rw [hga, ← div_eq_inv_div hd1 hd2, hfg y hyr]
+
+/-- **反函數的導數**：`g` 是 `f` 的右反函數（`f(g y) = y`）、`g(f a) = a`、`g` 在 `f a` 連續、
+    `f'(a) ≠ 0` ⇒ `g'(f a) = 1/f'(a)`。 -/
+theorem deriv_inverse {f g : F → F} {a f' : F} (hf : HasDerivAt f a f') (hf' : f' ≠ 0)
+    (hfg : ∀ y, f (g y) = y) (hga : g (f a) = a) (hgc : ContinuousAt g (f a)) :
+    HasDerivAt g (f a) (inv f') :=
+  deriv_inverse_local hf hf' zero_lt_one (fun y _ => hfg y) hga hgc
 
 end LinearOrderedField
 

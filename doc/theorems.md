@@ -25,7 +25,7 @@
 | 12 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 64 |
 | 13 | [`Minilib.Order`](../Minilib/Order.lean) | 100 |
 | 14 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
-| 15 | [`Minilib.Limits`](../Minilib/Limits.lean) | 52 |
+| 15 | [`Minilib.Limits`](../Minilib/Limits.lean) | 53 |
 | 16 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 26 |
 | 17 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 27 |
 | 18 | [`Minilib.Convex`](../Minilib/Convex.lean) | 5 |
@@ -33,16 +33,17 @@
 | 20 | [`Minilib.Series`](../Minilib/Series.lean) | 52 |
 | 21 | [`Minilib.Contraction`](../Minilib/Contraction.lean) | 7 |
 | 22 | [`Minilib.Exp`](../Minilib/Exp.lean) | 20 |
-| 23 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
-| 24 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
-| 25 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
-| 26 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
-| 27 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
-| 28 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
-| 29 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 36 |
-| 30 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
+| 23 | [`Minilib.Log`](../Minilib/Log.lean) | 13 |
+| 24 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
+| 25 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
+| 26 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
+| 27 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
+| 28 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
+| 29 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
+| 30 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 36 |
+| 31 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
 
-統計：定理 880、定義 130、類別 8、結構 1、實例 23、公理 4。
+統計：定理 893、定義 131、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -1026,7 +1027,8 @@
 | `LinearOrderedField.continuousAt_local_bound` | 定理 | 連續點的局部上界。 |
 | **`LinearOrderedField.continuousAt_gap`** | 定理 | **局部正間隙**：若 `f x < M` 且 `f` 在 `x` 連續，則在 `x` 附近 `f` 被某個嚴格小於 `M` 的常數 `C` 控制。 |
 | `LinearOrderedField.continuousAt_of_deriv` | 定理 | 可微 ⇒ 連續。 |
-| **`LinearOrderedField.deriv_inverse`** | 定理 | **反函數的導數**：`g` 是 `f` 的右反函數（`f(g y) = y`）、`g(f a) = a`、`g` 在 `f a` 連續、 `f'(a) ≠ 0` ⇒ `g'(f a) = 1/f'(a)`。 差商 `(g y − a)/(y − f a)` 等於 `f` 的差商在 `g y` 處的倒數；由 `f(g y) = y` 可知 `y ≠ f a ⇒ g y ≠ a`，所以不必另設單射。 |
+| **`LinearOrderedField.deriv_inverse_local`** | 定理 | **反函數的導數**（局部版）：在 `f a` 附近 `f(g y) = y`、`g(f a) = a`、`g` 在 `f a` 連續、 `f'(a) ≠ 0` ⇒ `g'(f a) = 1/f'(a)`。 差商 `(g y − a)/(y − f a)` 等於 `f` 的差商在 `g y` 處的倒數；由 `f(g y) = y` 可知 `y ≠ f a ⇒ g y ≠ a`，所以不必另設單射。只在 `f a` 附近成立即可（例如 `log` 只定義在正數上）。 |
+| **`LinearOrderedField.deriv_inverse`** | 定理 | **反函數的導數**：`g` 是 `f` 的右反函數（`f(g y) = y`）、`g(f a) = a`、`g` 在 `f a` 連續、 `f'(a) ≠ 0` ⇒ `g'(f a) = 1/f'(a)`。 |
 
 ---
 
@@ -1363,7 +1365,27 @@
 
 ---
 
-## 23. Minilib.PolyCalculus
+## 23. Minilib.Log
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Log.exp_injective` | 定理 | `exp` 是單射。 |
+| `Log.exp_le_exp` | 定理 | `exp` 遞增（非嚴格）。 |
+| `Log.exp_continuousOn` | 定理 | `exp` 處處連續。 |
+| **`Log.exists_exp_eq`** | 定理 | **每個正數都是 `exp` 的值**：`y ≥ 1` 時在 `[0, y]` 上用 IVT（`exp y ≥ 1 + y ≥ y`）； `y < 1` 時對 `1/y` 求原像再取負號。 |
+| **`Log.log`** | 定義 | **自然對數**：`y > 0` 時是 `exp x = y` 的唯一解；`y ≤ 0` 時定義為 `0`。 |
+| `Log.exp_log` | 定理 | `exp (log y) = y`（`y > 0`）。 |
+| `Log.log_exp` | 定理 | `log (exp x) = x`。 |
+| `Log.log_one` | 定理 |  |
+| **`Log.log_mul`** | 定理 | **`log(xy) = log x + log y`**。 |
+| `Log.log_inv` | 定理 | `log(1/y) = −log y`。 |
+| **`Log.log_lt_log`** | 定理 | **`log` 嚴格遞增**。 |
+| `Log.log_continuousAt` | 定理 | `log` 在正數處連續：`exp(v − ε) < y < exp(v + ε)` ⇒ `\|log y − v\| < ε`。 |
+| **`Log.deriv_log`** | 定理 | **`log' = 1/x`**（`x > 0`）：`exp` 的局部反函數求導。 |
+
+---
+
+## 24. Minilib.PolyCalculus
 
 ### 連續與導數
 
@@ -1396,7 +1418,7 @@
 
 ---
 
-## 24. Minilib.Geometry
+## 25. Minilib.Geometry
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1483,7 +1505,7 @@
 
 ---
 
-## 25. Minilib.VectorCalculus
+## 26. Minilib.VectorCalculus
 
 ### 平面曲線
 
@@ -1538,7 +1560,7 @@
 
 ---
 
-## 26. Minilib.FDeriv
+## 27. Minilib.FDeriv
 
 ### 一維輔助：導數 ⇔ 線性誤差界
 
@@ -1596,7 +1618,7 @@
 
 ---
 
-## 27. Minilib.Prob
+## 28. Minilib.Prob
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1637,7 +1659,7 @@
 
 ---
 
-## 28. Minilib.Stats
+## 29. Minilib.Stats
 
 ### 有限統計
 
@@ -1669,7 +1691,7 @@
 
 ---
 
-## 29. Minilib.DiscreteProb
+## 30. Minilib.DiscreteProb
 
 ### 均勻分佈：`ProbSpace` 公理的具體模型
 
@@ -1734,7 +1756,7 @@
 
 ---
 
-## 30. Minilib.Complex
+## 31. Minilib.Complex
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

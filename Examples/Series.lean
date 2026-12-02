@@ -41,6 +41,13 @@ example (x y : Minilib.Real) : exp (x + y) = exp x * exp y := Exp.exp_add x y
 example (x : Minilib.Real) : 0 < exp x := Exp.exp_pos x
 example (x y : Minilib.Real) (h : x < y) : exp x < exp y := Exp.exp_lt_exp h
 
+/-- **`log`**：`exp` 的反函數、`log(xy) = log x + log y`、`log' = 1/x`。 -/
+example (y : Minilib.Real) (hy : 0 < y) : exp (Log.log y) = y := Log.exp_log hy
+example (x y : Minilib.Real) (hx : 0 < x) (hy : 0 < y) :
+    Log.log (x * y) = Log.log x + Log.log y := Log.log_mul hx hy
+example (y : Minilib.Real) (hy : 0 < y) :
+    LinearOrderedField.HasDerivAt Log.log y (Field.inv y) := Log.deriv_log hy
+
 /-- **ODE 唯一性**：`f' = k·f` 的解必為 `f(0)·exp(k·x)`。 -/
 example (f : Minilib.Real → Minilib.Real) (k : Minilib.Real)
     (hf : ∀ t, LinearOrderedField.HasDerivAt f t (k * f t)) (x : Minilib.Real) :
