@@ -143,6 +143,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.ExpLogIntegral` | **`∫ₐᵇ eˣ = eᵇ − eᵃ`**、**`∫₁ˣ log t dt = x log x − x + 1`**（`(t log t − t)' = log t`） | 0 |
 | `Minilib.SinSqIntegral` | **倍角公式** `sin 2x = 2 sin x cos x`、`cos 2x = 1 − 2 sin² x`；**`∫₀^π sin² = π/2`** | 0 |
 | `Minilib.FourierOrtho` | **Fourier 分析 (1)：三角函數系的正交性**——`[0, 2π]` 上 `∫ sin(mx)sin(nx) = ∫ cos(mx)cos(nx) = 0`（`m ≠ n`）、`∫ sin(mx)cos(nx) = 0`、`∫ sin²(nx) = π` | 0 |
+| `Minilib.FourierBessel` | **Fourier 分析 (2)：Bessel 不等式**——連續函數以 `∫₀^{2π} fg` 成為內積空間、`sin((m+1)x)/√π`、`cos((m+1)x)/√π` 標準正交、`Σ ⟨f, eₖ⟩² ≤ ∫₀^{2π} f²` | 0 |
 | `Minilib.SinPowIntegral` | **`∫₀^π sinⁿ` 的遞迴公式** `(n + 2)Iₙ₊₂ = (n + 1)Iₙ`（分部積分；Wallis 的基礎）、`I₀ = π`、`I₁ = 2`、`2I₂ = π`、`3I₃ = 4` | 0 |
 | `Minilib.WallisPrep` | `Iₙ = ∫₀^π sinⁿ` **遞減**，**封閉形式** `I₂ₖ = π·Π (2j+1)/(2j+2)`、`I₂ₖ₊₁ = 2·Π (2j+2)/(2j+3)` | 0 |
 | `Minilib.Wallis` | **Wallis 乘積** `Π_{j<k} (2j+2)²/((2j+1)(2j+3)) → π/2`（`I₂ₖ₊₂ ≤ I₂ₖ₊₁ ≤ I₂ₖ` 夾擠） | 0 |
@@ -388,6 +389,8 @@ flowchart LR
   LogIntegral --> ExpLogIntegral
   Substitution --> SinSqIntegral
   SinSqIntegral --> FourierOrtho
+  FourierOrtho --> FourierBessel
+  InnerProduct --> FourierBessel
   Polar --> FourierOrtho
   SinSqIntegral --> SinPowIntegral
   SinPowIntegral --> WallisPrep

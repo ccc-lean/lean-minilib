@@ -75,4 +75,11 @@ example {V : Type} [Minilib.Functional.InnerVS V] (e : Nat → V)
       (Minilib.Functional.InnerVS.lsum (fun i => Minilib.Functional.InnerVS.inner u (e i)) e n))) (e j) = 0 :=
   Minilib.Functional.InnerVS.proj_orth e horth u n j hj
 
+/-- **Fourier 係數的 Bessel 不等式**（v1.131）。 -/
+example (f : Minilib.FTC.CFun) (n : Nat) :
+    Minilib.Series.partialSum (fun k => Minilib.Functional.InnerVS.inner f (Minilib.FTC.trigBasis k)
+      * Minilib.Functional.InnerVS.inner f (Minilib.FTC.trigBasis k)) n
+      ≤ Minilib.Integral.integral (fun x => f.1 x * f.1 x) 0 (Minilib.Trig.pi + Minilib.Trig.pi) :=
+  Minilib.FTC.fourier_bessel f n
+
 end Examples.Topology

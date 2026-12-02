@@ -102,6 +102,7 @@ import Minilib.IntegralTest
 import Minilib.LatticeRiemann
 import Minilib.SinPowIntegral
 import Minilib.FourierOrtho
+import Minilib.FourierBessel
 import Minilib.WallisPrep
 import Minilib.Wallis
 import Minilib.Fubini
