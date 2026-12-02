@@ -604,6 +604,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 
 **無新增公理**（補集的補集用排中律）。
 
+## 16.8 Carathéodory 定理（`Minilib/CaraTheorem.lean`）
+
+**無新增公理**（用到完備性：單調收斂）。
+
 ## 已知可再緊縮處
 
 - 環的 `right_distrib` 可由 `left_distrib`＋`mul_comm` 導出（僅在交換環中）；

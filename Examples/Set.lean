@@ -145,4 +145,8 @@ example (m : Minilib.MeasureTheory.OuterMeasure Nat) (s t : Set Nat) :
 example (m : Minilib.MeasureTheory.OuterMeasure Nat) (s t : Set Nat) (hs : m.IsCara s) (ht : m.IsCara t) :
     m.IsCara (s ∪ t) := m.isCara_union hs ht
 
+/-- **Carathéodory 定理**（v1.96）。 -/
+example (m : Minilib.MeasureTheory.OuterMeasure Nat) : Minilib.MeasureTheory.FiniteMeasure m.caraSigma :=
+  m.toMeasure
+
 end Examples.Set
