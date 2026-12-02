@@ -129,6 +129,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 **無新增公理**，只依賴 `Algebra`。矩陣是 `Fin n → Fin n → R`；單位矩陣用 `Fin` 的可判定相等
 （Lean core 的 `DecidableEq (Fin n)`）。
 
+## 6.7 一般行列式（`Minilib/Det.lean`）
+
+**無新增公理。** 行列式以 Laplace 展開遞迴定義；`det_three` 直接由定義展開（`show` 化成多項式）。
+
 ## 7. 多項式（`Minilib/Polynomial.lean`）
 
 **無新增公理**，只依賴 `Algebra`。交換環 `R` 上的多項式為係數串列

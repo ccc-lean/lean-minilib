@@ -76,6 +76,8 @@ import Minilib
 #print axioms Minilib.Matrix.mul_assoc
 #print axioms Minilib.Matrix.det2_mul
 #print axioms Minilib.Matrix.det3_mul
+#print axioms Minilib.Matrix.det_update_row
+#print axioms Minilib.Matrix.det_lower_triangular
 #print axioms Minilib.Matrix.cramer2
 #print axioms Minilib.Point.circumcenter_exists
 #print axioms Minilib.Point.apollonius

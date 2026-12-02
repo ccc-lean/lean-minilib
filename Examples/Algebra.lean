@@ -171,6 +171,16 @@ example {R : Type} [CommRing R] (A B : Matrix.Mat 2 R) :
 example {R : Type} [CommRing R] (A : Matrix.Mat 2 R) :
     A * Matrix.adj2 A = Matrix.smul (Matrix.det2 A) Matrix.one := Matrix.mul_adj2 A
 
+/-- **一般 `n×n` 行列式**（Laplace 展開）：每列線性、`det I = 1`、與 2×2、3×3 公式一致。 -/
+example {R : Type} [CommRing R] (n : Nat) : Matrix.det n (Matrix.one : Matrix.Mat n R) = 1 :=
+  Matrix.det_one n
+example {R : Type} [CommRing R] (A : Matrix.Mat 3 R) : Matrix.det 3 A = Matrix.det3 A :=
+  Matrix.det_three A
+example {R : Type} [CommRing R] (n : Nat) (A : Matrix.Mat n R) (r : Fin n) (c : R) (u v : Fin n → R) :
+    Matrix.det n (Matrix.updateRow A r (fun k => c * u k + v k))
+      = c * Matrix.det n (Matrix.updateRow A r u) + Matrix.det n (Matrix.updateRow A r v) :=
+  Matrix.det_update_row n A r c u v
+
 /-- **3×3 行列式乘法性**。 -/
 example {R : Type} [CommRing R] (A B : Matrix.Mat 3 R) :
     Matrix.det3 (A * B) = Matrix.det3 A * Matrix.det3 B := Matrix.det3_mul A B

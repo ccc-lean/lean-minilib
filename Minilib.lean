@@ -13,6 +13,7 @@ import Minilib.FiniteGroup
 import Minilib.Polynomial
 import Minilib.Binomial
 import Minilib.Matrix
+import Minilib.Det
 import Minilib.Calculus
 import Minilib.Sqrt
 import Minilib.Convex

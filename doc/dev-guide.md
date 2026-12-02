@@ -447,6 +447,10 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `Matrix.transpose_mul` | `Matrix.transpose_mul` | 同名 |
 | `Matrix.sumFin_comm` | `Finset.sum_comm` | |
 | `Matrix.det2_mul`、`det3_mul` | `Matrix.det_mul` | Mathlib 對一般 `n` |
+| `Matrix.det` | `Matrix.det` | Mathlib 用 Leibniz 公式（對排列求和），本庫用 Laplace 展開 |
+| `Matrix.skip` | `Fin.succAbove` | |
+| `Matrix.det_update_row` | `Matrix.det_updateRow_add`、`det_updateRow_smul` | |
+| `Matrix.det_lower_triangular` | `Matrix.det_of_lowerTriangular` | |
 | `Matrix.detRows_lc_left` 等 | `Matrix.det_updateRow_add`、`det_updateRow_smul` | |
 | `Matrix.detRows_self_left` 等 | `Matrix.det_zero_of_row_eq` | |
 | `Matrix.det2_transpose`、`det3_transpose` | `Matrix.det_transpose` | |
