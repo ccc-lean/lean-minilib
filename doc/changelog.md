@@ -235,3 +235,4 @@
 | v1.126 | **一般拓樸 (2)。** **`CompactInterval`** 新模組——**`compact_Icc`**（`[a, b]` 緊緻）、**`subspace`**（子空間拓樸）、`continuous_val`。行數 24,979 → 25,052 |
 | v1.127 | **一般拓樸 (3)：連通。** **`Connected`** 新模組——**`IsConnected`**、**`connected_image`**、`interval_in_U`、**`connected_Icc`**。行數 25,052 → 25,119 |
 | v1.128 | **泛函分析 (2)：Banach 不動點定理。** **`BanachFixed`** 新模組——`iter`、`dist_step`、`dist_far`、`norm_zero'`、**`banach_fixed_point`**。行數 25,119 → 25,255 |
+| v1.129 | **泛函分析 (3)：絕對收斂的級數。** **`BanachSeries`** 新模組——`vsum`、`sub_add_right`、`norm_vsum_tail`、**`abs_convergent`**。行數 25,255 → 25,320 |

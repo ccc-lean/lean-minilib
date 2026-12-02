@@ -62,4 +62,10 @@ example {V : Type} [Minilib.Functional.NormedVS V] (hC : Minilib.Functional.Norm
     ∃ x, T x = x ∧ (∀ y, T y = y → y = x) ∧ Minilib.Functional.NormedVS.Tendsto (Minilib.Functional.NormedVS.iter T x0) x :=
   Minilib.Functional.NormedVS.banach_fixed_point hC hT hk0 hk1 x0
 
+/-- **絕對收斂 ⇒ 收斂**（v1.129）。 -/
+example {V : Type} [Minilib.Functional.NormedVS V] (hC : Minilib.Functional.NormedVS.Complete V) (u : Nat → V)
+    (S : Minilib.Real) (hS : Minilib.Series.HasSum (fun i => Minilib.Functional.NormedVS.norm (u i)) S) :
+    ∃ L, Minilib.Functional.NormedVS.Tendsto (Minilib.Functional.NormedVS.vsum u) L :=
+  Minilib.Functional.NormedVS.abs_convergent hC hS
+
 end Examples.Topology
