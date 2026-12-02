@@ -114,4 +114,8 @@ example (n m : Nat) (f : Fin n → Fin m) (hf : Function.Injective f) : n ≤ m 
 example (birthMonth : Fin 13 → Fin 12) : ∃ i j, i ≠ j ∧ birthMonth i = birthMonth j :=
   pigeonhole birthMonth (by decide)
 
+/-- **σ-代數對可數交集封閉**（v1.89）。 -/
+example (M : Minilib.MeasureTheory.SigmaAlgebra Nat) (A : Nat → Set Nat) (hA : ∀ n, M.meas (A n)) :
+    M.meas (Minilib.MeasureTheory.iInter A) := M.iInter_meas A hA
+
 end Examples.Set

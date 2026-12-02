@@ -33,6 +33,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Mersenne` | **Mersenne／Fermat 質數的必要條件**：`2ⁿ − 1` 質數 ⇒ `n` 質數；`2ⁿ + 1` 質數 ⇒ `n` 沒有大於 1 的奇因數 | 0 |
 | `Minilib.Perfect` | **因數和 `σ`** 與 **完全數（Euclid）**：`2ᵏ⁺¹ − 1` 質數 ⇒ `σ(2ᵏ(2ᵏ⁺¹ − 1)) = 2·2ᵏ(2ᵏ⁺¹ − 1)`；`σ(2ᵏq) = (2ᵏ⁺¹ − 1)(1 + q)` | 0 |
 | `Minilib.Set` | 謂詞式集合 `α → Prop`：併、交、補、差、映像、原像 | 0 |
+| `Minilib.SigmaAlgebra` | **測度論 (1)**：**σ-代數**（含全集、對補集與可數聯集封閉）；可數聯集／交集 `iUnion`、`iInter`；空集、有限聯集／交集、差集、可數交集可測 | 0 |
 | `Minilib.Function` | 單射、滿射、雙射、合成、反函數、與 `image`／`preimage` 的關係、**Cantor 定理** | 0 |
 | `Minilib.SetTheory` | **Knaster–Tarski 不動點定理**（集合版）、**Schröder–Bernstein 定理**、**可數性**（`ℕ × ℕ ≅ ℕ`、`ℤ ≅ ℕ`、可數個可數集的併可數、`Set ℕ` 不可數） | 0 |
 | `Minilib.Finite` | **鴿籠原理**：`Fin n → Fin m` 單射 ⇒ `n ≤ m`、碰撞形式 | 0 |
@@ -142,6 +143,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 ```mermaid
 flowchart LR
   Logic --> Set
+  Set --> SigmaAlgebra
   Logic --> NumberTheory
   Set --> Function
   Function --> SetTheory

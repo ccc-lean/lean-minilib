@@ -572,6 +572,14 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 質數 `Prime`、階乘 `fact`、`exists_prime_dvd`、**`exists_prime_gt`（質數無限多）**；整除沿用 Lean core。
 **Euler 定理** `euler`（v1.10）：排列用 core 的 `List.Perm`（`List.perm_ext_iff_of_nodup`），模反元素由 Bézout 得到。
 
+## 16. 測度論
+
+測度取**實數值、有限**，不引入廣義實數（見 `roadmap.md`「測度論（v1.89 起）」）。
+
+## 16.1 σ-代數（`Minilib/SigmaAlgebra.lean`）
+
+**無新增公理**（集合相等用 `propext`，補集的補集用排中律）。
+
 ## 已知可再緊縮處
 
 - 環的 `right_distrib` 可由 `left_distrib`＋`mul_comm` 導出（僅在交換環中）；
