@@ -106,3 +106,4 @@
 | v0.97 | `Det`（二）——`det_first_col_zero`、**`det_upper_triangular`**、`det_scale_row`；交錯性與一般 `det(AB)` 依 roadmap 的風險對策移到 v1.1 |
 | v0.98 | **`Topology`** 新模組——`IsOpen`、`isOpen_univ`、`isOpen_empty`、`isOpen_inter`、`isOpen_iUnion`、**`isOpen_ball`**、`IsClosed`、**`continuous_iff_isOpen_preimage`**、`isClosed_Icc`、`mem_of_tendsTo`、**`heine_borel`**、`lt_of_continuousAt`、**`exists_max`**（緊集上的最大值） |
 | v0.99 | `Binomial`：二階吸收恆等式 `succ_succ_mul_choose`、`sum_nsmul2_term`；`DiscreteProb`：`binom_fact2`（`E[X(X − 1)] = n(n − 1)p²`）、**`binom_var`**（`np(1 − p)`）、`binom_chebyshev`、`devProb`、**弱大數法則** `weak_lln`、`weak_lln_tendsTo`；`sumRange_le`、`sumRange_nonneg` |
+| v1.0 | **發布**：v0.86–v0.99 完成 roadmap 的領域覆蓋（Wilson、可數性、`exp`／ODE／`log`／三角函數、Riemann 積分與 FTC、Lagrange、一般行列式、度量拓撲、二項分布變異數與弱大數法則）；命名檢查與 `dev-guide.md` §7 更新（取值定義用 lowerCamel、主題命名空間）、新增 §7.1 API 穩定性與棄用流程；README、roadmap 現況更新；版本 `1.0.0` |

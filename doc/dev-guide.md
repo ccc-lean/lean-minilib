@@ -325,12 +325,25 @@ instance : Monoid Two where
 | `RealAnalysis` | 實分析大定理 | `RealAnalysis.IVT`、`RealAnalysis.monotone_convergence` |
 | 結構命名空間 | 某個具體結構的定理 | `Complex.abs_add`、`Point.dist_triangle`、`Poly.eval_mul` |
 | `ProbSpace`／`Stats` | 機率公理推得的定理／有限資料統計與均勻模型 | `ProbSpace.bayes`、`Stats.variance_eq`、`Stats.markov` |
+| 主題命名空間 | 一個模組一個主題 | `Exp.exp_add`、`Log.log_mul`、`Trig.deriv_sin`、`Integral.integral_add`、`FTC.ftc2`、`Topology.heine_borel`、`FiniteGroup.lagrange`、`SetTheory.pair_bijective` |
 
 - 定理名用 `snake_case`，並沿用 Mathlib 的詞彙（`mul_comm`、`le_of_lt`、`_iff`、`_of_`）。
-- 定義與結構用 `UpperCamelCase`（`TendsTo`、`HasDerivAt`、`ProbSpace`）；
+- 命題（`Prop`）定義、結構與類別用 `UpperCamelCase`（`TendsTo`、`HasDerivAt`、`IsOpen`、`ProbSpace`）；
+  取值的定義（函數、數）用 `lowerCamelCase`（`exp`、`det`、`rsum`、`binomPmf`），與 Mathlib 一致；
   以定義開頭的定理名把它轉成 lowerCamel（`tendsTo_comp`，不是 `TendsTo_comp`）。
 - 大定理沿用通用縮寫（`IVT`、`EVT`、`MVT`）。
 - `Real.sqrt` 放在 `Real` 命名空間，因此可用點記法 `x.sqrt`（與 Mathlib 的 `Real.sqrt` 一致）。
+
+### 7.1 API 穩定性（v1.0 起）
+
+v1.0 起公開名稱視為穩定。需要改名時，保留舊名一個次版本，並標記棄用：
+
+```lean
+@[deprecated new_name (since := "1.1")]
+theorem old_name := @new_name
+```
+
+新增定理不受限制；刪除或改變敘述（不只是改名）要在 `changelog.md` 註明。
 
 ## 8. 與 Mathlib 的對照
 

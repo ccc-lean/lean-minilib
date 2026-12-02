@@ -2,9 +2,13 @@
 
 [![CI](https://github.com/ccc-lean/lean-minilib/actions/workflows/ci.yml/badge.svg)](https://github.com/ccc-lean/lean-minilib/actions/workflows/ci.yml)
 
-極小的 Lean 4 函式庫（「small mathlib」）：涵蓋邏輯、集合、代數、幾何、
-微積分、機率統計、多項式與複數的基本公理與定理。**不依賴 Mathlib**，只用 Lean core，
-函式庫約 5,500 行，編譯產物（`.olean`）約 4.6 MB，適合教學、展示與離線驗證。
+精簡的 Lean 4 數學框架（「small mathlib」）：涵蓋邏輯與集合論、數論、群環域、線性代數、
+多項式、實分析（極限、導數、級數、`exp`／`log`／三角函數、Riemann 積分與微積分基本定理）、
+度量拓撲、幾何、多變數微積分、複數、機率統計等領域的**骨幹定理**。**不依賴 Mathlib**，只用 Lean core；
+函式庫約 13,000 行、約 1,200 個宣告，適合教學、展示與離線驗證。
+
+**v1.0**：每個主要領域都有骨幹定理（見下方「招牌定理」）；v1.0 之後的計畫見
+[`doc/roadmap.md`](doc/roadmap.md) §5。
 
 **核心承諾：公理透明。** 整個函式庫只有 4 條公理（排中律 `em`、實數 `Real`、
 有序域結構、Dedekind 完備性）加上代數／機率類別的欄位；
