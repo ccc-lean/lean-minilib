@@ -91,4 +91,10 @@ example (x : Minilib.Real) (hx : 1 ≤ x) :
 example : (1 + 1) * integral (fun x => Minilib.Trig.sin x * Minilib.Trig.sin x) 0 Minilib.Trig.pi = Minilib.Trig.pi :=
   Minilib.FTC.integral_sin_sq
 
+/-- **`|∫ f| ≤ ∫ |f|`**（v1.53）。 -/
+example (f : Minilib.Real → Minilib.Real) (a b : Minilib.Real) (hab : a ≤ b)
+    (hf : Minilib.LinearOrderedField.ContinuousOn f a b) :
+    Minilib.LinearOrderedField.abs (integral f a b)
+      ≤ integral (fun x => Minilib.LinearOrderedField.abs (f x)) a b := abs_integral_le hab hf
+
 end Examples.Integral
