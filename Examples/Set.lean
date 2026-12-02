@@ -137,4 +137,8 @@ example (M : Minilib.MeasureTheory.SigmaAlgebra Nat) (m : Minilib.MeasureTheory.
 /-- **Dirac 測度是機率測度**（v1.93）。 -/
 example (x : Nat) : (Minilib.MeasureTheory.dirac x).IsProb := Minilib.MeasureTheory.dirac_isProb x
 
+/-- **外測度的有限次可加**（v1.94）。 -/
+example (m : Minilib.MeasureTheory.OuterMeasure Nat) (s t : Set Nat) :
+    m.μ (s ∪ t) ≤ m.μ s + m.μ t := m.union_le s t
+
 end Examples.Set
