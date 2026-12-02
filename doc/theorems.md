@@ -122,11 +122,12 @@
 | 109 | [`Minilib.FactUpper`](../Minilib/FactUpper.lean) | 3 |
 | 110 | [`Minilib.ExpLimit`](../Minilib/ExpLimit.lean) | 3 |
 | 111 | [`Minilib.Rpow`](../Minilib/Rpow.lean) | 12 |
-| 112 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
-| 113 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
-| 114 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
+| 112 | [`Minilib.Young`](../Minilib/Young.lean) | 2 |
+| 113 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
+| 114 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
+| 115 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
 
-統計：定理 1519、定義 225、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1521、定義 225、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -3451,7 +3452,16 @@
 
 ---
 
-## 112. Minilib.PolyEst
+## 112. Minilib.Young
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Log.two_point_am_gm` | 定理 | 兩點加權算幾 `exp(s log A + t log B) ≤ sA + tB`。 |
+| **`Log.young`** | 定理 | **Young 不等式** `ab ≤ aᵖ/p + b^q/q`。 |
+
+---
+
+## 113. Minilib.PolyEst
 
 ### 模長的補充
 
@@ -3488,7 +3498,7 @@
 
 ---
 
-## 113. Minilib.FTA
+## 114. Minilib.FTA
 
 ### 冪的補充
 
@@ -3526,7 +3536,7 @@
 
 ---
 
-## 114. Minilib.Eigen
+## 115. Minilib.Eigen
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

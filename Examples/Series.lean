@@ -178,4 +178,10 @@ example (a w : Nat → Minilib.Real) (ha : ∀ k, 0 < a k) (hw : ∀ k, 0 < w k)
 example (x y z : Minilib.Real) : Minilib.Log.rpow (Minilib.Log.rpow x y) z = Minilib.Log.rpow x (y * z) :=
   Minilib.Log.rpow_mul x y z
 
+/-- **Young 不等式**（v1.86）。 -/
+example (a b p q : Minilib.Real) (ha : 0 < a) (hb : 0 < b) (hp : 0 < p) (hq : 0 < q)
+    (hpq : Minilib.Field.inv p + Minilib.Field.inv q = 1) :
+    a * b ≤ Minilib.Field.inv p * Minilib.Log.rpow a p + Minilib.Field.inv q * Minilib.Log.rpow b q :=
+  Minilib.Log.young ha hb hp hq hpq
+
 end Examples.Series

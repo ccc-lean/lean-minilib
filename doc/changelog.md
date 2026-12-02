@@ -192,3 +192,4 @@
 | v1.83 | **二項式係數的單峰性。** **`BinomUnimodal`** 新模組——`choose_le_succ`、`choose_le_central_aux`、**`choose_le_central`**、`sumN_le_mul`、**`four_pow_le_central`**（`4ⁿ ≤ (2n + 1)·C(2n, n)`）。行數 19,404 → 19,474 |
 | v1.84 | **Catalan 數是整數。** **`Catalan`** 新模組——`succ_mul_choose_succ`（`(n + 1)C(2n, n + 1) = n·C(2n, n)`）、`catalan`、**`catalan_mul`**、**`succ_dvd_central`**。行數 19,474 → 19,521 |
 | v1.85 | **實數次方。** **`Rpow`** 新模組——`rpow`、`rpow_pos`、`log_rpow`、`rpow_zero`、`rpow_one`、`one_rpow`、**`rpow_add`**、**`rpow_mul`**、**`mul_rpow`**、`rpow_natCast`、`rpow_le_rpow`、`rpow_neg_mul`。行數 19,521 → 19,588 |
+| v1.86 | **Young 不等式。** **`Young`** 新模組——`two_point_am_gm`（`exp(s log A + t log B) ≤ sA + tB`）、**`young`**（`ab ≤ aᵖ/p + b^q/q`）。行數 19,588 → 19,650 |
