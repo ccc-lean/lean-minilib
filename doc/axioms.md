@@ -157,6 +157,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 
 **無新增公理**（用到完備性：平方根、積分）。
 
+## 5.2 Poincaré 上半平面（`Minilib/Hyperbolic.lean`）
+
+**無新增公理。**
+
 ## 6. 機率統計（`Prob`／`Stats`／`DiscreteProb`）
 
 機率公理全在 `Minilib/Prob.lean` 的 `ProbSpace` 類別；`Stats`（有限統計）與

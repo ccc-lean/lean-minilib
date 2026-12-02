@@ -222,3 +222,4 @@
 | v1.113 | **機率 (6)：CLT 的準備。** **`CLTPrep`** 新模組——`phi`、`phi_pos`、`log_sqrt`、`two_inv_half`、**`binom_eq_phi`**、`llt_xsq`、`lin_mono`、**`lattice_block`**、`zero_sum`、**`indicator_sum`**。行數 23,044 → 23,207 |
 | v1.114 | **機率 (7)：中央極限定理。** **`CLT`** 新模組——`xnk`、`xnk_lin`、`clt_block`、`phi_continuous`、`sum_mult_close`、`le_of_sq_le`、`lt_of_sq_lt`、`binomP_pos`、`final_eps`、`clt_thresholds`、`clt_at`、**`clt`**（de Moivre–Laplace）。行數 23,207 → 23,553 |
 | v1.115 | **微分幾何 (1)：平面曲線。** **`PlaneCurve`** 新模組——`curvNum`、`speedSq`、`speed`、**`curvature`**、`arcLength`、`circle_deriv`、`circle_speedSq`、`circle_curvNum`、`circle_speed`、**`circle_curvature`**、**`circle_arcLength`**、`line_curvNum`、`graph_curvNum`。行數 23,553 → 23,650 |
+| v1.116 | **非歐幾何 (1)：Poincaré 上半平面。** **`Hyperbolic`** 新模組——`dsq`、`Invariant`、`translate`、`dilate`、`invert`、`translate_invariant`、`dilate_invariant`、`dilate_upper`、`invert_upper`、**`invert_invariant`**。行數 23,650 → 23,725 |

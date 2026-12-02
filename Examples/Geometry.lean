@@ -95,4 +95,7 @@ example (r t : Minilib.Real) (hr : 0 < r) :
       (fun s => -(r * Minilib.Trig.cos s)) (fun s => -(r * Minilib.Trig.sin s)) t = inv r :=
   Minilib.Curve.circle_curvature hr t
 
+/-- **反演保持雙曲不變量**（v1.116）。 -/
+example : Minilib.Hyperbolic.Invariant Minilib.Hyperbolic.invert := Minilib.Hyperbolic.invert_invariant
+
 end Examples.Geometry

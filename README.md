@@ -147,6 +147,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.LineIntegral` | **線積分** `∫_γ F·dr`、線性、**梯度定理** `∫_γ ∇φ·dr = φ(γ(b)) − φ(γ(a))`、保守場環路積分為零、與路徑無關 | 0 |
 | `Minilib.Geometry` | 座標點、距離（平方）、內外積、共線、畢氏定理、平行四邊形定律、三角不等式、**外心存在** | 0 |
 | `Minilib.PlaneCurve` | **微分幾何 (1)：平面曲線**——速率、弧長、曲率 `κ = (x'y'' − y'x'')/|γ'|³`；**圓的曲率 `1/r`**、圓弧長 `rθ`、直線曲率 0 | 0 |
+| `Minilib.Hyperbolic` | **非歐幾何 (1)：Poincaré 上半平面**——不變量 `\|z − w\|²/(Im z · Im w)` 在平移、伸縮、**反演 `z ↦ −1/z`** 下不變（生成 Möbius 群） | 0 |
 | `Minilib.Prob` | 機率空間公理、Bayes、獨立性、Boole 不等式 | 類別欄位 |
 | `Minilib.Stats` | 有限統計：總和、平均數、變異數、`Var = E[X²] − E[X]²` | 0 |
 | `Minilib.DiscreteProb` | 均勻模型、n-ary 全機率、期望值、Markov、Chebyshev、**二項分布**（期望值 `np`、變異數 `np(1 − p)`）、**弱大數法則** | 0 |
@@ -321,6 +322,7 @@ flowchart LR
   RealAnalysis --> PolyCalculus
   Sqrt --> Geometry
   Substitution --> PlaneCurve
+  Geometry --> Hyperbolic
   Matrix --> Geometry
   Geometry --> VectorCalculus
   RealAnalysis --> VectorCalculus
