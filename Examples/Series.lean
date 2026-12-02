@@ -129,4 +129,8 @@ example (x : Minilib.Real) (n : Nat) (hn : 0 < n)
 /-- **`(1 + 1/n)ⁿ → e`**（v1.50）。 -/
 example : Minilib.LinearOrderedField.SeqTendsTo Minilib.Log.eSeq (exp 1) := Minilib.Log.tendsTo_e
 
+/-- **`log x ≤ ε·x`（`x` 夠大）**（v1.54）。 -/
+example (ε : Minilib.Real) (hε : 0 < ε) : ∃ M, ∀ x, M ≤ x → Minilib.Log.log x ≤ ε * x :=
+  Minilib.Log.log_le_eps_mul hε
+
 end Examples.Series

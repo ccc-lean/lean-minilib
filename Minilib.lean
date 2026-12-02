@@ -74,6 +74,7 @@ import Minilib.AMGM
 import Minilib.ExpGrowth
 import Minilib.ExpPowBound
 import Minilib.ELimit
+import Minilib.LogGrowth
 import Minilib.PolyEst
 import Minilib.FTA
 import Minilib.Eigen

@@ -90,11 +90,12 @@
 | 77 | [`Minilib.ExpGrowth`](../Minilib/ExpGrowth.lean) | 4 |
 | 78 | [`Minilib.ExpPowBound`](../Minilib/ExpPowBound.lean) | 4 |
 | 79 | [`Minilib.ELimit`](../Minilib/ELimit.lean) | 3 |
-| 80 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
-| 81 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
-| 82 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
+| 80 | [`Minilib.LogGrowth`](../Minilib/LogGrowth.lean) | 1 |
+| 81 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
+| 82 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
+| 83 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
 
-統計：定理 1399、定義 208、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1400、定義 208、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -3058,7 +3059,15 @@
 
 ---
 
-## 80. Minilib.PolyEst
+## 80. Minilib.LogGrowth
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Log.log_le_eps_mul`** | 定理 | **`x` 夠大時 `log x ≤ ε·x`**。 |
+
+---
+
+## 81. Minilib.PolyEst
 
 ### 模長的補充
 
@@ -3095,7 +3104,7 @@
 
 ---
 
-## 81. Minilib.FTA
+## 82. Minilib.FTA
 
 ### 冪的補充
 
@@ -3133,7 +3142,7 @@
 
 ---
 
-## 82. Minilib.Eigen
+## 83. Minilib.Eigen
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

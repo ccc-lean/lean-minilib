@@ -160,3 +160,4 @@
 | v1.51 | **`∫₁ˣ 1/t dt = log x`。** **`LogIntegral`** 新模組——`continuousOn_inv`、**`integral_inv_eq_log`**。行數 17,410 → 17,442 |
 | v1.52 | **倍角公式與 `∫₀^π sin² = π/2`。** **`SinSqIntegral`** 新模組——`sin_double`、`cos_double`、`deriv_sin_sq_anti`、**`integral_sin_sq`**。行數 17,442 → 17,489 |
 | v1.53 | **積分的三角不等式。** **`IntegralAbs`** 新模組——`continuousOn_abs`、**`abs_integral_le`**（`\|∫ f\| ≤ ∫ \|f\|`）。行數 17,489 → 17,526 |
+| v1.54 | **對數成長慢於線性。** **`LogGrowth`** 新模組——**`log_le_eps_mul`**（`x` 夠大時 `log x ≤ ε·x`）。行數 17,526 → 17,562 |

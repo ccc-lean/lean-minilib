@@ -69,6 +69,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.ExpGrowth` | **指數成長勝過多項式**：`x` 夠大時 `xⁿ ≤ ε·exp x`（`exp x ≥ xⁿ⁺¹/(n + 1)!`） | 0 |
 | `Minilib.ExpPowBound` | **`(1 + x/n)ⁿ ≤ exp x`**（複利不超過連續複利）、`(exp y)ⁿ = exp(n·y)` | 0 |
 | `Minilib.ELimit` | **`(1 + 1/n)ⁿ → e`**（`e(1 − 1/(n + 1)) ≤ (1 + 1/n)ⁿ ≤ e`） | 0 |
+| `Minilib.LogGrowth` | **對數成長慢於線性**：`x` 夠大時 `log x ≤ ε·x` | 0 |
 | `Minilib.Trig` | `sin`、`cos`（級數定義）、有界係數級數的**逐項微分**、**`sin' = cos`**、**`cos' = −sin`**、**`sin² + cos² = 1`**、**加法公式** | 0 |
 | `Minilib.Integral` | **Riemann 積分**（連續函數）：分割與左端點 Riemann 和、加細估計（共同加細用 `mergeSort`）、積分存在、任何細分割的和趨近積分、**線性**、**單調**、**對區間可加** | 0 |
 | `Minilib.FTC` | **微積分基本定理**（兩部分）、**分部積分** | 0 |
@@ -170,6 +171,7 @@ flowchart LR
   AMGM --> ExpGrowth
   ExpGrowth --> ExpPowBound
   ExpPowBound --> ELimit
+  ExpGrowth --> LogGrowth
   TrigIneq --> ExpIneq
   Exp --> Trig
   Exp --> TaylorN
