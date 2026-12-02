@@ -123,6 +123,7 @@ import Minilib.EulerGamma
 import Minilib.LogBounds
 import Minilib.StirlingSeq
 import Minilib.Stirling
+import Minilib.LogTaylor
 import Minilib.EBounds
 import Minilib.FactUpper
 import Minilib.ExpLimit

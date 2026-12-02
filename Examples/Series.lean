@@ -207,4 +207,10 @@ example : ∃ D, Minilib.LinearOrderedField.SeqTendsTo Minilib.Log.stirD D := Mi
 example : Minilib.LinearOrderedField.SeqTendsTo (fun n => exp (Minilib.Log.stirD n)) (Minilib.Trig.pi + Minilib.Trig.pi) :=
   Minilib.Log.stirling_exp
 
+/-- **`0 ≤ log(1+u) − u + u²/2 ≤ u³`**（v1.109）。 -/
+example (u : Minilib.Real) (hu : 0 ≤ u) :
+    0 ≤ (1 + 1) * (Minilib.Log.log (1 + u) - u) + u * u ∧
+      (1 + 1) * (Minilib.Log.log (1 + u) - u) + u * u ≤ (1 + 1) * (u * u * u) :=
+  Minilib.Log.log_one_add_taylor hu
+
 end Examples.Series

@@ -215,3 +215,4 @@
 | v1.106 | **`log` 的二階估計。** **`LogBounds`** 新模組——`logRatio`、`deriv_logRatio`、`logRatio_zero`、`uv_facts`、**`logRatio_bounds`**。行數 21,925 → 22,026 |
 | v1.107 | **Stirling 數列收斂。** **`StirlingSeq`** 新模組——`stirD`、`fact_pos_real`、`log_fact_succ`、**`stirD_diff`**（`0 ≤ Dₙ − Dₙ₊₁ ≤ 1/(n+1)²`）、**`stirling_converges`**。行數 22,026 → 22,120 |
 | v1.108 | **Stirling 公式。** **`Stirling`** 新模組——`Dm`、`stirD_eq`、`Dm_succ`、`wallis_pos`、`log_two_mul`、`log_wallis_succ`、**`log_wallis`**（`log(2Wₖ) = 2Dm k − Dm(2k) + log k − log(2k+1)`）、`two_eq`、**`stirling`**（`Dₙ → log(2π)`）、**`stirling_exp`**。行數 22,120 → 22,264 |
+| v1.109 | **`log` 的三階估計。** **`LogTaylor`** 新模組——`deriv_log_one_add`、`deriv_log_one_sub`、**`log_one_add_taylor`**、**`log_one_sub_taylor`**。行數 22,264 → 22,416 |
