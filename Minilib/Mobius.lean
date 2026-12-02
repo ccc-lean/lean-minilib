@@ -95,11 +95,11 @@ theorem mobius_upper {a b c d : Real} (h : a * d - b * c = 1) : Upper (mobius a 
 theorem mobius_invariant {a b c d : Real} (h : a * d - b * c = 1) : Invariant (mobius a b c d) := by
   by_cases hc : c = 0
   · have e : mobius a b c d = fun z => translate (b * inv d) (dilate (a * inv d) z) := by
-      funext z; unfold mobius; rw [if_pos hc]
+      funext z; unfold mobius; rw [ite_eq_left hc]
     rw [e]; exact invariant_comp (translate_invariant _) (dilate_invariant _) (dilate_upper' (scale_pos h hc))
   · have e : mobius a b c d
         = fun z => translate (a * inv c) ((fun w => dilate (inv (c * c)) (invert (translate (d * inv c) w))) z) := by
-      funext z; unfold mobius; rw [if_neg hc]
+      funext z; unfold mobius; rw [ite_eq_right hc]
     rw [e]
     refine invariant_comp (translate_invariant _) ?_ ?_
     · refine invariant_comp (dilate_invariant _) ?_ ?_
@@ -120,7 +120,7 @@ theorem inv_mul_inv' {x y : Real} (hx : 0 < x) (hy : 0 < y) : inv x * inv y = in
 /-- **虛部公式** `Im M(z) = Im z / |cz + d|²`（`c ≠ 0`）。 -/
 theorem mobius_im {a b c d : Real} (hc : c ≠ 0) (z : Real × Real) (hz : 0 < z.2) :
     (mobius a b c d z).2 = z.2 * inv ((c * z.1 + d) * (c * z.1 + d) + (c * z.2) * (c * z.2)) := by
-  unfold mobius; rw [if_neg hc]
+  unfold mobius; rw [ite_eq_right hc]
   show inv (c * c) * (z.2 * inv ((z.1 + d * inv c) * (z.1 + d * inv c) + z.2 * z.2)) = _
   have hn : 0 < (z.1 + d * inv c) * (z.1 + d * inv c) + z.2 * z.2 := by
     have := sq_nonneg (z.1 + d * inv c); have := mul_pos hz hz; grind
