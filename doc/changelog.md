@@ -164,3 +164,4 @@
 | v1.55 | **平方平均 ≥ 算術平均。** **`QMAM`** 新模組——`partialSum_sq_dev`（`Σ (aₖ − x)² = Q − 2xS + n x²`）、**`sq_sum_le`**（`(Σ aₖ)² ≤ n·Σ aₖ²`）。行數 17,562 → 17,607 |
 | v1.56 | **`∫₀^π sinⁿ` 的遞迴公式。** **`SinPowIntegral`** 新模組——`deriv_sin_pow`、`continuousOn_sin_pow`、**`sin_pow_reduction`**（`(n + 2)Iₙ₊₂ = (n + 1)Iₙ`）、`sin_pow_zero`、`sin_pow_one`、`sin_pow_two_three`。行數 17,607 → 17,687 |
 | v1.57 | **`∫₀^π sinⁿ` 遞減與封閉形式。** **`WallisPrep`** 新模組——`sinI`、**`sinI_succ_le`**、`wP`、`wQ`、`wP_pos`、`wQ_pos`、`solve_lin`、`natCast_two_mul`、**`sinI_even`**（`I₂ₖ = π·wP k`）、**`sinI_odd`**（`I₂ₖ₊₁ = 2·wQ k`）。行數 17,687 → 17,785 |
+| v1.58 | **Wallis 乘積。** **`Wallis`** 新模組——`wallis`、`inv_cancel_pos`、`wQ_eq`、`le_of_mul_le_mul_pos`、`wallis_bounds`（`π(2k+1)/(2k+2) ≤ 2W_k ≤ π`）、**`tendsTo_wallis`**。行數 17,785 → 17,876 |

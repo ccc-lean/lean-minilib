@@ -55,6 +55,7 @@ import Minilib.SinSqIntegral
 import Minilib.IntegralAbs
 import Minilib.SinPowIntegral
 import Minilib.WallisPrep
+import Minilib.Wallis
 import Minilib.Fubini
 import Minilib.EVT2
 import Minilib.PolyCalculus

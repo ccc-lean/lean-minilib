@@ -106,4 +106,8 @@ example (n : Nat) :
 /-- **`I₂ₖ = π·Π (2j+1)/(2j+2)`**（v1.57）。 -/
 example (k : Nat) : Minilib.FTC.sinI (2 * k) = Minilib.Trig.pi * Minilib.FTC.wP k := Minilib.FTC.sinI_even k
 
+/-- **Wallis 乘積** `2·W_k → π`（v1.58）。 -/
+example : Minilib.LinearOrderedField.SeqTendsTo (fun k => 2 * Minilib.FTC.wallis k) Minilib.Trig.pi :=
+  Minilib.FTC.tendsTo_wallis
+
 end Examples.Integral
