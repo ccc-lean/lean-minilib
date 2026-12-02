@@ -214,4 +214,10 @@ example {α : Type} {M : Minilib.MeasureTheory.SigmaAlgebra α} {m : Minilib.Mea
       (Minilib.Integral.integral Minilib.Log.phi a b) :=
   B.clt hp hq hab
 
+/-- **離散 Itô 公式**（v1.123）。 -/
+example {α : Type} {M : Minilib.MeasureTheory.SigmaAlgebra α} {m : Minilib.MeasureTheory.FiniteMeasure M}
+    (B : Minilib.MeasureTheory.BernoulliProc m) (x : α) (n : Nat) :
+    (1 + 1) * Minilib.Series.partialSum (fun k => B.S k x * B.X k x) n = B.S n x * B.S n x - Minilib.natCast n :=
+  B.discrete_ito x n
+
 end Examples.ProbStat

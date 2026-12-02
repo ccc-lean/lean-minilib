@@ -82,6 +82,7 @@ import Minilib.IntervalLength
 import Minilib.LebesgueMeasure
 import Minilib.BernoulliProc
 import Minilib.BernoulliMoments
+import Minilib.RandomWalk
 import Minilib.BernoulliMarkov
 import Minilib.StrongLLN
 import Minilib.FTC
