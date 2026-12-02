@@ -90,6 +90,7 @@ import Minilib.ExpLogIntegral
 import Minilib.SinSqIntegral
 import Minilib.IntegralAbs
 import Minilib.IntegralTest
+import Minilib.LatticeRiemann
 import Minilib.SinPowIntegral
 import Minilib.WallisPrep
 import Minilib.Wallis

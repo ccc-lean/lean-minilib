@@ -120,4 +120,13 @@ example (f : Minilib.Real → Minilib.Real) (hc : ∀ b, Minilib.LinearOrderedFi
 example (x : Minilib.Real) (hx : 1 ≤ x) :
     integral Minilib.Log.log 1 x = x * Minilib.Log.log x - x + 1 := Minilib.FTC.integral_log hx
 
+/-- **格點 Riemann 和**（v1.112）。 -/
+example (f : Minilib.Real → Minilib.Real) (hf : ∀ x, Minilib.LinearOrderedField.ContinuousAt f x)
+    (a b : Minilib.Real) (hab : a < b) (ε : Minilib.Real) (hε : 0 < ε) :
+    ∃ h0, 0 < h0 ∧ ∀ (h c : Minilib.Real) (k0 m : Nat), 0 < h → h ≤ h0 →
+      a < lat c h k0 0 → lat c h k0 0 ≤ a + h → lat c h k0 m ≤ b → b < lat c h k0 (m + 1) →
+      Minilib.LinearOrderedField.abs (Minilib.Series.partialSum (fun i => h * f (lat c h k0 i)) (m + 1)
+        - integral f a b) ≤ ε :=
+  lattice_riemann hf hab hε
+
 end Examples.Integral

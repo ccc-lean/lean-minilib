@@ -574,6 +574,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 
 **無新增公理**（用到完備性）。
 
+## 14.10.16 格點 Riemann 和（`Minilib/LatticeRiemann.lean`）
+
+**無新增公理**（用到完備性）。
+
 ## 14.11 Fubini（`Minilib/Fubini.lean`）
 
 **無新增公理**（用到完備性：Riemann 和的 Cauchy 收斂）。改用一致連續模（`UnifOn`、`UnifOn2`），

@@ -218,3 +218,4 @@
 | v1.109 | **`log` 的三階估計。** **`LogTaylor`** 新模組——`deriv_log_one_add`、`deriv_log_one_sub`、**`log_one_add_taylor`**、**`log_one_sub_taylor`**。行數 22,264 → 22,416 |
 | v1.110 | **二項機率的對數分解。** **`BinomLog`** 新模組——**`choose_mul_fact`**、`log_npow`、`two_log_fact`、**`two_log_binom`**。行數 22,416 → 22,510 |
 | v1.111 | **機率 (5)：局部極限定理。** **`LocalLimit`** 新模組——`prod_bound`、**`llt_alg`**（誤差的代數界）、`taylor_r`、`natCast_sub'`、`two_log_binom_expand`、`binomP`、`llt_pointwise`、`eq_inv_of_mul`、`u_bounds`、`nat_ge_of`、**`local_limit`**。行數 22,510 → 22,830 |
+| v1.112 | **格點上的 Riemann 和。** **`LatticeRiemann`** 新模組——`continuousOn_of_all`、`lat`、`lat_succ`、`lat_mono`、`telescope_integral`、`integral_near_const`、`partialSum_two_sided`、`exists_small`、`key_alg`、`abs_two_sided`、`bound_end`、`final_combine`、**`lattice_riemann`**。行數 22,830 → 23,044 |

@@ -127,6 +127,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.IntegralCS` | **積分的 Cauchy–Schwarz** `(∫ fg)² ≤ ∫ f² · ∫ g²`（二次式 `∫ (s f + t g)² ≥ 0`，不用除法） | 0 |
 | `Minilib.IntegralAbs` | **積分的三角不等式** `\|∫ₐᵇ f\| ≤ ∫ₐᵇ \|f\|`、`\|f\|` 連續 | 0 |
 | `Minilib.IntegralTest` | **積分判別法**：`f` 非增 ⇒ `Σ_{k<n} f(k+1) ≤ ∫₀ⁿ f ≤ Σ_{k<n} f(k)`；積分有界 ⇒ 級數收斂 | 0 |
+| `Minilib.LatticeRiemann` | **格點上的 Riemann 和**：`yᵢ = c + (k₀+i)h` 覆蓋 `(a, b]` 時 `Σ h f(yᵢ) → ∫ₐᵇ f`（`h → 0`，對位移一致） | 0 |
 | `Minilib.LogIntegral` | **`∫₁ˣ 1/t dt = log x`**（微積分基本定理＋`log' = 1/x`） | 0 |
 | `Minilib.ExpLogIntegral` | **`∫ₐᵇ eˣ = eᵇ − eᵃ`**、**`∫₁ˣ log t dt = x log x − x + 1`**（`(t log t − t)' = log t`） | 0 |
 | `Minilib.SinSqIntegral` | **倍角公式** `sin 2x = 2 sin x cos x`、`cos 2x = 1 − 2 sin² x`；**`∫₀^π sin² = π/2`** | 0 |
@@ -342,6 +343,7 @@ flowchart LR
   Integral --> IntegralCS
   IntegralCS --> IntegralAbs
   Integral --> IntegralTest
+  Integral --> LatticeRiemann
   FTC --> LogIntegral
   LogIntegral --> ExpLogIntegral
   Substitution --> SinSqIntegral
