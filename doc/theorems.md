@@ -21,7 +21,7 @@
 | 8 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
 | 9 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 20 |
 | 10 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 49 |
-| 11 | [`Minilib.Order`](../Minilib/Order.lean) | 97 |
+| 11 | [`Minilib.Order`](../Minilib/Order.lean) | 98 |
 | 12 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
 | 13 | [`Minilib.Limits`](../Minilib/Limits.lean) | 52 |
 | 14 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 23 |
@@ -29,14 +29,15 @@
 | 16 | [`Minilib.Convex`](../Minilib/Convex.lean) | 5 |
 | 17 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 26 |
 | 18 | [`Minilib.Series`](../Minilib/Series.lean) | 40 |
-| 19 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
-| 20 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 62 |
-| 21 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
-| 22 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
-| 23 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 73 |
-| 24 | [`Minilib.Complex`](../Minilib/Complex.lean) | 78 |
+| 19 | [`Minilib.Contraction`](../Minilib/Contraction.lean) | 7 |
+| 20 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
+| 21 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 62 |
+| 22 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
+| 23 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
+| 24 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 73 |
+| 25 | [`Minilib.Complex`](../Minilib/Complex.lean) | 78 |
 
-統計：定理 765、定義 113、類別 8、結構 1、實例 23、公理 4。
+統計：定理 772、定義 114、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -768,6 +769,7 @@
 | `LinearOrderedField.add_pos` | 定理 | 正數相加為正。 |
 | `LinearOrderedField.lt_of_sub_pos` | 定理 | `0 < b − a` ⇒ `a < b`（`sub_pos` 的反方向）。 |
 | `LinearOrderedField.le_of_sub_nonneg'` | 定理 | `0 ≤ b − a` ⇒ `a ≤ b`。 |
+| `LinearOrderedField.le_of_eq` | 定理 | `a = b` ⇒ `a ≤ b`。 |
 
 ---
 
@@ -1141,7 +1143,21 @@
 
 ---
 
-## 19. Minilib.PolyCalculus
+## 19. Minilib.Contraction
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Contraction.iter` | 定義 | 迭代 `u₀ = x₀`、`uₙ₊₁ = f(uₙ)`。 |
+| `Contraction.npow_add` | 定理 | `xᵐ⁺ⁿ = xᵐ·xⁿ`（實數）。 |
+| `Contraction.iter_step` | 定理 | 相鄰兩項的差：`\|uₙ₊₁ − uₙ\| ≤ kⁿ·\|u₁ − u₀\|`。 |
+| `Contraction.iter_dist` | 定理 | `\|uₙ₊ⱼ − uₙ\| ≤ kⁿ·d·(1 + k + ⋯ + kʲ⁻¹)`。 |
+| `Contraction.partialSum_geom_le` | 定理 | `1 + k + ⋯ + kʲ⁻¹ ≤ 1/(1 − k)`。 |
+| **`Contraction.contraction_fixed`** | 定理 | **壓縮映射定理（存在性）**：從任意 `x₀` 出發的迭代收斂到某個 `L`，且 `f(L) = L`。 |
+| **`Contraction.contraction_unique`** | 定理 | **壓縮映射定理（唯一性）**：不動點至多一個。 |
+
+---
+
+## 20. Minilib.PolyCalculus
 
 ### 連續與導數
 
@@ -1174,7 +1190,7 @@
 
 ---
 
-## 20. Minilib.Geometry
+## 21. Minilib.Geometry
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1253,7 +1269,7 @@
 
 ---
 
-## 21. Minilib.VectorCalculus
+## 22. Minilib.VectorCalculus
 
 ### 平面曲線
 
@@ -1308,7 +1324,7 @@
 
 ---
 
-## 22. Minilib.FDeriv
+## 23. Minilib.FDeriv
 
 ### 一維輔助：導數 ⇔ 線性誤差界
 
@@ -1366,7 +1382,7 @@
 
 ---
 
-## 23. Minilib.ProbStat
+## 24. Minilib.ProbStat
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1481,7 +1497,7 @@
 
 ---
 
-## 24. Minilib.Complex
+## 25. Minilib.Complex
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

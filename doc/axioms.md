@@ -180,6 +180,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 **無新增公理。** 收斂判別都經由單調收斂定理，因此依賴完備性；
 `exp` 以 `Classical.choose` 從收斂性取出和（用到 Lean 標準的 `Classical.choice`）。
 
+## 14.5 壓縮映射（`Minilib/Contraction.lean`）
+
+**無新增公理。** 經由 Cauchy 判準取極限，因此依賴完備性。
+
 ## 15. 初等數論（`Minilib/NumberTheory.lean`）
 
 **無新增公理**，只依賴 Lean core 的 `Nat`。`no_sqrt_prime`（`x² = p·y²` 無正整數解，`p` 質數）

@@ -912,6 +912,12 @@ example (n : Nat) : partialSum (fun k => 2 * natCast k + 1) n = natCast n * natC
 example (n : Nat) : 6 * partialSum (fun k => natCast k * natCast k) (n + 1)
     = natCast n * (natCast n + 1) * (2 * natCast n + 1) := sum_sq n
 
+/-- **壓縮映射定理**：迭代收斂到不動點，且不動點唯一。 -/
+example (f : Minilib.Real → Minilib.Real) (k x0 : Minilib.Real) (hk0 : 0 ≤ k) (hk1 : k < 1)
+    (hlip : ∀ x y, LinearOrderedField.abs (f x - f y) ≤ k * LinearOrderedField.abs (x - y)) :
+    ∃ L, LinearOrderedField.SeqTendsTo (Contraction.iter f x0) L ∧ f L = L :=
+  Contraction.contraction_fixed hk0 hk1 hlip x0
+
 end Examples.Series
 
 /-! ## 11. 向量微積分（`Minilib.VectorCalculus`） -/
@@ -1031,4 +1037,5 @@ end Examples.FDeriv
 #print axioms Minilib.RealAnalysis.taylor2
 #print axioms Minilib.SetTheory.lfp_fixed
 #print axioms Minilib.SetTheory.schroeder_bernstein
+#print axioms Minilib.Contraction.contraction_fixed
 #print axioms Minilib.Real.sqrt_two_irrational

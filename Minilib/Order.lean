@@ -771,6 +771,9 @@ theorem le_of_sub_nonneg' {a b : F} (h : 0 ≤ b - a) : a ≤ b := by
   have := add_le_add_right h a
   rwa [zero_add, Ring.sub_add_cancel] at this
 
+/-- `a = b` ⇒ `a ≤ b`。 -/
+theorem le_of_eq {a b : F} (h : a = b) : a ≤ b := h ▸ le_refl a
+
 end LinearOrderedField
 
 end Minilib
