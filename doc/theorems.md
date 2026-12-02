@@ -23,112 +23,113 @@
 | 10 | [`Minilib.FibSums`](../Minilib/FibSums.lean) | 3 |
 | 11 | [`Minilib.RationalRoot`](../Minilib/RationalRoot.lean) | 5 |
 | 12 | [`Minilib.Mersenne`](../Minilib/Mersenne.lean) | 5 |
-| 13 | [`Minilib.Set`](../Minilib/Set.lean) | 65 |
-| 14 | [`Minilib.Function`](../Minilib/Function.lean) | 17 |
-| 15 | [`Minilib.SetTheory`](../Minilib/SetTheory.lean) | 26 |
-| 16 | [`Minilib.Finite`](../Minilib/Finite.lean) | 4 |
-| 17 | [`Minilib.TwoSquares`](../Minilib/TwoSquares.lean) | 11 |
-| 18 | [`Minilib.QuadResidue`](../Minilib/QuadResidue.lean) | 5 |
-| 19 | [`Minilib.SqrtOneMod`](../Minilib/SqrtOneMod.lean) | 2 |
-| 20 | [`Minilib.PrimeThree`](../Minilib/PrimeThree.lean) | 2 |
-| 21 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 87 |
-| 22 | [`Minilib.Grind`](../Minilib/Grind.lean) | 13 |
-| 23 | [`Minilib.GroupHom`](../Minilib/GroupHom.lean) | 11 |
-| 24 | [`Minilib.RingHom`](../Minilib/RingHom.lean) | 16 |
-| 25 | [`Minilib.FiniteGroup`](../Minilib/FiniteGroup.lean) | 11 |
-| 26 | [`Minilib.GroupOrder`](../Minilib/GroupOrder.lean) | 12 |
-| 27 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
-| 28 | [`Minilib.PowerSeries`](../Minilib/PowerSeries.lean) | 48 |
-| 29 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 29 |
-| 30 | [`Minilib.ChooseIdent`](../Minilib/ChooseIdent.lean) | 7 |
-| 31 | [`Minilib.Vandermonde`](../Minilib/Vandermonde.lean) | 4 |
-| 32 | [`Minilib.CentralBinom`](../Minilib/CentralBinom.lean) | 3 |
-| 33 | [`Minilib.BinomUnimodal`](../Minilib/BinomUnimodal.lean) | 5 |
-| 34 | [`Minilib.Catalan`](../Minilib/Catalan.lean) | 4 |
-| 35 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 64 |
-| 36 | [`Minilib.Det`](../Minilib/Det.lean) | 43 |
-| 37 | [`Minilib.DetMul`](../Minilib/DetMul.lean) | 24 |
-| 38 | [`Minilib.Adjugate`](../Minilib/Adjugate.lean) | 14 |
-| 39 | [`Minilib.Transpose`](../Minilib/Transpose.lean) | 20 |
-| 40 | [`Minilib.CayleyHamilton`](../Minilib/CayleyHamilton.lean) | 20 |
-| 41 | [`Minilib.CharPoly`](../Minilib/CharPoly.lean) | 16 |
-| 42 | [`Minilib.Order`](../Minilib/Order.lean) | 100 |
-| 43 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
-| 44 | [`Minilib.Limits`](../Minilib/Limits.lean) | 53 |
-| 45 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 26 |
-| 46 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 27 |
-| 47 | [`Minilib.SqrtIrrational`](../Minilib/SqrtIrrational.lean) | 2 |
-| 48 | [`Minilib.Convex`](../Minilib/Convex.lean) | 5 |
-| 49 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 26 |
-| 50 | [`Minilib.UniformLimit`](../Minilib/UniformLimit.lean) | 3 |
-| 51 | [`Minilib.Series`](../Minilib/Series.lean) | 52 |
-| 52 | [`Minilib.InvSquares`](../Minilib/InvSquares.lean) | 4 |
-| 53 | [`Minilib.QMAM`](../Minilib/QMAM.lean) | 2 |
-| 54 | [`Minilib.AMHM`](../Minilib/AMHM.lean) | 3 |
-| 55 | [`Minilib.ChebyshevSum`](../Minilib/ChebyshevSum.lean) | 2 |
-| 56 | [`Minilib.Cesaro`](../Minilib/Cesaro.lean) | 3 |
-| 57 | [`Minilib.JensenN`](../Minilib/JensenN.lean) | 5 |
-| 58 | [`Minilib.Topology`](../Minilib/Topology.lean) | 13 |
-| 59 | [`Minilib.Contraction`](../Minilib/Contraction.lean) | 7 |
-| 60 | [`Minilib.EIrrational`](../Minilib/EIrrational.lean) | 11 |
-| 61 | [`Minilib.VectorNorm`](../Minilib/VectorNorm.lean) | 8 |
-| 62 | [`Minilib.Exp`](../Minilib/Exp.lean) | 20 |
-| 63 | [`Minilib.TaylorN`](../Minilib/TaylorN.lean) | 8 |
-| 64 | [`Minilib.Log`](../Minilib/Log.lean) | 13 |
-| 65 | [`Minilib.Trig`](../Minilib/Trig.lean) | 20 |
-| 66 | [`Minilib.Integral`](../Minilib/Integral.lean) | 47 |
-| 67 | [`Minilib.FTC`](../Minilib/FTC.lean) | 7 |
-| 68 | [`Minilib.Substitution`](../Minilib/Substitution.lean) | 7 |
-| 69 | [`Minilib.IntegralMVT`](../Minilib/IntegralMVT.lean) | 2 |
-| 70 | [`Minilib.IntegralCS`](../Minilib/IntegralCS.lean) | 6 |
-| 71 | [`Minilib.LogIntegral`](../Minilib/LogIntegral.lean) | 2 |
-| 72 | [`Minilib.ExpLogIntegral`](../Minilib/ExpLogIntegral.lean) | 3 |
-| 73 | [`Minilib.SinSqIntegral`](../Minilib/SinSqIntegral.lean) | 4 |
-| 74 | [`Minilib.IntegralAbs`](../Minilib/IntegralAbs.lean) | 2 |
-| 75 | [`Minilib.IntegralTest`](../Minilib/IntegralTest.lean) | 3 |
-| 76 | [`Minilib.SinPowIntegral`](../Minilib/SinPowIntegral.lean) | 6 |
-| 77 | [`Minilib.WallisPrep`](../Minilib/WallisPrep.lean) | 11 |
-| 78 | [`Minilib.Wallis`](../Minilib/Wallis.lean) | 6 |
-| 79 | [`Minilib.Fubini`](../Minilib/Fubini.lean) | 20 |
-| 80 | [`Minilib.EVT2`](../Minilib/EVT2.lean) | 7 |
-| 81 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
-| 82 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
-| 83 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
-| 84 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
-| 85 | [`Minilib.LineIntegral`](../Minilib/LineIntegral.lean) | 7 |
-| 86 | [`Minilib.Green`](../Minilib/Green.lean) | 8 |
-| 87 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
-| 88 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
-| 89 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 45 |
-| 90 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
-| 91 | [`Minilib.CExp`](../Minilib/CExp.lean) | 22 |
-| 92 | [`Minilib.Pi`](../Minilib/Pi.lean) | 24 |
-| 93 | [`Minilib.Polar`](../Minilib/Polar.lean) | 4 |
-| 94 | [`Minilib.RootsOfUnity`](../Minilib/RootsOfUnity.lean) | 6 |
-| 95 | [`Minilib.RootsSum`](../Minilib/RootsSum.lean) | 3 |
-| 96 | [`Minilib.TrigIneq`](../Minilib/TrigIneq.lean) | 8 |
-| 97 | [`Minilib.PiBounds`](../Minilib/PiBounds.lean) | 9 |
-| 98 | [`Minilib.SinLimit`](../Minilib/SinLimit.lean) | 2 |
-| 99 | [`Minilib.Jordan`](../Minilib/Jordan.lean) | 2 |
-| 100 | [`Minilib.ExpIneq`](../Minilib/ExpIneq.lean) | 3 |
-| 101 | [`Minilib.AMGM`](../Minilib/AMGM.lean) | 6 |
-| 102 | [`Minilib.WeightedAMGM`](../Minilib/WeightedAMGM.lean) | 1 |
-| 103 | [`Minilib.ExpGrowth`](../Minilib/ExpGrowth.lean) | 4 |
-| 104 | [`Minilib.ExpPowBound`](../Minilib/ExpPowBound.lean) | 4 |
-| 105 | [`Minilib.ELimit`](../Minilib/ELimit.lean) | 3 |
-| 106 | [`Minilib.LogGrowth`](../Minilib/LogGrowth.lean) | 1 |
-| 107 | [`Minilib.EulerGamma`](../Minilib/EulerGamma.lean) | 5 |
-| 108 | [`Minilib.EBounds`](../Minilib/EBounds.lean) | 2 |
-| 109 | [`Minilib.FactUpper`](../Minilib/FactUpper.lean) | 3 |
-| 110 | [`Minilib.ExpLimit`](../Minilib/ExpLimit.lean) | 3 |
-| 111 | [`Minilib.Rpow`](../Minilib/Rpow.lean) | 12 |
-| 112 | [`Minilib.Young`](../Minilib/Young.lean) | 2 |
-| 113 | [`Minilib.Holder`](../Minilib/Holder.lean) | 3 |
-| 114 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
-| 115 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
-| 116 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
+| 13 | [`Minilib.Perfect`](../Minilib/Perfect.lean) | 14 |
+| 14 | [`Minilib.Set`](../Minilib/Set.lean) | 65 |
+| 15 | [`Minilib.Function`](../Minilib/Function.lean) | 17 |
+| 16 | [`Minilib.SetTheory`](../Minilib/SetTheory.lean) | 26 |
+| 17 | [`Minilib.Finite`](../Minilib/Finite.lean) | 4 |
+| 18 | [`Minilib.TwoSquares`](../Minilib/TwoSquares.lean) | 11 |
+| 19 | [`Minilib.QuadResidue`](../Minilib/QuadResidue.lean) | 5 |
+| 20 | [`Minilib.SqrtOneMod`](../Minilib/SqrtOneMod.lean) | 2 |
+| 21 | [`Minilib.PrimeThree`](../Minilib/PrimeThree.lean) | 2 |
+| 22 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 87 |
+| 23 | [`Minilib.Grind`](../Minilib/Grind.lean) | 13 |
+| 24 | [`Minilib.GroupHom`](../Minilib/GroupHom.lean) | 11 |
+| 25 | [`Minilib.RingHom`](../Minilib/RingHom.lean) | 16 |
+| 26 | [`Minilib.FiniteGroup`](../Minilib/FiniteGroup.lean) | 11 |
+| 27 | [`Minilib.GroupOrder`](../Minilib/GroupOrder.lean) | 12 |
+| 28 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
+| 29 | [`Minilib.PowerSeries`](../Minilib/PowerSeries.lean) | 48 |
+| 30 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 29 |
+| 31 | [`Minilib.ChooseIdent`](../Minilib/ChooseIdent.lean) | 7 |
+| 32 | [`Minilib.Vandermonde`](../Minilib/Vandermonde.lean) | 4 |
+| 33 | [`Minilib.CentralBinom`](../Minilib/CentralBinom.lean) | 3 |
+| 34 | [`Minilib.BinomUnimodal`](../Minilib/BinomUnimodal.lean) | 5 |
+| 35 | [`Minilib.Catalan`](../Minilib/Catalan.lean) | 4 |
+| 36 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 64 |
+| 37 | [`Minilib.Det`](../Minilib/Det.lean) | 43 |
+| 38 | [`Minilib.DetMul`](../Minilib/DetMul.lean) | 24 |
+| 39 | [`Minilib.Adjugate`](../Minilib/Adjugate.lean) | 14 |
+| 40 | [`Minilib.Transpose`](../Minilib/Transpose.lean) | 20 |
+| 41 | [`Minilib.CayleyHamilton`](../Minilib/CayleyHamilton.lean) | 20 |
+| 42 | [`Minilib.CharPoly`](../Minilib/CharPoly.lean) | 16 |
+| 43 | [`Minilib.Order`](../Minilib/Order.lean) | 100 |
+| 44 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
+| 45 | [`Minilib.Limits`](../Minilib/Limits.lean) | 53 |
+| 46 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 26 |
+| 47 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 27 |
+| 48 | [`Minilib.SqrtIrrational`](../Minilib/SqrtIrrational.lean) | 2 |
+| 49 | [`Minilib.Convex`](../Minilib/Convex.lean) | 5 |
+| 50 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 26 |
+| 51 | [`Minilib.UniformLimit`](../Minilib/UniformLimit.lean) | 3 |
+| 52 | [`Minilib.Series`](../Minilib/Series.lean) | 52 |
+| 53 | [`Minilib.InvSquares`](../Minilib/InvSquares.lean) | 4 |
+| 54 | [`Minilib.QMAM`](../Minilib/QMAM.lean) | 2 |
+| 55 | [`Minilib.AMHM`](../Minilib/AMHM.lean) | 3 |
+| 56 | [`Minilib.ChebyshevSum`](../Minilib/ChebyshevSum.lean) | 2 |
+| 57 | [`Minilib.Cesaro`](../Minilib/Cesaro.lean) | 3 |
+| 58 | [`Minilib.JensenN`](../Minilib/JensenN.lean) | 5 |
+| 59 | [`Minilib.Topology`](../Minilib/Topology.lean) | 13 |
+| 60 | [`Minilib.Contraction`](../Minilib/Contraction.lean) | 7 |
+| 61 | [`Minilib.EIrrational`](../Minilib/EIrrational.lean) | 11 |
+| 62 | [`Minilib.VectorNorm`](../Minilib/VectorNorm.lean) | 8 |
+| 63 | [`Minilib.Exp`](../Minilib/Exp.lean) | 20 |
+| 64 | [`Minilib.TaylorN`](../Minilib/TaylorN.lean) | 8 |
+| 65 | [`Minilib.Log`](../Minilib/Log.lean) | 13 |
+| 66 | [`Minilib.Trig`](../Minilib/Trig.lean) | 20 |
+| 67 | [`Minilib.Integral`](../Minilib/Integral.lean) | 47 |
+| 68 | [`Minilib.FTC`](../Minilib/FTC.lean) | 7 |
+| 69 | [`Minilib.Substitution`](../Minilib/Substitution.lean) | 7 |
+| 70 | [`Minilib.IntegralMVT`](../Minilib/IntegralMVT.lean) | 2 |
+| 71 | [`Minilib.IntegralCS`](../Minilib/IntegralCS.lean) | 6 |
+| 72 | [`Minilib.LogIntegral`](../Minilib/LogIntegral.lean) | 2 |
+| 73 | [`Minilib.ExpLogIntegral`](../Minilib/ExpLogIntegral.lean) | 3 |
+| 74 | [`Minilib.SinSqIntegral`](../Minilib/SinSqIntegral.lean) | 4 |
+| 75 | [`Minilib.IntegralAbs`](../Minilib/IntegralAbs.lean) | 2 |
+| 76 | [`Minilib.IntegralTest`](../Minilib/IntegralTest.lean) | 3 |
+| 77 | [`Minilib.SinPowIntegral`](../Minilib/SinPowIntegral.lean) | 6 |
+| 78 | [`Minilib.WallisPrep`](../Minilib/WallisPrep.lean) | 11 |
+| 79 | [`Minilib.Wallis`](../Minilib/Wallis.lean) | 6 |
+| 80 | [`Minilib.Fubini`](../Minilib/Fubini.lean) | 20 |
+| 81 | [`Minilib.EVT2`](../Minilib/EVT2.lean) | 7 |
+| 82 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
+| 83 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
+| 84 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
+| 85 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
+| 86 | [`Minilib.LineIntegral`](../Minilib/LineIntegral.lean) | 7 |
+| 87 | [`Minilib.Green`](../Minilib/Green.lean) | 8 |
+| 88 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
+| 89 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
+| 90 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 45 |
+| 91 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
+| 92 | [`Minilib.CExp`](../Minilib/CExp.lean) | 22 |
+| 93 | [`Minilib.Pi`](../Minilib/Pi.lean) | 24 |
+| 94 | [`Minilib.Polar`](../Minilib/Polar.lean) | 4 |
+| 95 | [`Minilib.RootsOfUnity`](../Minilib/RootsOfUnity.lean) | 6 |
+| 96 | [`Minilib.RootsSum`](../Minilib/RootsSum.lean) | 3 |
+| 97 | [`Minilib.TrigIneq`](../Minilib/TrigIneq.lean) | 8 |
+| 98 | [`Minilib.PiBounds`](../Minilib/PiBounds.lean) | 9 |
+| 99 | [`Minilib.SinLimit`](../Minilib/SinLimit.lean) | 2 |
+| 100 | [`Minilib.Jordan`](../Minilib/Jordan.lean) | 2 |
+| 101 | [`Minilib.ExpIneq`](../Minilib/ExpIneq.lean) | 3 |
+| 102 | [`Minilib.AMGM`](../Minilib/AMGM.lean) | 6 |
+| 103 | [`Minilib.WeightedAMGM`](../Minilib/WeightedAMGM.lean) | 1 |
+| 104 | [`Minilib.ExpGrowth`](../Minilib/ExpGrowth.lean) | 4 |
+| 105 | [`Minilib.ExpPowBound`](../Minilib/ExpPowBound.lean) | 4 |
+| 106 | [`Minilib.ELimit`](../Minilib/ELimit.lean) | 3 |
+| 107 | [`Minilib.LogGrowth`](../Minilib/LogGrowth.lean) | 1 |
+| 108 | [`Minilib.EulerGamma`](../Minilib/EulerGamma.lean) | 5 |
+| 109 | [`Minilib.EBounds`](../Minilib/EBounds.lean) | 2 |
+| 110 | [`Minilib.FactUpper`](../Minilib/FactUpper.lean) | 3 |
+| 111 | [`Minilib.ExpLimit`](../Minilib/ExpLimit.lean) | 3 |
+| 112 | [`Minilib.Rpow`](../Minilib/Rpow.lean) | 12 |
+| 113 | [`Minilib.Young`](../Minilib/Young.lean) | 2 |
+| 114 | [`Minilib.Holder`](../Minilib/Holder.lean) | 3 |
+| 115 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
+| 116 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
+| 117 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
 
-統計：定理 1524、定義 225、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1535、定義 228、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -402,7 +403,28 @@
 
 ---
 
-## 13. Minilib.Set
+## 13. Minilib.Perfect
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.divisors` | 定義 | `n` 的所有因數（`n ≥ 1` 時）。 |
+| **`NumberTheory.sigma`** | 定義 | **因數和** `σ(n)`。 |
+| `NumberTheory.mem_divisors` | 定理 |  |
+| `NumberTheory.nodup_divisors` | 定理 |  |
+| `NumberTheory.dvd_two_pow` | 定理 | `d ∣ 2ᵏ` ⇒ `d = 2ⁱ`（`i ≤ k`）。 |
+| `NumberTheory.dvd_two_pow_mul` | 定理 | `q` 為奇質數、`d ∣ 2ᵏq` ⇒ `d = 2ⁱ` 或 `d = 2ⁱq`（`i ≤ k`）。 |
+| `NumberTheory.divList` | 定義 | 明列的因數串列 `[2⁰, …, 2ᵏ, 2⁰q, …, 2ᵏq]`。 |
+| `NumberTheory.two_pow_inj` | 定理 |  |
+| `NumberTheory.nodup_divList` | 定理 |  |
+| `NumberTheory.mem_divList` | 定理 |  |
+| `NumberTheory.sum_two_pow` | 定理 |  |
+| `NumberTheory.sum_two_pow_mul` | 定理 |  |
+| **`NumberTheory.sigma_two_pow_mul`** | 定理 | **`σ(2ᵏq) + (1 + q) = 2ᵏ⁺¹(1 + q)`**，即 `σ(2ᵏq) = (2ᵏ⁺¹ − 1)(1 + q)`（`q` 奇質數）。 |
+| **`NumberTheory.euclid_perfect`** | 定理 | **Euclid**：`2ᵏ⁺¹ − 1` 是質數 ⇒ `N = 2ᵏ(2ᵏ⁺¹ − 1)` 是完全數，`σ(N) = 2N`。 |
+
+---
+
+## 14. Minilib.Set
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -509,7 +531,7 @@
 
 ---
 
-## 14. Minilib.Function
+## 15. Minilib.Function
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -553,7 +575,7 @@
 
 ---
 
-## 15. Minilib.SetTheory
+## 16. Minilib.SetTheory
 
 ### Knaster–Tarski 不動點定理
 
@@ -598,7 +620,7 @@
 
 ---
 
-## 16. Minilib.Finite
+## 17. Minilib.Finite
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -609,7 +631,7 @@
 
 ---
 
-## 17. Minilib.TwoSquares
+## 18. Minilib.TwoSquares
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -632,7 +654,7 @@
 
 ---
 
-## 18. Minilib.QuadResidue
+## 19. Minilib.QuadResidue
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -644,7 +666,7 @@
 
 ---
 
-## 19. Minilib.SqrtOneMod
+## 20. Minilib.SqrtOneMod
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -653,7 +675,7 @@
 
 ---
 
-## 20. Minilib.PrimeThree
+## 21. Minilib.PrimeThree
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -662,7 +684,7 @@
 
 ---
 
-## 21. Minilib.Algebra
+## 22. Minilib.Algebra
 
 ### 自然數冪
 
@@ -788,7 +810,7 @@
 
 ---
 
-## 22. Minilib.Grind
+## 23. Minilib.Grind
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -813,7 +835,7 @@
 
 ---
 
-## 23. Minilib.GroupHom
+## 24. Minilib.GroupHom
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -836,7 +858,7 @@
 
 ---
 
-## 24. Minilib.RingHom
+## 25. Minilib.RingHom
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -869,7 +891,7 @@
 
 ---
 
-## 25. Minilib.FiniteGroup
+## 26. Minilib.FiniteGroup
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -887,7 +909,7 @@
 
 ---
 
-## 26. Minilib.GroupOrder
+## 27. Minilib.GroupOrder
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -906,7 +928,7 @@
 
 ---
 
-## 27. Minilib.Polynomial
+## 28. Minilib.Polynomial
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -949,7 +971,7 @@
 
 ---
 
-## 28. Minilib.PowerSeries
+## 29. Minilib.PowerSeries
 
 ### 有限和的補充
 
@@ -1016,7 +1038,7 @@
 
 ---
 
-## 29. Minilib.Binomial
+## 30. Minilib.Binomial
 
 ### 二項式係數
 
@@ -1074,7 +1096,7 @@
 
 ---
 
-## 30. Minilib.ChooseIdent
+## 31. Minilib.ChooseIdent
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1088,7 +1110,7 @@
 
 ---
 
-## 31. Minilib.Vandermonde
+## 32. Minilib.Vandermonde
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1099,7 +1121,7 @@
 
 ---
 
-## 32. Minilib.CentralBinom
+## 33. Minilib.CentralBinom
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1109,7 +1131,7 @@
 
 ---
 
-## 33. Minilib.BinomUnimodal
+## 34. Minilib.BinomUnimodal
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1121,7 +1143,7 @@
 
 ---
 
-## 34. Minilib.Catalan
+## 35. Minilib.Catalan
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1132,7 +1154,7 @@
 
 ---
 
-## 35. Minilib.Matrix
+## 36. Minilib.Matrix
 
 ### 對 `Fin n` 的有限和
 
@@ -1230,7 +1252,7 @@
 
 ---
 
-## 36. Minilib.Det
+## 37. Minilib.Det
 
 ### 由第一項拆開的和與積
 
@@ -1327,7 +1349,7 @@
 
 ---
 
-## 37. Minilib.DetMul
+## 38. Minilib.DetMul
 
 ### 多線性、交錯的函數
 
@@ -1375,7 +1397,7 @@
 
 ---
 
-## 38. Minilib.Adjugate
+## 39. Minilib.Adjugate
 
 ### 把一列移到最上面
 
@@ -1413,7 +1435,7 @@
 
 ---
 
-## 39. Minilib.Transpose
+## 40. Minilib.Transpose
 
 ### 行的運算
 
@@ -1452,7 +1474,7 @@
 
 ---
 
-## 40. Minilib.CayleyHamilton
+## 41. Minilib.CayleyHamilton
 
 ### 矩陣環（非交換）與冪
 
@@ -1496,7 +1518,7 @@
 
 ---
 
-## 41. Minilib.CharPoly
+## 42. Minilib.CharPoly
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1524,7 +1546,7 @@
 
 ---
 
-## 42. Minilib.Order
+## 43. Minilib.Order
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1661,7 +1683,7 @@
 
 ---
 
-## 43. Minilib.Real
+## 44. Minilib.Real
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1710,7 +1732,7 @@
 
 ---
 
-## 44. Minilib.Limits
+## 45. Minilib.Limits
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1790,7 +1812,7 @@
 
 ---
 
-## 45. Minilib.RealAnalysis
+## 46. Minilib.RealAnalysis
 
 ### 中間值定理（Real，第 6 步）
 
@@ -1860,7 +1882,7 @@
 
 ---
 
-## 46. Minilib.Sqrt
+## 47. Minilib.Sqrt
 
 ### 非負數的平方比較（泛型有序域）
 
@@ -1916,7 +1938,7 @@
 
 ---
 
-## 47. Minilib.SqrtIrrational
+## 48. Minilib.SqrtIrrational
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1925,7 +1947,7 @@
 
 ---
 
-## 48. Minilib.Convex
+## 49. Minilib.Convex
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1937,7 +1959,7 @@
 
 ---
 
-## 49. Minilib.Sequence
+## 50. Minilib.Sequence
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1985,7 +2007,7 @@
 
 ---
 
-## 50. Minilib.UniformLimit
+## 51. Minilib.UniformLimit
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1995,7 +2017,7 @@
 
 ---
 
-## 51. Minilib.Series
+## 52. Minilib.Series
 
 ### 數列的兩個序性質
 
@@ -2081,7 +2103,7 @@
 
 ---
 
-## 52. Minilib.InvSquares
+## 53. Minilib.InvSquares
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2092,7 +2114,7 @@
 
 ---
 
-## 53. Minilib.QMAM
+## 54. Minilib.QMAM
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2101,7 +2123,7 @@
 
 ---
 
-## 54. Minilib.AMHM
+## 55. Minilib.AMHM
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2111,7 +2133,7 @@
 
 ---
 
-## 55. Minilib.ChebyshevSum
+## 56. Minilib.ChebyshevSum
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2120,7 +2142,7 @@
 
 ---
 
-## 56. Minilib.Cesaro
+## 57. Minilib.Cesaro
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2130,7 +2152,7 @@
 
 ---
 
-## 57. Minilib.JensenN
+## 58. Minilib.JensenN
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2142,7 +2164,7 @@
 
 ---
 
-## 58. Minilib.Topology
+## 59. Minilib.Topology
 
 ### 開集
 
@@ -2179,7 +2201,7 @@
 
 ---
 
-## 59. Minilib.Contraction
+## 60. Minilib.Contraction
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2193,7 +2215,7 @@
 
 ---
 
-## 60. Minilib.EIrrational
+## 61. Minilib.EIrrational
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2211,7 +2233,7 @@
 
 ---
 
-## 61. Minilib.VectorNorm
+## 62. Minilib.VectorNorm
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2226,7 +2248,7 @@
 
 ---
 
-## 62. Minilib.Exp
+## 63. Minilib.Exp
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2273,7 +2295,7 @@
 
 ---
 
-## 63. Minilib.TaylorN
+## 64. Minilib.TaylorN
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2288,7 +2310,7 @@
 
 ---
 
-## 64. Minilib.Log
+## 65. Minilib.Log
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2308,7 +2330,7 @@
 
 ---
 
-## 65. Minilib.Trig
+## 66. Minilib.Trig
 
 ### 級數和
 
@@ -2347,7 +2369,7 @@
 
 ---
 
-## 66. Minilib.Integral
+## 67. Minilib.Integral
 
 ### 分割與 Riemann 和
 
@@ -2423,7 +2445,7 @@
 
 ---
 
-## 67. Minilib.FTC
+## 68. Minilib.FTC
 
 ### 第二部分
 
@@ -2449,7 +2471,7 @@
 
 ---
 
-## 68. Minilib.Substitution
+## 69. Minilib.Substitution
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2463,7 +2485,7 @@
 
 ---
 
-## 69. Minilib.IntegralMVT
+## 70. Minilib.IntegralMVT
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2472,7 +2494,7 @@
 
 ---
 
-## 70. Minilib.IntegralCS
+## 71. Minilib.IntegralCS
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2485,7 +2507,7 @@
 
 ---
 
-## 71. Minilib.LogIntegral
+## 72. Minilib.LogIntegral
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2494,7 +2516,7 @@
 
 ---
 
-## 72. Minilib.ExpLogIntegral
+## 73. Minilib.ExpLogIntegral
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2504,7 +2526,7 @@
 
 ---
 
-## 73. Minilib.SinSqIntegral
+## 74. Minilib.SinSqIntegral
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2515,7 +2537,7 @@
 
 ---
 
-## 74. Minilib.IntegralAbs
+## 75. Minilib.IntegralAbs
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2524,7 +2546,7 @@
 
 ---
 
-## 75. Minilib.IntegralTest
+## 76. Minilib.IntegralTest
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2534,7 +2556,7 @@
 
 ---
 
-## 76. Minilib.SinPowIntegral
+## 77. Minilib.SinPowIntegral
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2547,7 +2569,7 @@
 
 ---
 
-## 77. Minilib.WallisPrep
+## 78. Minilib.WallisPrep
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2565,7 +2587,7 @@
 
 ---
 
-## 78. Minilib.Wallis
+## 79. Minilib.Wallis
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2578,7 +2600,7 @@
 
 ---
 
-## 79. Minilib.Fubini
+## 80. Minilib.Fubini
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2610,7 +2632,7 @@
 
 ---
 
-## 80. Minilib.EVT2
+## 81. Minilib.EVT2
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2624,7 +2646,7 @@
 
 ---
 
-## 81. Minilib.PolyCalculus
+## 82. Minilib.PolyCalculus
 
 ### 連續與導數
 
@@ -2657,7 +2679,7 @@
 
 ---
 
-## 82. Minilib.Geometry
+## 83. Minilib.Geometry
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2744,7 +2766,7 @@
 
 ---
 
-## 83. Minilib.VectorCalculus
+## 84. Minilib.VectorCalculus
 
 ### 平面曲線
 
@@ -2799,7 +2821,7 @@
 
 ---
 
-## 84. Minilib.FDeriv
+## 85. Minilib.FDeriv
 
 ### 一維輔助：導數 ⇔ 線性誤差界
 
@@ -2857,7 +2879,7 @@
 
 ---
 
-## 85. Minilib.LineIntegral
+## 86. Minilib.LineIntegral
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2871,7 +2893,7 @@
 
 ---
 
-## 86. Minilib.Green
+## 87. Minilib.Green
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2891,7 +2913,7 @@
 
 ---
 
-## 87. Minilib.Prob
+## 88. Minilib.Prob
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2932,7 +2954,7 @@
 
 ---
 
-## 88. Minilib.Stats
+## 89. Minilib.Stats
 
 ### 有限統計
 
@@ -2964,7 +2986,7 @@
 
 ---
 
-## 89. Minilib.DiscreteProb
+## 90. Minilib.DiscreteProb
 
 ### 均勻分佈：`ProbSpace` 公理的具體模型
 
@@ -3038,7 +3060,7 @@
 
 ---
 
-## 90. Minilib.Complex
+## 91. Minilib.Complex
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3164,7 +3186,7 @@
 
 ---
 
-## 91. Minilib.CExp
+## 92. Minilib.CExp
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3208,7 +3230,7 @@
 
 ---
 
-## 92. Minilib.Pi
+## 93. Minilib.Pi
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3239,7 +3261,7 @@
 
 ---
 
-## 93. Minilib.Polar
+## 94. Minilib.Polar
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3250,7 +3272,7 @@
 
 ---
 
-## 94. Minilib.RootsOfUnity
+## 95. Minilib.RootsOfUnity
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3263,7 +3285,7 @@
 
 ---
 
-## 95. Minilib.RootsSum
+## 96. Minilib.RootsSum
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3273,7 +3295,7 @@
 
 ---
 
-## 96. Minilib.TrigIneq
+## 97. Minilib.TrigIneq
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3288,7 +3310,7 @@
 
 ---
 
-## 97. Minilib.PiBounds
+## 98. Minilib.PiBounds
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3304,7 +3326,7 @@
 
 ---
 
-## 98. Minilib.SinLimit
+## 99. Minilib.SinLimit
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3313,7 +3335,7 @@
 
 ---
 
-## 99. Minilib.Jordan
+## 100. Minilib.Jordan
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3322,7 +3344,7 @@
 
 ---
 
-## 100. Minilib.ExpIneq
+## 101. Minilib.ExpIneq
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3332,7 +3354,7 @@
 
 ---
 
-## 101. Minilib.AMGM
+## 102. Minilib.AMGM
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3345,7 +3367,7 @@
 
 ---
 
-## 102. Minilib.WeightedAMGM
+## 103. Minilib.WeightedAMGM
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3353,7 +3375,7 @@
 
 ---
 
-## 103. Minilib.ExpGrowth
+## 104. Minilib.ExpGrowth
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3364,7 +3386,7 @@
 
 ---
 
-## 104. Minilib.ExpPowBound
+## 105. Minilib.ExpPowBound
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3375,7 +3397,7 @@
 
 ---
 
-## 105. Minilib.ELimit
+## 106. Minilib.ELimit
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3385,7 +3407,7 @@
 
 ---
 
-## 106. Minilib.LogGrowth
+## 107. Minilib.LogGrowth
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3393,7 +3415,7 @@
 
 ---
 
-## 107. Minilib.EulerGamma
+## 108. Minilib.EulerGamma
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3405,7 +3427,7 @@
 
 ---
 
-## 108. Minilib.EBounds
+## 109. Minilib.EBounds
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3414,7 +3436,7 @@
 
 ---
 
-## 109. Minilib.FactUpper
+## 110. Minilib.FactUpper
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3424,7 +3446,7 @@
 
 ---
 
-## 110. Minilib.ExpLimit
+## 111. Minilib.ExpLimit
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3434,7 +3456,7 @@
 
 ---
 
-## 111. Minilib.Rpow
+## 112. Minilib.Rpow
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3453,7 +3475,7 @@
 
 ---
 
-## 112. Minilib.Young
+## 113. Minilib.Young
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3462,7 +3484,7 @@
 
 ---
 
-## 113. Minilib.Holder
+## 114. Minilib.Holder
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3472,7 +3494,7 @@
 
 ---
 
-## 114. Minilib.PolyEst
+## 115. Minilib.PolyEst
 
 ### 模長的補充
 
@@ -3509,7 +3531,7 @@
 
 ---
 
-## 115. Minilib.FTA
+## 116. Minilib.FTA
 
 ### 冪的補充
 
@@ -3547,7 +3569,7 @@
 
 ---
 
-## 116. Minilib.Eigen
+## 117. Minilib.Eigen
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

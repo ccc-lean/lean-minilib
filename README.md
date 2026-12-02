@@ -31,6 +31,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.FibSums` | **Fibonacci 求和**：`Σ_{k<n} Fₖ = Fₙ₊₁ − 1`、`Σ_{k≤n} Fₖ² = FₙFₙ₊₁`、`F₂ₙ₊₁ = Fₙ² + Fₙ₊₁²` | 0 |
 | `Minilib.RationalRoot` | **有理根定理**：`p/q`（既約）是整係數多項式的根 ⇒ `p ∣ a₀`、`q ∣ aₙ` | 0 |
 | `Minilib.Mersenne` | **Mersenne／Fermat 質數的必要條件**：`2ⁿ − 1` 質數 ⇒ `n` 質數；`2ⁿ + 1` 質數 ⇒ `n` 沒有大於 1 的奇因數 | 0 |
+| `Minilib.Perfect` | **因數和 `σ`** 與 **完全數（Euclid）**：`2ᵏ⁺¹ − 1` 質數 ⇒ `σ(2ᵏ(2ᵏ⁺¹ − 1)) = 2·2ᵏ(2ᵏ⁺¹ − 1)`；`σ(2ᵏq) = (2ᵏ⁺¹ − 1)(1 + q)` | 0 |
 | `Minilib.Set` | 謂詞式集合 `α → Prop`：併、交、補、差、映像、原像 | 0 |
 | `Minilib.Function` | 單射、滿射、雙射、合成、反函數、與 `image`／`preimage` 的關係、**Cantor 定理** | 0 |
 | `Minilib.SetTheory` | **Knaster–Tarski 不動點定理**（集合版）、**Schröder–Bernstein 定理**、**可數性**（`ℕ × ℕ ≅ ℕ`、`ℤ ≅ ℕ`、可數個可數集的併可數、`Set ℕ` 不可數） | 0 |
@@ -157,6 +158,7 @@ flowchart LR
   ChooseIdent --> FibSums
   NumberTheory --> RationalRoot
   NumberTheory --> Mersenne
+  Mersenne --> Perfect
   NumberTheory --> FermatNumbers
   Series --> GoldenRatio
   Sqrt --> Binet

@@ -152,4 +152,9 @@ example (n : Nat) (hp : Minilib.NumberTheory.Prime (2 ^ n - 1)) : Minilib.Number
 example (n : Nat) : Minilib.Binomial.sumN (fun k => Minilib.NumberTheory.fib k * Minilib.NumberTheory.fib k) (n + 1)
     = Minilib.NumberTheory.fib n * Minilib.NumberTheory.fib (n + 1) := Minilib.NumberTheory.sum_fib_sq n
 
+/-- **Euclid：`2ᵏ(2ᵏ⁺¹ − 1)` 是完全數**（v1.88）。 -/
+example (k : Nat) (hq : Minilib.NumberTheory.Prime (2 ^ (k + 1) - 1)) :
+    Minilib.NumberTheory.sigma (2 ^ k * (2 ^ (k + 1) - 1)) = 2 * (2 ^ k * (2 ^ (k + 1) - 1)) :=
+  Minilib.NumberTheory.euclid_perfect hq
+
 end Examples.Sqrt

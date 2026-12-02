@@ -88,6 +88,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 
 **無新增公理。**
 
+## 2.21 因數和與完全數（`Minilib/Perfect.lean`）
+
+**無新增公理。**
+
 ## 3. 代數（`Minilib/Algebra.lean`）
 
 類別（class）欄位即為該結構的公理清單：

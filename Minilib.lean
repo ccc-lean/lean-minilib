@@ -12,6 +12,7 @@ import Minilib.FibGcd
 import Minilib.FibSums
 import Minilib.RationalRoot
 import Minilib.Mersenne
+import Minilib.Perfect
 import Minilib.Set
 import Minilib.Function
 import Minilib.SetTheory
