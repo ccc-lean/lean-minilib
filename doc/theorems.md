@@ -32,7 +32,7 @@
 | 19 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 26 |
 | 20 | [`Minilib.Series`](../Minilib/Series.lean) | 52 |
 | 21 | [`Minilib.Contraction`](../Minilib/Contraction.lean) | 7 |
-| 22 | [`Minilib.Exp`](../Minilib/Exp.lean) | 10 |
+| 22 | [`Minilib.Exp`](../Minilib/Exp.lean) | 20 |
 | 23 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
 | 24 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
 | 25 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
@@ -42,7 +42,7 @@
 | 29 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 36 |
 | 30 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
 
-統計：定理 870、定義 130、類別 8、結構 1、實例 23、公理 4。
+統計：定理 880、定義 130、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -1345,6 +1345,21 @@
 | **`Exp.deriv_of_quadratic_bound`** | 定理 | **二次誤差 ⇒ 可微**：`\|f(x + h) − f(x) − L·h\| ≤ C·h²`（`\|h\| ≤ 1`）⇒ `f'(x) = L`。 |
 | `Exp.exp_quadratic_bound` | 定理 | `exp` 的二次估計：`\|exp(x + h) − exp x − exp x·h\| ≤ exp(\|x\| + 1)·h²`（`\|h\| ≤ 1`）。 |
 | **`Exp.deriv_exp`** | 定理 | **`exp' = exp`**。 |
+
+### 加法公式與 ODE 唯一性
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Exp.eq_of_deriv_zero` | 定理 | 處處導數為零 ⇒ 常數（全域版）。 |
+| `Exp.deriv_exp_mul` | 定理 | 鏈式法則的特例：`(exp(k·x))' = k·exp(k·x)`。 |
+| **`Exp.ode_unique`** | 定理 | **ODE 唯一性**：`f' = k·f` ⇒ `f(x) = f(0)·exp(k·x)`。 `g(x) = f(x)·exp(−k·x)` 的導數是 `k·f·e + f·(−k·e) = 0`，所以 `g` 是常數。 |
+| `Exp.exp_neg_mul_exp` | 定理 | `exp(−x)·exp(x) = 1`。 |
+| `Exp.exp_ne_zero` | 定理 | `exp x ≠ 0`。 |
+| **`Exp.exp_pos`** | 定理 | **`exp x > 0`**：`exp x = exp(x/2)²` 且不為零。 |
+| **`Exp.exp_add`** | 定理 | **加法公式** `exp(x + y) = exp x · exp y`。 `f(t) = exp(t + y)` 滿足 `f' = f`，由 ODE 唯一性 `f(x)·exp(−x) = f(0) = exp y`。 |
+| `Exp.exp_neg` | 定理 | `exp(−x) = 1/exp x`。 |
+| **`Exp.exp_lt_exp`** | 定理 | **`exp` 嚴格遞增**。 |
+| **`Exp.ode_solution`** | 定理 | **`f' = k·f` 的解恰好是 `C·exp(k·x)`**。 |
 
 ---
 

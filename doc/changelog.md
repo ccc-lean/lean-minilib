@@ -95,3 +95,4 @@
 | v0.86 | `NumberTheory`：**Wilson 定理** `wilson`；費馬小定理的模形式 `fermat_mod`、模反元素 `invMod`（`mul_invMod`、`invMod_spec`）、布林謂詞乘積 `prodSel`（`prodSel_erase`、`prodSel_congr`）、**兩兩配對引理** `prodSel_pairing`、`fact_eq_prodSel` |
 | v0.87 | `SetTheory`：**可數性**——`Countable`、`CountableSet`、三角數 `tri`、**Cantor 配對** `pair`／`unpair` 與 `pair_bijective`、`zigzag_bijective`（`ℤ ≅ ℕ`）、`countable_prod`、**可數個可數集的併可數** `countable_iUnion`、**`Set ℕ` 不可數** `not_countable_set_nat` |
 | v0.88 | **`Exp`** 新模組——**`exp' = exp`** `deriv_exp`：逐項導數 `deriv_expTerm`、部分和導數、一致界 `abs_partialSum_expTerm_le`、Taylor 估計 `taylor_partialSum`、`exp_quadratic_bound`、**二次誤差 ⇒ 可微** `deriv_of_quadratic_bound`；roadmap 調整 v0.88–v0.91 路線並記錄 CLT／SLLN 的決定 |
+| v0.89 | `Exp`：**ODE 唯一性** `ode_unique`、`ode_solution`（`f' = k·f` ⇒ `f = f(0)·exp(kx)`）、**加法公式** `exp_add`、`exp_neg_mul_exp`、`exp_neg`、`exp_ne_zero`、**`exp_pos`**、**`exp_lt_exp`**、`eq_of_deriv_zero`（全域版）、`deriv_exp_mul` |

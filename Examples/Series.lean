@@ -36,6 +36,16 @@ example (x : Minilib.Real) (hx : 0 ≤ x) : 1 + x ≤ exp x := one_add_le_exp hx
 /-- **`exp' = exp`**（`Minilib.Exp`）。 -/
 example (x : Minilib.Real) : LinearOrderedField.HasDerivAt exp x (exp x) := Exp.deriv_exp x
 
+/-- **加法公式**、`exp > 0`、嚴格遞增。 -/
+example (x y : Minilib.Real) : exp (x + y) = exp x * exp y := Exp.exp_add x y
+example (x : Minilib.Real) : 0 < exp x := Exp.exp_pos x
+example (x y : Minilib.Real) (h : x < y) : exp x < exp y := Exp.exp_lt_exp h
+
+/-- **ODE 唯一性**：`f' = k·f` 的解必為 `f(0)·exp(k·x)`。 -/
+example (f : Minilib.Real → Minilib.Real) (k : Minilib.Real)
+    (hf : ∀ t, LinearOrderedField.HasDerivAt f t (k * f t)) (x : Minilib.Real) :
+    f x = f 0 * exp (k * x) := Exp.ode_solution hf x
+
 /-- **等差數列求和**（Gauss）：`2·(0 + 1 + ⋯ + n) = n(n + 1)`。 -/
 example (n : Nat) :
     2 * partialSum (fun k => natCast k) (n + 1) = natCast n * (natCast n + 1) := gauss_sum n

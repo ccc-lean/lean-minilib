@@ -1,13 +1,15 @@
 /-
 # Minilib.Exp
 
-指數函數的微分理論。**本層零公理**，只依賴 `Series`（`exp x = Σ xⁿ/n!` 的定義與收斂）。
+指數函數的微分理論與一階線性 ODE。**本層零公理**，只依賴 `Series`（`exp x = Σ xⁿ/n!` 的定義與收斂）。
 
 - 逐項導數 `(xⁿ⁺¹/(n+1)!)' = xⁿ/n!`（`deriv_expTerm`）與部分和的導數（`deriv_partialSum_expTerm`）。
 - 部分和的一致界：`|c| ≤ B` ⇒ `|Pₙ(c)| ≤ exp B`。
 - **Taylor 估計**：對部分和沿 `t ↦ x + t·h` 用二階 Taylor 定理，再讓 `n → ∞`，得
   `|exp(x + h) − exp x − exp x·h| ≤ exp(|x| + 1)·h²`（`exp_quadratic_bound`）。
 - **二次誤差 ⇒ 可微**（`deriv_of_quadratic_bound`），因此 **`exp' = exp`**（`deriv_exp`）。
+- **ODE 唯一性**（v0.89）：`f' = k·f` ⇒ `f(x) = f(0)·exp(k·x)`（`ode_solution`；看 `f·exp(−k·x)` 的導數為零）。
+  由此得 **加法公式** `exp(x + y) = exp x · exp y`、`exp(−x) = 1/exp x`、**`exp > 0`**、**嚴格遞增**。
 
 不必建立一般的冪級數逐項微分理論：只用到二階 Taylor 定理與「極限保持 `≤`」。
 -/
@@ -198,6 +200,88 @@ theorem deriv_exp (x : Real) : HasDerivAt exp x (exp x) :=
   deriv_of_quadratic_bound (le_of_lt (lt_of_lt_of_le zero_lt_one (one_le_exp
     (add_nonneg (abs_nonneg x) (le_of_lt zero_lt_one)))))
     (exp_quadratic_bound x)
+
+/-! ## 加法公式與 ODE 唯一性 -/
+
+/-- 處處導數為零 ⇒ 常數（全域版）。 -/
+theorem eq_of_deriv_zero {f : Real → Real} (hf : ∀ t, HasDerivAt f t 0) (x : Real) :
+    f x = f 0 := by
+  have hc : ∀ a b, ContinuousOn f a b := fun a b t _ _ => continuousAt_of_deriv (hf t)
+  rcases le_total 0 x with h | h
+  · exact const_of_deriv_zero (f' := fun _ => 0) (hc 0 x) (fun t _ _ => hf t)
+      (fun _ _ _ => rfl) x h (le_refl x)
+  · exact (const_of_deriv_zero (f' := fun _ => 0) (hc x 0) (fun t _ _ => hf t)
+      (fun _ _ _ => rfl) 0 h (le_refl 0)).symm
+
+/-- 鏈式法則的特例：`(exp(k·x))' = k·exp(k·x)`。 -/
+theorem deriv_exp_mul (k x : Real) : HasDerivAt (fun x => exp (k * x)) x (k * exp (k * x)) := by
+  have hin : HasDerivAt (fun x => k * x) x k :=
+    deriv_eq_of (deriv_const_mul k (deriv_id x)) (mul_one k)
+  exact deriv_eq_of (deriv_comp (g := exp) hin (deriv_exp (k * x))) (CommRing.mul_comm _ _)
+
+/-- **ODE 唯一性**：`f' = k·f` ⇒ `f(x) = f(0)·exp(k·x)`。
+    `g(x) = f(x)·exp(−k·x)` 的導數是 `k·f·e + f·(−k·e) = 0`，所以 `g` 是常數。 -/
+theorem ode_unique {f : Real → Real} {k : Real} (hf : ∀ t, HasDerivAt f t (k * f t)) (x : Real) :
+    f x * exp (-k * x) = f 0 := by
+  have hg : ∀ t, HasDerivAt (fun t => f t * exp (-k * t)) t 0 := fun t =>
+    deriv_eq_of (deriv_mul (hf t) (deriv_exp_mul (-k) t)) (by ring_ac_cancel (k * f t * exp (-k * t)))
+  have := eq_of_deriv_zero hg x
+  rw [this, mul_zero, exp_zero, mul_one]
+
+/-- `exp(−x)·exp(x) = 1`。 -/
+theorem exp_neg_mul_exp (x : Real) : exp (-x) * exp x = 1 := by
+  have h := ode_unique (f := exp) (k := 1) (fun t => deriv_eq_of (deriv_exp t) (one_mul _).symm) x
+  rw [exp_zero, neg_mul, one_mul, CommRing.mul_comm] at h
+  exact h
+
+/-- `exp x ≠ 0`。 -/
+theorem exp_ne_zero (x : Real) : exp x ≠ 0 := fun h => by
+  have := exp_neg_mul_exp x
+  rw [h, mul_zero] at this
+  exact zero_ne_one this
+
+/-- **`exp x > 0`**：`exp x = exp(x/2)²` 且不為零。 -/
+theorem exp_pos (x : Real) : 0 < exp x := by
+  have e : exp x = exp (half x) * exp (half x) := by
+    have h := ode_unique (f := fun t => exp (t + half x)) (k := 1)
+      (fun t => deriv_eq_of (deriv_comp (g := exp)
+        (deriv_eq_of (deriv_add (deriv_id t) (deriv_const (half x) t)) (add_zero 1))
+        (deriv_exp (t + half x))) (by rw [mul_one, one_mul])) (half x)
+    rw [zero_add, half_add, neg_mul, one_mul] at h
+    -- `exp x · exp(−x/2) = exp(x/2)` ⇒ 兩邊乘 `exp(x/2)`
+    have h2 := congrArg (· * exp (half x)) h
+    rwa [mul_assoc, exp_neg_mul_exp, mul_one] at h2
+  exact ⟨by rw [e]; exact sq_nonneg _, Ne.symm (exp_ne_zero x)⟩
+
+/-- **加法公式** `exp(x + y) = exp x · exp y`。
+    `f(t) = exp(t + y)` 滿足 `f' = f`，由 ODE 唯一性 `f(x)·exp(−x) = f(0) = exp y`。 -/
+theorem exp_add (x y : Real) : exp (x + y) = exp x * exp y := by
+  have h := ode_unique (f := fun t => exp (t + y)) (k := 1)
+    (fun t => deriv_eq_of (deriv_comp (g := exp)
+      (deriv_eq_of (deriv_add (deriv_id t) (deriv_const y t)) (add_zero 1))
+      (deriv_exp (t + y))) (by rw [mul_one, one_mul])) x
+  rw [zero_add, neg_mul, one_mul] at h
+  have h2 := congrArg (· * exp x) h
+  rwa [mul_assoc, exp_neg_mul_exp, mul_one, CommRing.mul_comm (exp y)] at h2
+
+/-- `exp(−x) = 1/exp x`。 -/
+theorem exp_neg (x : Real) : exp (-x) = inv (exp x) := by
+  have h := exp_neg_mul_exp x
+  have h2 := congrArg (· * inv (exp x)) h
+  rwa [mul_assoc, Field.mul_inv_cancel _ (exp_ne_zero x), mul_one, one_mul] at h2
+
+/-- **`exp` 嚴格遞增**。 -/
+theorem exp_lt_exp {x y : Real} (h : x < y) : exp x < exp y :=
+  strictMono_of_deriv_pos (f' := exp) (fun t _ _ => continuousAt_of_deriv (deriv_exp t))
+    (fun t _ _ => deriv_exp t) (fun t _ _ => exp_pos t) x y (le_refl x) h (le_refl y)
+
+/-- **`f' = k·f` 的解恰好是 `C·exp(k·x)`**。 -/
+theorem ode_solution {f : Real → Real} {k : Real} (hf : ∀ t, HasDerivAt f t (k * f t)) (x : Real) :
+    f x = f 0 * exp (k * x) := by
+  have h := ode_unique hf x
+  have h2 := congrArg (· * exp (k * x)) h
+  rw [mul_assoc, ← exp_add, neg_mul, add_left_neg, exp_zero, mul_one] at h2
+  exact h2
 
 end Exp
 
