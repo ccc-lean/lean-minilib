@@ -233,3 +233,4 @@
 | v1.124 | **微分幾何 (2)：曲率的剛體不變性。** **`CurveRigid`** 新模組——`rotX`、`rotY`、`curvNum_rot`、`speedSq_rot`、**`curvature_rot`**、`deriv_rigid`、**`graph_curvature`**。行數 24,778 → 24,842 |
 | v1.125 | **非歐幾何 (2)：Möbius 變換。** **`Mobius`** 新模組——`Upper`、**`invariant_comp`**、`upper_comp`、`translate_upper`、**`mobius`**、`cancel_pos`、`sq_pos_of_mul`、`dilate_upper'`、`scale_pos`、`cc_pos`、**`mobius_upper`**、**`mobius_invariant`**、`inv_mul_inv'`、**`mobius_im`**。行數 24,842 → 24,979 |
 | v1.126 | **一般拓樸 (2)。** **`CompactInterval`** 新模組——**`compact_Icc`**（`[a, b]` 緊緻）、**`subspace`**（子空間拓樸）、`continuous_val`。行數 24,979 → 25,052 |
+| v1.127 | **一般拓樸 (3)：連通。** **`Connected`** 新模組——**`IsConnected`**、**`connected_image`**、`interval_in_U`、**`connected_Icc`**。行數 25,052 → 25,119 |

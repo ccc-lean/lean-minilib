@@ -89,6 +89,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Topology` | 度量拓撲：開集、閉集、開球、**連續 ⇔ 開集原像為開**、閉集含數列極限、**Heine–Borel**（數列版）、**緊集上的最大值定理** | 0 |
 | `Minilib.GenTopology` | **一般拓樸 (1)**：拓樸空間、連續、開覆蓋**緊緻**、**緊緻集的連續像緊緻**、閉子集緊緻、**Hausdorff 中緊緻集是閉集**、度量拓樸 | 0 |
 | `Minilib.CompactInterval` | **一般拓樸 (2)**：**`[a, b]` 是緊緻的**（任意開覆蓋，上確界論證）；**子空間拓樸**與包含映射連續 | 0 |
+| `Minilib.Connected` | **一般拓樸 (3)：連通**——連通集的連續像連通、**`[a, b]` 是連通的** | 0 |
 | `Minilib.NormedSpace` | **泛函分析 (1)：賦範向量空間**——範數公理、反三角不等式、極限唯一、Cauchy、**Banach（完備）**、**有界線性算子**（Lipschitz、合成）、`ℝ` 是 Banach 空間 | 0 |
 | `Minilib.InnerProduct` | **Hilbert 空間 (1)：內積空間**——**Cauchy–Schwarz**、平行四邊形律、Pythagoras、標準正交族的 **Bessel 不等式** | 0 |
 | `Minilib.Series` | 級數：比較判別法、絕對收斂 ⇒ 收斂、**比值判別法**（極限形式）、**幾何級數**、**調和級數發散**、**交錯級數判別法**；**`exp x = Σ xⁿ/n!`** | 0 |
@@ -275,6 +276,7 @@ flowchart LR
   Sequence --> Topology
   Topology --> GenTopology
   GenTopology --> CompactInterval
+  CompactInterval --> Connected
   Sequence --> NormedSpace
   NormedSpace --> InnerProduct
   DoubleSeries --> InnerProduct

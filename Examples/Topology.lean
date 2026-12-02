@@ -50,4 +50,9 @@ example (a b : Minilib.Real) (hab : a ≤ b) :
     (Minilib.TopSp.metricTop Minilib.Real Minilib.Real).IsCompact (fun x => a ≤ x ∧ x ≤ b) :=
   Minilib.TopSp.compact_Icc hab
 
+/-- **`[a, b]` 是連通的**（v1.127）。 -/
+example (a b : Minilib.Real) (hab : a ≤ b) :
+    Minilib.TopSp.IsConnected (Minilib.TopSp.metricTop Minilib.Real Minilib.Real) (fun x => a ≤ x ∧ x ≤ b) :=
+  Minilib.TopSp.connected_Icc hab
+
 end Examples.Topology
