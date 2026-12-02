@@ -105,4 +105,7 @@ example (x : Minilib.Real) (hx : 0 < x) (n : Nat) :
 example (n : Nat) (a b : Nat → Minilib.Real) :
     normN n (fun k => a k + b k) ≤ normN n a + normN n b := norm_add_le n a b
 
+/-- **`log y ≤ y − 1`**（v1.37）。 -/
+example (y : Minilib.Real) (hy : 0 < y) : Minilib.Log.log y ≤ y - 1 := Minilib.Log.log_le_sub_one hy
+
 end Examples.Series

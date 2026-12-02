@@ -320,6 +320,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 **無新增公理。** `log y` 以 `Classical.choose` 取 `exp x = y` 的解（存在性由 IVT）；
 其餘性質都由 `exp` 單射推出。
 
+## 14.7.5 指數與對數的不等式（`Minilib/ExpIneq.lean`）
+
+**無新增公理**（用到完備性：均值定理）。
+
 ## 14.8 三角函數（`Minilib/Trig.lean`）
 
 **無新增公理。** 級數和 `psum` 以 `Classical.choose` 取極限；`sin² + cos² = 1` 與加法公式

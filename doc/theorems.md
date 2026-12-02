@@ -73,11 +73,12 @@
 | 60 | [`Minilib.Polar`](../Minilib/Polar.lean) | 4 |
 | 61 | [`Minilib.RootsOfUnity`](../Minilib/RootsOfUnity.lean) | 6 |
 | 62 | [`Minilib.TrigIneq`](../Minilib/TrigIneq.lean) | 8 |
-| 63 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
-| 64 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
-| 65 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
+| 63 | [`Minilib.ExpIneq`](../Minilib/ExpIneq.lean) | 3 |
+| 64 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
+| 65 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
+| 66 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
 
-統計：定理 1337、定義 202、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1340、定義 202、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -2854,7 +2855,17 @@
 
 ---
 
-## 63. Minilib.PolyEst
+## 63. Minilib.ExpIneq
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Log.add_one_le_exp`** | 定理 | **`1 + x ≤ exp x`**（對所有實數）。 |
+| **`Log.log_le_sub_one`** | 定理 | **`log y ≤ y − 1`**（`y > 0`）。 |
+| **`Log.one_sub_inv_le_log`** | 定理 | **`1 − 1/y ≤ log y`**（`y > 0`）。 |
+
+---
+
+## 64. Minilib.PolyEst
 
 ### 模長的補充
 
@@ -2891,7 +2902,7 @@
 
 ---
 
-## 64. Minilib.FTA
+## 65. Minilib.FTA
 
 ### 冪的補充
 
@@ -2929,7 +2940,7 @@
 
 ---
 
-## 65. Minilib.Eigen
+## 66. Minilib.Eigen
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
