@@ -217,3 +217,4 @@
 | v1.108 | **Stirling 公式。** **`Stirling`** 新模組——`Dm`、`stirD_eq`、`Dm_succ`、`wallis_pos`、`log_two_mul`、`log_wallis_succ`、**`log_wallis`**（`log(2Wₖ) = 2Dm k − Dm(2k) + log k − log(2k+1)`）、`two_eq`、**`stirling`**（`Dₙ → log(2π)`）、**`stirling_exp`**。行數 22,120 → 22,264 |
 | v1.109 | **`log` 的三階估計。** **`LogTaylor`** 新模組——`deriv_log_one_add`、`deriv_log_one_sub`、**`log_one_add_taylor`**、**`log_one_sub_taylor`**。行數 22,264 → 22,416 |
 | v1.110 | **二項機率的對數分解。** **`BinomLog`** 新模組——**`choose_mul_fact`**、`log_npow`、`two_log_fact`、**`two_log_binom`**。行數 22,416 → 22,510 |
+| v1.111 | **機率 (5)：局部極限定理。** **`LocalLimit`** 新模組——`prod_bound`、**`llt_alg`**（誤差的代數界）、`taylor_r`、`natCast_sub'`、`two_log_binom_expand`、`binomP`、`llt_pointwise`、`eq_inv_of_mul`、`u_bounds`、`nat_ge_of`、**`local_limit`**。行數 22,510 → 22,830 |

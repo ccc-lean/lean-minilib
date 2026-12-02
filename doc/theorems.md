@@ -141,17 +141,18 @@
 | 128 | [`Minilib.Stirling`](../Minilib/Stirling.lean) | 10 |
 | 129 | [`Minilib.LogTaylor`](../Minilib/LogTaylor.lean) | 4 |
 | 130 | [`Minilib.BinomLog`](../Minilib/BinomLog.lean) | 4 |
-| 131 | [`Minilib.EBounds`](../Minilib/EBounds.lean) | 2 |
-| 132 | [`Minilib.FactUpper`](../Minilib/FactUpper.lean) | 3 |
-| 133 | [`Minilib.ExpLimit`](../Minilib/ExpLimit.lean) | 3 |
-| 134 | [`Minilib.Rpow`](../Minilib/Rpow.lean) | 12 |
-| 135 | [`Minilib.Young`](../Minilib/Young.lean) | 2 |
-| 136 | [`Minilib.Holder`](../Minilib/Holder.lean) | 3 |
-| 137 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
-| 138 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
-| 139 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
+| 131 | [`Minilib.LocalLimit`](../Minilib/LocalLimit.lean) | 11 |
+| 132 | [`Minilib.EBounds`](../Minilib/EBounds.lean) | 2 |
+| 133 | [`Minilib.FactUpper`](../Minilib/FactUpper.lean) | 3 |
+| 134 | [`Minilib.ExpLimit`](../Minilib/ExpLimit.lean) | 3 |
+| 135 | [`Minilib.Rpow`](../Minilib/Rpow.lean) | 12 |
+| 136 | [`Minilib.Young`](../Minilib/Young.lean) | 2 |
+| 137 | [`Minilib.Holder`](../Minilib/Holder.lean) | 3 |
+| 138 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
+| 139 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
+| 140 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
 
-統計：定理 1686、定義 270、類別 8、結構 5、實例 37、公理 4。
+統計：定理 1696、定義 271、類別 8、結構 5、實例 37、公理 4。
 
 ---
 
@@ -3800,7 +3801,25 @@
 
 ---
 
-## 131. Minilib.EBounds
+## 131. Minilib.LocalLimit
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Log.prod_bound` | 定理 | `\|a\| ≤ c`、`\|b\| ≤ w` 型的乘積估計（不用絕對值）。 |
+| **`Log.llt_alg`** | 定理 | **局部極限定理的代數核心**。 |
+| `Log.taylor_r` | 定理 | `r(u) = 2(log(1+u) − u) + u²` 滿足 `\|r(u)\| ≤ 2w u²`（`\|u\| ≤ w ≤ 1/2`）。 |
+| `Log.natCast_sub'` | 定理 |  |
+| **`Log.two_log_binom_expand`** | 定理 | **`2 log P` 的展開**：`k = np(1+u)`、`n − k = nq(1−v)` 時 `2 log P = Dₙ − D_k − D_{n−k} − log n − log p − log q − (2k+1) log(1+u) − (2(n−k)+1) log(1−v)`。 |
+| `Log.binomP` | 定義 | 二項機率 `C(n,k) pᵏ (1−p)ⁿ⁻ᵏ`。 |
+| **`Log.llt_pointwise`** | 定理 | **局部極限定理（逐點版）**：所有條件都明列時， `\|2 log P + log(2π) + log n + log p + log q + d(u+v)\| ≤ 3δ + (C/2)·w`（寫成乘 2 的形式）。 |
+| `Log.eq_inv_of_mul` | 定理 | `x·c = 1` ⇒ `x = 1/c`。 |
+| `Log.u_bounds` | 定理 | 由 `d² ≤ BN` 與 `N ≥ B/(c²w²)` 得 `\|u\| ≤ w`、`du ≤ B/c`（`u = d/(Nc)`）。 |
+| `Log.nat_ge_of` | 定理 | `natCast k = Nc(1+u)`、`u ≥ −1/2`、`N ≥ 2m/c` ⇒ `k ≥ m`。 |
+| **`Log.local_limit`** | 定理 | **局部極限定理**（對數形式、一致）：`(k − np)² ≤ Bn` 的範圍內，`n` 夠大時 `\|2 log P(k) + log(2π) + log n + log p + log q + d²/(npq)\| ≤ ε`（`d = k − np`，`d²/(npq)` 寫成 `d(u + v)`）。 |
+
+---
+
+## 132. Minilib.EBounds
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3809,7 +3828,7 @@
 
 ---
 
-## 132. Minilib.FactUpper
+## 133. Minilib.FactUpper
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3819,7 +3838,7 @@
 
 ---
 
-## 133. Minilib.ExpLimit
+## 134. Minilib.ExpLimit
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3829,7 +3848,7 @@
 
 ---
 
-## 134. Minilib.Rpow
+## 135. Minilib.Rpow
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3848,7 +3867,7 @@
 
 ---
 
-## 135. Minilib.Young
+## 136. Minilib.Young
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3857,7 +3876,7 @@
 
 ---
 
-## 136. Minilib.Holder
+## 137. Minilib.Holder
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3867,7 +3886,7 @@
 
 ---
 
-## 137. Minilib.PolyEst
+## 138. Minilib.PolyEst
 
 ### 模長的補充
 
@@ -3904,7 +3923,7 @@
 
 ---
 
-## 138. Minilib.FTA
+## 139. Minilib.FTA
 
 ### 冪的補充
 
@@ -3942,7 +3961,7 @@
 
 ---
 
-## 139. Minilib.Eigen
+## 140. Minilib.Eigen
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

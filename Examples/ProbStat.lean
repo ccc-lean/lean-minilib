@@ -192,4 +192,16 @@ example {α : Type} {M : Minilib.MeasureTheory.SigmaAlgebra α} {m : Minilib.Mea
         (fun n => Minilib.natCast (B.cnt (n + 1) x) * Minilib.Field.inv (Minilib.natCast n + 1)) B.p :=
   B.strong_lln
 
+/-- **局部極限定理**（v1.111）。 -/
+example (p : Minilib.Real) (hp : 0 < p) (hq : 0 < 1 - p) (B : Minilib.Real) (hB : 0 ≤ B) (ε : Minilib.Real) (hε : 0 < ε) :
+    ∃ N0 : Nat, ∀ n k, N0 ≤ n → k ≤ n →
+      (Minilib.natCast k - Minilib.natCast n * p) * (Minilib.natCast k - Minilib.natCast n * p) ≤ B * Minilib.natCast n →
+      Minilib.LinearOrderedField.abs ((1 + 1) * Minilib.Log.log (Minilib.Log.binomP p n k)
+        + (Minilib.Log.log (Minilib.Trig.pi + Minilib.Trig.pi) + Minilib.Log.log (Minilib.natCast n)
+          + Minilib.Log.log p + Minilib.Log.log (1 - p))
+        + (Minilib.natCast k - Minilib.natCast n * p) * ((Minilib.natCast k - Minilib.natCast n * p)
+          * Minilib.Field.inv (Minilib.natCast n * p)
+          + (Minilib.natCast k - Minilib.natCast n * p) * Minilib.Field.inv (Minilib.natCast n * (1 - p)))) ≤ ε :=
+  Minilib.Log.local_limit hp hq hB hε
+
 end Examples.ProbStat

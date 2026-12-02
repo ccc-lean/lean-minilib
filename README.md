@@ -118,6 +118,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Stirling` | **Stirling 公式**：`(m!)² e^{2m}/m^{2m+1} → 2π`（即 `m! ~ √(2πm)(m/e)ᵐ`；常數由 Wallis 乘積決定） | 0 |
 | `Minilib.LogTaylor` | **`log(1 ± u)` 的三階估計**：`0 ≤ log(1+u) − u + u²/2 ≤ u³`（`u ≥ 0`）、`−s³ ≤ log(1−s) + s + s²/2 ≤ 0`（`0 ≤ s ≤ 1/2`） | 0 |
 | `Minilib.BinomLog` | **二項機率的對數分解**：`C(n,k)·k!·(n−k)! = n!`、`log(xᵏ) = k log x`、`2 log P(Sₙ = k)` 用 Stirling 數列 `D_m` 表示 | 0 |
+| `Minilib.LocalLimit` | **機率 (5)：局部極限定理**（對數形式、一致）：`(k − np)² ≤ Bn` 時 `\|2 log P(Sₙ = k) + log(2πnpq) + (k − np)²/(npq)\| → 0` | 0 |
 | `Minilib.Trig` | `sin`、`cos`（級數定義）、有界係數級數的**逐項微分**、**`sin' = cos`**、**`cos' = −sin`**、**`sin² + cos² = 1`**、**加法公式** | 0 |
 | `Minilib.Integral` | **Riemann 積分**（連續函數）：分割與左端點 Riemann 和、加細估計（共同加細用 `mergeSort`）、積分存在、任何細分割的和趨近積分、**線性**、**單調**、**對區間可加** | 0 |
 | `Minilib.FTC` | **微積分基本定理**（兩部分）、**分部積分** | 0 |
@@ -292,6 +293,8 @@ flowchart LR
   StirlingSeq --> Stirling
   LogBounds --> LogTaylor
   Stirling --> BinomLog
+  BinomLog --> LocalLimit
+  LogTaylor --> LocalLimit
   BernoulliProc --> BinomLog
   Wallis --> Stirling
   InvSquares --> StirlingSeq
