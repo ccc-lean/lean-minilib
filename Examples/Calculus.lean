@@ -238,4 +238,9 @@ example (f : Minilib.Real → Minilib.Real) (a b : Minilib.Real) (hf : Minilib.R
       ≤ Minilib.Series.partialSum (fun k => w k * f (p k)) (n + 1) :=
   Minilib.RealAnalysis.jensen_n_one hf hw hp n h1
 
+/-- **一致收斂的極限是連續函數**（v1.76）。 -/
+example (Fn : Nat → Minilib.Real → Minilib.Real) (f : Minilib.Real → Minilib.Real) (a b : Minilib.Real)
+    (hU : UnifConv Fn f) (hc : ∀ n, ContinuousOn (Fn n) a b) : ContinuousOn f a b :=
+  continuousOn_of_unif hU hc
+
 end Examples.Calculus

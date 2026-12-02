@@ -182,3 +182,4 @@
 | v1.73 | **有理根定理。** **`RationalRoot`** 新模組——`sumZ`、`sumZ_shift`、`dvd_sumZ`、`int_dvd_of_dvd_mul`、**`rational_root`**。行數 18,800 → 18,867 |
 | v1.74 | **積分判別法。** **`IntegralTest`** 新模組——`integral_self`、**`integral_test`**（`Σ f(k+1) ≤ ∫₀ⁿ f ≤ Σ f(k)`）、**`integral_test_summable`**。行數 18,867 → 18,929 |
 | v1.75 | **`(1 + x/n)ⁿ → eˣ`。** **`ExpLimit`** 新模組——`compoundSeq`、`compoundSeq_bounds`（`(1 − x²/m)eˣ ≤ (1 + x/m)ᵐ ≤ eˣ`）、**`tendsTo_compound`**。行數 18,929 → 19,025 |
+| v1.76 | **一致收斂的極限是連續函數。** **`UniformLimit`** 新模組——`UnifConv`、**`continuousAt_of_unif`**、`continuousOn_of_unif`。行數 19,025 → 19,084 |

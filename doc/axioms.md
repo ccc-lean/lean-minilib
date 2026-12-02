@@ -333,6 +333,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意有序域成立；
 `limsup_exists`、`bolzano_weierstrass`、`tendsTo_of_cauchy`（Cauchy ⇒ 收斂）用上確界，依賴完備性。
 
+## 11.1 一致收斂（`Minilib/UniformLimit.lean`）
+
+**無新增公理**（任意有序域）。
+
 ## 11.5 度量拓撲（`Minilib/Topology.lean`）
 
 **無新增公理。** 開集對任意 `DistSpace` 定義；Heine–Borel 由 Bolzano–Weierstrass（完備性），

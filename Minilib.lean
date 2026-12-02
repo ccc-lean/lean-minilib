@@ -40,6 +40,7 @@ import Minilib.Calculus
 import Minilib.Sqrt
 import Minilib.Convex
 import Minilib.Sequence
+import Minilib.UniformLimit
 import Minilib.Series
 import Minilib.InvSquares
 import Minilib.QMAM

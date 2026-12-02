@@ -61,6 +61,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.RealAnalysis` | 區間歸納原理、連續 ⇒ 有界、EVT、IVT、Rolle、MVT 與其推論（單調、常數）、Cauchy 均值定理、L'Hôpital、二階 Taylor 定理、冪函數導數、Heine–Cantor、一維不動點定理、Darboux 定理（用到完備性） | 0 |
 | `Minilib.PolyCalculus` | 多項式連續、形式導數與可微、無窮遠行為、**奇次實多項式必有實根** | 0 |
 | `Minilib.Sequence` | 數列極限、`1/(n+1) → 0`、**單調收斂定理**、**Bolzano–Weierstrass**、**Cauchy 判準**、連續的數列刻劃 | 0 |
+| `Minilib.UniformLimit` | **一致收斂的極限是連續函數**（ε/3 論證；任意有序域） | 0 |
 | `Minilib.Topology` | 度量拓撲：開集、閉集、開球、**連續 ⇔ 開集原像為開**、閉集含數列極限、**Heine–Borel**（數列版）、**緊集上的最大值定理** | 0 |
 | `Minilib.Series` | 級數：比較判別法、絕對收斂 ⇒ 收斂、**比值判別法**（極限形式）、**幾何級數**、**調和級數發散**、**交錯級數判別法**；**`exp x = Σ xⁿ/n!`** | 0 |
 | `Minilib.InvSquares` | **`Σ 1/(k + 1)²` 收斂且和 `≤ 2`**（部分和 `≤ 2 − 1/n`：伸縮和比較＋單調收斂） | 0 |
@@ -180,6 +181,7 @@ flowchart LR
   Series --> JensenN
   Real --> Sequence
   Limits --> Sequence
+  Limits --> UniformLimit
   Sequence --> Series
   Series --> InvSquares
   Series --> QMAM
