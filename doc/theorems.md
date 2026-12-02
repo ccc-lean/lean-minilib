@@ -36,16 +36,17 @@
 | 23 | [`Minilib.Log`](../Minilib/Log.lean) | 13 |
 | 24 | [`Minilib.Trig`](../Minilib/Trig.lean) | 20 |
 | 25 | [`Minilib.Integral`](../Minilib/Integral.lean) | 47 |
-| 26 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
-| 27 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
-| 28 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
-| 29 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
-| 30 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
-| 31 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
-| 32 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 36 |
-| 33 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
+| 26 | [`Minilib.FTC`](../Minilib/FTC.lean) | 7 |
+| 27 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
+| 28 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
+| 29 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
+| 30 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
+| 31 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
+| 32 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
+| 33 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 36 |
+| 34 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
 
-統計：定理 948、定義 143、類別 8、結構 1、實例 23、公理 4。
+統計：定理 955、定義 143、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -1502,7 +1503,33 @@
 
 ---
 
-## 26. Minilib.PolyCalculus
+## 26. Minilib.FTC
+
+### 第二部分
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `FTC.rsum_mvt` | 定理 | 沿分割累加 MVT：`\|F(終點) − F(起點) − S(f)\| ≤ ε·(終點 − 起點)`。 |
+| **`FTC.ftc2`** | 定理 | **微積分基本定理（第二部分）**：`∫ₐᵇ f = F(b) − F(a)`。 |
+
+### 第一部分
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `FTC.abs_sub_comm'` | 定理 |  |
+| `FTC.deriv_of_little_o` | 定理 | 線性誤差 ⇒ 可微：`\|F(y) − F(x) − L(y − x)\| ≤ ε\|y − x\|`（`y` 夠近）⇒ `F'(x) = L`。 |
+| `FTC.integral_near` | 定理 | `[x, y]` 上 `\|f − c\| ≤ ε` ⇒ `\|∫ₓʸ f − c(y − x)\| ≤ ε(y − x)`。 |
+| **`FTC.ftc1`** | 定理 | **微積分基本定理（第一部分）**：`f` 在 `[a, b]` 連續、`a < x < b` ⇒ `(∫ₐˣ f)' = f(x)`。 |
+
+### 分部積分
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`FTC.integral_by_parts`** | 定理 | **分部積分**：`∫ₐᵇ u·v' = u(b)v(b) − u(a)v(a) − ∫ₐᵇ u'·v`。 |
+
+---
+
+## 27. Minilib.PolyCalculus
 
 ### 連續與導數
 
@@ -1535,7 +1562,7 @@
 
 ---
 
-## 27. Minilib.Geometry
+## 28. Minilib.Geometry
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1622,7 +1649,7 @@
 
 ---
 
-## 28. Minilib.VectorCalculus
+## 29. Minilib.VectorCalculus
 
 ### 平面曲線
 
@@ -1677,7 +1704,7 @@
 
 ---
 
-## 29. Minilib.FDeriv
+## 30. Minilib.FDeriv
 
 ### 一維輔助：導數 ⇔ 線性誤差界
 
@@ -1735,7 +1762,7 @@
 
 ---
 
-## 30. Minilib.Prob
+## 31. Minilib.Prob
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1776,7 +1803,7 @@
 
 ---
 
-## 31. Minilib.Stats
+## 32. Minilib.Stats
 
 ### 有限統計
 
@@ -1808,7 +1835,7 @@
 
 ---
 
-## 32. Minilib.DiscreteProb
+## 33. Minilib.DiscreteProb
 
 ### 均勻分佈：`ProbSpace` 公理的具體模型
 
@@ -1873,7 +1900,7 @@
 
 ---
 
-## 33. Minilib.Complex
+## 34. Minilib.Complex
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

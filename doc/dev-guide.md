@@ -402,6 +402,9 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `Integral.integral` | `intervalIntegral` | Mathlib 用 Lebesgue 積分 |
 | `Integral.integral_add_interval` | `intervalIntegral.integral_add_adjacent_intervals` | |
 | `Integral.integral_mono` | `intervalIntegral.integral_mono_on` | |
+| `FTC.ftc1` | `intervalIntegral.integral_hasDerivAt_right` | |
+| `FTC.ftc2` | `intervalIntegral.integral_eq_sub_of_hasDerivAt` | |
+| `FTC.integral_by_parts` | `intervalIntegral.integral_mul_deriv_eq_deriv_mul` | |
 | `deriv_inverse_local` | `HasStrictDerivAt.to_localInverse` | |
 | `Contraction.contraction_fixed` | `ContractingWith.exists_fixedPoint` | Mathlib 對完備度量空間 |
 | `Series.alternating_series` | `Antitone.tendsto_alternating_series_of_tendsto_zero` | |

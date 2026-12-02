@@ -100,3 +100,4 @@
 | v0.91 | **`Trig`** 新模組——級數和 `psum`、有界係數級數的收斂 `summable_coef` 與**逐項微分** `deriv_psum`、`psum_zero`、`psum_neg`；係數遞迴 `cs`；`sin`、`cos`、**`deriv_sin`**、**`deriv_cos`**、**`sin_sq_add_cos_sq`**、**加法公式** `sin_add_cos_add`（能量法） |
 | v0.92 | **`Integral`** 新模組（一）——分割 `lastPt`、`Fine`、左端點 Riemann 和 `rsum`、`rsum_append`、**局部估計** `rsum_local`、**加細估計** `rsum_refine`、**兩個細分割的和很接近** `rsum_close`（`mergeSort` 共同加細） |
 | v0.93 | `Integral`（二）——等分分割 `unifPts`／`unif`／`step`、`R`、**`integral`**、`R_cauchy`、`R_tendsTo`、**`integral_approx`**（任何細分割的和趨近積分）、`integral_const`、**`integral_add`**、`integral_const_mul`、**`integral_mono`**、`integral_bounds`、**`integral_add_interval`**；輔助 `rsum_add`、`rsum_const_mul`、`rsum_const`、`rsum_mono`、`rsum_concat`、`eq_zero_of_abs_le`、`abs_le_of_tendsTo` |
+| v0.94 | **`FTC`** 新模組——**第二部分** `ftc2`（每段 MVT：`rsum_mvt`）、**第一部分** `ftc1`（`integral_near`、`deriv_of_little_o`）、**分部積分** `integral_by_parts`；範例 `∫ exp`、`∫ cos` |

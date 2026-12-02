@@ -60,6 +60,9 @@ import Minilib
 #print axioms Minilib.Trig.sin_add_cos_add
 #print axioms Minilib.Integral.rsum_close
 #print axioms Minilib.Integral.integral_add_interval
+#print axioms Minilib.FTC.ftc1
+#print axioms Minilib.FTC.ftc2
+#print axioms Minilib.FTC.integral_by_parts
 #print axioms Minilib.Series.ratio_test_abs
 #print axioms Minilib.RealAnalysis.monotone_of_deriv_nonneg
 #print axioms Minilib.NumberTheory.no_sqrt_two

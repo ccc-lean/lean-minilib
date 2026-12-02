@@ -216,6 +216,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 **無新增公理。** 分割是 core 的 `List Real`，共同加細用 core 的 `List.mergeSort`
 （比較用古典可判定性）；估計只用一致連續（Heine–Cantor）。
 
+## 14.10 微積分基本定理（`Minilib/FTC.lean`）
+
+**無新增公理。** 第二部分在每個小區間上用 MVT；第一部分用對區間可加性與連續性。
+
 ## 15. 初等數論（`Minilib/NumberTheory.lean`）
 
 **無新增公理**，只依賴 Lean core 的 `Nat`。`no_sqrt_prime`（`x² = p·y²` 無正整數解，`p` 質數）

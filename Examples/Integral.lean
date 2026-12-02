@@ -35,4 +35,21 @@ example (f : Minilib.Real → Minilib.Real) (a b c : Minilib.Real) (hab : a ≤ 
     (hf : LinearOrderedField.ContinuousOn f a c) :
     integral f a c = integral f a b + integral f b c := integral_add_interval hab hbc hf
 
+/-! ## 微積分基本定理（`Minilib.FTC`） -/
+
+/-- **FTC 第二部分**：`∫ₐᵇ exp = exp b − exp a`、`∫ₐᵇ cos = sin b − sin a`。 -/
+example (a b : Minilib.Real) (hab : a ≤ b) : integral Series.exp a b = Series.exp b - Series.exp a :=
+  FTC.ftc2 hab (fun t _ _ => LinearOrderedField.continuousAt_of_deriv (Exp.deriv_exp t))
+    (fun t _ _ => Exp.deriv_exp t)
+    (fun t _ _ => LinearOrderedField.continuousAt_of_deriv (Exp.deriv_exp t))
+example (a b : Minilib.Real) (hab : a ≤ b) : integral Trig.cos a b = Trig.sin b - Trig.sin a :=
+  FTC.ftc2 hab (fun t _ _ => LinearOrderedField.continuousAt_of_deriv (Trig.deriv_sin t))
+    (fun t _ _ => Trig.deriv_sin t)
+    (fun t _ _ => LinearOrderedField.continuousAt_of_deriv (Trig.deriv_cos t))
+
+/-- **FTC 第一部分**：`(∫ₐˣ f)' = f(x)`。 -/
+example (f : Minilib.Real → Minilib.Real) (a b x : Minilib.Real)
+    (hf : LinearOrderedField.ContinuousOn f a b) (hax : a < x) (hxb : x < b) :
+    LinearOrderedField.HasDerivAt (fun t => integral f a t) x (f x) := FTC.ftc1 hf hax hxb
+
 end Examples.Integral
