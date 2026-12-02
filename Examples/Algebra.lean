@@ -235,4 +235,8 @@ example {F : Type} [Field F] (a b c d e f : F) (h : a * d - b * c ≠ 0) :
 example {G : Type} [Group G] (elems : List G) (he : FiniteGroup.IsEnum elems) (a : G) :
     npow a elems.length = Monoid.one := FiniteGroup.pow_card_eq_one he a
 
+/-- **特徵多項式是首一的**，且 `χ_A(λ) = det(λI − A)`（v1.28）。 -/
+example {R : Type} [CommRing R] (n : Nat) (A : Matrix.Mat n R) : Matrix.charPoly A n = 1 :=
+  Matrix.charPoly_monic n A
+
 end Examples.Algebra

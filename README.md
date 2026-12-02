@@ -38,6 +38,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Adjugate` | **沿任意一列的 Laplace 展開**、**伴隨矩陣** `A · adj A = det A · I`、域上 **`A` 有反矩陣 ⇔ `det A ≠ 0`** | 0 |
 | `Minilib.Transpose` | **`det Aᵀ = det A`**、行的多線性與交錯性、**沿任意一行展開**、`adj A · A = det A · I`、域上右反矩陣也是左反矩陣 | 0 |
 | `Minilib.CayleyHamilton` | 特徵多項式 `χ_A = det(tI − A)`（係數在冪級數環）、次數上界、**一般 Cayley–Hamilton 定理** `χ_A(A) = 0`（任意交換環） | 0 |
+| `Minilib.CharPoly` | 冪級數的截斷求值（低次時是環同態、與行列式交換）、**`χ_A(λ) = det(λI − A)`**、**特徵多項式是首一的** | 0 |
 | `Minilib.Polynomial` | 係數串列多項式、求值同態、因式定理、`n` 次至多 `n` 根 | 0 |
 | `Minilib.PowerSeries` | **形式冪級數環** `ℕ → R`（卷積乘法，任意交換環）、單項式與平移、`C` 是環同態、次數上界 `deg(fg) ≤ deg f + deg g` | 0 |
 | `Minilib.Order` | 泛型線性有序域、序引理、`abs`／`min`／`max` | 類別欄位 |
@@ -106,6 +107,7 @@ flowchart LR
   Adjugate --> Transpose
   Transpose --> CayleyHamilton
   PowerSeries --> CayleyHamilton
+  CayleyHamilton --> CharPoly
   Algebra --> Order
   Order --> Grind
   Grind --> Real

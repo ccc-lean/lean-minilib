@@ -22,6 +22,7 @@ import Minilib.DetMul
 import Minilib.Adjugate
 import Minilib.Transpose
 import Minilib.CayleyHamilton
+import Minilib.CharPoly
 import Minilib.Calculus
 import Minilib.Sqrt
 import Minilib.Convex
