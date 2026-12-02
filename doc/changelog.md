@@ -71,3 +71,4 @@
 | v0.63 | **算術基本定理**：`prodL`、`prodL_perm`、**存在性** `exists_prime_factorization`、`prime_mem_of_dvd_prodL`、**唯一性** `prime_factorization_unique`（在 `List.Perm` 意義下） |
 | v0.64 | **二階 Taylor 定理（Lagrange 餘項）** `taylor2`：`2(f(x) − f(a) − f'(a)(x − a)) = f''(ξ)(x − a)²`（輔助函數＋Rolle） |
 | v0.64.1 | 文件：`tutorial.md`、`QA.md` 與其圖片移到另一個專案 `lean-minilib-books`；README 移除失效連結 |
+| v0.65 | **一維不動點定理** `fixed_point`：連續 `f : [a, b] → [a, b]` 必有不動點（對 `x − f(x)` 用 IVT） |

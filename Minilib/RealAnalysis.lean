@@ -6,7 +6,7 @@
 
 內容：區間歸納原理、連續 ⇒ 有界、極值定理 EVT、中間值定理 IVT、Rolle 定理、均值定理 MVT
 與其推論（導數符號決定單調、導數為零則常數）、Cauchy 均值定理、L'Hôpital 法則、二階 Taylor 定理、冪函數的導數、
-Heine–Cantor（閉區間上連續 ⇒ 均勻連續）。
+Heine–Cantor（閉區間上連續 ⇒ 均勻連續）、一維不動點定理。
 -/
 
 import Minilib.Real
@@ -627,6 +627,21 @@ theorem IVT {f : Real → Real} {a b c : Real}
             ⟨le_trans a s x hSA (le_of_lt hsx), hxbound, hfxc⟩
           exact lt_irrefl s (lt_of_lt_of_le hsx (hs.left x hxS))
     exact ⟨s, hSA, hSB, le_antisymm (f s) c hfsle hcfsle⟩
+
+/-! ## 一維不動點定理 -/
+
+/-- **一維不動點定理**（Brouwer 的一維版）：連續的 `f : [a, b] → [a, b]` 必有不動點。
+    對 `h(x) = x − f(x)` 用中間值定理：`h(a) ≤ 0 ≤ h(b)`。 -/
+theorem fixed_point {f : Real → Real} {a b : Real} (hab : a ≤ b) (hcont : ContinuousOn f a b)
+    (hmap : ∀ x, a ≤ x → x ≤ b → a ≤ f x ∧ f x ≤ b) : ∃ c, a ≤ c ∧ c ≤ b ∧ f c = c := by
+  have ha : a - f a ≤ 0 := by
+    have h := (hmap a (le_refl a) hab).left
+    have := add_le_add_right h (-f a)
+    rwa [add_right_neg, ← sub_eq_add_neg] at this
+  have hb : 0 ≤ b - f b := sub_nonneg (hmap b hab (le_refl b)).right
+  obtain ⟨c, hac, hcb, hc⟩ := IVT (f := fun x => x - f x) (c := 0) hab
+    (fun x h1 h2 => continuousAt_sub (continuousAt_id x) (hcont x h1 h2)) ha hb
+  exact ⟨c, hac, hcb, (sub_eq_zero hc).symm⟩
 
 /-! ## Heine–Cantor：閉區間上連續 ⇒ 均勻連續 -/
 

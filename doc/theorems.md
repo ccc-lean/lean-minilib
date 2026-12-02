@@ -23,7 +23,7 @@
 | 10 | [`Minilib.Order`](../Minilib/Order.lean) | 97 |
 | 11 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
 | 12 | [`Minilib.Limits`](../Minilib/Limits.lean) | 52 |
-| 13 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 22 |
+| 13 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 23 |
 | 14 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 27 |
 | 15 | [`Minilib.Convex`](../Minilib/Convex.lean) | 5 |
 | 16 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 26 |
@@ -35,7 +35,7 @@
 | 22 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 73 |
 | 23 | [`Minilib.Complex`](../Minilib/Complex.lean) | 78 |
 
-統計：定理 753、定義 110、類別 8、結構 1、實例 23、公理 4。
+統計：定理 754、定義 110、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -916,6 +916,12 @@
 |---|---|---|
 | **`RealAnalysis.deriv_npow`** | 定理 | **`(xⁿ)' = n·xⁿ⁻¹`**（`n = 0` 時右邊為 `0`）。 |
 | **`RealAnalysis.IVT`** | 定理 | **中間值定理**：`f` 在 `[a,b]` 連續、`f a ≤ c ≤ f b`，則存在 `x ∈ [a,b]` 使 `f x = c`。 |
+
+### 一維不動點定理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`RealAnalysis.fixed_point`** | 定理 | **一維不動點定理**（Brouwer 的一維版）：連續的 `f : [a, b] → [a, b]` 必有不動點。 對 `h(x) = x − f(x)` 用中間值定理：`h(a) ≤ 0 ≤ h(b)`。 |
 
 ### Heine–Cantor：閉區間上連續 ⇒ 均勻連續
 

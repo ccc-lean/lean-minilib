@@ -406,6 +406,11 @@ example (f f' : Real → Real) (a b : Real) (hab : a < b)
     ∃ c, a < c ∧ c < b ∧ f' c = (f b - f a) / (b - a) :=
   RealAnalysis.MVT hab hcont hdiff
 
+/-- **一維不動點定理**：連續的 `f : [a, b] → [a, b]` 有不動點。 -/
+example (f : Minilib.Real → Minilib.Real) (a b : Minilib.Real) (hab : a ≤ b) (hcont : ContinuousOn f a b)
+    (hmap : ∀ x, a ≤ x → x ≤ b → a ≤ f x ∧ f x ≤ b) : ∃ c, a ≤ c ∧ c ≤ b ∧ f c = c :=
+  RealAnalysis.fixed_point hab hcont hmap
+
 /-- **Heine–Cantor**：閉區間上連續 ⇒ 均勻連續。 -/
 example (f : Minilib.Real → Minilib.Real) (a b : Minilib.Real) (hab : a ≤ b)
     (hcont : ContinuousOn f a b) : RealAnalysis.UniformContinuousOn f a b :=
