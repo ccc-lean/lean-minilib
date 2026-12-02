@@ -157,4 +157,9 @@ example (p q : Minilib.Real) (hp : 0 ≤ p) (hpq : p ≤ q) (hq : q ≤ 1) :
     Minilib.MeasureTheory.lebOuter (Minilib.MeasureTheory.Icc p q) = q - p :=
   Minilib.MeasureTheory.lebOuter_Icc hp hpq hq
 
+/-- **`λ((p, q]) = q − p`**（v1.101）。 -/
+example (p q : Minilib.Real) (hp : 0 ≤ p) (hpq : p ≤ q) (hq : q ≤ 1) :
+    Minilib.MeasureTheory.lebesgue.μ (Minilib.MeasureTheory.Ioc p q) = q - p :=
+  Minilib.MeasureTheory.lebesgue_Ioc hp hpq hq
+
 end Examples.Set

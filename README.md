@@ -45,6 +45,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.LebesgueOuter` | **測度論 (10)**：**`[0, 1]` 上的 Lebesgue 外測度**（開區間覆蓋總長的下確界）；下確界存在、可數次可加 | 0 |
 | `Minilib.HeineBorelCover` | **測度論 (11)**：**Heine–Borel（開覆蓋版）**——`[p, q]` 被可數個開區間覆蓋 ⇒ 有限子覆蓋 | 0 |
 | `Minilib.IntervalLength` | **測度論 (12)**：有限開覆蓋的總長 `≥` 區間長度，**`λ*([p, q]) = q − p`** | 0 |
+| `Minilib.LebesgueMeasure` | **測度論 (13)**：**`[0, 1]` 上的 Lebesgue 測度**——半直線可測、`λ((p, q]) = q − p`、`λ` 是機率測度 | 0 |
 | `Minilib.Function` | 單射、滿射、雙射、合成、反函數、與 `image`／`preimage` 的關係、**Cantor 定理** | 0 |
 | `Minilib.SetTheory` | **Knaster–Tarski 不動點定理**（集合版）、**Schröder–Bernstein 定理**、**可數性**（`ℕ × ℕ ≅ ℕ`、`ℤ ≅ ℕ`、可數個可數集的併可數、`Set ℕ` 不可數） | 0 |
 | `Minilib.Finite` | **鴿籠原理**：`Fin n → Fin m` 單射 ⇒ `n ≤ m`、碰撞形式 | 0 |
@@ -165,6 +166,8 @@ flowchart LR
   Series --> DoubleSeries
   DoubleSeries --> LebesgueOuter
   Sequence --> HeineBorelCover
+  IntervalLength --> LebesgueMeasure
+  CaraTheorem --> LebesgueMeasure
   LebesgueOuter --> IntervalLength
   HeineBorelCover --> IntervalLength
   OuterMeasure --> LebesgueOuter
