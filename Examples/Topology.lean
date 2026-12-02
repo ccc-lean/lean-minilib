@@ -39,4 +39,10 @@ example {α β : Type} (T : Minilib.TopSp.TopSpace α) (T' : Minilib.TopSp.TopSp
 /-- **`ℝ` 是 Banach 空間**（v1.118）。 -/
 example : Minilib.Functional.NormedVS.Complete Minilib.Real := Minilib.Functional.real_complete
 
+/-- **內積空間的 Cauchy–Schwarz**（v1.119）。 -/
+example {V : Type} [Minilib.Functional.InnerVS V] (u v : V) :
+    Minilib.Functional.InnerVS.inner u v * Minilib.Functional.InnerVS.inner u v
+      ≤ Minilib.Functional.InnerVS.inner u u * Minilib.Functional.InnerVS.inner v v :=
+  Minilib.Functional.InnerVS.cauchy_schwarz u v
+
 end Examples.Topology

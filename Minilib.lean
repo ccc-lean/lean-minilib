@@ -59,6 +59,7 @@ import Minilib.JensenN
 import Minilib.Topology
 import Minilib.GenTopology
 import Minilib.NormedSpace
+import Minilib.InnerProduct
 import Minilib.Contraction
 import Minilib.EIrrational
 import Minilib.VectorNorm
