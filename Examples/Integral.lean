@@ -68,4 +68,7 @@ example (g : Minilib.Real → Minilib.Real → Minilib.Real) (a b c d : Minilib.
     (hu : UnifOn2 g a b c d) : ∃ x y, a ≤ x ∧ x ≤ b ∧ c ≤ y ∧ y ≤ d ∧
       ∀ x' y', a ≤ x' → x' ≤ b → c ≤ y' → y' ≤ d → g x y ≤ g x' y' := exists_min_rect hab hcd hu
 
+/-- **變數變換**（v1.27）：`∫₀^π sin = 2`。 -/
+example : integral Trig.sin 0 Trig.pi = 2 := FTC.integral_sin_pi
+
 end Examples.Integral

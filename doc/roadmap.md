@@ -360,7 +360,7 @@ flowchart LR
 | v1.24 ✅ | **`e` 是無理數**：`e = Σ 1/k!`，若 `e = p/q` 則 `q!·(e − Σ_{k≤q} 1/k!)` 是介於 0 與 1 之間的整數，矛盾（尾項用等比級數估計） | `Series`／`Exp`、`NumberTheory` | 新模組 `EIrrational`，實測 142 行 |
 | v1.25 ✅ | **Fermat 二平方和定理**：質數 `p ≡ 1 (mod 4)` ⇒ `p = a² + b²`。由 Wilson 定理得 `x² ≡ −1`（`x = ((p−1)/2)!`），再用 Thue 引理（鴿籠原理）找小的 `a ≡ x b`，`0 < a² + b² < 2p` | `NumberTheory`（Wilson）、`Finite`（鴿籠） | 新模組 `TwoSquares`，實測 196 行 |
 | v1.26 ✅ | **有限群中 `a^|G| = 1`**：元素的階整除群的階（對循環子群用 Lagrange）；推論：質數階群是循環群 | `FiniteGroup`、`GroupHom` | 實測 135 行 |
-| v1.27 | **定積分的變數變換** `∫_{g a}^{g b} f = ∫ₐᵇ f(g x) g'(x) dx`（`g` 遞增、C¹）；範例 `∫₀^π sin = 2`、`∫₀^{π/2} cos = 1` | `FTC`、`Limits`（鏈式法則）、`Pi` | 150–250 |
+| v1.27 ✅ | **定積分的變數變換** `∫_{g a}^{g b} f = ∫ₐᵇ f(g x) g'(x) dx`（`g` 遞增、C¹）；範例 `∫₀^π sin = 2`、`∫₀^{π/2} cos = 1` | `FTC`、`Limits`（鏈式法則）、`Pi` | 實測 79 行 |
 | v1.28 | **特徵多項式是首一的 `n` 次多項式**：`charPoly A` 的第 `n` 個係數為 1；把它轉成 `Poly`（係數串列）以便用代數基本定理 | `CayleyHamilton`、`PowerSeries`、`Polynomial` | 200–300 |
 | v1.29 | **每個複方陣都有特徵值**：`χ_A(λ) = 0` ⇒ `det(λI − A) = 0` ⇒ 有非零的 `v` 使 `Av = λv`（`det M = 0` ⇒ `M` 有非零核：對 `n` 歸納，用伴隨矩陣或列運算） | `FTA`、`Adjugate`、`Transpose` | 300–500 |
 | v1.30 | **`n` 階 Taylor 定理**（Lagrange 餘項），推廣 `taylor2`；範例：`exp`、`sin` 的多項式逼近誤差 | `RealAnalysis`、`Exp`、`Trig` | 250–400 |

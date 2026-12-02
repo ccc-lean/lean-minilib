@@ -49,25 +49,26 @@
 | 36 | [`Minilib.Trig`](../Minilib/Trig.lean) | 20 |
 | 37 | [`Minilib.Integral`](../Minilib/Integral.lean) | 47 |
 | 38 | [`Minilib.FTC`](../Minilib/FTC.lean) | 7 |
-| 39 | [`Minilib.Fubini`](../Minilib/Fubini.lean) | 20 |
-| 40 | [`Minilib.EVT2`](../Minilib/EVT2.lean) | 7 |
-| 41 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
-| 42 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
-| 43 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
-| 44 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
-| 45 | [`Minilib.LineIntegral`](../Minilib/LineIntegral.lean) | 7 |
-| 46 | [`Minilib.Green`](../Minilib/Green.lean) | 8 |
-| 47 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
-| 48 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
-| 49 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 45 |
-| 50 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
-| 51 | [`Minilib.CExp`](../Minilib/CExp.lean) | 22 |
-| 52 | [`Minilib.Pi`](../Minilib/Pi.lean) | 24 |
-| 53 | [`Minilib.Polar`](../Minilib/Polar.lean) | 4 |
-| 54 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
-| 55 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
+| 39 | [`Minilib.Substitution`](../Minilib/Substitution.lean) | 7 |
+| 40 | [`Minilib.Fubini`](../Minilib/Fubini.lean) | 20 |
+| 41 | [`Minilib.EVT2`](../Minilib/EVT2.lean) | 7 |
+| 42 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
+| 43 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
+| 44 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
+| 45 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
+| 46 | [`Minilib.LineIntegral`](../Minilib/LineIntegral.lean) | 7 |
+| 47 | [`Minilib.Green`](../Minilib/Green.lean) | 8 |
+| 48 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
+| 49 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
+| 50 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 45 |
+| 51 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
+| 52 | [`Minilib.CExp`](../Minilib/CExp.lean) | 22 |
+| 53 | [`Minilib.Pi`](../Minilib/Pi.lean) | 24 |
+| 54 | [`Minilib.Polar`](../Minilib/Polar.lean) | 4 |
+| 55 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
+| 56 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
 
-統計：定理 1275、定義 196、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1282、定義 196、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -2042,7 +2043,21 @@
 
 ---
 
-## 39. Minilib.Fubini
+## 39. Minilib.Substitution
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`FTC.integral_comp_mul_deriv`** | 定理 | **變數變換（反導數形式）**：`∫ₐᵇ f(g x)·g'(x) dx = F(g b) − F(g a)`。 |
+| **`FTC.integral_subst`** | 定理 | **變數變換公式**：`∫ₐᵇ f(g x) g'(x) dx = ∫_{g a}^{g b} f(u) du`。 |
+| `FTC.deriv_neg_cos` | 定理 |  |
+| **`FTC.integral_sin_pi`** | 定理 | **`∫₀^π sin = 2`**。 |
+| **`FTC.integral_cos_halfPi`** | 定理 | **`∫₀^{π/2} cos = 1`**。 |
+| **`FTC.integral_sin_two_pi`** | 定理 | **`∫₀^{2π} sin = 0`**。 |
+| `FTC.integral_two_mul_exp_sq` | 定理 | 變數變換的例子：`∫₀ˣ 2t·e^{t²} dt = e^{x²} − 1`（`u = t²`）。 |
+
+---
+
+## 40. Minilib.Fubini
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2074,7 +2089,7 @@
 
 ---
 
-## 40. Minilib.EVT2
+## 41. Minilib.EVT2
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2088,7 +2103,7 @@
 
 ---
 
-## 41. Minilib.PolyCalculus
+## 42. Minilib.PolyCalculus
 
 ### 連續與導數
 
@@ -2121,7 +2136,7 @@
 
 ---
 
-## 42. Minilib.Geometry
+## 43. Minilib.Geometry
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2208,7 +2223,7 @@
 
 ---
 
-## 43. Minilib.VectorCalculus
+## 44. Minilib.VectorCalculus
 
 ### 平面曲線
 
@@ -2263,7 +2278,7 @@
 
 ---
 
-## 44. Minilib.FDeriv
+## 45. Minilib.FDeriv
 
 ### 一維輔助：導數 ⇔ 線性誤差界
 
@@ -2321,7 +2336,7 @@
 
 ---
 
-## 45. Minilib.LineIntegral
+## 46. Minilib.LineIntegral
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2335,7 +2350,7 @@
 
 ---
 
-## 46. Minilib.Green
+## 47. Minilib.Green
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2355,7 +2370,7 @@
 
 ---
 
-## 47. Minilib.Prob
+## 48. Minilib.Prob
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2396,7 +2411,7 @@
 
 ---
 
-## 48. Minilib.Stats
+## 49. Minilib.Stats
 
 ### 有限統計
 
@@ -2428,7 +2443,7 @@
 
 ---
 
-## 49. Minilib.DiscreteProb
+## 50. Minilib.DiscreteProb
 
 ### 均勻分佈：`ProbSpace` 公理的具體模型
 
@@ -2502,7 +2517,7 @@
 
 ---
 
-## 50. Minilib.Complex
+## 51. Minilib.Complex
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2628,7 +2643,7 @@
 
 ---
 
-## 51. Minilib.CExp
+## 52. Minilib.CExp
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2672,7 +2687,7 @@
 
 ---
 
-## 52. Minilib.Pi
+## 53. Minilib.Pi
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2703,7 +2718,7 @@
 
 ---
 
-## 53. Minilib.Polar
+## 54. Minilib.Polar
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2714,7 +2729,7 @@
 
 ---
 
-## 54. Minilib.PolyEst
+## 55. Minilib.PolyEst
 
 ### 模長的補充
 
@@ -2751,7 +2766,7 @@
 
 ---
 
-## 55. Minilib.FTA
+## 56. Minilib.FTA
 
 ### 冪的補充
 

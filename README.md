@@ -56,6 +56,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Trig` | `sin`、`cos`（級數定義）、有界係數級數的**逐項微分**、**`sin' = cos`**、**`cos' = −sin`**、**`sin² + cos² = 1`**、**加法公式** | 0 |
 | `Minilib.Integral` | **Riemann 積分**（連續函數）：分割與左端點 Riemann 和、加細估計（共同加細用 `mergeSort`）、積分存在、任何細分割的和趨近積分、**線性**、**單調**、**對區間可加** | 0 |
 | `Minilib.FTC` | **微積分基本定理**（兩部分）、**分部積分** | 0 |
+| `Minilib.Substitution` | **變數變換** `∫ₐᵇ f(g x) g'(x) dx = ∫_{g a}^{g b} f`、`∫₀^π sin = 2`、`∫₀^{π/2} cos = 1`、`∫₀^{2π} sin = 0`、`∫₀ˣ 2t e^{t²} = e^{x²} − 1` | 0 |
 | `Minilib.Fubini` | 一致連續模 `UnifOn`／`UnifOn2`、等分 Riemann 和的收斂與誤差估計、**Fubini 定理**（矩形上一致連續 ⇒ 累次積分可交換順序） | 0 |
 | `Minilib.EVT2` | 夾住 `clamp`（一致連續模 ⇒ 雙側連續）、模版本的極值定理、**矩形上的極值定理** | 0 |
 | `Minilib.Green` | **矩形上的 Green 定理** `∬ (Qₓ − P_y) = ∮ P dx + Q dy`；一致連續模版本的微積分基本定理與積分線性；面積範例 | 0 |
@@ -156,6 +157,8 @@ flowchart LR
   Trig --> CExp
   CExp --> Pi
   Pi --> Polar
+  FTC --> Substitution
+  Pi --> Substitution
   Complex --> PolyEst
   EVT2 --> PolyEst
   PolyEst --> FTA
