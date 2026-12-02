@@ -178,4 +178,10 @@ example {α : Type} {M : Minilib.MeasureTheory.SigmaAlgebra α} {m : Minilib.Mea
     B.E n (fun k => B.dev n k * B.dev n k * B.dev n k * B.dev n k) ≤ 3 * (Minilib.natCast n * Minilib.natCast n) :=
   B.E_dev4_le n
 
+/-- **四階 Markov 不等式**（v1.104）。 -/
+example {α : Type} {M : Minilib.MeasureTheory.SigmaAlgebra α} {m : Minilib.MeasureTheory.FiniteMeasure M}
+    (B : Minilib.MeasureTheory.BernoulliProc m) (n : Nat) (t : Minilib.Real) (ht : 0 ≤ t) :
+    t * t * t * t * m.μ (B.Ev n fun k => t ≤ Minilib.LinearOrderedField.abs (B.dev n k))
+      ≤ 3 * (Minilib.natCast n * Minilib.natCast n) := B.markov4 n ht
+
 end Examples.ProbStat

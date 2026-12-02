@@ -79,6 +79,7 @@ import Minilib.IntervalLength
 import Minilib.LebesgueMeasure
 import Minilib.BernoulliProc
 import Minilib.BernoulliMoments
+import Minilib.BernoulliMarkov
 import Minilib.FTC
 import Minilib.Substitution
 import Minilib.IntegralMVT
