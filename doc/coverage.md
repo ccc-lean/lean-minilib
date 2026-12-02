@@ -16,7 +16,7 @@ minilib 目前約 23,200 行、140 多個模組。下表對照常見的純數學
 | 不等式 | AM–GM（加權）、Cauchy–Schwarz、Hölder、Young、Jensen、Chebyshev |
 | 多變數微積分 | 偏導數、線積分、Fubini（矩形）、Green 定理（矩形） |
 | 測度論 | σ-代數、有限測度、Carathéodory 定理、`[0, 1]` 上的 Lebesgue 測度、Borel–Cantelli |
-| 機率 | 有限／離散機率、Chebyshev、弱大數法則、**強大數法則**（Bernoulli）、局部極限定理；中央極限定理進行中 |
+| 機率 | 有限／離散機率、Chebyshev、弱大數法則、**強大數法則**（Bernoulli）、局部極限定理、**中央極限定理**（de Moivre–Laplace，v1.114） |
 | 複數 | 複數域、Euler 公式、極座標、單位根、**代數基本定理** |
 | 歐氏幾何 | 向量形式的餘弦定理、Apollonius、Thales、外心 |
 
