@@ -136,11 +136,11 @@ theorem psum_zero (a : Nat → Real) : psum (fun n => a n * expTerm 0 n) = a 0 :
   have hps : ∀ n, partialSum (fun k => a k * expTerm 0 k) (n + 1) = a 0 := by
     intro n
     induction n with
-    | zero => show (0 : Real) + a 0 * 1 = a 0; rw [zero_add, mul_one]
+    | zero => show (0 : Real) + a 0 * 1 = a 0; grind
     | succ n ih =>
       show partialSum (fun k => a k * expTerm 0 k) (n + 1)
         + a (n + 1) * (expTerm 0 n * 0 * inv (natCast n + 1)) = a 0
-      rw [ih, mul_zero, zero_mul, mul_zero, add_zero]
+      rw [ih]; grind
   have h1 : HasSum (fun n => a n * expTerm 0 n) (a 0) := by
     intro ε hε
     refine ⟨1, fun n hn => ?_⟩
@@ -158,10 +158,10 @@ theorem psum_neg {u : Nat → Real} (h : ∃ S, HasSum u S) : psum (fun n => -u 
     have e : partialSum (fun n => -u n) = fun N => -partialSum u N := by
       funext N
       induction N with
-      | zero => show (0 : Real) = -0; rw [neg_zero]
+      | zero => show (0 : Real) = -0; grind
       | succ N ih =>
         show partialSum (fun n => -u n) N + -u N = -(partialSum u N + u N)
-        rw [ih, neg_add]
+        rw [ih]; grind
     show SeqTendsTo (partialSum (fun n => -u n)) _
     rw [e]; exact seq_neg (hasSum_psum h)
   exact hasSum_unique (hasSum_psum ⟨_, hneg⟩) hneg
@@ -208,7 +208,7 @@ theorem sin_sq_add_cos_sq (x : Real) : sin x * sin x + cos x * cos x = 1 := by
   have hd : ∀ t, HasDerivAt (fun t => sin t * sin t + cos t * cos t) t 0 := fun t =>
     deriv_eq_of (deriv_add (deriv_mul (deriv_sin t) (deriv_sin t))
       (deriv_mul (deriv_cos t) (deriv_cos t)))
-      (by ring_ac_cancel (cos t * sin t + cos t * sin t))
+      (by grind)
   rw [eq_of_deriv_zero hd x, sin_zero, cos_zero, mul_zero, zero_add, mul_one]
 
 /-- 兩數平方和為零 ⇒ 兩者皆零。 -/
@@ -235,22 +235,21 @@ theorem sin_add_cos_add (x y : Real) :
         (deriv_mul (deriv_cos t) (deriv_const (sin y) t)))) ?_
     show cos (t + y) * 1 - (cos t * cos y + sin t * 0 + (-sin t * sin y + cos t * 0))
       = cos (t + y) - (cos t * cos y - sin t * sin y)
-    rw [mul_one, mul_zero, mul_zero, add_zero, add_zero, neg_mul]; rfl
+    grind
   have hG : ∀ t, HasDerivAt G t (-F t) := fun t => by
     refine deriv_eq_of (deriv_sub (deriv_comp (g := cos) (hin t) (deriv_cos (t + y)))
       (deriv_sub (deriv_mul (deriv_cos t) (deriv_const (cos y) t))
         (deriv_mul (deriv_sin t) (deriv_const (sin y) t)))) ?_
     show -sin (t + y) * 1 - (-sin t * cos y + cos t * 0 - (cos t * sin y + sin t * 0))
       = -(sin (t + y) - (sin t * cos y + cos t * sin y))
-    rw [mul_one, mul_zero, mul_zero, add_zero, add_zero]; ring_ac
+    grind
   have hE : ∀ t, HasDerivAt (fun t => F t * F t + G t * G t) t 0 := fun t =>
     deriv_eq_of (deriv_add (deriv_mul (hF t) (hF t)) (deriv_mul (hG t) (hG t)))
-      (by ring_ac_cancel (F t * G t + F t * G t))
+      (by grind)
   have h0 : F 0 * F 0 + G 0 * G 0 = 0 := by
     show (sin (0 + y) - (sin 0 * cos y + cos 0 * sin y)) * _
       + (cos (0 + y) - (cos 0 * cos y - sin 0 * sin y)) * _ = 0
-    rw [zero_add, sin_zero, cos_zero, zero_mul, zero_add, one_mul, one_mul, zero_mul, sub_zero,
-      sub_self, sub_self, zero_mul, zero_add, zero_mul]
+    rw [zero_add, sin_zero, cos_zero]; grind
   have := eq_of_deriv_zero hE x
   rw [h0] at this
   obtain ⟨hF0, hG0⟩ := eq_zero_of_sq_add_sq this

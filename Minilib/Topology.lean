@@ -52,7 +52,7 @@ theorem isOpen_iUnion {ι : Type} {U : ι → Set X} (h : ∀ i, IsOpen (F := F)
 theorem isOpen_ball (c r : F) : IsOpen (F := F) (fun z : F => abs (z - c) < r) := fun x hx => by
   refine ⟨r - abs (x - c), sub_pos hx, fun y hy => ?_⟩
   have hy' : abs (y - x) < r - abs (x - c) := hy
-  have e : y - c = (y - x) + (x - c) := by ring_ac_cancel_left x
+  have e : y - c = (y - x) + (x - c) := by grind
   show abs (y - c) < r
   rw [e]
   refine lt_of_le_of_lt (abs_triangle _ _) ?_
@@ -96,13 +96,13 @@ theorem isClosed_Icc (a b : Real) : IsClosed (F := Real) (fun x : Real => a ≤ 
     have hbx : b < x := lt_of_not_ge (fun h => hx ⟨hax, h⟩)
     refine ⟨x - b, sub_pos hbx, fun y hy h => ?_⟩
     have := lt_of_abs_sub_lt_lo (show abs (y - x) < x - b from hy)
-    rw [show x - (x - b) = b by ring_ac_cancel x] at this
+    rw [show x - (x - b) = b by grind] at this
     exact lt_irrefl _ (lt_of_lt_of_le this h.2)
   | inr hnax =>
     have hxa : x < a := lt_of_not_ge hnax
     refine ⟨a - x, sub_pos hxa, fun y hy h => ?_⟩
     have := lt_of_abs_sub_lt_hi (show abs (y - x) < a - x from hy)
-    rw [show x + (a - x) = a by ring_ac_cancel x] at this
+    rw [show x + (a - x) = a by grind] at this
     exact lt_irrefl _ (lt_of_le_of_lt h.1 this)
 
 /-- **閉集包含其中數列的極限**。 -/
@@ -172,19 +172,11 @@ theorem exists_max {S : Set Real} (hS : IsClosed (F := Real) S) {B : Real}
     obtain ⟨N, hN⟩ := seq_inv_nat (half (M - f L)) (half_pos hgap)
     obtain ⟨n, hn, hd⟩ := hL δ hδ N
     have h1 := hc (u n) hd
-    have h2 : inv (natCast n + 1) < half (M - f L) := by
-      have := hN n hn; rwa [sub_zero, abs_of_nonneg (le_of_lt (inv_pos
-        (lt_of_le_of_lt (Real.natCast_nonneg n) (lt_add_one _))))] at this
+    have := hN n hn
+    have := inv_pos (lt_of_le_of_lt (Real.natCast_nonneg n) (lt_add_one _))
+    have := half_add (M - f L)
     -- `f(uₙ) > M − 1/(n+1) > M − (M − f L)/2 = f L + (M − f L)/2 > f(uₙ)`
-    have h3 : f L + half (M - f L) < M - inv (natCast n + 1) := by
-      have e : f L + half (M - f L) = M - half (M - f L) := by
-        calc f L + half (M - f L)
-            = f L + (half (M - f L) + half (M - f L)) - half (M - f L) := by
-              ring_ac_cancel_left (half (M - f L))
-          _ = f L + (M - f L) - half (M - f L) := by rw [half_add]
-          _ = M - half (M - f L) := by ring_ac_cancel (f L)
-      rw [e]
-      exact add_lt_add_left (neg_lt_neg h2) M
+    have h3 : f L + half (M - f L) < M - inv (natCast n + 1) := by grind [abs]
     exact lt_irrefl _ (lt_trans (lt_trans h1 h3) (hu n).2)
   exact le_trans _ _ _ (hMub _ ⟨y, hy, rfl⟩) hML
 

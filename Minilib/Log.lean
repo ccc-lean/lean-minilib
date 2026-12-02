@@ -97,12 +97,10 @@ theorem log_continuousAt {a : Real} (ha : 0 < a) : ContinuousAt log a := by
   refine ⟨min (a - exp (v - ε)) (exp (v + ε) - a), lt_min (sub_pos hlo) (sub_pos hhi), ?_⟩
   intro y _ hd
   have hd' : abs (y - a) < _ := hd
-  have h1 : exp (v - ε) < y := by
-    have := lt_of_abs_sub_lt_lo (lt_of_lt_of_le hd' (min_le_left _ _))
-    rwa [show a - (a - exp (v - ε)) = exp (v - ε) by ring_ac_cancel a] at this
-  have h2 : y < exp (v + ε) := by
-    have := lt_of_abs_sub_lt_hi (lt_of_lt_of_le hd' (min_le_right _ _))
-    rwa [show a + (exp (v + ε) - a) = exp (v + ε) by ring_ac_cancel a] at this
+  have := min_le_left (a - exp (v - ε)) (exp (v + ε) - a)
+  have := min_le_right (a - exp (v - ε)) (exp (v + ε) - a)
+  have h1 : exp (v - ε) < y := by grind [abs]
+  have h2 : y < exp (v + ε) := by grind [abs]
   have hy : 0 < y := lt_trans (exp_pos _) h1
   have l1 := log_lt_log (exp_pos _) h1
   have l2 := log_lt_log hy h2

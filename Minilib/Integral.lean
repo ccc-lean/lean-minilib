@@ -90,9 +90,9 @@ theorem rsum_local (f : Real → Real) (c ε : Real) :
     show abs (f a * (y - a) + rsum f y t - c * (lastPt y t - a)) ≤ ε * (lastPt y t - a)
     have e : f a * (y - a) + rsum f y t - c * (lastPt y t - a)
         = (f a - c) * (y - a) + (rsum f y t - c * (lastPt y t - y)) := by
-      ring_ac_cancel_left (c * y)
+      grind
     have e2 : ε * (lastPt y t - a) = ε * (y - a) + ε * (lastPt y t - y) := by
-      ring_ac_cancel_left (ε * y)
+      grind
     rw [e, e2]
     refine le_trans _ _ _ (abs_triangle _ _) (add_le_add ?_ ih)
     rw [abs_mul, abs_of_nonneg hya]
@@ -195,9 +195,9 @@ theorem rsum_refine {f : Real → Real} {lo hi ε δ : Real} (hε : 0 ≤ ε)
       rw [rsum_append]
       have e : rsum f a (pre' ++ [x₁]) + rsum f x₁ post - (f a * (x₁ - a) + rsum f x₁ rest)
           = (rsum f a (pre' ++ [x₁]) - f a * (x₁ - a)) + (rsum f x₁ post - rsum f x₁ rest) := by
-        ring_ac
+        grind
       have e2 : ε * (lastPt x₁ rest - a) = ε * (x₁ - a) + ε * (lastPt x₁ rest - x₁) := by
-        ring_ac_cancel_left (ε * x₁)
+        grind
       rw [e, e2]
       exact le_trans _ _ _ (abs_triangle _ _) (add_le_add hloc ih)
 
@@ -250,7 +250,7 @@ theorem rsum_close {f : Real → Real} {a b ε δ : Real} (hε : 0 ≤ ε)
   rw [hql] at h2
   have e : rsum f a ps - rsum f a qs
       = (rsum f a zs - rsum f a qs) + -(rsum f a zs - rsum f a ps) := by
-    ring_ac_cancel_left (rsum f a zs)
+    grind
   rw [e, right_distrib]
   refine le_trans _ _ _ (abs_triangle _ _) ?_
   rw [abs_neg, add_comm (ε * (b - a))]
@@ -264,14 +264,14 @@ theorem rsum_add (f g : Real → Real) : ∀ (a : Real) (ps : List Real),
   | a, y :: t => by
     show (f a + g a) * (y - a) + rsum (fun x => f x + g x) y t
       = f a * (y - a) + rsum f y t + (g a * (y - a) + rsum g y t)
-    rw [rsum_add f g y t]; ring_ac
+    rw [rsum_add f g y t]; grind
 
 theorem rsum_const_mul (c : Real) (f : Real → Real) : ∀ (a : Real) (ps : List Real),
     rsum (fun x => c * f x) a ps = c * rsum f a ps
   | _, [] => by show (0 : Real) = c * 0; rw [mul_zero]
   | a, y :: t => by
     show c * f a * (y - a) + rsum (fun x => c * f x) y t = c * (f a * (y - a) + rsum f y t)
-    rw [rsum_const_mul c f y t]; ring_ac
+    rw [rsum_const_mul c f y t]; grind
 
 /-- 常函數：`Σ c·Δxᵢ = c·(b − a)`。 -/
 theorem rsum_const (c : Real) : ∀ (a : Real) (ps : List Real),
@@ -279,7 +279,7 @@ theorem rsum_const (c : Real) : ∀ (a : Real) (ps : List Real),
   | a, [] => by show (0 : Real) = c * (a - a); rw [sub_self, mul_zero]
   | a, y :: t => by
     show c * (y - a) + rsum (fun _ => c) y t = c * (lastPt y t - a)
-    rw [rsum_const c y t]; ring_ac_cancel (c * y)
+    rw [rsum_const c y t]; grind
 
 /-- 分割點上 `f ≤ g` ⇒ `S(f) ≤ S(g)`。 -/
 theorem rsum_mono {f g : Real → Real} : ∀ (a : Real) (ps : List Real),
@@ -330,7 +330,7 @@ theorem unif_lastPt (h : Real) : ∀ (a : Real) (n : Nat), lastPt a (unifPts a h
   | a, 0 => by show a = a + natCast 0 * h; rw [show natCast 0 = (0 : Real) from rfl, zero_mul, add_zero]
   | a, n + 1 => by
     show lastPt (a + h) (unifPts (a + h) h n) = a + (natCast n + 1) * h
-    rw [unif_lastPt h (a + h) n]; ring_ac
+    rw [unif_lastPt h (a + h) n]; grind
 
 theorem unif_ge {h : Real} (hh : 0 ≤ h) : ∀ (a : Real) (n : Nat) (p : Real),
     p ∈ unifPts a h n → a ≤ p
@@ -348,7 +348,7 @@ theorem unif_sorted {h : Real} (hh : 0 ≤ h) : ∀ (a : Real) (n : Nat),
 
 theorem unif_fine {h δ : Real} (hhδ : h < δ) : ∀ (a : Real) (n : Nat), Fine δ a (unifPts a h n)
   | _, 0 => trivial
-  | a, n + 1 => ⟨by rw [show a + h - a = h by ring_ac_cancel a]; exact hhδ, unif_fine hhδ (a + h) n⟩
+  | a, n + 1 => ⟨by rw [show a + h - a = h by grind]; exact hhδ, unif_fine hhδ (a + h) n⟩
 
 theorem natCast_succ_pos (n : Nat) : (0 : Real) < natCast n + 1 :=
   lt_of_le_of_lt (natCast_nonneg n) (lt_add_one _)
@@ -365,7 +365,7 @@ theorem unif_last (a b : Real) (n : Nat) : lastPt a (unif a b n) = b := by
   unfold unif step
   rw [unif_lastPt, show natCast (n + 1) = natCast n + 1 from rfl, CommRing.mul_comm (b - a),
     ← mul_assoc, Field.mul_inv_cancel _ (Ne.symm (natCast_succ_pos n).right), one_mul]
-  ring_ac_cancel a
+  grind
 
 theorem unif_sorted' {a b : Real} (hab : a ≤ b) (n : Nat) : List.Pairwise (· ≤ ·) (a :: unif a b n) :=
   unif_sorted (step_nonneg hab n) a (n + 1)
@@ -565,7 +565,7 @@ theorem integral_add_interval {f : Real → Real} {a b c : Real} (hab : a ≤ b)
     exact h)
   have := congrArg (· + integral f a c) key
   rw [zero_add] at this
-  rw [← this]; ring_ac_cancel (integral f a c)
+  rw [← this]; grind
 
 end Integral
 

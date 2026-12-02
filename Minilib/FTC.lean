@@ -42,19 +42,16 @@ theorem rsum_mvt {F f : Real → Real} {lo hi ε δ : Real}
     have hy := hbd y (List.mem_cons_of_mem _ List.mem_cons_self)
     -- 第一段：`|F y − F a − f(a)(y − a)| ≤ ε(y − a)`
     have hstep : abs (F y - F a - f a * (y - a)) ≤ ε * (y - a) := by
-      cases em (a = y) with
-      | inl e =>
-        rw [← e, sub_self, sub_self, mul_zero, sub_self, abs_of_nonneg (le_refl 0), mul_zero]
-        exact le_refl 0
-      | inr hne =>
-        have hlt : a < y := ⟨hay, hne⟩
+      by_cases e : a = y
+      · rw [← e]; grind [abs]
+      · have hlt : a < y := ⟨hay, e⟩
         obtain ⟨c, hac, hcy, hc⟩ := MVT hlt
           (fun t h1 h2 => hF t (le_trans _ _ _ ha.1 h1) (le_trans _ _ _ h2 hy.2))
           (fun t h1 h2 => hd t (lt_of_le_of_lt ha.1 h1) (lt_of_lt_of_le h2 hy.2))
         have hya : y - a ≠ 0 := Ne.symm (sub_pos hlt).right
         have e : F y - F a = f c * (y - a) := by
           rw [hc, div_eq_mul_inv, mul_assoc, Field.inv_mul_cancel _ hya, mul_one]
-        rw [e, show f c * (y - a) - f a * (y - a) = (f c - f a) * (y - a) by ring_ac,
+        rw [e, show f c * (y - a) - f a * (y - a) = (f c - f a) * (y - a) by grind,
           abs_mul, abs_of_nonneg (sub_nonneg hay)]
         refine mul_le_mul_right (hu c a (le_trans _ _ _ ha.1 (le_of_lt hac))
           (le_trans _ _ _ (le_of_lt hcy) hy.2) ha.1 ha.2 ?_) (sub_nonneg hay)
@@ -63,9 +60,9 @@ theorem rsum_mvt {F f : Real → Real} {lo hi ε δ : Real}
     show abs (F (lastPt y t) - F a - (f a * (y - a) + rsum f y t)) ≤ ε * (lastPt y t - a)
     have e : F (lastPt y t) - F a - (f a * (y - a) + rsum f y t)
         = (F y - F a - f a * (y - a)) + (F (lastPt y t) - F y - rsum f y t) := by
-      ring_ac_cancel_left (F y)
+      grind
     have e2 : ε * (lastPt y t - a) = ε * (y - a) + ε * (lastPt y t - y) := by
-      ring_ac_cancel_left (ε * y)
+      grind
     rw [e, e2]
     exact le_trans _ _ _ (abs_triangle _ _) (add_le_add hstep ih)
 
@@ -86,7 +83,7 @@ theorem ftc2 {F f : Real → Real} {a b : Real} (hab : a ≤ b) (hF : Continuous
     exact h)
   have := congrArg (· + integral f a b) key
   rw [zero_add] at this
-  rw [← this]; ring_ac_cancel (integral f a b)
+  rw [← this]; grind
 
 /-! ## 第一部分 -/
 
@@ -117,19 +114,9 @@ theorem integral_near {f : Real → Real} {x y c ε : Real} (hxy : x ≤ y) (hf 
     (hb : ∀ t, x ≤ t → t ≤ y → abs (f t - c) ≤ ε) :
     abs (integral f x y - c * (y - x)) ≤ ε * (y - x) := by
   obtain ⟨h1, h2⟩ := integral_bounds (m := c - ε) (M := c + ε) hxy hf
-    (fun t h1 h2 => by
-      have := add_le_add_right (abs_le.mp (hb t h1 h2)).1 c
-      rwa [Ring.sub_add_cancel, add_comm, ← sub_eq_add_neg] at this)
-    (fun t h1 h2 => by
-      have := add_le_add_right (abs_le.mp (hb t h1 h2)).2 c
-      rwa [Ring.sub_add_cancel, add_comm] at this)
-  refine abs_le.mpr ⟨?_, ?_⟩
-  · have := add_le_add_right h1 (-(c * (y - x)))
-    refine le_trans _ _ _ (le_of_eq ?_) this
-    ring_ac_cancel_left (c * (y - x))
-  · have := add_le_add_right h2 (-(c * (y - x)))
-    refine le_trans _ _ _ this (le_of_eq ?_)
-    ring_ac_cancel (c * (y - x))
+    (fun t h1 h2 => by have := hb t h1 h2; grind [abs])
+    (fun t h1 h2 => by have := hb t h1 h2; grind [abs])
+  grind [abs]
 
 /-- **微積分基本定理（第一部分）**：`f` 在 `[a, b]` 連續、`a < x < b` ⇒ `(∫ₐˣ f)' = f(x)`。 -/
 theorem ftc1 {f : Real → Real} {a b x : Real} (hf : ContinuousOn f a b) (hax : a < x) (hxb : x < b) :
@@ -142,26 +129,26 @@ theorem ftc1 {f : Real → Real} {a b x : Real} (hf : ContinuousOn f a b) (hax :
   have hd₁ : abs (y - x) < δ₁ := lt_of_lt_of_le hd (min_le_left _ _)
   have hd₂ : abs (y - x) < x - a := lt_of_lt_of_le hd (le_trans _ _ _ (min_le_right _ _) (min_le_left _ _))
   have hd₃ : abs (y - x) < b - x := lt_of_lt_of_le hd (le_trans _ _ _ (min_le_right _ _) (min_le_right _ _))
-  have hay : a < y := by have := lt_of_abs_sub_lt_lo hd₂; rwa [show x - (x - a) = a by ring_ac_cancel x] at this
-  have hyb : y < b := by have := lt_of_abs_sub_lt_hi hd₃; rwa [show x + (b - x) = b by ring_ac_cancel x] at this
+  have hay : a < y := by grind [abs]
+  have hyb : y < b := by grind [abs]
   -- `[min, max]` 上 `|f t − f x| ≤ ε`
   have hnear : ∀ t, abs (t - x) < δ₁ → abs (f t - f x) ≤ ε := fun t ht => by
-    cases em (t = x) with
-    | inl e => rw [e, sub_self, abs_of_nonneg (le_refl 0)]; exact le_of_lt hε
-    | inr hne => exact le_of_lt (hc t hne ht)
+    by_cases e : t = x
+    · rw [e]; grind [abs]
+    · exact le_of_lt (hc t e ht)
   have hsub : ∀ u v, a ≤ u → v ≤ b → ContinuousOn f u v := fun u v hu hv t h1 h2 =>
     hf t (le_trans _ _ _ hu h1) (le_trans _ _ _ h2 hv)
   rcases le_total x y with hxy | hyx
   · rw [integral_add_interval (le_of_lt hax) hxy (hsub a y (le_refl a) (le_of_lt hyb)),
       show integral f a x + integral f x y - integral f a x = integral f x y by
-        ring_ac_cancel (integral f a x),
+        grind,
       abs_of_nonneg (sub_nonneg hxy)]
     exact integral_near hxy (hsub x y (le_of_lt hax) (le_of_lt hyb)) (fun t h1 h2 => hnear t (by
       rw [abs_of_nonneg (sub_nonneg h1)]
       exact lt_of_le_of_lt (add_le_add_right h2 (-x)) (lt_of_le_of_lt (le_abs_self _) hd₁)))
   · rw [integral_add_interval (le_of_lt hay) hyx (hsub a x (le_refl a) (le_of_lt hxb)),
       show integral f a y - (integral f a y + integral f y x) - f x * (y - x)
-        = -(integral f y x - f x * (x - y)) by ring_ac_cancel (integral f a y),
+        = -(integral f y x - f x * (x - y)) by grind,
       abs_neg, abs_sub_comm' y x, abs_of_nonneg (sub_nonneg hyx)]
     exact integral_near hyx (hsub y x (le_of_lt hay) (le_of_lt hxb)) (fun t h1 h2 => hnear t (by
       rw [abs_sub_comm' t x, abs_of_nonneg (sub_nonneg h2)]
@@ -187,7 +174,7 @@ theorem integral_by_parts {u v u' v' : Real → Real} {a b : Real} (hab : a ≤ 
   rw [integral_add hab c1 c2] at h
   generalize integral (fun x => u' x * v x) a b = A at h ⊢
   generalize integral (fun x => u x * v' x) a b = B at h ⊢
-  rw [← h]; ring_ac_cancel_left A
+  rw [← h]; grind
 
 end FTC
 

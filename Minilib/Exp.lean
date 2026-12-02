@@ -35,25 +35,18 @@ theorem deriv_expTerm (n : Nat) (c : Real) :
     refine deriv_eq_of h ?_
     show (0 * c + 1 * 1) * inv (natCast 0 + 1) + 1 * c * 0 = (1 : Real)
     rw [show natCast 0 = (0 : Real) from rfl, zero_add, inv_one]
-    ring_ac
+    grind
   | succ n ih =>
     have h := deriv_mul (deriv_mul ih (deriv_id c)) (deriv_const (inv (natCast (n + 1) + 1)) c)
     refine deriv_eq_of h ?_
     -- `tₙ·c = tₙ₊₁·(n + 1)`，所以 `tₙ·c + tₙ₊₁ = tₙ₊₁·(n + 2)`
-    have hk : (natCast n + 1 : Real) ≠ 0 := Ne.symm (natCast_succ_pos n).right
-    have hk2 : (natCast (n + 1) + 1 : Real) ≠ 0 := Ne.symm (natCast_succ_pos (n + 1)).right
-    have e1 : expTerm c n * c = expTerm c (n + 1) * (natCast n + 1) := by
-      show expTerm c n * c = expTerm c n * c * inv (natCast n + 1) * (natCast n + 1)
-      rw [mul_assoc (expTerm c n * c), Field.inv_mul_cancel _ hk, mul_one]
+    have h1 := Field.inv_mul_cancel _ (Ne.symm (natCast_succ_pos n).right)
+    have h2 := Field.mul_inv_cancel _ (Ne.symm (natCast_succ_pos (n + 1)).right)
+    have e1 : expTerm c (n + 1) = expTerm c n * c * inv (natCast n + 1) := rfl
+    have e2 : natCast (n + 1) = natCast n + 1 := rfl
     show (expTerm c n * c + expTerm c (n + 1) * 1) * inv (natCast (n + 1) + 1)
         + expTerm c (n + 1) * c * 0 = expTerm c (n + 1)
-    rw [e1, mul_zero, add_zero, mul_one,
-      show expTerm c (n + 1) * (natCast n + 1) + expTerm c (n + 1)
-        = expTerm c (n + 1) * (natCast (n + 1) + 1) by
-          show _ = expTerm c (n + 1) * (natCast n + 1 + 1)
-          rw [left_distrib (expTerm c (n + 1)) (natCast n + 1) 1, mul_one],
-      mul_assoc,
-      Field.mul_inv_cancel _ hk2, mul_one]
+    grind
 
 /-- 部分和的導數：`(Σ_{k<n+1} xᵏ/k!)' = Σ_{k<n} xᵏ/k!`。 -/
 theorem deriv_partialSum_expTerm (n : Nat) (c : Real) :
@@ -191,9 +184,10 @@ theorem exp_quadratic_bound (x h : Real) (hh : abs h ≤ 1) :
     refine abs_le.mpr ⟨?_, hle⟩
     have := neg_le_neg hge; rwa [neg_neg] at this
   -- `|R| ≤ |R| + |R| = |2R|`
-  rw [CommRing.mul_comm 2, abs_mul, abs_of_nonneg (le_of_lt Real.two_pos), Real.mul_two,
-    CommRing.mul_comm h] at h2
-  exact le_trans _ _ _ (le_add_of_nonneg_right (abs_nonneg _)) h2
+  rw [abs_mul, abs_of_nonneg (le_of_lt Real.two_pos)] at h2
+  have := abs_nonneg (exp (x + h) + -exp x + -(h * exp x))
+  rw [show exp (x + h) - exp x - exp x * h = exp (x + h) + -exp x + -(h * exp x) by grind]
+  grind
 
 /-- **`exp' = exp`**。 -/
 theorem deriv_exp (x : Real) : HasDerivAt exp x (exp x) :=
@@ -224,7 +218,7 @@ theorem deriv_exp_mul (k x : Real) : HasDerivAt (fun x => exp (k * x)) x (k * ex
 theorem ode_unique {f : Real → Real} {k : Real} (hf : ∀ t, HasDerivAt f t (k * f t)) (x : Real) :
     f x * exp (-k * x) = f 0 := by
   have hg : ∀ t, HasDerivAt (fun t => f t * exp (-k * t)) t 0 := fun t =>
-    deriv_eq_of (deriv_mul (hf t) (deriv_exp_mul (-k) t)) (by ring_ac_cancel (k * f t * exp (-k * t)))
+    deriv_eq_of (deriv_mul (hf t) (deriv_exp_mul (-k) t)) (by grind)
   have := eq_of_deriv_zero hg x
   rw [this, mul_zero, exp_zero, mul_one]
 
