@@ -56,15 +56,15 @@ theorem union_meas {s t : Set α} (hs : M.meas s) (ht : M.meas t) : M.meas (s �
     constructor
     · rintro ⟨n, hn⟩
       by_cases e : n = 0
-      · simp only [e, if_true] at hn; exact Or.inl hn
-      · simp only [e, if_false] at hn; exact Or.inr hn
+      · simp only [e, ite_true] at hn; exact Or.inl hn
+      · simp only [e, ite_false] at hn; exact Or.inr hn
     · rintro (h | h)
-      · exact ⟨0, by simp only [if_true]; exact h⟩
-      · exact ⟨1, by simp only [show (1 : Nat) ≠ 0 by decide, if_false]; exact h⟩
+      · exact ⟨0, by simp only [ite_true]; exact h⟩
+      · exact ⟨1, by simp only [show (1 : Nat) ≠ 0 by decide, ite_false]; exact h⟩
   rwa [e] at h
 
 theorem compl_compl_eq (s : Set α) : compl (compl s) = s :=
-  Set.ext fun a => ⟨fun h => Classical.byContradiction h, fun h h' => h' h⟩
+  Set.ext fun _ => ⟨fun h => Classical.byContradiction h, fun h h' => h' h⟩
 
 theorem inter_meas {s t : Set α} (hs : M.meas s) (ht : M.meas t) : M.meas (s ∩ t) := by
   have h := M.compl_meas _ (M.union_meas (M.compl_meas s hs) (M.compl_meas t ht))

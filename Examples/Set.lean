@@ -122,4 +122,10 @@ example (M : Minilib.MeasureTheory.SigmaAlgebra Nat) (A : Nat → Set Nat) (hA :
 example (M : Minilib.MeasureTheory.SigmaAlgebra Nat) (m : Minilib.MeasureTheory.FiniteMeasure M)
     (s t : Set Nat) (hs : M.meas s) (ht : M.meas t) (h : s ⊆ t) : m.μ s ≤ m.μ t := m.mono hs ht h
 
+/-- **由下連續**（v1.91）。 -/
+example (M : Minilib.MeasureTheory.SigmaAlgebra Nat) (m : Minilib.MeasureTheory.FiniteMeasure M)
+    (A : Nat → Set Nat) (hA : ∀ n, M.meas (A n)) (h : ∀ n, A n ⊆ A (n + 1)) :
+    Minilib.LinearOrderedField.SeqTendsTo (fun n => m.μ (A n)) (m.μ (Minilib.MeasureTheory.iUnion A)) :=
+  m.tendsTo_mono hA h
+
 end Examples.Set

@@ -57,33 +57,33 @@ theorem add_disjoint {s t : Set α} (hs : M.meas s) (ht : M.meas t) (hd : ∀ a,
     m.μ (s ∪ t) = m.μ s + m.μ t := by
   have hm : ∀ n, M.meas (pairSeq s t n) := fun n => by
     unfold pairSeq; by_cases e0 : n = 0
-    · simp only [e0, if_true]; exact hs
+    · simp only [e0, ite_true]; exact hs
     · by_cases e1 : n = 1
-      · simp only [e0, e1, if_false, if_true]; exact ht
-      · simp only [e0, e1, if_false]; exact M.empty_meas
+      · simp only [e1]; exact ht
+      · simp only [e0, e1, ite_false]; exact M.empty_meas
   have hp : Pairwise (pairSeq s t) := fun i j hij a hi hj => by
     unfold pairSeq at hi hj
     by_cases i0 : i = 0 <;> by_cases i1 : i = 1 <;> by_cases j0 : j = 0 <;> by_cases j1 : j = 1 <;>
-      simp only [i0, i1, j0, j1, if_true, if_false] at hi hj <;> first | omega | exact hd a hi hj | exact hd a hj hi | exact hi | exact hj
+      simp only [i0, i1, j0, j1, ite_true, ite_false] at hi hj <;> first | omega | exact hd a hi hj | exact hd a hj hi | exact hi | exact hj
   have hU : iUnion (pairSeq s t) = s ∪ t := Set.ext fun a => by
     constructor
     · rintro ⟨n, hn⟩; unfold pairSeq at hn
       by_cases e0 : n = 0
-      · simp only [e0, if_true] at hn; exact Or.inl hn
+      · simp only [e0, ite_true] at hn; exact Or.inl hn
       · by_cases e1 : n = 1
-        · simp only [e0, e1, if_false, if_true] at hn; exact Or.inr hn
-        · simp only [e0, e1, if_false] at hn; exact absurd hn id
+        · simp only [e1] at hn; exact Or.inr hn
+        · simp only [e0, e1, ite_false] at hn; exact absurd hn id
     · rintro (h | h)
-      · exact ⟨0, by unfold pairSeq; simp only [if_true]; exact h⟩
-      · exact ⟨1, by unfold pairSeq; simp only [show (1 : Nat) ≠ 0 by decide, if_false, if_true]; exact h⟩
+      · exact ⟨0, by unfold pairSeq; simp only [ite_true]; exact h⟩
+      · exact ⟨1, by unfold pairSeq; simp only [show (1 : Nat) ≠ 0 by decide, ite_false, ite_true]; exact h⟩
   have h1 := m.countable_add _ hm hp
   rw [hU] at h1
   have h2 := eventually_const_hasSum (u := fun n => m.μ (pairSeq s t n)) (N := 2) (fun n hn => by
     show m.μ (pairSeq s t n) = 0
-    unfold pairSeq; simp only [show n ≠ 0 by omega, show n ≠ 1 by omega, if_false]; exact m.empty)
+    unfold pairSeq; simp only [show n ≠ 0 by omega, show n ≠ 1 by omega, ite_false]; exact m.empty)
   have e : partialSum (fun n => m.μ (pairSeq s t n)) 2 = m.μ s + m.μ t := by
     show (0 : Real) + m.μ (pairSeq s t 0) + m.μ (pairSeq s t 1) = _
-    unfold pairSeq; simp only [show (1 : Nat) ≠ 0 by decide, if_true, if_false]; rw [zero_add]
+    unfold pairSeq; simp only [show (1 : Nat) ≠ 0 by decide, ite_true, ite_false]; rw [zero_add]
   rw [e] at h2
   exact hasSum_unique h1 h2
 

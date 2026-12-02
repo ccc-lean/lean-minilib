@@ -197,3 +197,4 @@
 | v1.88 | **因數和與完全數。** **`Perfect`** 新模組——`divisors`、`sigma`、`mem_divisors`、`nodup_divisors`、`dvd_two_pow`、`dvd_two_pow_mul`、`divList`、`two_pow_inj`、`nodup_divList`、`mem_divList`、`sum_two_pow`、`sum_two_pow_mul`、`sigma_two_pow_mul`、**`euclid_perfect`**。行數 19,736 → 19,889 |
 | v1.89 | **測度論 (1)：σ-代數。** **`SigmaAlgebra`** 新模組——`iUnion`、`iInter`、`SigmaAlgebra`、`empty_meas`、`union_meas`、`inter_meas`、`diff_meas`、`iInter_meas`、`SigmaAlgebra.top`。行數 19,889 → 19,987 |
 | v1.90 | **測度論 (2)：有限測度。** **`Measure`** 新模組——`Pairwise`、`FiniteMeasure`、`pairSeq`、`eventually_const_hasSum`、**`add_disjoint`**、`union_diff_eq`、**`measure_diff`**、**`mono`**、`le_univ`、**`union_le`**。行數 19,987 → 20,105 |
+| v1.91 | **測度論 (3)：測度的連續性。** **`MeasureCont`** 新模組——`disjointed`、`mono_of_succ`、`pairwise_disjointed`、`iUnion_disjointed`、`partialSum_disjointed`、**`tendsTo_mono`**、`compl_iInter`、`measure_compl`、**`tendsTo_anti`**、`accum`、**`iUnion_le`**（可數次可加）。行數 20,105 → 20,252 |
