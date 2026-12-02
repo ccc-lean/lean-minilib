@@ -123,11 +123,12 @@
 | 110 | [`Minilib.ExpLimit`](../Minilib/ExpLimit.lean) | 3 |
 | 111 | [`Minilib.Rpow`](../Minilib/Rpow.lean) | 12 |
 | 112 | [`Minilib.Young`](../Minilib/Young.lean) | 2 |
-| 113 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
-| 114 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
-| 115 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
+| 113 | [`Minilib.Holder`](../Minilib/Holder.lean) | 3 |
+| 114 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
+| 115 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
+| 116 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
 
-統計：定理 1521、定義 225、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1524、定義 225、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -3461,7 +3462,17 @@
 
 ---
 
-## 113. Minilib.PolyEst
+## 113. Minilib.Holder
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Log.rpow_inv_pow` | 定理 |  |
+| `Log.inv_rpow` | 定理 |  |
+| **`Log.holder`** | 定理 | **Hölder 不等式**（有限和）。 |
+
+---
+
+## 114. Minilib.PolyEst
 
 ### 模長的補充
 
@@ -3498,7 +3509,7 @@
 
 ---
 
-## 114. Minilib.FTA
+## 115. Minilib.FTA
 
 ### 冪的補充
 
@@ -3536,7 +3547,7 @@
 
 ---
 
-## 115. Minilib.Eigen
+## 116. Minilib.Eigen
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

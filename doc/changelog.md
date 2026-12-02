@@ -193,3 +193,4 @@
 | v1.84 | **Catalan 數是整數。** **`Catalan`** 新模組——`succ_mul_choose_succ`（`(n + 1)C(2n, n + 1) = n·C(2n, n)`）、`catalan`、**`catalan_mul`**、**`succ_dvd_central`**。行數 19,474 → 19,521 |
 | v1.85 | **實數次方。** **`Rpow`** 新模組——`rpow`、`rpow_pos`、`log_rpow`、`rpow_zero`、`rpow_one`、`one_rpow`、**`rpow_add`**、**`rpow_mul`**、**`mul_rpow`**、`rpow_natCast`、`rpow_le_rpow`、`rpow_neg_mul`。行數 19,521 → 19,588 |
 | v1.86 | **Young 不等式。** **`Young`** 新模組——`two_point_am_gm`（`exp(s log A + t log B) ≤ sA + tB`）、**`young`**（`ab ≤ aᵖ/p + b^q/q`）。行數 19,588 → 19,650 |
+| v1.87 | **Hölder 不等式。** **`Holder`** 新模組——`rpow_inv_pow`、`inv_rpow`、**`holder`**（`Σ aₖbₖ ≤ (Σ aₖᵖ)^{1/p}(Σ bₖ^q)^{1/q}`）。行數 19,650 → 19,736 |

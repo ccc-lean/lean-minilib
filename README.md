@@ -90,6 +90,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.ExpPowBound` | **`(1 + x/n)ⁿ ≤ exp x`**（複利不超過連續複利）、`(exp y)ⁿ = exp(n·y)` | 0 |
 | `Minilib.Rpow` | **實數次方** `xʸ = exp(y log x)`：指數律 `x^{y+z} = xʸxᶻ`、`(xʸ)ᶻ = x^{yz}`、`(xy)ᶻ = xᶻyᶻ`、與 `npow` 一致、單調 | 0 |
 | `Minilib.Young` | **Young 不等式** `ab ≤ aᵖ/p + b^q/q`（`1/p + 1/q = 1`）、兩點加權算幾 | 0 |
+| `Minilib.Holder` | **Hölder 不等式**（有限和）`Σ aₖbₖ ≤ (Σ aₖᵖ)^{1/p}(Σ bₖ^q)^{1/q}`（`1/p + 1/q = 1`） | 0 |
 | `Minilib.ELimit` | **`(1 + 1/n)ⁿ → e`**（`e(1 − 1/(n + 1)) ≤ (1 + 1/n)ⁿ ≤ e`） | 0 |
 | `Minilib.ExpLimit` | **`(1 + x/n)ⁿ → eˣ`**（對所有實數 `x`；`(1 − x²/n)eˣ ≤ (1 + x/n)ⁿ ≤ eˣ`） | 0 |
 | `Minilib.LogGrowth` | **對數成長慢於線性**：`x` 夠大時 `log x ≤ ε·x` | 0 |
@@ -231,6 +232,8 @@ flowchart LR
   ExpGrowth --> ExpPowBound
   ExpPowBound --> Rpow
   Rpow --> Young
+  Young --> Holder
+  JensenN --> Holder
   ExpPowBound --> ELimit
   FactUpper --> ExpLimit
   ExpGrowth --> LogGrowth

@@ -107,6 +107,7 @@ import Minilib.FactUpper
 import Minilib.ExpLimit
 import Minilib.Rpow
 import Minilib.Young
+import Minilib.Holder
 import Minilib.PolyEst
 import Minilib.FTA
 import Minilib.Eigen

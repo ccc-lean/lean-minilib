@@ -184,4 +184,12 @@ example (a b p q : Minilib.Real) (ha : 0 < a) (hb : 0 < b) (hp : 0 < p) (hq : 0 
     a * b ≤ Minilib.Field.inv p * Minilib.Log.rpow a p + Minilib.Field.inv q * Minilib.Log.rpow b q :=
   Minilib.Log.young ha hb hp hq hpq
 
+/-- **Hölder 不等式**（v1.87）。 -/
+example (a b : Nat → Minilib.Real) (ha : ∀ k, 0 < a k) (hb : ∀ k, 0 < b k) (p q : Minilib.Real)
+    (hp : 0 < p) (hq : 0 < q) (hpq : Minilib.Field.inv p + Minilib.Field.inv q = 1) (n : Nat) :
+    partialSum (fun k => a k * b k) (n + 1)
+      ≤ Minilib.Log.rpow (partialSum (fun k => Minilib.Log.rpow (a k) p) (n + 1)) (Minilib.Field.inv p)
+        * Minilib.Log.rpow (partialSum (fun k => Minilib.Log.rpow (b k) q) (n + 1)) (Minilib.Field.inv q) :=
+  Minilib.Log.holder ha hb hp hq hpq n
+
 end Examples.Series
