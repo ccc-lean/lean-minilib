@@ -138,4 +138,8 @@ example (a : Nat → Minilib.Real) (n : Nat) :
     partialSum a n * partialSum a n ≤ Minilib.natCast n * partialSum (fun k => a k * a k) n :=
   sq_sum_le a n
 
+/-- **Euler–Mascheroni 常數存在**（v1.59）。 -/
+example : ∃ γ, Minilib.LinearOrderedField.SeqTendsTo Minilib.Log.gammaSeq γ ∧ 0 ≤ γ ∧ γ ≤ 1 :=
+  Minilib.Log.euler_gamma
+
 end Examples.Series

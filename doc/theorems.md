@@ -95,11 +95,12 @@
 | 82 | [`Minilib.ExpPowBound`](../Minilib/ExpPowBound.lean) | 4 |
 | 83 | [`Minilib.ELimit`](../Minilib/ELimit.lean) | 3 |
 | 84 | [`Minilib.LogGrowth`](../Minilib/LogGrowth.lean) | 1 |
-| 85 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
-| 86 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
-| 87 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
+| 85 | [`Minilib.EulerGamma`](../Minilib/EulerGamma.lean) | 5 |
+| 86 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
+| 87 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
+| 88 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
 
-統計：定理 1421、定義 212、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1425、定義 213、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -3124,7 +3125,19 @@
 
 ---
 
-## 85. Minilib.PolyEst
+## 85. Minilib.EulerGamma
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Log.log_succ_bounds` | 定理 |  |
+| `Log.harm_le_log` | 定理 | `Hₙ = Σ_{k<n} 1/(k + 1)`；`Hₙ₊₁ − 1 ≤ log(n + 1)`。 |
+| `Log.log_le_harm` | 定理 | `log(n + 1) ≤ Hₙ`。 |
+| `Log.gammaSeq` | 定義 | `γₙ = Hₙ − log(n + 1)`。 |
+| **`Log.euler_gamma`** | 定理 | **Euler–Mascheroni 常數存在**：`γₙ → γ`，且 `0 ≤ γ ≤ 1`。 |
+
+---
+
+## 86. Minilib.PolyEst
 
 ### 模長的補充
 
@@ -3161,7 +3174,7 @@
 
 ---
 
-## 86. Minilib.FTA
+## 87. Minilib.FTA
 
 ### 冪的補充
 
@@ -3199,7 +3212,7 @@
 
 ---
 
-## 87. Minilib.Eigen
+## 88. Minilib.Eigen
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
