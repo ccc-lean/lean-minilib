@@ -97,4 +97,10 @@ example (f : Minilib.Real → Minilib.Real) (a b : Minilib.Real) (hab : a ≤ b)
     Minilib.LinearOrderedField.abs (integral f a b)
       ≤ integral (fun x => Minilib.LinearOrderedField.abs (f x)) a b := abs_integral_le hab hf
 
+/-- **`(n + 2)·Iₙ₊₂ = (n + 1)·Iₙ`**（v1.56）。 -/
+example (n : Nat) :
+    (Minilib.natCast n + 1 + 1) * integral (fun x => Minilib.npow (Minilib.Trig.sin x) (n + 2)) 0 Minilib.Trig.pi
+      = (Minilib.natCast n + 1) * integral (fun x => Minilib.npow (Minilib.Trig.sin x) n) 0 Minilib.Trig.pi :=
+  Minilib.FTC.sin_pow_reduction n
+
 end Examples.Integral
