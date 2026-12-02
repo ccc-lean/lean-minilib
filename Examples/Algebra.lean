@@ -231,4 +231,8 @@ example {F : Type} [Field F] (a b c d e f : F) (h : a * d - b * c ≠ 0) :
       + b * ((a * f - e * c) * Field.inv (a * d - b * c)) = e :=
   (Matrix.cramer2 a b c d e f h).1
 
+/-- **有限群中 `a^|G| = 1`**（v1.26）。 -/
+example {G : Type} [Group G] (elems : List G) (he : FiniteGroup.IsEnum elems) (a : G) :
+    npow a elems.length = Monoid.one := FiniteGroup.pow_card_eq_one he a
+
 end Examples.Algebra

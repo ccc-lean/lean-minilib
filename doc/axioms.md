@@ -133,6 +133,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 **環同態與理想**（`Minilib/RingHom.lean`）同樣無新增公理；只有 `field_hom_injective`
 用排中律（`by_contra`）把「`a ≠ 0` 推出矛盾」轉成 `a = 0`。
 
+## 6.4.5 元素的階（`Minilib/GroupOrder.lean`）
+
+**無新增公理**（計數用古典可判定性）。
+
 ## 6.5 二項式定理（`Minilib/Binomial.lean`）
 
 **無新增公理**，只依賴 `Algebra`。係數用 `nsmul`（重複加法）乘到環元素上，

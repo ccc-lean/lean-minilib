@@ -29,6 +29,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Algebra` | 群、環、交換環、域；`ring_ac` 迷你正規化 tactic | 類別欄位 |
 | `Minilib.GroupHom` | 群同態（保單位元、反元素）、子群、核與像是子群、**單射 ⇔ 核平凡** | 0 |
 | `Minilib.FiniteGroup` | 有限群（列舉串列）、陪集與 `H` 一樣大、**Lagrange 定理**、質數階群的子群 | 0 |
+| `Minilib.GroupOrder` | 元素的階（鴿籠原理＋最小元）、`{aᵏ}` 是子群、**`a^|G| = 1`**、**質數階群是循環群** | 0 |
 | `Minilib.RingHom` | 環同態（保 `0`、負元、減法）、理想、**核是理想**、**單射 ⇔ 核平凡**、主理想、**域只有平凡理想**、域出發的同態必單射 | 0 |
 | `Minilib.Binomial` | 二項式係數（Pascal、對稱性、吸收恆等式、`Σ C(n,k) = 2ⁿ`）、自然數倍、有限和、等比數列求和、**二項式定理**（任意交換環） | 0 |
 | `Minilib.Matrix` | 任意交換環上的 `n×n` 矩陣：有限和、乘法結合律、分配律、單位矩陣、`(AB)ᵀ = BᵀAᵀ`、跡 `tr(AB) = tr(BA)`；2×2 行列式乘法性、伴隨矩陣與反矩陣、**Cramer 法則**、Cayley–Hamilton；3×3 行列式的**乘法性** | 0 |
@@ -94,6 +95,8 @@ flowchart LR
   Algebra --> RingHom
   GroupHom --> FiniteGroup
   NumberTheory --> FiniteGroup
+  FiniteGroup --> GroupOrder
+  Finite --> GroupOrder
   Set --> RingHom
   Grind --> Matrix
   Matrix --> Det

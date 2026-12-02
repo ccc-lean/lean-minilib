@@ -12,6 +12,7 @@ import Minilib.Grind
 import Minilib.GroupHom
 import Minilib.RingHom
 import Minilib.FiniteGroup
+import Minilib.GroupOrder
 import Minilib.Polynomial
 import Minilib.PowerSeries
 import Minilib.Binomial
