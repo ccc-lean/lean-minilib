@@ -76,4 +76,11 @@ example (f : Minilib.Real → Minilib.Real) (a b : Minilib.Real) (hab : a < b)
     (hf : LinearOrderedField.ContinuousOn f a b) :
     ∃ c, a ≤ c ∧ c ≤ b ∧ integral f a b = f c * (b - a) := FTC.integral_mvt hab hf
 
+/-- **積分的 Cauchy–Schwarz**（v1.40）。 -/
+example (f g : Minilib.Real → Minilib.Real) (a b : Minilib.Real) (hab : a ≤ b)
+    (hf : Minilib.LinearOrderedField.ContinuousOn f a b) (hg : Minilib.LinearOrderedField.ContinuousOn g a b) :
+    integral (fun x => f x * g x) a b * integral (fun x => f x * g x) a b
+      ≤ integral (fun x => f x * f x) a b * integral (fun x => g x * g x) a b :=
+  integral_cauchy_schwarz hab hf hg
+
 end Examples.Integral
