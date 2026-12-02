@@ -124,4 +124,12 @@ example (n : Nat) (hn : 2 ≤ n) :
     Minilib.Binomial.sumRange (fun k => Minilib.npow (Minilib.Complex.omega n) k) n = 0 :=
   Minilib.Complex.sum_roots_of_unity hn
 
+/-- **Cauchy–Riemann 方程**（v1.121）。 -/
+example (f : Complex → Complex) (z f' : Complex) (hf : Minilib.Complex.HasCDerivAt f z f') :
+    Minilib.LinearOrderedField.HasDerivAt (fun s => (f ⟨s, z.im⟩).re) z.re f'.re ∧
+    Minilib.LinearOrderedField.HasDerivAt (fun s => (f ⟨s, z.im⟩).im) z.re f'.im ∧
+    Minilib.LinearOrderedField.HasDerivAt (fun s => (f ⟨z.re, s⟩).re) z.im (-f'.im) ∧
+    Minilib.LinearOrderedField.HasDerivAt (fun s => (f ⟨z.re, s⟩).im) z.im f'.re :=
+  Minilib.Complex.cauchy_riemann hf
+
 end Examples.Complex

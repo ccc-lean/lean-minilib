@@ -156,6 +156,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Stats` | 有限統計：總和、平均數、變異數、`Var = E[X²] − E[X]²` | 0 |
 | `Minilib.DiscreteProb` | 均勻模型、n-ary 全機率、期望值、Markov、Chebyshev、**二項分布**（期望值 `np`、變異數 `np(1 − p)`）、**弱大數法則** | 0 |
 | `Minilib.Complex` | 複數域、共軛、模平方與模長（乘法性、三角不等式）、**複數平方根**、複係數二次方程有根、實係數多項式的根成對 | 0 |
+| `Minilib.ComplexDeriv` | **複變函數 (1)：複可微**——`z²` 的導數 `2z`、**Cauchy–Riemann 方程** `uₓ = v_y`、`u_y = −vₓ` | 0 |
 | `Minilib.CExp` | 複數指數 `cexp`：**加法公式** `e^{z+w} = e^z e^w`、**Euler 公式** `e^{iy} = cos y + i sin y`、`\|e^{iy}\| = 1`、`\|e^z\| = e^{Re z}`、**De Moivre**、`cis` 是 `z' = iz`、`z(0) = 1` 的唯一解 | 0 |
 | `Minilib.Pi` | **圓周率 `π`**（`cos` 的第一個正零點的兩倍）、`sin (π/2) = 1`、`cos π = −1`、週期 `2π`、**Euler 恆等式** `e^{iπ} + 1 = 0` | 0 |
 | `Minilib.Polar` | `cos (−x) = cos x`、`[0, π]` 上 `sin ≥ 0`、**單位複數都是 `cis θ`**、**極座標** `z = \|z\| cis θ`（`0 ≤ θ < 2π`） | 0 |
@@ -344,6 +345,7 @@ flowchart LR
   Binomial --> DiscreteProb
   Sequence --> DiscreteProb
   Sqrt --> Complex
+  Complex --> ComplexDeriv
   Polynomial --> Complex
   Complex --> CExp
   Trig --> CExp

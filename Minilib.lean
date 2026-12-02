@@ -110,6 +110,7 @@ import Minilib.LineIntegral
 import Minilib.Green
 import Minilib.ProbStat
 import Minilib.Complex
+import Minilib.ComplexDeriv
 import Minilib.CExp
 import Minilib.Pi
 import Minilib.Polar
