@@ -103,4 +103,7 @@ example (n : Nat) :
       = (Minilib.natCast n + 1) * integral (fun x => Minilib.npow (Minilib.Trig.sin x) n) 0 Minilib.Trig.pi :=
   Minilib.FTC.sin_pow_reduction n
 
+/-- **`I₂ₖ = π·Π (2j+1)/(2j+2)`**（v1.57）。 -/
+example (k : Nat) : Minilib.FTC.sinI (2 * k) = Minilib.Trig.pi * Minilib.FTC.wP k := Minilib.FTC.sinI_even k
+
 end Examples.Integral
