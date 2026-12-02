@@ -85,4 +85,8 @@ example (x : Minilib.Real) : cis (x + (Trig.pi + Trig.pi)) = cis x := cis_add_tw
 example (z : Complex) (hz : z ≠ 0) :
     ∃ θ, 0 ≤ θ ∧ θ < Trig.pi + Trig.pi ∧ z = ofReal (abs z) * cis θ := polar hz
 
+/-- **多項式趨於無窮**（v1.22）：首項非零、次數 `≥ 1` ⇒ `|z|` 夠大時 `|p(z)| ≥ M`。 -/
+example (q : Poly Complex) (k : Complex) (hk : k ≠ 0) (hq : q ≠ []) (M : Minilib.Real) :
+    ∃ R, 0 ≤ R ∧ ∀ z, R ≤ abs z → M ≤ abs (Poly.eval (q ++ [k]) z) := abs_eval_ge hk hq M
+
 end Examples.Complex

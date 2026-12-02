@@ -45,3 +45,4 @@ import Minilib.Complex
 import Minilib.CExp
 import Minilib.Pi
 import Minilib.Polar
+import Minilib.PolyEst

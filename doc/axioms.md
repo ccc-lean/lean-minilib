@@ -204,6 +204,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 
 **無新增公理**（用到完備性：中間值定理）。
 
+## 8.8 多項式估計（`Minilib/PolyEst.lean`）
+
+**無新增公理。**
+
 ## 9. 平方根（`Minilib/Sqrt.lean`）
 
 **無新增公理。** 平方根的存在性由中間值定理 IVT 得到，所以

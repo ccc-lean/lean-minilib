@@ -61,8 +61,9 @@
 | 48 | [`Minilib.CExp`](../Minilib/CExp.lean) | 22 |
 | 49 | [`Minilib.Pi`](../Minilib/Pi.lean) | 24 |
 | 50 | [`Minilib.Polar`](../Minilib/Polar.lean) | 4 |
+| 51 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
 
-統計：定理 1215、定義 190、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1231、定義 192、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -2646,3 +2647,40 @@
 | `Trig.sin_nonneg_of_le_pi` | 定理 | `[0, π]` 上 `sin ≥ 0`。 |
 | **`Complex.polar_unit`** | 定理 | **單位複數都是 `cis θ`**，`0 ≤ θ < 2π`。 |
 | **`Complex.polar`** | 定理 | **極座標** `z = \|z\| · cis θ`（`z ≠ 0`，`0 ≤ θ < 2π`）。 |
+
+---
+
+## 51. Minilib.PolyEst
+
+### 模長的補充
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Complex.abs_neg'` | 定理 |  |
+| `Complex.abs_sub_abs_le` | 定理 |  |
+| `Complex.abs_le_re_im` | 定理 |  |
+| `Complex.abs_im_le` | 定理 |  |
+
+### 係數的界
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Complex.bnd` | 定義 | `bnd p R = Σ \|aᵢ\| Rⁱ`（Horner 形式）。 |
+| `Complex.bnd_nonneg` | 定理 |  |
+| `Complex.abs_eval_le` | 定理 | `\|z\| ≤ R` ⇒ `\|p(z)\| ≤ bnd p R`。 |
+| `Complex.lip` | 定義 | Lipschitz 常數。 |
+| `Complex.lip_nonneg` | 定理 |  |
+| **`Complex.abs_eval_sub_le`** | 定理 | **Lipschitz 估計**：`\|p(z) − p(w)\| ≤ lip p R · \|z − w\|`。 |
+| **`Complex.unifOn2_abs_eval`** | 定理 | **`\|p(x + iy)\|` 在矩形上一致連續**。 |
+
+### 趨於無窮
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Complex.eval_append_single` | 定理 |  |
+| `Complex.abs_npow` | 定理 |  |
+| `Complex.one_le_npow` | 定理 |  |
+| `Complex.le_npow_succ` | 定理 |  |
+| `Complex.bnd_mul_le` | 定理 | `r ≥ 1` ⇒ `r · bnd q r ≤ bnd q 1 · r^{\|q\|}`。 |
+| `Complex.le_of_mul_le_mul_left'` | 定理 |  |
+| **`Complex.abs_eval_ge`** | 定理 | **`\|p(z)\| → ∞`**：`p = q ++ [k]`、`k ≠ 0`、`q ≠ []`（次數 `≥ 1`）⇒ `\|z\|` 夠大時 `\|p(z)\| ≥ M`。 |

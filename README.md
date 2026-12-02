@@ -69,6 +69,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.CExp` | 複數指數 `cexp`：**加法公式** `e^{z+w} = e^z e^w`、**Euler 公式** `e^{iy} = cos y + i sin y`、`\|e^{iy}\| = 1`、`\|e^z\| = e^{Re z}`、**De Moivre**、`cis` 是 `z' = iz`、`z(0) = 1` 的唯一解 | 0 |
 | `Minilib.Pi` | **圓周率 `π`**（`cos` 的第一個正零點的兩倍）、`sin (π/2) = 1`、`cos π = −1`、週期 `2π`、**Euler 恆等式** `e^{iπ} + 1 = 0` | 0 |
 | `Minilib.Polar` | `cos (−x) = cos x`、`[0, π]` 上 `sin ≥ 0`、**單位複數都是 `cis θ`**、**極座標** `z = \|z\| cis θ`（`0 ≤ θ < 2π`） | 0 |
+| `Minilib.PolyEst` | 複係數多項式的估計：`\|p(z)\| ≤ Σ\|aᵢ\|Rⁱ`、Lipschitz 估計、`\|p\|` 在矩形上一致連續、**`\|p(z)\| → ∞`** | 0 |
 
 上層只依賴下層：
 
@@ -145,6 +146,8 @@ flowchart LR
   Trig --> CExp
   CExp --> Pi
   Pi --> Polar
+  Complex --> PolyEst
+  EVT2 --> PolyEst
 ```
 
 `Minilib.Calculus` 是匯入 `Order`、`Real`、`Limits`、`RealAnalysis` 的彙總檔；
