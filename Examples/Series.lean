@@ -108,4 +108,9 @@ example (n : Nat) (a b : Nat → Minilib.Real) :
 /-- **`log y ≤ y − 1`**（v1.37）。 -/
 example (y : Minilib.Real) (hy : 0 < y) : Minilib.Log.log y ≤ y - 1 := Minilib.Log.log_le_sub_one hy
 
+/-- **`n` 元算幾不等式**（v1.38）。 -/
+example (a : Nat → Minilib.Real) (h : ∀ k, 0 ≤ a k) (n : Nat) (hn : 0 < n) :
+    Minilib.Log.prodR a n ≤ Minilib.npow (partialSum a n * Minilib.Field.inv (Minilib.natCast n)) n :=
+  Minilib.Log.am_gm_n h hn
+
 end Examples.Series

@@ -74,11 +74,12 @@
 | 61 | [`Minilib.RootsOfUnity`](../Minilib/RootsOfUnity.lean) | 6 |
 | 62 | [`Minilib.TrigIneq`](../Minilib/TrigIneq.lean) | 8 |
 | 63 | [`Minilib.ExpIneq`](../Minilib/ExpIneq.lean) | 3 |
-| 64 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
-| 65 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
-| 66 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
+| 64 | [`Minilib.AMGM`](../Minilib/AMGM.lean) | 6 |
+| 65 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
+| 66 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
+| 67 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
 
-統計：定理 1340、定義 202、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1345、定義 203、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -2865,7 +2866,20 @@
 
 ---
 
-## 64. Minilib.PolyEst
+## 64. Minilib.AMGM
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Log.prodR` | 定義 | 前 `n` 項的乘積 `a₀ ⋯ aₙ₋₁`。 |
+| `Log.prodR_nonneg` | 定理 |  |
+| `Log.npow_pos` | 定理 |  |
+| `Log.prod_le_exp` | 定理 |  |
+| `Log.partialSum_affine` | 定理 |  |
+| **`Log.am_gm_n`** | 定理 | **`n` 元算幾不等式** `Π aᵢ ≤ ((Σ aᵢ)/n)ⁿ`。 |
+
+---
+
+## 65. Minilib.PolyEst
 
 ### 模長的補充
 
@@ -2902,7 +2916,7 @@
 
 ---
 
-## 65. Minilib.FTA
+## 66. Minilib.FTA
 
 ### 冪的補充
 
@@ -2940,7 +2954,7 @@
 
 ---
 
-## 66. Minilib.Eigen
+## 67. Minilib.Eigen
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
