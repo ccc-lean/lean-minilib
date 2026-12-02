@@ -130,4 +130,8 @@ example (m n : Nat) (h : m < n) :
     Nat.gcd (Minilib.NumberTheory.fermat m) (Minilib.NumberTheory.fermat n) = 1 :=
   Minilib.NumberTheory.fermat_coprime h
 
+/-- **`gcd(Fₘ, Fₙ) = F_{gcd(m, n)}`**（v1.70）。 -/
+example (m n : Nat) : Nat.gcd (Minilib.NumberTheory.fib m) (Minilib.NumberTheory.fib n)
+    = Minilib.NumberTheory.fib (Nat.gcd m n) := Minilib.NumberTheory.fib_gcd m n
+
 end Examples.Sqrt
