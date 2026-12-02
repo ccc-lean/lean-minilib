@@ -120,4 +120,10 @@ example (n : Nat) (ε : Minilib.Real) (hε : 0 < ε) :
 /-- **`Σ 1/(k + 1)²` 收斂且和 `≤ 2`**（v1.44）。 -/
 example : ∃ L, HasSum invSq L ∧ L ≤ 2 := invSq_summable
 
+/-- **`(1 + x/n)ⁿ ≤ exp x`**（v1.46）。 -/
+example (x : Minilib.Real) (n : Nat) (hn : 0 < n)
+    (h : 0 ≤ 1 + x * Minilib.Field.inv (Minilib.natCast n)) :
+    Minilib.npow (1 + x * Minilib.Field.inv (Minilib.natCast n)) n ≤ exp x :=
+  Minilib.Log.compound_le_exp hn h
+
 end Examples.Series

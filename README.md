@@ -65,6 +65,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.ExpIneq` | 指數與對數的基本不等式：對所有實數 **`1 + x ≤ exp x`**、**`log y ≤ y − 1`**、`1 − 1/y ≤ log y` | 0 |
 | `Minilib.AMGM` | **`n` 元算幾不等式** `Π aᵢ ≤ ((Σ aᵢ)/n)ⁿ`（Pólya 的證法：`aᵢ ≤ A·exp(aᵢ/A − 1)` 相乘） | 0 |
 | `Minilib.ExpGrowth` | **指數成長勝過多項式**：`x` 夠大時 `xⁿ ≤ ε·exp x`（`exp x ≥ xⁿ⁺¹/(n + 1)!`） | 0 |
+| `Minilib.ExpPowBound` | **`(1 + x/n)ⁿ ≤ exp x`**（複利不超過連續複利）、`(exp y)ⁿ = exp(n·y)` | 0 |
 | `Minilib.Trig` | `sin`、`cos`（級數定義）、有界係數級數的**逐項微分**、**`sin' = cos`**、**`cos' = −sin`**、**`sin² + cos² = 1`**、**加法公式** | 0 |
 | `Minilib.Integral` | **Riemann 積分**（連續函數）：分割與左端點 Riemann 和、加細估計（共同加細用 `mergeSort`）、積分存在、任何細分割的和趨近積分、**線性**、**單調**、**對區間可加** | 0 |
 | `Minilib.FTC` | **微積分基本定理**（兩部分）、**分部積分** | 0 |
@@ -157,6 +158,7 @@ flowchart LR
   Log --> ExpIneq
   ExpIneq --> AMGM
   AMGM --> ExpGrowth
+  ExpGrowth --> ExpPowBound
   TrigIneq --> ExpIneq
   Exp --> Trig
   Exp --> TaylorN

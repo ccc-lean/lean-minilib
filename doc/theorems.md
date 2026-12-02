@@ -82,11 +82,12 @@
 | 69 | [`Minilib.ExpIneq`](../Minilib/ExpIneq.lean) | 3 |
 | 70 | [`Minilib.AMGM`](../Minilib/AMGM.lean) | 6 |
 | 71 | [`Minilib.ExpGrowth`](../Minilib/ExpGrowth.lean) | 4 |
-| 72 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
-| 73 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
-| 74 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
+| 72 | [`Minilib.ExpPowBound`](../Minilib/ExpPowBound.lean) | 4 |
+| 73 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
+| 74 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
+| 75 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
 
-統計：定理 1375、定義 205、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1379、定義 205、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -2967,7 +2968,18 @@
 
 ---
 
-## 72. Minilib.PolyEst
+## 72. Minilib.ExpPowBound
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Log.npow_le_npow` | 定理 |  |
+| `Log.npow_exp` | 定理 |  |
+| `Log.one_add_npow_le_exp` | 定理 | `0 ≤ 1 + y` ⇒ `(1 + y)ⁿ ≤ exp(n·y)`。 |
+| **`Log.compound_le_exp`** | 定理 | **`(1 + x/n)ⁿ ≤ exp x`**。 |
+
+---
+
+## 73. Minilib.PolyEst
 
 ### 模長的補充
 
@@ -3004,7 +3016,7 @@
 
 ---
 
-## 73. Minilib.FTA
+## 74. Minilib.FTA
 
 ### 冪的補充
 
@@ -3042,7 +3054,7 @@
 
 ---
 
-## 74. Minilib.Eigen
+## 75. Minilib.Eigen
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

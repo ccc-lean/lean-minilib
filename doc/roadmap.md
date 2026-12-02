@@ -410,7 +410,7 @@ flowchart LR
 | v1.43 ✅ | **Wilson 定理的逆**：`n ≥ 2` 且 `n ∣ (n − 1)! + 1` ⇒ `n` 是質數；與 v0.x 合起來成為「質數 ⇔」 | `NumberTheory`（`wilson`、`fact`） | 實測 36 行 |
 | v1.44 ✅ | **`Σ 1/(k + 1)²` 收斂且和 `≤ 2`**：部分和 `≤ 2 − 1/n`（與伸縮和 `1/k − 1/(k + 1)` 比較）＋單調收斂定理 | `Series`、`RealAnalysis` | 實測 66 行 |
 | v1.45 ✅ | **Fibonacci 數**：Cassini 恆等式 `F(n−1)F(n+1) − F(n)² = (−1)ⁿ`、相鄰兩項互質 | `NumberTheory` | 實測 58 行 |
-| v1.46 | **`(1 + x/n)ⁿ ≤ exp x`**（`1 + x/n ≥ 0`）：由 `1 + y ≤ exp y` 與 `exp(ny) = (exp y)ⁿ` | `ExpIneq`、`Exp` | 40–80 |
+| v1.46 ✅ | **`(1 + x/n)ⁿ ≤ exp x`**（`1 + x/n ≥ 0`）：由 `1 + y ≤ exp y` 與 `exp(ny) = (exp y)ⁿ` | `ExpIneq`、`Exp` | 實測 50 行 |
 
 #### 第五輪之後：擴充告一段落
 
