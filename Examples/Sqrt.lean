@@ -125,4 +125,9 @@ example : Minilib.LinearOrderedField.SeqTendsTo
     (fun n => Minilib.natCast (Minilib.NumberTheory.fib (n + 2)) * Minilib.Field.inv (Minilib.natCast (Minilib.NumberTheory.fib (n + 1)))) phi :=
   tendsTo_fib_ratio
 
+/-- **Fermat 數兩兩互質**（v1.69）。 -/
+example (m n : Nat) (h : m < n) :
+    Nat.gcd (Minilib.NumberTheory.fermat m) (Minilib.NumberTheory.fermat n) = 1 :=
+  Minilib.NumberTheory.fermat_coprime h
+
 end Examples.Sqrt

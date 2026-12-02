@@ -7,6 +7,7 @@ import Minilib.Fibonacci
 import Minilib.Nicomachus
 import Minilib.Binet
 import Minilib.GoldenRatio
+import Minilib.FermatNumbers
 import Minilib.Set
 import Minilib.Function
 import Minilib.SetTheory

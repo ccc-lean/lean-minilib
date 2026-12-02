@@ -68,6 +68,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 
 **無新增公理**（用到完備性）。
 
+## 2.17 Fermat 數（`Minilib/FermatNumbers.lean`）
+
+**無新增公理。**
+
 ## 3. 代數（`Minilib/Algebra.lean`）
 
 類別（class）欄位即為該結構的公理清單：

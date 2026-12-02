@@ -175,3 +175,4 @@
 | v1.66 | **單位根之和為 0。** **`RootsSum`** 新模組——`omega`、`omega_ne_one`、**`sum_roots_of_unity`**。行數 18,368 → 18,413 |
 | v1.67 | **Chebyshev 和不等式。** **`ChebyshevSum`** 新模組——`partialSum_cross`、**`chebyshev_sum`**。行數 18,413 → 18,463 |
 | v1.68 | **Cesàro 平均。** **`Cesaro`** 新模組——`partialSum_const`、`abs_partialSum_tail`、**`cesaro`**。行數 18,463 → 18,552 |
+| v1.69 | **Fermat 數兩兩互質。** **`FermatNumbers`** 新模組——`fermat`、`prodF`、**`prodF_add_two`**（`F₀⋯Fₙ₋₁ + 2 = Fₙ`）、`fermat_dvd_prodF`、`fermat_odd`、**`fermat_coprime`**。行數 18,552 → 18,621 |
