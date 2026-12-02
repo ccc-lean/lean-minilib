@@ -143,6 +143,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Fubini` | 一致連續模 `UnifOn`／`UnifOn2`、等分 Riemann 和的收斂與誤差估計、**Fubini 定理**（矩形上一致連續 ⇒ 累次積分可交換順序） | 0 |
 | `Minilib.EVT2` | 夾住 `clamp`（一致連續模 ⇒ 雙側連續）、模版本的極值定理、**矩形上的極值定理** | 0 |
 | `Minilib.Green` | **矩形上的 Green 定理** `∬ (Qₓ − P_y) = ∮ P dx + Q dy`；一致連續模版本的微積分基本定理與積分線性；面積範例 | 0 |
+| `Minilib.CauchyRect` | **複變函數 (2)：矩形上的 Cauchy 定理**——滿足 Cauchy–Riemann 方程（偏導數一致連續）時 `∮ f dz = 0`（由 Green 定理） | 0 |
 | `Minilib.Contraction` | **壓縮映射定理**（Banach，實數版）：不動點存在、唯一、迭代收斂 | 0 |
 | `Minilib.Sqrt` | 平方根（由 IVT）、Cauchy–Schwarz、Minkowski 三角不等式、二次方程求根公式 | 0 |
 | `Minilib.SqrtIrrational` | **`√n` 是無理數，除非 `n` 是完全平方**（`x² = n y²` ⇒ `n = r²`，約去 `gcd(x, y)`） | 0 |
@@ -325,6 +326,8 @@ flowchart LR
   Integral --> Fubini
   PowerSeries --> Fubini
   Fubini --> Green
+  Green --> CauchyRect
+  ComplexDeriv --> CauchyRect
   Fubini --> EVT2
   FTC --> Green
   Polynomial --> PolyCalculus

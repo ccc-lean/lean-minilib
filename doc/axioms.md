@@ -627,6 +627,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 
 **無新增公理。** 由 Fubini 與（一致連續模版本的）微積分基本定理得到。
 
+## 14.13 矩形上的 Cauchy 定理（`Minilib/CauchyRect.lean`）
+
+**無新增公理**（用到完備性）。
+
 ## 15. 初等數論（`Minilib/NumberTheory.lean`）
 
 **無新增公理**，只依賴 Lean core 的 `Nat`。`no_sqrt_prime`（`x² = p·y²` 無正整數解，`p` 質數）

@@ -134,4 +134,8 @@ example (m n : Nat) (h : m ≠ n) :
     integral (fun t => Minilib.Trig.sin (Minilib.natCast m * t) * Minilib.Trig.sin (Minilib.natCast n * t)) 0
       (Minilib.Trig.pi + Minilib.Trig.pi) = 0 := Minilib.FTC.integral_sin_sin h
 
+/-- **雙重積分零函數**（v1.122 的輔助）。 -/
+example (a b c d : Minilib.Real) : integral (fun _ => integral (fun _ => (0 : Minilib.Real)) c d) a b = 0 :=
+  double_zero a b c d
+
 end Examples.Integral

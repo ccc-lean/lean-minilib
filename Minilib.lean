@@ -108,6 +108,7 @@ import Minilib.VectorCalculus
 import Minilib.FDeriv
 import Minilib.LineIntegral
 import Minilib.Green
+import Minilib.CauchyRect
 import Minilib.ProbStat
 import Minilib.Complex
 import Minilib.ComplexDeriv
