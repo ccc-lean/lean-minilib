@@ -52,4 +52,10 @@ example (f : Minilib.Real → Minilib.Real) (a b x : Minilib.Real)
     (hf : LinearOrderedField.ContinuousOn f a b) (hax : a < x) (hxb : x < b) :
     LinearOrderedField.HasDerivAt (fun t => integral f a t) x (f x) := FTC.ftc1 hf hax hxb
 
+/-- **Fubini 定理**（v1.19）：矩形上一致連續 ⇒ 累次積分可交換順序。 -/
+example (f : Minilib.Real → Minilib.Real → Minilib.Real) (a b c d : Minilib.Real) (hab : a ≤ b) (hcd : c ≤ d)
+    (hu : UnifOn2 f a b c d) :
+    integral (fun x => integral (f x) c d) a b = integral (fun y => integral (fun x => f x y) a b) c d :=
+  fubini hab hcd hu
+
 end Examples.Integral

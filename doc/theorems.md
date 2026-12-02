@@ -46,20 +46,21 @@
 | 33 | [`Minilib.Trig`](../Minilib/Trig.lean) | 20 |
 | 34 | [`Minilib.Integral`](../Minilib/Integral.lean) | 47 |
 | 35 | [`Minilib.FTC`](../Minilib/FTC.lean) | 7 |
-| 36 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
-| 37 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
-| 38 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
-| 39 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
-| 40 | [`Minilib.LineIntegral`](../Minilib/LineIntegral.lean) | 7 |
-| 41 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
-| 42 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
-| 43 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 45 |
-| 44 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
-| 45 | [`Minilib.CExp`](../Minilib/CExp.lean) | 22 |
-| 46 | [`Minilib.Pi`](../Minilib/Pi.lean) | 24 |
-| 47 | [`Minilib.Polar`](../Minilib/Polar.lean) | 4 |
+| 36 | [`Minilib.Fubini`](../Minilib/Fubini.lean) | 20 |
+| 37 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
+| 38 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
+| 39 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
+| 40 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
+| 41 | [`Minilib.LineIntegral`](../Minilib/LineIntegral.lean) | 7 |
+| 42 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
+| 43 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
+| 44 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 45 |
+| 45 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
+| 46 | [`Minilib.CExp`](../Minilib/CExp.lean) | 22 |
+| 47 | [`Minilib.Pi`](../Minilib/Pi.lean) | 24 |
+| 48 | [`Minilib.Polar`](../Minilib/Polar.lean) | 4 |
 
-統計：定理 1183、定義 187、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1201、定義 189、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -1974,7 +1975,39 @@
 
 ---
 
-## 36. Minilib.PolyCalculus
+## 36. Minilib.Fubini
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Integral.UnifOn` | 定義 | `f` 在 `[a, b]` 上一致連續（給出一致連續模）。 |
+| `Integral.R_cauchy'` | 定理 | 有一致連續模 ⇒ 等分 Riemann 和是 Cauchy 數列。 |
+| `Integral.R_tendsTo'` | 定理 |  |
+| `Integral.R_approx` | 定理 | 步長 `< δ`（`δ` 是 `ε` 的一致連續模）⇒ `\|R f a b n − ∫ₐᵇ f\| ≤ 2ε(b − a)`。 |
+| `Integral.rsum_unifPts` | 定理 | 等分點上的 Riemann 和寫成有限和。 |
+| `Integral.R_eq_sum` | 定理 |  |
+| `Integral.step_mul` | 定理 | `(n + 1)·step = b − a`。 |
+| `Integral.abs_sum_le` | 定理 | 有限和的估計：`\|uᵢ\| ≤ B`、`h ≥ 0` ⇒ `\|Σ_{i<N} uᵢ h\| ≤ B·(N h)`。 |
+| `Integral.sumRange_neg'` | 定理 |  |
+| `Integral.unif_pt_mem` | 定理 | 等分點 `a + i·h`（`i ≤ n + 1`）都在 `[a, b]` 內。 |
+| `Integral.abs_R_sub_le` | 定理 | 點點相差 `≤ ε` ⇒ 等分 Riemann 和相差 `≤ ε(b − a)`。 |
+| `Integral.abs_sub_swap` | 定理 |  |
+| `Integral.abs_chain` | 定理 | 四段估計串起來。 |
+
+### 矩形上的一致連續與 Fubini
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Integral.UnifOn2` | 定義 | `f` 在矩形 `[a, b] × [c, d]` 上一致連續。 |
+| `Integral.UnifOn2.swap` | 定理 |  |
+| `Integral.UnifOn2.slice` | 定理 | 固定 `x`，對 `y` 一致連續（同一個模）。 |
+| `Integral.UnifOn2.unifOn` | 定理 |  |
+| `Integral.UnifOn2.integral_unifOn` | 定理 | 對 `y` 積分之後關於 `x` 一致連續。 |
+| `Integral.R_R_comm` | 定理 | 雙重 Riemann 和可以交換求和順序。 |
+| **`Integral.fubini`** | 定理 | **Fubini 定理**：`f` 在矩形上一致連續 ⇒ `∫ₐᵇ ∫_cᵈ f dy dx = ∫_cᵈ ∫ₐᵇ f dx dy`。 |
+
+---
+
+## 37. Minilib.PolyCalculus
 
 ### 連續與導數
 
@@ -2007,7 +2040,7 @@
 
 ---
 
-## 37. Minilib.Geometry
+## 38. Minilib.Geometry
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2094,7 +2127,7 @@
 
 ---
 
-## 38. Minilib.VectorCalculus
+## 39. Minilib.VectorCalculus
 
 ### 平面曲線
 
@@ -2149,7 +2182,7 @@
 
 ---
 
-## 39. Minilib.FDeriv
+## 40. Minilib.FDeriv
 
 ### 一維輔助：導數 ⇔ 線性誤差界
 
@@ -2207,7 +2240,7 @@
 
 ---
 
-## 40. Minilib.LineIntegral
+## 41. Minilib.LineIntegral
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2221,7 +2254,7 @@
 
 ---
 
-## 41. Minilib.Prob
+## 42. Minilib.Prob
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2262,7 +2295,7 @@
 
 ---
 
-## 42. Minilib.Stats
+## 43. Minilib.Stats
 
 ### 有限統計
 
@@ -2294,7 +2327,7 @@
 
 ---
 
-## 43. Minilib.DiscreteProb
+## 44. Minilib.DiscreteProb
 
 ### 均勻分佈：`ProbSpace` 公理的具體模型
 
@@ -2368,7 +2401,7 @@
 
 ---
 
-## 44. Minilib.Complex
+## 45. Minilib.Complex
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2494,7 +2527,7 @@
 
 ---
 
-## 45. Minilib.CExp
+## 46. Minilib.CExp
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2538,7 +2571,7 @@
 
 ---
 
-## 46. Minilib.Pi
+## 47. Minilib.Pi
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2569,7 +2602,7 @@
 
 ---
 
-## 47. Minilib.Polar
+## 48. Minilib.Polar
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

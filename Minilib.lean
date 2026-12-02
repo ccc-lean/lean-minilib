@@ -32,6 +32,7 @@ import Minilib.Log
 import Minilib.Trig
 import Minilib.Integral
 import Minilib.FTC
+import Minilib.Fubini
 import Minilib.PolyCalculus
 import Minilib.Geometry
 import Minilib.VectorCalculus
