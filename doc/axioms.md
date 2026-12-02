@@ -255,6 +255,7 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 **算術基本定理** `exists_prime_factorization`／`prime_factorization_unique`（排列借用 core 的 `List.Perm`）。
 **費馬小定理** `fermat_little` 用 `Binomial` 的二項式定理；為此以 core 的 `Int` 引理建立 `CommRing Int` 實例（不新增公理）。
 質數 `Prime`、階乘 `fact`、`exists_prime_dvd`、**`exists_prime_gt`（質數無限多）**；整除沿用 Lean core。
+**Euler 定理** `euler`（v1.10）：排列用 core 的 `List.Perm`（`List.perm_ext_iff_of_nodup`），模反元素由 Bézout 得到。
 
 ## 已知可再緊縮處
 

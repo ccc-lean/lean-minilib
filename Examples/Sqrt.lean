@@ -60,6 +60,13 @@ example (p : Nat) (hp : NumberTheory.Prime p) : (NumberTheory.fact (p - 1) + 1) 
   NumberTheory.wilson hp
 example : (NumberTheory.fact 6 + 1) % 7 = 0 := by decide
 
+/-- **Euler 定理**（v1.10）：`gcd(a, n) = 1` ⇒ `a^φ(n) ≡ 1 (mod n)`；例：`φ(10) = 4`、`3⁴ = 81 ≡ 1 (mod 10)`。 -/
+example (a n : Nat) (h : Nat.gcd a n = 1) : (n : Int) ∣ (a : Int) ^ NumberTheory.totient n - 1 :=
+  NumberTheory.euler h
+example : NumberTheory.totient 10 = 4 := by decide
+example (p : Nat) (hp : NumberTheory.Prime p) : NumberTheory.totient p = p - 1 :=
+  NumberTheory.totient_prime hp
+
 /-- **Bézout 恆等式**；**中國剩餘定理**。 -/
 example (a b : Nat) : ∃ x y : Int, x * a + y * b = (Nat.gcd a b : Int) := NumberTheory.bezout a b
 example (m n : Nat) (h : Nat.gcd m n = 1) (a b : Int) :

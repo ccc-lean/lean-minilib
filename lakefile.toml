@@ -1,5 +1,5 @@
 name = "minilib"
-version = "1.9.0"
+version = "1.10.0"
 defaultTargets = ["minilib", "Examples"]
 
 [[lean_lib]]

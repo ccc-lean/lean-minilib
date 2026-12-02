@@ -12,7 +12,7 @@
 | # | 模組 | 宣告數 |
 |---|---|---|
 | 1 | [`Minilib.Logic`](../Minilib/Logic.lean) | 23 |
-| 2 | [`Minilib.NumberTheory`](../Minilib/NumberTheory.lean) | 37 |
+| 2 | [`Minilib.NumberTheory`](../Minilib/NumberTheory.lean) | 49 |
 | 3 | [`Minilib.Set`](../Minilib/Set.lean) | 65 |
 | 4 | [`Minilib.Function`](../Minilib/Function.lean) | 17 |
 | 5 | [`Minilib.SetTheory`](../Minilib/SetTheory.lean) | 26 |
@@ -51,7 +51,7 @@
 | 38 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 45 |
 | 39 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
 
-統計：定理 1045、定義 164、類別 8、結構 1、實例 27、公理 4。
+統計：定理 1055、定義 166、類別 8、結構 1、實例 27、公理 4。
 
 ---
 
@@ -185,6 +185,23 @@
 | `NumberTheory.invMod_spec` | 定理 | `2 ≤ x ≤ p − 2` ⇒ 反元素也在 `[2, p − 2]`、不等於自己、且反元素的反元素是自己。 |
 | `NumberTheory.fact_eq_prodSel` | 定理 | `n! = ∏_{1 ≤ k ≤ n} k`。 |
 | **`NumberTheory.wilson`** | 定理 | **Wilson 定理**：`p` 質數 ⇒ `p ∣ (p − 1)! + 1`，即 `(p − 1)! ≡ −1 (mod p)`。 `(p − 1)! = 1 · (p − 1) · ∏_{2 ≤ x ≤ p−2} x`，後者的元素與其模反元素兩兩配對，乘積 `≡ 1`。 |
+
+### Euler 定理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.coprimeList` | 定義 | 小於 `n` 且與 `n` 互質的數（由小到大）。 |
+| **`NumberTheory.totient`** | 定義 | **Euler φ 函數**：`φ(n) = #{k < n \| gcd(k, n) = 1}`。 |
+| `NumberTheory.mem_coprimeList` | 定理 |  |
+| `NumberTheory.exists_inv_mod` | 定理 | 模 `n` 的反元素（Bézout）：`gcd(a, n) = 1`、`n ≥ 2` ⇒ 有 `b` 使 `a·b ≡ 1 (mod n)`。 |
+| `NumberTheory.coprime_prodL` | 定理 | 互質數的乘積仍與 `n` 互質。 |
+| `NumberTheory.prodL_map_mul_mod` | 定理 | 每項乘 `a` 再取模：`∏ (a·k mod n) ≡ a^\|l\| ∏ k (mod n)`。 |
+| `NumberTheory.perm_coprimeList` | 定理 | 乘 `a`（與 `n` 互質）再取模是 `coprimeList n` 的一個排列。 |
+| **`NumberTheory.euler`** | 定理 | **Euler 定理**：`gcd(a, n) = 1` ⇒ `a^φ(n) ≡ 1 (mod n)`。 `k ↦ a·k mod n` 是與 `n` 互質的剩餘的排列，所以 `∏ k ≡ a^φ(n) ∏ k`；`∏ k` 與 `n` 互質，可以消去。 |
+| `NumberTheory.euler_mod` | 定理 | 模的形式：`n ≥ 2`、`gcd(a, n) = 1` ⇒ `a^φ(n) mod n = 1`。 |
+| `NumberTheory.length_filter_ne_zero` | 定理 | `[0, m)` 中非零的數有 `m − 1` 個。 |
+| **`NumberTheory.totient_prime`** | 定理 | **`φ(p) = p − 1`**（`p` 質數）：`0 < k < p` 都與 `p` 互質。 |
+| `NumberTheory.fermat_of_euler` | 定理 | 費馬小定理是 Euler 定理的特例：`p ∤ a` ⇒ `p ∣ a^{p−1} − 1`。 |
 
 ---
 

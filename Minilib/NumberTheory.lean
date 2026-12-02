@@ -13,6 +13,10 @@
 - **Bézout 恆等式**（`bezout`）與**中國剩餘定理**（`crt`，兩個互質模數）。
 - **Wilson 定理**（`wilson`）：`p ∣ (p − 1)! + 1`。模反元素取 `xᵖ⁻² mod p`（費馬小定理），
   `[2, p − 2]` 的元素與反元素兩兩配對（`prodSel_pairing`，對最大元素歸納）。
+- **Euler 定理**（`euler`，v1.10）：`gcd(a, n) = 1` ⇒ `n ∣ a^φ(n) − 1`。`φ(n)` 是
+  `coprimeList n`（`[0, n)` 中與 `n` 互質的數）的長度；`k ↦ a·k mod n` 是它的排列（`perm_coprimeList`，
+  反函數由 Bézout 給出的模反元素構造），所以 `∏ k ≡ a^φ(n) ∏ k`，再用 Bézout 消去與 `n` 互質的 `∏ k`。
+  `totient_prime`：`φ(p) = p − 1`，因此費馬小定理是特例（`fermat_of_euler`）。
 - 質數 `Prime`、階乘 `fact`；**每個 `n ≥ 2` 都有質因數**（`exists_prime_dvd`，強歸納）；
   **質數有無限多個**（`exists_prime_gt`，Euclid：`n! + 1` 的質因數大於 `n`）。
   整除 `∣` 與其基本引理沿用 Lean core。
@@ -600,6 +604,145 @@ theorem wilson {p : Nat} (hp : Prime p) : (fact (p - 1) + 1) % p = 0 := by
     Nat.mul_left_comm, show p * ((p - 1) * q) + p = p * ((p - 1) * q + 1) by
       rw [Nat.mul_add, Nat.mul_one]]
   exact Nat.mul_mod_right _ _
+
+/-! ## Euler 定理 -/
+
+/-- 小於 `n` 且與 `n` 互質的數（由小到大）。 -/
+def coprimeList (n : Nat) : List Nat := (List.range n).filter (fun k => Nat.gcd k n == 1)
+
+/-- **Euler φ 函數**：`φ(n) = #{k < n | gcd(k, n) = 1}`。 -/
+def totient (n : Nat) : Nat := (coprimeList n).length
+
+theorem mem_coprimeList {n k : Nat} : k ∈ coprimeList n ↔ k < n ∧ Nat.gcd k n = 1 := by
+  simp [coprimeList, List.mem_filter, List.mem_range]
+
+/-- 模 `n` 的反元素（Bézout）：`gcd(a, n) = 1`、`n ≥ 2` ⇒ 有 `b` 使 `a·b ≡ 1 (mod n)`。 -/
+theorem exists_inv_mod {a n : Nat} (hn : 2 ≤ n) (h : Nat.gcd a n = 1) : ∃ b, a * b % n = 1 := by
+  obtain ⟨x, y, hxy⟩ := bezout a n
+  rw [h] at hxy
+  have hn0 : (0 : Int) < n := by omega
+  refine ⟨(x % n).toNat, ?_⟩
+  have hb : (((x % n).toNat : Nat) : Int) = x % n := Int.toNat_of_nonneg (Int.emod_nonneg _ (by omega))
+  have key : ((a : Int) * (x % n)) % n = 1 := by
+    rw [Int.mul_emod, Int.emod_emod_of_dvd _ (Int.dvd_refl _), ← Int.mul_emod,
+      show (a : Int) * x = 1 + (-y) * n by grind, Int.add_mul_emod_self_right]
+    exact Int.emod_eq_of_lt (by omega) (by omega)
+  have : ((a * (x % n).toNat % n : Nat) : Int) = 1 := by
+    rw [Int.natCast_emod, Int.natCast_mul, hb, key]
+  omega
+
+/-- 互質數的乘積仍與 `n` 互質。 -/
+theorem coprime_prodL {n : Nat} : ∀ l : List Nat, (∀ k, k ∈ l → Nat.gcd k n = 1) → Nat.gcd (prodL l) n = 1
+  | [], _ => Nat.gcd_one_left n
+  | k :: l, h => Nat.Coprime.mul_left (h k List.mem_cons_self)
+      (coprime_prodL l (fun j hj => h j (List.mem_cons_of_mem _ hj)))
+
+/-- 每項乘 `a` 再取模：`∏ (a·k mod n) ≡ a^|l| ∏ k (mod n)`。 -/
+theorem prodL_map_mul_mod (a n : Nat) : ∀ l : List Nat,
+    prodL (l.map (fun k => a * k % n)) % n = a ^ l.length * prodL l % n
+  | [] => by simp [prodL]
+  | k :: l => by
+    show (a * k % n * prodL (l.map _)) % n = a ^ (l.length + 1) * (k * prodL l) % n
+    rw [Nat.mul_mod, Nat.mod_mod, prodL_map_mul_mod a n l, ← Nat.mul_mod,
+      show a * k * (a ^ l.length * prodL l) = a ^ (l.length + 1) * (k * prodL l) by
+        rw [Nat.pow_succ]; grind]
+
+/-- 乘 `a`（與 `n` 互質）再取模是 `coprimeList n` 的一個排列。 -/
+theorem perm_coprimeList {a n : Nat} (hn : 2 ≤ n) (h : Nat.gcd a n = 1) :
+    ((coprimeList n).map (fun k => a * k % n)).Perm (coprimeList n) := by
+  obtain ⟨b, hb⟩ := exists_inv_mod hn h
+  -- `b` 也與 `n` 互質
+  have hbn : Nat.gcd b n = 1 := by
+    have h1 : Nat.gcd b n ∣ a * b % n :=
+      (Nat.dvd_mod_iff (Nat.gcd_dvd_right b n)).mpr (Nat.dvd_trans (Nat.gcd_dvd_left b n) ⟨a, Nat.mul_comm a b⟩)
+    rw [hb] at h1; exact Nat.dvd_one.mp h1
+  -- `x ↦ a·x mod n` 與 `y ↦ b·y mod n` 在 `[0, n)` 上互逆
+  have hba : ∀ x, x < n → b * (a * x % n) % n = x := fun x hx => by
+    rw [Nat.mul_mod, Nat.mod_mod, ← Nat.mul_mod, ← Nat.mul_assoc, Nat.mul_comm b a, Nat.mul_mod,
+      hb, Nat.one_mul, Nat.mod_mod, Nat.mod_eq_of_lt hx]
+  have hab : ∀ y, y < n → a * (b * y % n) % n = y := fun y hy => by
+    rw [Nat.mul_mod, Nat.mod_mod, ← Nat.mul_mod, ← Nat.mul_assoc, Nat.mul_mod, hb, Nat.one_mul,
+      Nat.mod_mod, Nat.mod_eq_of_lt hy]
+  have hgcd : ∀ c k, Nat.gcd c n = 1 → Nat.gcd k n = 1 → Nat.gcd (c * k % n) n = 1 := fun c k hc hk => by
+    rw [← Nat.gcd_rec n (c * k), Nat.gcd_comm]; exact Nat.Coprime.mul_left hc hk
+  have hnd : (coprimeList n).Nodup := List.Nodup.sublist List.filter_sublist List.nodup_range
+  refine (List.perm_ext_iff_of_nodup ?_ hnd).mpr fun y => ?_
+  · refine List.pairwise_map.mpr (hnd.imp_of_mem fun hx hy hne he => hne ?_)
+    rw [← hba _ (mem_coprimeList.mp hx).1, ← hba _ (mem_coprimeList.mp hy).1, he]
+  · rw [List.mem_map]
+    constructor
+    · rintro ⟨k, hk, rfl⟩
+      exact mem_coprimeList.mpr ⟨Nat.mod_lt _ (by omega), hgcd a k h (mem_coprimeList.mp hk).2⟩
+    · intro hy
+      obtain ⟨hyn, hy1⟩ := mem_coprimeList.mp hy
+      exact ⟨b * y % n, mem_coprimeList.mpr ⟨Nat.mod_lt _ (by omega), hgcd b y hbn hy1⟩, hab y hyn⟩
+
+/-- **Euler 定理**：`gcd(a, n) = 1` ⇒ `a^φ(n) ≡ 1 (mod n)`。
+    `k ↦ a·k mod n` 是與 `n` 互質的剩餘的排列，所以 `∏ k ≡ a^φ(n) ∏ k`；`∏ k` 與 `n` 互質，可以消去。 -/
+theorem euler {a n : Nat} (h : Nat.gcd a n = 1) : (n : Int) ∣ (a : Int) ^ totient n - 1 := by
+  rcases Nat.lt_or_ge n 2 with hn | hn
+  · -- `n = 0`：`a = 1`；`n = 1`：任何數都被 1 整除
+    rcases Nat.lt_or_ge n 1 with h0 | h1
+    · have : n = 0 := by omega
+      subst this; rw [Nat.gcd_zero_right] at h; subst h
+      show ((0 : Nat) : Int) ∣ ((1 : Nat) : Int) ^ 0 - 1; decide
+    · have : n = 1 := by omega
+      subst this; exact Int.one_dvd _
+  let P := prodL (coprimeList n)
+  have hmod : a ^ totient n * P % n = P % n := by
+    show a ^ (coprimeList n).length * P % n = P % n
+    rw [← prodL_map_mul_mod, prodL_perm (perm_coprimeList hn h)]
+  have hcast : ((a : Int) ^ totient n * P) % n = (P : Int) % n := by
+    have := congrArg (fun t : Nat => (t : Int)) hmod
+    simp only [Int.natCast_emod, Int.natCast_mul, Int.natCast_pow] at this; exact this
+  -- `n ∣ (a^φ − 1)·P`
+  have hd : (n : Int) ∣ (a : Int) ^ totient n * P - P :=
+    ⟨((a : Int) ^ totient n * P) / n - (P : Int) / n, by
+      have := Int.emod_add_mul_ediv ((a : Int) ^ totient n * P) n
+      have := Int.emod_add_mul_ediv (P : Int) n
+      grind⟩
+  -- `P` 與 `n` 互質：`u·P + v·n = 1`，消去 `P`
+  obtain ⟨u, v, huv⟩ := bezout P n
+  rw [coprime_prodL _ (fun k hk => (mem_coprimeList.mp hk).2)] at huv
+  obtain ⟨c, hc⟩ := hd
+  exact ⟨u * c + ((a : Int) ^ totient n - 1) * v, by grind⟩
+
+/-- 模的形式：`n ≥ 2`、`gcd(a, n) = 1` ⇒ `a^φ(n) mod n = 1`。 -/
+theorem euler_mod {a n : Nat} (hn : 2 ≤ n) (h : Nat.gcd a n = 1) : a ^ totient n % n = 1 := by
+  obtain ⟨c, hc⟩ := euler h
+  have h1 : ((a ^ totient n : Nat) : Int) = 1 + n * c := by rw [Int.natCast_pow]; omega
+  have : ((a ^ totient n % n : Nat) : Int) = 1 := by
+    rw [Int.natCast_emod, h1, Int.add_mul_emod_self_left]; exact Int.emod_eq_of_lt (by omega) (by omega)
+  omega
+
+/-- `[0, m)` 中非零的數有 `m − 1` 個。 -/
+theorem length_filter_ne_zero : ∀ m : Nat, ((List.range m).filter (fun k => k != 0)).length = m - 1
+  | 0 => rfl
+  | m + 1 => by
+    rw [List.range_succ, List.filter_append, List.length_append, length_filter_ne_zero m]
+    cases m <;> simp
+
+/-- **`φ(p) = p − 1`**（`p` 質數）：`0 < k < p` 都與 `p` 互質。 -/
+theorem totient_prime {p : Nat} (hp : Prime p) : totient p = p - 1 := by
+  have hp2 := hp.left
+  show ((List.range p).filter (fun k => Nat.gcd k p == 1)).length = p - 1
+  rw [← length_filter_ne_zero p]
+  congr 1
+  apply List.filter_congr
+  intro k hk
+  have hkp := List.mem_range.mp hk
+  by_cases hk0 : k = 0
+  · subst hk0; simp [Nat.gcd_zero_left]; omega
+  · have hg : Nat.gcd k p = 1 := by
+      rcases hp.right _ (Nat.gcd_dvd_right k p) with h | h
+      · exact h
+      · have := Nat.le_of_dvd (by omega) (h ▸ Nat.gcd_dvd_left k p); omega
+    simp [hg, hk0]
+
+/-- 費馬小定理是 Euler 定理的特例：`p ∤ a` ⇒ `p ∣ a^{p−1} − 1`。 -/
+theorem fermat_of_euler {p a : Nat} (hp : Prime p) (h : Nat.gcd a p = 1) :
+    (p : Int) ∣ (a : Int) ^ (p - 1) - 1 := by
+  rw [← totient_prime hp]; exact euler h
 
 end NumberTheory
 
