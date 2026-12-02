@@ -11,7 +11,7 @@
 
 | # | 模組 | 宣告數 |
 |---|---|---|
-| 1 | [`Minilib.Logic`](../Minilib/Logic.lean) | 22 |
+| 1 | [`Minilib.Logic`](../Minilib/Logic.lean) | 23 |
 | 2 | [`Minilib.NumberTheory`](../Minilib/NumberTheory.lean) | 26 |
 | 3 | [`Minilib.Set`](../Minilib/Set.lean) | 65 |
 | 4 | [`Minilib.Function`](../Minilib/Function.lean) | 17 |
@@ -19,7 +19,7 @@
 | 6 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 87 |
 | 7 | [`Minilib.GroupHom`](../Minilib/GroupHom.lean) | 11 |
 | 8 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
-| 9 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 20 |
+| 9 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 23 |
 | 10 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 49 |
 | 11 | [`Minilib.Order`](../Minilib/Order.lean) | 99 |
 | 12 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
@@ -39,7 +39,7 @@
 | 26 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 31 |
 | 27 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
 
-統計：定理 795、定義 114、類別 8、結構 1、實例 23、公理 4。
+統計：定理 799、定義 114、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -101,6 +101,7 @@
 |---|---|---|
 | `succ_ne_zero` | 定理 | Peano 第三公理：後繼不為零。 |
 | `peano_induction` | 定理 | Peano 歸納公理。 |
+| **`russell`** | 定理 | **Russell 悖論**（一般的「理髮師」形式）：對任何關係 `r`， 不存在 `s` 使得「`x` 與 `s` 有關係 ⇔ `x` 與自己沒有關係」對所有 `x` 成立。 取 `x = s` 即得 `r s s ⇔ ¬ r s s`。不需要排中律。 |
 
 ---
 
@@ -537,6 +538,7 @@
 | `Binomial.choose_succ_succ` | 定理 |  |
 | `Binomial.choose_eq_zero_of_lt` | 定理 | `k > n` ⇒ `C(n, k) = 0`。 |
 | `Binomial.choose_self` | 定理 |  |
+| **`Binomial.choose_symm`** | 定理 | **對稱性** `C(n, k) = C(n, n − k)`（`k ≤ n`）。 |
 
 ### 自然數倍 `nsmul`
 
@@ -567,6 +569,8 @@
 | `Binomial.mul_npow` | 定理 | `x · xⁿ = xⁿ⁺¹`。 |
 | `Binomial.term` | 定義 | 第 `k` 項 `C(n, k)·aᵏ·bⁿ⁻ᵏ`。 |
 | **`Binomial.binomial`** | 定理 | **二項式定理**：`(a + b)ⁿ = Σ_{k=0}^{n} C(n, k)·aᵏ·bⁿ⁻ᵏ`。 |
+| `Binomial.one_npow` | 定理 | `1ⁿ = 1`。 |
+| **`Binomial.sum_choose`** | 定理 | **二項式係數和**：`Σ_{k=0}^{n} C(n, k) = 2ⁿ`（在任意交換環中，`2 = 1 + 1`）。 |
 
 ---
 

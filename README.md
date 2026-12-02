@@ -14,14 +14,14 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 
 | 模組 | 內容 | 新增公理 |
 |---|---|---|
-| `Minilib.Logic` | 命題邏輯、量詞邏輯、Peano 包裝 | 1（排中律 `em`） |
+| `Minilib.Logic` | 命題邏輯、量詞邏輯、Peano 包裝、Russell 悖論 | 1（排中律 `em`） |
 | `Minilib.NumberTheory` | 初等數論：**算術基本定理**、**Bézout 恆等式**、**中國剩餘定理**、質因數存在、**質數有無限多個**、**Euclid 引理**、`x² = p·y²` 無正整數解（√p 無理的核心）、**費馬小定理** | 0 |
 | `Minilib.Set` | 謂詞式集合 `α → Prop`：併、交、補、差、映像、原像 | 0 |
 | `Minilib.Function` | 單射、滿射、雙射、合成、反函數、與 `image`／`preimage` 的關係、**Cantor 定理** | 0 |
 | `Minilib.SetTheory` | **Knaster–Tarski 不動點定理**（集合版）、**Schröder–Bernstein 定理** | 0 |
 | `Minilib.Algebra` | 群、環、交換環、域；`ring_ac` 迷你正規化 tactic | 類別欄位 |
 | `Minilib.GroupHom` | 群同態（保單位元、反元素）、子群、核與像是子群、**單射 ⇔ 核平凡** | 0 |
-| `Minilib.Binomial` | 二項式係數（Pascal）、自然數倍、有限和、等比數列求和、**二項式定理**（任意交換環） | 0 |
+| `Minilib.Binomial` | 二項式係數（Pascal、對稱性、`Σ C(n,k) = 2ⁿ`）、自然數倍、有限和、等比數列求和、**二項式定理**（任意交換環） | 0 |
 | `Minilib.Matrix` | 任意交換環上的 `n×n` 矩陣：有限和、乘法結合律、分配律、單位矩陣、`(AB)ᵀ = BᵀAᵀ`、跡 `tr(AB) = tr(BA)`；2×2 行列式乘法性、伴隨矩陣與反矩陣、Cayley–Hamilton；3×3 行列式 | 0 |
 | `Minilib.Polynomial` | 係數串列多項式、求值同態、因式定理、`n` 次至多 `n` 根 | 0 |
 | `Minilib.Order` | 泛型線性有序域、序引理、`abs`／`min`／`max` | 類別欄位 |

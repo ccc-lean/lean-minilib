@@ -33,4 +33,7 @@ example : ¬ (∀ n : Nat, n + 1 = n) ↔ ∃ n : Nat, ¬ (n + 1 = n) := not_for
 /-- Peano 歸納。 -/
 example : ∀ n : Nat, n = n := peano_induction rfl (fun _ _ => rfl)
 
+/-- **Russell 悖論**：沒有「所有不屬於自己的東西」所成的東西。 -/
+example {α : Type} (r : α → α → Prop) : ¬ ∃ s, ∀ x, r x s ↔ ¬ r x x := russell r
+
 end Examples.Logic

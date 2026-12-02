@@ -127,6 +127,13 @@ example {F : Type} [Field F] (t a b c d x : F) (ht : t = 1 + 1) (h2 : t ≠ 0) (
     a * x * x + b * x + c = a * ((x - (-b + d) / (t * a)) * (x - (-b - d) / (t * a))) :=
   Field.quadratic_factor ht h2 ha hd x
 
+/-- `C(n, k) = C(n, n − k)`；`Σ C(n, k) = 2ⁿ`。 -/
+example (n k : Nat) (h : k ≤ n) : Binomial.choose n k = Binomial.choose n (n - k) :=
+  Binomial.choose_symm h
+example {R : Type} [CommRing R] (n : Nat) :
+    Binomial.sumRange (fun k => Binomial.nsmul (Binomial.choose n k) (1 : R)) (n + 1)
+      = npow (1 + 1 : R) n := Binomial.sum_choose n
+
 /-- Pascal 三角形：`C(4, 2) = 6`。 -/
 example : Binomial.choose 4 2 = 6 := rfl
 

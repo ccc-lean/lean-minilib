@@ -169,4 +169,13 @@ theorem succ_ne_zero (n : Nat) : n + 1 ≠ 0 := Nat.succ_ne_zero n
 theorem peano_induction {P : Nat → Prop} (h0 : P 0) (hs : ∀ n, P n → P (n + 1)) :
     ∀ n, P n := Nat.rec h0 hs
 
+/-- **Russell 悖論**（一般的「理髮師」形式）：對任何關係 `r`，
+    不存在 `s` 使得「`x` 與 `s` 有關係 ⇔ `x` 與自己沒有關係」對所有 `x` 成立。
+    取 `x = s` 即得 `r s s ⇔ ¬ r s s`。不需要排中律。 -/
+theorem russell {α : Type} (r : α → α → Prop) : ¬ ∃ s, ∀ x, r x s ↔ ¬ r x x := by
+  intro ⟨s, hs⟩
+  have h := hs s
+  have hn : ¬ r s s := fun hr => h.mp hr hr
+  exact hn (h.mpr hn)
+
 end Minilib

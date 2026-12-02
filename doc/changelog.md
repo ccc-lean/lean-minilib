@@ -85,3 +85,4 @@
 | v0.76 | 小項目：`ProbSpace.p_union_le`（Boole 不等式）、`Stats.mean_map_mul`、`mean_const_mul`、**`variance_add_const`**、**`variance_const_mul`**；`Complex.normSq_add_sub`（複數平行四邊形定律）；`GroupHom.isSubgroup_inter`（子群的交集是子群） |
 | v0.77 | **`ProbStat` 拆分**：`Prob`（機率公理、Bayes、獨立性）、`Stats`（有限統計，只依賴實數）、`DiscreteProb`（均勻模型、n-ary 全機率、期望值、Markov、Chebyshev）；`ProbStat` 改為匯入彙總檔；`list_length_pos` 移到 `Stats`。848 條定理的公理依賴逐條不變 |
 | v0.78 | **工程**：`Examples.lean`（1,069 行）依模組拆成 `Examples/`（13 個主題檔＋`Axioms.lean`），`Examples.lean` 改為匯入彙總；201 個範例、64 條 `#print axioms` 全部保留；`budget.sh` 也檢查範例檔長度 |
+| v0.79 | `Binomial`：**對稱性** `choose_symm`、**`Σ C(n, k) = 2ⁿ`** `sum_choose`、`one_npow`；`Logic`：**Russell 悖論** `russell`（理髮師形式，不需排中律） |

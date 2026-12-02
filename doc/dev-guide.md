@@ -420,6 +420,8 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `Matrix.cayley_hamilton2` | `Matrix.aeval_self_charpoly` | Mathlib 對一般 `n`，用特徵多項式 |
 | `Binomial.binomial` | `add_pow` | Mathlib 用 `Finset.range` 的和與 `Nat.cast` |
 | `Binomial.choose` | `Nat.choose` | 同樣是 Pascal 遞迴 |
+| `Binomial.choose_symm` | `Nat.choose_symm` | |
+| `Binomial.sum_choose` | `Nat.sum_range_choose` | |
 | `Binomial.geom_sum` | `mul_neg_geom_sum` | 同樣是無除法形式 |
 | `Series.gauss_sum` | `Finset.sum_range_id_mul_two` | |
 | `Point.apollonius` | `EuclideanGeometry.dist_sq_add_dist_sq_eq_two_mul_dist_midpoint_sq_add_half_dist_sq` | Mathlib 寫成 `2PM² + AB²/2` |

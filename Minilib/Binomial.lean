@@ -7,6 +7,7 @@
 - `nsmul m x = x + ⋯ + x`（`m` 個）：把自然數係數乘到環元素上，不需要「自然數嵌入任意環」。
 - `sumRange f n = f 0 + ⋯ + f (n − 1)`：有限和與其平移、線性性。
 - **等比數列求和**（`geom_sum`）：`(1 − r)·Σ_{k<n} rᵏ = 1 − rⁿ`。
+- **對稱性** `C(n, k) = C(n, n − k)`（`choose_symm`）、**二項式係數和** `Σ C(n, k) = 2ⁿ`（`sum_choose`）。
 - **二項式定理**（`binomial`）：`(a + b)ⁿ = Σ_{k=0}^{n} C(n, k)·aᵏ·bⁿ⁻ᵏ`。
 -/
 
@@ -44,6 +45,22 @@ theorem choose_self (n : Nat) : choose n n = 1 := by
   induction n with
   | zero => rfl
   | succ n ih => rw [choose_succ_succ, ih, choose_eq_zero_of_lt (Nat.lt_succ_self n)]
+
+/-- **對稱性** `C(n, k) = C(n, n − k)`（`k ≤ n`）。 -/
+theorem choose_symm : ∀ {n k : Nat}, k ≤ n → choose n k = choose n (n - k)
+  | n, 0, _ => by rw [Nat.sub_zero, choose_zero_right, choose_self]
+  | 0, _ + 1, h => absurd h (by omega)
+  | n + 1, j + 1, h => by
+    rw [choose_succ_succ, show n + 1 - (j + 1) = n - j by omega]
+    cases Nat.lt_or_ge j n with
+    | inl hlt =>
+      rw [show n - j = (n - (j + 1)) + 1 by omega, choose_succ_succ,
+        choose_symm (show j ≤ n by omega), choose_symm (show j + 1 ≤ n by omega),
+        show n - j = n - (j + 1) + 1 by omega, Nat.add_comm]
+    | inr hge =>
+      have hj : j = n := by omega
+      rw [hj, Nat.sub_self, choose_self, choose_zero_right,
+        choose_eq_zero_of_lt (Nat.lt_succ_self n)]
 
 variable {R : Type} [CommRing R]
 
@@ -191,6 +208,21 @@ theorem binomial (a b : R) (n : Nat) : npow (a + b) n = sumRange (term a b n) (n
       exact sumRange_congr (fun k _ => htk k)
     rw [hL, ih, hA, hB, hR, hYn]
     ring_ac
+
+/-- `1ⁿ = 1`。 -/
+theorem one_npow (n : Nat) : npow (1 : R) n = 1 := by
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [npow_succ, ih, Ring.mul_one]
+
+/-- **二項式係數和**：`Σ_{k=0}^{n} C(n, k) = 2ⁿ`（在任意交換環中，`2 = 1 + 1`）。 -/
+theorem sum_choose (n : Nat) :
+    sumRange (fun k => nsmul (choose n k) (1 : R)) (n + 1) = npow (1 + 1 : R) n := by
+  rw [binomial]
+  apply sumRange_congr
+  intro k _
+  show nsmul (choose n k) (1 : R) = nsmul (choose n k) (npow 1 k * npow 1 (n - k))
+  rw [one_npow, one_npow, Ring.mul_one]
 
 end Binomial
 
