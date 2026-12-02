@@ -446,6 +446,13 @@ example (f g : Minilib.Real → Minilib.Real) (a f' : Minilib.Real) (hf : HasDer
     (hfg : ∀ y, f (g y) = y) (hga : g (f a) = a) (hgc : ContinuousAt g (f a)) :
     HasDerivAt g (f a) (Field.inv f') := deriv_inverse hf hf' hfg hga hgc
 
+/-- **二階 Taylor 定理**：`2(f(x) − f(a) − f'(a)(x − a)) = f''(ξ)(x − a)²`。 -/
+example (f f' f'' : Minilib.Real → Minilib.Real) (a x : Minilib.Real) (hax : a < x)
+    (hf : ∀ t, a ≤ t → t ≤ x → HasDerivAt f t (f' t))
+    (hf2 : ∀ t, a ≤ t → t ≤ x → HasDerivAt f' t (f'' t)) :
+    ∃ ξ, a < ξ ∧ ξ < x ∧ 2 * (f x - f a - f' a * (x - a)) = f'' ξ * ((x - a) * (x - a)) :=
+  RealAnalysis.taylor2 hax hf hf2
+
 /-- **二階導數非負 ⇒ 凸**；Jensen 中點形式。 -/
 example (f f' f'' : Minilib.Real → Minilib.Real) (a b : Minilib.Real) (hcont : ContinuousOn f a b)
     (hdiff : ∀ t, a < t → t < b → HasDerivAt f t (f' t))
@@ -993,4 +1000,5 @@ end Examples.FDeriv
 #print axioms Minilib.LinearOrderedField.deriv_inverse
 #print axioms Minilib.RealAnalysis.convex_of_deriv2_nonneg
 #print axioms Minilib.NumberTheory.prime_factorization_unique
+#print axioms Minilib.RealAnalysis.taylor2
 #print axioms Minilib.Real.sqrt_two_irrational

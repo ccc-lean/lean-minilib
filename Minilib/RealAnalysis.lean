@@ -5,7 +5,7 @@
 （另有 `Real` 層的 Archimedean 性質與 √2）。
 
 內容：區間歸納原理、連續 ⇒ 有界、極值定理 EVT、中間值定理 IVT、Rolle 定理、均值定理 MVT
-與其推論（導數符號決定單調、導數為零則常數）、Cauchy 均值定理、L'Hôpital 法則、冪函數的導數、
+與其推論（導數符號決定單調、導數為零則常數）、Cauchy 均值定理、L'Hôpital 法則、二階 Taylor 定理、冪函數的導數、
 Heine–Cantor（閉區間上連續 ⇒ 均勻連續）。
 -/
 
@@ -443,6 +443,55 @@ theorem lhopital {f g f' g' : Real → Real} {a L δ0 : Real} (hδ0 : 0 < δ0)
     obtain ⟨c, hxc, hca, hq⟩ := lhopital_left hf hg hg' hfa hga ⟨hle, hxa⟩ hx0
     rw [hq]
     exact h1 c hca.right (lt_trans (abs_sub_lt_left hxc (le_of_lt hca)) hx1)
+
+/-! ## 二階 Taylor 定理 -/
+
+/-- **二階 Taylor 定理（Lagrange 餘項）**：`f`、`f'` 在 `[a, x]` 上可微 ⇒ 存在 `ξ ∈ (a, x)` 使
+    `2·(f(x) − f(a) − f'(a)(x − a)) = f''(ξ)·(x − a)²`。
+    對 `g(t) = f(x) − f(t) − f'(t)(x − t) − M(x − t)²`（`M` 使 `g(a) = 0`）用 Rolle 定理：
+    `g'(t) = (x − t)(2M − f''(t))`。 -/
+theorem taylor2 {f f' f'' : Real → Real} {a x : Real} (hax : a < x)
+    (hf : ∀ t, a ≤ t → t ≤ x → HasDerivAt f t (f' t))
+    (hf2 : ∀ t, a ≤ t → t ≤ x → HasDerivAt f' t (f'' t)) :
+    ∃ ξ, a < ξ ∧ ξ < x ∧ 2 * (f x - f a - f' a * (x - a)) = f'' ξ * ((x - a) * (x - a)) := by
+  have hD : (x - a) * (x - a) ≠ 0 := by
+    have h := sub_pos hax
+    exact Ne.symm (mul_pos h h).right
+  let N := f x - f a - f' a * (x - a)
+  let M := N * inv ((x - a) * (x - a))
+  have hMD : M * ((x - a) * (x - a)) = N := by
+    show N * inv ((x - a) * (x - a)) * ((x - a) * (x - a)) = N
+    rw [mul_assoc, Field.inv_mul_cancel _ hD, mul_one]
+  let g : Real → Real := fun t => f x - f t - f' t * (x - t) - M * ((x - t) * (x - t))
+  let g' : Real → Real := fun t => 0 - f' t - (f'' t * (x - t) + f' t * (0 - 1))
+    - M * ((0 - 1) * (x - t) + (x - t) * (0 - 1))
+  have hg : ∀ t, a ≤ t → t ≤ x → HasDerivAt g t (g' t) := fun t h1 h2 => by
+    have hxt : HasDerivAt (fun s => x - s) t (0 - 1) := deriv_sub (deriv_const x t) (deriv_id t)
+    exact deriv_sub (deriv_sub (deriv_sub (deriv_const _ t) (hf t h1 h2))
+      (deriv_mul (hf2 t h1 h2) hxt)) (deriv_const_mul M (deriv_mul hxt hxt))
+  have hga : g a = 0 := by
+    show f x - f a - f' a * (x - a) - M * ((x - a) * (x - a)) = 0
+    rw [hMD]; exact sub_self N
+  have hgx : g x = 0 := by
+    show f x - f x - f' x * (x - x) - M * ((x - x) * (x - x)) = 0
+    rw [sub_self, sub_self, mul_zero, mul_zero, mul_zero, sub_self, sub_self]
+  obtain ⟨ξ, h1, h2, hξ⟩ := rolle hax (fun t ha hb => continuousAt_of_deriv (hg t ha hb))
+    (fun t ha hb => hg t (le_of_lt ha) (le_of_lt hb)) (by rw [hga, hgx])
+  -- `g'(ξ) = (x − ξ)(2M − f''(ξ)) = 0`，而 `x − ξ ≠ 0`
+  have hfac : g' ξ = (x - ξ) * (M + M - f'' ξ) := by
+    show 0 - f' ξ - (f'' ξ * (x - ξ) + f' ξ * (0 - 1)) - M * ((0 - 1) * (x - ξ) + (x - ξ) * (0 - 1))
+      = (x - ξ) * (M + M - f'' ξ)
+    ring_ac_cancel (f' ξ)
+  rw [hfac] at hξ
+  have hxξ : x - ξ ≠ 0 := Ne.symm (sub_pos h2).right
+  have h2M : M + M = f'' ξ := by
+    cases Field.mul_eq_zero _ _ hξ with
+    | inl h => exact absurd h hxξ
+    | inr h => exact sub_eq_zero h
+  refine ⟨ξ, h1, h2, ?_⟩
+  show 2 * N = _
+  rw [← hMD, ← h2M, two_eq]
+  ring_ac
 
 /-! ## 冪函數的導數 -/
 

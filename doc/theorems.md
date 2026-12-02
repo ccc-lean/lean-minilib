@@ -23,7 +23,7 @@
 | 10 | [`Minilib.Order`](../Minilib/Order.lean) | 97 |
 | 11 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
 | 12 | [`Minilib.Limits`](../Minilib/Limits.lean) | 52 |
-| 13 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 21 |
+| 13 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 22 |
 | 14 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 27 |
 | 15 | [`Minilib.Convex`](../Minilib/Convex.lean) | 5 |
 | 16 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 26 |
@@ -35,7 +35,7 @@
 | 22 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 73 |
 | 23 | [`Minilib.Complex`](../Minilib/Complex.lean) | 78 |
 
-統計：定理 752、定義 110、類別 8、結構 1、實例 23、公理 4。
+統計：定理 753、定義 110、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -903,6 +903,12 @@
 | `RealAnalysis.lhopital_right` | 定理 | L'Hôpital 的一側（`a < x`）：存在 `c ∈ (a, x)` 使 `g x ≠ 0` 且 `f x / g x = f'(c) / g'(c)`。 |
 | `RealAnalysis.lhopital_left` | 定理 | L'Hôpital 的另一側（`x < a`）。 |
 | **`RealAnalysis.lhopital`** | 定理 | **L'Hôpital 法則（0/0 型）**：`f(a) = g(a) = 0`，`f, g` 在 `a` 附近可微， `g'` 在 `a` 以外不為零，且 `f'/g' → L` ⇒ `f/g → L`。 （本版本要求 `f, g` 在 `a` 點也可微，比教科書版本稍強。） |
+
+### 二階 Taylor 定理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`RealAnalysis.taylor2`** | 定理 | **二階 Taylor 定理（Lagrange 餘項）**：`f`、`f'` 在 `[a, x]` 上可微 ⇒ 存在 `ξ ∈ (a, x)` 使 `2·(f(x) − f(a) − f'(a)(x − a)) = f''(ξ)·(x − a)²`。 對 `g(t) = f(x) − f(t) − f'(t)(x − t) − M(x − t)²`（`M` 使 `g(a) = 0`）用 Rolle 定理： `g'(t) = (x − t)(2M − f''(t))`。 |
 
 ### 冪函數的導數
 
