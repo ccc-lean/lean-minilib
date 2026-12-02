@@ -917,6 +917,11 @@ example (n : Nat) : partialSum (fun k => 2 * natCast k + 1) n = natCast n * natC
 example (n : Nat) : 6 * partialSum (fun k => natCast k * natCast k) (n + 1)
     = natCast n * (natCast n + 1) * (2 * natCast n + 1) := sum_sq n
 
+/-- **交錯級數判別法（Leibniz）**。 -/
+example (a : Nat → Minilib.Real) (h0 : ∀ n, 0 ≤ a n) (hdec : ∀ n, a (n + 1) ≤ a n)
+    (hlim : LinearOrderedField.SeqTendsTo a 0) : ∃ S, HasSum (fun k => npow (-1) k * a k) S :=
+  alternating_series h0 hdec hlim
+
 /-- **壓縮映射定理**：迭代收斂到不動點，且不動點唯一。 -/
 example (f : Minilib.Real → Minilib.Real) (k x0 : Minilib.Real) (hk0 : 0 ≤ k) (hk1 : k < 1)
     (hlip : ∀ x y, LinearOrderedField.abs (f x - f y) ≤ k * LinearOrderedField.abs (x - y)) :

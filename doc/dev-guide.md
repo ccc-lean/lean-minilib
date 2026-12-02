@@ -377,6 +377,7 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `Series.hasSum_of_abs` | `Summable.of_norm` | |
 | `Series.exp` | `Real.exp` | Mathlib 由複數指數定義 |
 | `Contraction.contraction_fixed` | `ContractingWith.exists_fixedPoint` | Mathlib 對完備度量空間 |
+| `Series.alternating_series` | `Antitone.tendsto_alternating_series_of_tendsto_zero` | |
 | `Series.hasSum_geom` | `hasSum_geometric_of_abs_lt_one` | |
 | `Series.npow_tendsto_zero` | `tendsto_pow_atTop_nhds_zero_of_lt_one` | |
 | `Series.harmonic_diverges` | `Real.not_summable_one_div_natCast` | |

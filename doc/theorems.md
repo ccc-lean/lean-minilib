@@ -28,7 +28,7 @@
 | 15 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 27 |
 | 16 | [`Minilib.Convex`](../Minilib/Convex.lean) | 5 |
 | 17 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 26 |
-| 18 | [`Minilib.Series`](../Minilib/Series.lean) | 40 |
+| 18 | [`Minilib.Series`](../Minilib/Series.lean) | 43 |
 | 19 | [`Minilib.Contraction`](../Minilib/Contraction.lean) | 7 |
 | 20 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
 | 21 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 62 |
@@ -37,7 +37,7 @@
 | 24 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 73 |
 | 25 | [`Minilib.Complex`](../Minilib/Complex.lean) | 78 |
 
-統計：定理 776、定義 114、類別 8、結構 1、實例 23、公理 4。
+統計：定理 779、定義 114、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -1116,6 +1116,14 @@
 | `Series.six_eq` | 定理 | `6 = 1 + 1 + 1 + 1 + 1 + 1`。 |
 | `Series.sum_sq_step` | 定理 | 平方和的歸納步：`(x + 2)(2(x + 1) + 1) = x(2x + 1) + 6(x + 1)`。 |
 | **`Series.sum_sq`** | 定理 | **平方和**：`6·(0² + 1² + ⋯ + n²) = n(n + 1)(2n + 1)`。 |
+
+### 交錯級數判別法
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Series.npow_neg_one_even` | 定理 | `(−1)²ⁿ = 1`。 |
+| `Series.npow_neg_one_odd` | 定理 | `(−1)²ⁿ⁺¹ = −1`。 |
+| **`Series.alternating_series`** | 定理 | **交錯級數判別法（Leibniz）**：`aₙ ≥ 0` 遞減且 `aₙ → 0` ⇒ `Σ (−1)ⁿ aₙ` 收斂。 偶數項部分和遞增、奇數項部分和遞減且夾住前者，兩者收斂到同一極限。 |
 
 ### 指數函數 `exp`
 

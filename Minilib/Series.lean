@@ -6,7 +6,8 @@
 - 部分和 `partialSum`、級數和 `HasSum u S`（部分和收斂到 `S`）；**等差數列求和** `gauss_sum`。
 - 收斂判別：非負且部分和有界 ⇒ 收斂；**比較判別法**；**絕對收斂 ⇒ 收斂**（拆成正部與負部）；
   **比值判別法（1/2 版）**：從某項起 `2·uₙ₊₁ ≤ uₙ`（以不變量 `Sₙ + 2uₙ` 遞減證明，不需幾何級數）。
-- **幾何級數** `Σ rⁿ = 1/(1 − r)`（`|r| < 1`，`hasSum_geom`）、**調和級數發散**（`harmonic_diverges`）。
+- **幾何級數** `Σ rⁿ = 1/(1 − r)`（`|r| < 1`，`hasSum_geom`）、**調和級數發散**（`harmonic_diverges`）、
+  **交錯級數判別法**（`alternating_series`）。
 - **`exp x = Σ xⁿ/n!`**：收斂、`exp 0 = 1`、`x ≥ 0` 時 `exp x ≥ 1 + x`。
 
 全部建立在 `Sequence` 的單調收斂定理上，不另做 Cauchy 數列。
@@ -214,6 +215,79 @@ theorem sum_sq (n : Nat) :
     generalize natCast n = x
     rw [mul_assoc (x + 1), sum_sq_step]
     ring_ac
+
+/-! ## 交錯級數判別法 -/
+
+/-- `(−1)²ⁿ = 1`。 -/
+theorem npow_neg_one_even (n : Nat) : npow (-1 : Real) (2 * n) = 1 := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [show 2 * (n + 1) = 2 * n + 1 + 1 by omega, npow_succ, npow_succ, ih, one_mul,
+      neg_mul, one_mul, neg_neg]
+
+/-- `(−1)²ⁿ⁺¹ = −1`。 -/
+theorem npow_neg_one_odd (n : Nat) : npow (-1 : Real) (2 * n + 1) = -1 := by
+  rw [npow_succ, npow_neg_one_even, one_mul]
+
+/-- **交錯級數判別法（Leibniz）**：`aₙ ≥ 0` 遞減且 `aₙ → 0` ⇒ `Σ (−1)ⁿ aₙ` 收斂。
+    偶數項部分和遞增、奇數項部分和遞減且夾住前者，兩者收斂到同一極限。 -/
+theorem alternating_series {a : Nat → Real} (h0 : ∀ n, 0 ≤ a n) (hdec : ∀ n, a (n + 1) ≤ a n)
+    (hlim : SeqTendsTo a 0) : ∃ S, HasSum (fun k => npow (-1) k * a k) S := by
+  let u : Nat → Real := fun k => npow (-1) k * a k
+  let E : Nat → Real := fun n => partialSum u (2 * n)
+  -- `S(2n + 1) = E n + a(2n)`、`S(2n + 2) = E n + a(2n) − a(2n + 1)`
+  have hO : ∀ n, partialSum u (2 * n + 1) = E n + a (2 * n) := fun n => by
+    show partialSum u (2 * n) + npow (-1) (2 * n) * a (2 * n) = _
+    rw [npow_neg_one_even, one_mul]
+  have hE : ∀ n, E (n + 1) = E n + a (2 * n) - a (2 * n + 1) := fun n => by
+    show partialSum u (2 * (n + 1)) = _
+    rw [show 2 * (n + 1) = 2 * n + 1 + 1 by omega]
+    show partialSum u (2 * n + 1) + npow (-1) (2 * n + 1) * a (2 * n + 1) = _
+    rw [hO, npow_neg_one_odd, neg_mul, one_mul]; rfl
+  have hEmono : ∀ n, E n ≤ E (n + 1) := fun n => by
+    rw [hE]
+    refine le_of_sub_nonneg' ?_
+    have e : E n + a (2 * n) - a (2 * n + 1) - E n = a (2 * n) - a (2 * n + 1) := by
+      ring_ac_cancel (E n)
+    rw [e]; exact sub_nonneg (hdec (2 * n))
+  -- 上界：`E n ≤ E n + a(2n) = S(2n + 1) ≤ S(1) = a 0`
+  have hObound : ∀ n, E n + a (2 * n) ≤ a 0 := by
+    intro n
+    induction n with
+    | zero => show (0 : Real) + a 0 ≤ a 0; rw [zero_add]; exact le_refl _
+    | succ n ih =>
+      refine le_trans _ _ _ ?_ ih
+      rw [hE, show 2 * (n + 1) = 2 * n + 1 + 1 by omega]
+      have h1 := hdec (2 * n + 1)
+      have e : E n + a (2 * n) - a (2 * n + 1) + a (2 * n + 1 + 1)
+          = E n + a (2 * n) + (a (2 * n + 1 + 1) - a (2 * n + 1)) := by ring_ac
+      rw [e]
+      have h2 : a (2 * n + 1 + 1) - a (2 * n + 1) ≤ 0 := by
+        have := add_le_add_right h1 (-a (2 * n + 1))
+        rwa [add_right_neg, ← sub_eq_add_neg] at this
+      have := add_le_add_left h2 (E n + a (2 * n))
+      rwa [add_zero] at this
+  obtain ⟨L, hL, _⟩ := monotone_convergence hEmono
+    ⟨a 0, fun n => le_trans _ _ _ (le_add_of_nonneg_right (h0 (2 * n))) (hObound n)⟩
+  -- `a(2n) → 0`
+  have ha2 : SeqTendsTo (fun n => a (2 * n)) 0 := fun ε hε => by
+    obtain ⟨N, hN⟩ := hlim ε hε
+    exact ⟨N, fun n hn => hN (2 * n) (by omega)⟩
+  have hOlim : SeqTendsTo (fun n => E n + a (2 * n)) (L + 0) := seq_add hL ha2
+  rw [add_zero] at hOlim
+  refine ⟨L, fun ε hε => ?_⟩
+  obtain ⟨N1, h1⟩ := hL ε hε
+  obtain ⟨N2, h2⟩ := hOlim ε hε
+  refine ⟨2 * (N1 + N2), fun m hm => ?_⟩
+  cases Nat.mod_two_eq_zero_or_one m with
+  | inl he =>
+    obtain ⟨q, rfl⟩ : ∃ q, m = 2 * q := ⟨m / 2, by omega⟩
+    exact h1 q (by omega)
+  | inr ho =>
+    obtain ⟨q, rfl⟩ : ∃ q, m = 2 * q + 1 := ⟨m / 2, by omega⟩
+    show abs (partialSum u (2 * q + 1) - L) < ε
+    rw [hO]; exact h2 q (by omega)
 
 /-! ## 指數函數 `exp` -/
 
