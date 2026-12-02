@@ -505,7 +505,7 @@ v1.56 的遞迴公式讓 Wallis 乘積變得可及：
 |---|---|---|---|
 | v1.75 ✅ | **`(1 + x/n)ⁿ → eˣ`**（對所有實數 `x`）：上界 v1.46；下界 `1 + y ≥ (1 − y²)eʸ` 與 Bernoulli | `ExpPowBound`、`Sqrt`（Bernoulli） | 實測 96 行 |
 | v1.76 ✅ | **一致收斂的極限是連續函數**（ε/3 論證） | `Limits`、`Sequence` | 實測 59 行 |
-| v1.77 | **中央二項式係數**：`Σ C(n, k)² = C(2n, n)`、`C(2n, n) ≤ 4ⁿ ≤ (2n + 1)·C(2n, n)` | `Vandermonde`、`ChooseIdent` | 40–80 |
+| v1.77 ✅ | **中央二項式係數**：`Σ C(n, k)² = C(2n, n)`、`C(2n, n) ≤ 4ⁿ`（下界 `4ⁿ ≤ (2n + 1)C(2n, n)` 需要單峰性，未做） | `Vandermonde`、`ChooseIdent` | 實測 40 行 |
 | v1.78 | **`√n` 是無理數，除非 `n` 是完全平方**（`p² = n q²` ⇒ `n` 是平方） | `NumberTheory`、`Sqrt` | 40–80 |
 | v1.79 | **`∫₁ˣ log = x log x − x + 1`**、**`∫ₐᵇ exp = eᵇ − eᵃ`** | `FTC`、`Log` | 30–60 |
 

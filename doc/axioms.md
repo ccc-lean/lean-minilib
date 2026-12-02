@@ -194,6 +194,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 
 **無新增公理。**
 
+## 6.5.7 中央二項式係數（`Minilib/CentralBinom.lean`）
+
+**無新增公理。**
+
 ## 6.6 矩陣（`Minilib/Matrix.lean`）
 
 **無新增公理**，只依賴 `Algebra`。矩陣是 `Fin n → Fin n → R`；單位矩陣用 `Fin` 的可判定相等

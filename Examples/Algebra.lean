@@ -248,4 +248,8 @@ example (m n r : Nat) : Minilib.Binomial.sumN
     (fun k => Minilib.Binomial.choose m k * Minilib.Binomial.choose n (r - k)) (r + 1)
     = Minilib.Binomial.choose (m + n) r := Minilib.Binomial.vandermonde n m r
 
+/-- **`Σ C(n, k)² = C(2n, n)`**（v1.77）。 -/
+example (n : Nat) : Minilib.Binomial.sumN (fun k => Minilib.Binomial.choose n k * Minilib.Binomial.choose n k) (n + 1)
+    = Minilib.Binomial.choose (n + n) n := Minilib.Binomial.sum_choose_sq n
+
 end Examples.Algebra
