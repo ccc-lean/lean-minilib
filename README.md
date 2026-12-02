@@ -96,6 +96,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.IntegralAbs` | **積分的三角不等式** `\|∫ₐᵇ f\| ≤ ∫ₐᵇ \|f\|`、`\|f\|` 連續 | 0 |
 | `Minilib.IntegralTest` | **積分判別法**：`f` 非增 ⇒ `Σ_{k<n} f(k+1) ≤ ∫₀ⁿ f ≤ Σ_{k<n} f(k)`；積分有界 ⇒ 級數收斂 | 0 |
 | `Minilib.LogIntegral` | **`∫₁ˣ 1/t dt = log x`**（微積分基本定理＋`log' = 1/x`） | 0 |
+| `Minilib.ExpLogIntegral` | **`∫ₐᵇ eˣ = eᵇ − eᵃ`**、**`∫₁ˣ log t dt = x log x − x + 1`**（`(t log t − t)' = log t`） | 0 |
 | `Minilib.SinSqIntegral` | **倍角公式** `sin 2x = 2 sin x cos x`、`cos 2x = 1 − 2 sin² x`；**`∫₀^π sin² = π/2`** | 0 |
 | `Minilib.SinPowIntegral` | **`∫₀^π sinⁿ` 的遞迴公式** `(n + 2)Iₙ₊₂ = (n + 1)Iₙ`（分部積分；Wallis 的基礎）、`I₀ = π`、`I₁ = 2`、`2I₂ = π`、`3I₃ = 4` | 0 |
 | `Minilib.WallisPrep` | `Iₙ = ∫₀^π sinⁿ` **遞減**，**封閉形式** `I₂ₖ = π·Π (2j+1)/(2j+2)`、`I₂ₖ₊₁ = 2·Π (2j+2)/(2j+3)` | 0 |
@@ -263,6 +264,7 @@ flowchart LR
   IntegralCS --> IntegralAbs
   Integral --> IntegralTest
   FTC --> LogIntegral
+  LogIntegral --> ExpLogIntegral
   Substitution --> SinSqIntegral
   SinSqIntegral --> SinPowIntegral
   SinPowIntegral --> WallisPrep

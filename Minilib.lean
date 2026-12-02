@@ -64,6 +64,7 @@ import Minilib.Substitution
 import Minilib.IntegralMVT
 import Minilib.IntegralCS
 import Minilib.LogIntegral
+import Minilib.ExpLogIntegral
 import Minilib.SinSqIntegral
 import Minilib.IntegralAbs
 import Minilib.IntegralTest

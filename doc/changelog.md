@@ -185,3 +185,4 @@
 | v1.76 | **一致收斂的極限是連續函數。** **`UniformLimit`** 新模組——`UnifConv`、**`continuousAt_of_unif`**、`continuousOn_of_unif`。行數 19,025 → 19,084 |
 | v1.77 | **中央二項式係數。** **`CentralBinom`** 新模組——**`sum_choose_sq`**（`Σ C(n, k)² = C(2n, n)`）、`le_sumN`、**`central_le_four_pow`**（`C(2n, n) ≤ 4ⁿ`）。行數 19,084 → 19,124 |
 | v1.78 | **`√n` 的無理性。** **`SqrtIrrational`** 新模組——**`sq_of_mul_self_eq`**（`x² = n y²`、`y ≠ 0` ⇒ `n = r²`）、**`sqrt_irrational`**。行數 19,124 → 19,186 |
+| v1.79 | **`∫ exp` 與 `∫ log`。** **`ExpLogIntegral`** 新模組——**`integral_exp`**（`∫ₐᵇ eˣ = eᵇ − eᵃ`）、`deriv_xlogx`、**`integral_log`**（`∫₁ˣ log = x log x − x + 1`）。行數 19,186 → 19,229 |

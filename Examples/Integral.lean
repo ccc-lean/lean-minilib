@@ -116,4 +116,8 @@ example (f : Minilib.Real → Minilib.Real) (hc : ∀ b, Minilib.LinearOrderedFi
     Minilib.Series.partialSum (fun k => f (Minilib.natCast k + 1)) n ≤ integral f 0 (Minilib.natCast n) :=
   (integral_test hc hmono n).1
 
+/-- **`∫₁ˣ log = x log x − x + 1`**（v1.79）。 -/
+example (x : Minilib.Real) (hx : 1 ≤ x) :
+    integral Minilib.Log.log 1 x = x * Minilib.Log.log x - x + 1 := Minilib.FTC.integral_log hx
+
 end Examples.Integral
