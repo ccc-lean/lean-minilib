@@ -37,6 +37,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Exp` | 指數函數：部分和的 Taylor 估計、**`exp' = exp`**、**加法公式**、`exp > 0`、嚴格遞增；**ODE 唯一性** `f' = k·f` ⇒ `f = f(0)·e^{kx}` | 0 |
 | `Minilib.Log` | 自然對數（`exp` 的反函數）：**`log(xy) = log x + log y`**、嚴格遞增、連續、**`log' = 1/x`** | 0 |
 | `Minilib.Trig` | `sin`、`cos`（級數定義）、有界係數級數的**逐項微分**、**`sin' = cos`**、**`cos' = −sin`**、**`sin² + cos² = 1`**、**加法公式** | 0 |
+| `Minilib.Integral` | Riemann 積分：分割與左端點 Riemann 和、局部估計、加細估計、**兩個細分割的和很接近**（共同加細用 `mergeSort`） | 0 |
 | `Minilib.Contraction` | **壓縮映射定理**（Banach，實數版）：不動點存在、唯一、迭代收斂 | 0 |
 | `Minilib.Sqrt` | 平方根（由 IVT）、Cauchy–Schwarz、Minkowski 三角不等式、二次方程求根公式 | 0 |
 | `Minilib.VectorCalculus` | 平面曲線的導數、圓的切線垂直半徑、偏導數、梯度、散度、旋度、**Schwarz 定理** | 0 |
@@ -82,6 +83,7 @@ flowchart LR
   RealAnalysis --> Exp
   Exp --> Log
   Exp --> Trig
+  RealAnalysis --> Integral
   Polynomial --> PolyCalculus
   RealAnalysis --> PolyCalculus
   Sqrt --> Geometry

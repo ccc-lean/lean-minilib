@@ -35,16 +35,17 @@
 | 22 | [`Minilib.Exp`](../Minilib/Exp.lean) | 20 |
 | 23 | [`Minilib.Log`](../Minilib/Log.lean) | 13 |
 | 24 | [`Minilib.Trig`](../Minilib/Trig.lean) | 20 |
-| 25 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
-| 26 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
-| 27 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
-| 28 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
-| 29 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
-| 30 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
-| 31 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 36 |
-| 32 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
+| 25 | [`Minilib.Integral`](../Minilib/Integral.lean) | 10 |
+| 26 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
+| 27 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
+| 28 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
+| 29 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
+| 30 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
+| 31 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
+| 32 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 36 |
+| 33 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
 
-統計：定理 909、定義 135、類別 8、結構 1、實例 23、公理 4。
+統計：定理 916、定義 138、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -1425,7 +1426,26 @@
 
 ---
 
-## 25. Minilib.PolyCalculus
+## 25. Minilib.Integral
+
+### 分割與 Riemann 和
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Integral.rsum` | 定義 | 左端點 Riemann 和：從 `a` 出發依序走過 `ps`。 |
+| `Integral.lastPt` | 定義 | 分割的終點。 |
+| `Integral.Fine` | 定義 | 每段長度 `< δ`。 |
+| `Integral.lastPt_mem` | 定理 |  |
+| `Integral.le_lastPt` | 定理 | 遞增分割的每一點都 `≤` 終點。 |
+| `Integral.lastPt_append` | 定理 |  |
+| `Integral.rsum_append` | 定理 |  |
+| **`Integral.rsum_local`** | 定理 | **局部估計**：分割點上 `\|f − c\| ≤ ε` ⇒ `\|S − c·(b − a)\| ≤ ε·(b − a)`。 |
+| **`Integral.rsum_refine`** | 定理 | **加細估計**：`f` 在 `[lo, hi]` 上「距離 `< δ` ⇒ 函數值差 `≤ ε`」，`ps` 每段 `< δ`， 遞增串列 `zs` 含 `ps` 的所有點、終點相同 ⇒ `\|S(zs) − S(ps)\| ≤ ε·(b − a)`。 |
+| **`Integral.rsum_close`** | 定理 | **兩個細分割的 Riemann 和很接近**：`ps`、`qs` 都是 `[a, b]` 上每段 `< δ` 的分割 ⇒ `\|S(ps) − S(qs)\| ≤ 2ε·(b − a)`。共同加細取 `mergeSort (ps ++ qs)`。 |
+
+---
+
+## 26. Minilib.PolyCalculus
 
 ### 連續與導數
 
@@ -1458,7 +1478,7 @@
 
 ---
 
-## 26. Minilib.Geometry
+## 27. Minilib.Geometry
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1545,7 +1565,7 @@
 
 ---
 
-## 27. Minilib.VectorCalculus
+## 28. Minilib.VectorCalculus
 
 ### 平面曲線
 
@@ -1600,7 +1620,7 @@
 
 ---
 
-## 28. Minilib.FDeriv
+## 29. Minilib.FDeriv
 
 ### 一維輔助：導數 ⇔ 線性誤差界
 
@@ -1658,7 +1678,7 @@
 
 ---
 
-## 29. Minilib.Prob
+## 30. Minilib.Prob
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1699,7 +1719,7 @@
 
 ---
 
-## 30. Minilib.Stats
+## 31. Minilib.Stats
 
 ### 有限統計
 
@@ -1731,7 +1751,7 @@
 
 ---
 
-## 31. Minilib.DiscreteProb
+## 32. Minilib.DiscreteProb
 
 ### 均勻分佈：`ProbSpace` 公理的具體模型
 
@@ -1796,7 +1816,7 @@
 
 ---
 
-## 32. Minilib.Complex
+## 33. Minilib.Complex
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

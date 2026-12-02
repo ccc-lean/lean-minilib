@@ -211,6 +211,11 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 **無新增公理。** 級數和 `psum` 以 `Classical.choose` 取極限；`sin² + cos² = 1` 與加法公式
 都用「導數為零 ⇒ 常數」（MVT），不需要幾何或角度的概念。
 
+## 14.9 Riemann 積分（`Minilib/Integral.lean`）
+
+**無新增公理。** 分割是 core 的 `List Real`，共同加細用 core 的 `List.mergeSort`
+（比較用古典可判定性）；估計只用一致連續（Heine–Cantor）。
+
 ## 15. 初等數論（`Minilib/NumberTheory.lean`）
 
 **無新增公理**，只依賴 Lean core 的 `Nat`。`no_sqrt_prime`（`x² = p·y²` 無正整數解，`p` 質數）

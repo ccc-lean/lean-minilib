@@ -98,3 +98,4 @@
 | v0.89 | `Exp`：**ODE 唯一性** `ode_unique`、`ode_solution`（`f' = k·f` ⇒ `f = f(0)·exp(kx)`）、**加法公式** `exp_add`、`exp_neg_mul_exp`、`exp_neg`、`exp_ne_zero`、**`exp_pos`**、**`exp_lt_exp`**、`eq_of_deriv_zero`（全域版）、`deriv_exp_mul` |
 | v0.90 | **`Log`** 新模組——`exists_exp_eq`、`log`、`exp_log`、`log_exp`、`log_one`、**`log_mul`**、`log_inv`、`log_lt_log`、`log_continuousAt`、**`deriv_log`**、`exp_injective`、`exp_le_exp`；`Limits`：反函數求導的局部版 `deriv_inverse_local`（`deriv_inverse` 改為其推論） |
 | v0.91 | **`Trig`** 新模組——級數和 `psum`、有界係數級數的收斂 `summable_coef` 與**逐項微分** `deriv_psum`、`psum_zero`、`psum_neg`；係數遞迴 `cs`；`sin`、`cos`、**`deriv_sin`**、**`deriv_cos`**、**`sin_sq_add_cos_sq`**、**加法公式** `sin_add_cos_add`（能量法） |
+| v0.92 | **`Integral`** 新模組（一）——分割 `lastPt`、`Fine`、左端點 Riemann 和 `rsum`、`rsum_append`、**局部估計** `rsum_local`、**加細估計** `rsum_refine`、**兩個細分割的和很接近** `rsum_close`（`mergeSort` 共同加細） |

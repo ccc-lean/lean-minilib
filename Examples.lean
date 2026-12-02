@@ -22,6 +22,7 @@ import Examples.Sqrt
 import Examples.PolyCalculus
 import Examples.Sequence
 import Examples.Series
+import Examples.Integral
 import Examples.VectorCalculus
 import Examples.FDeriv
 import Examples.Axioms
