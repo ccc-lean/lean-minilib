@@ -56,8 +56,9 @@
 | 43 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 45 |
 | 44 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
 | 45 | [`Minilib.CExp`](../Minilib/CExp.lean) | 22 |
+| 46 | [`Minilib.Pi`](../Minilib/Pi.lean) | 24 |
 
-統計：定理 1157、定義 185、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1179、定義 187、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -2533,3 +2534,34 @@
 |---|---|---|
 | `Complex.deriv_cis` | 定理 | `cis` 滿足 `z' = i·z`：實部 `cos' = −sin`、虛部 `sin' = cos`。 |
 | **`Complex.cis_unique`** | 定理 | **唯一性**：`z = f + i g` 滿足 `z' = i·z`（即 `f' = −g`、`g' = f`）且 `z(0) = 1` ⇒ `z = cis`。 能量法：`F = f − cos`、`G = g − sin` 滿足同樣的方程，`F² + G²` 的導數為零，而在 `0` 為零。 |
+
+---
+
+## 46. Minilib.Pi
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Trig.continuousOn_cos` | 定理 |  |
+| `Trig.continuousOn_sin` | 定理 |  |
+| `Trig.sin_strictMono` | 定理 | `cos` 在 `[0, X]` 的內部為正 ⇒ `sin` 在 `[0, X]` 上嚴格遞增。 |
+| **`Trig.exists_cos_eq_zero`** | 定理 | **`cos` 有正的零點**。 |
+| **`Trig.exists_first_zero`** | 定理 | **`cos` 的第一個正零點存在**：`θ > 0`、`cos θ = 0`、`[0, θ)` 上 `cos > 0`。 `θ` 取 `{t ∈ [0, x₀] \| cos 在 [0, t] 上為正}` 的上確界（`x₀` 是某個零點）。 |
+| **`Trig.halfPi`** | 定義 | **`π/2`**：`cos` 的第一個正零點。 |
+| `Trig.halfPi_pos` | 定理 |  |
+| `Trig.cos_halfPi` | 定理 |  |
+| `Trig.cos_pos_of_lt_halfPi` | 定理 |  |
+| `Trig.sin_halfPi` | 定理 | `sin (π/2) = 1`：`sin² = 1` 且 `sin` 在 `[0, π/2]` 上遞增、`sin 0 = 0`。 |
+| **`Trig.pi`** | 定義 | **圓周率** `π = 2 · (π/2)`。 |
+| `Trig.pi_pos` | 定理 |  |
+| `Trig.cos_pi` | 定理 |  |
+| `Trig.sin_pi` | 定理 |  |
+| `Trig.cos_two_pi` | 定理 |  |
+| `Trig.sin_two_pi` | 定理 |  |
+| **`Trig.sin_add_two_pi`** | 定理 | **週期 `2π`**。 |
+| `Trig.cos_add_two_pi` | 定理 |  |
+| `Trig.sin_add_pi` | 定理 | `sin (x + π) = −sin x`、`cos (x + π) = −cos x`。 |
+| `Trig.cos_add_pi` | 定理 |  |
+| **`Complex.euler_identity`** | 定理 | **Euler 恆等式** `e^{iπ} = −1`（即 `e^{iπ} + 1 = 0`）。 |
+| `Complex.euler_identity'` | 定理 |  |
+| `Complex.cexp_two_pi_I` | 定理 | `e^{2πi} = 1`，以及 `cis` 的週期 `2π`。 |
+| `Complex.cis_add_two_pi` | 定理 |  |

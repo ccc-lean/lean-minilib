@@ -76,4 +76,9 @@ example (y : Minilib.Real) : abs (cexp (I * ofReal y)) = 1 := by rw [cexp_I_mul]
 /-- **De Moivre**：`(cos y + i sin y)ⁿ = cos(ny) + i sin(ny)`。 -/
 example (y : Minilib.Real) (n : Nat) : npow (cis y) n = cis (Minilib.natCast n * y) := (de_moivre y n).symm
 
+/-- **Euler 恆等式**（v1.17）：`e^{iπ} + 1 = 0`；`π > 0`；`cis` 的週期 `2π`。 -/
+example : cexp (I * ofReal Trig.pi) + 1 = 0 := euler_identity'
+example : 0 < Trig.pi := Trig.pi_pos
+example (x : Minilib.Real) : cis (x + (Trig.pi + Trig.pi)) = cis x := cis_add_two_pi x
+
 end Examples.Complex

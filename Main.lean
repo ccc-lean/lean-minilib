@@ -1,4 +1,4 @@
 import Minilib
 
 def main : IO Unit :=
-  IO.println "minilib v1.16: logic, numbertheory, set, function, settheory, finite, algebra, grind, grouphom, finitegroup, ringhom, polynomial, powerseries, binomial, matrix, det, detmul, adjugate, transpose, cayleyhamilton, calculus, sqrt, convex, sequence, topology, series, contraction, exp, log, trig, integral, ftc, polycalculus, geometry, vectorcalculus, fderiv, lineintegral, prob, stats, discreteprob, complex, cexp"
+  IO.println "minilib v1.17: logic, numbertheory, set, function, settheory, finite, algebra, grind, grouphom, finitegroup, ringhom, polynomial, powerseries, binomial, matrix, det, detmul, adjugate, transpose, cayleyhamilton, calculus, sqrt, convex, sequence, topology, series, contraction, exp, log, trig, integral, ftc, polycalculus, geometry, vectorcalculus, fderiv, lineintegral, prob, stats, discreteprob, complex, cexp, pi"
