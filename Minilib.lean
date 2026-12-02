@@ -68,6 +68,7 @@ import Minilib.Integral
 import Minilib.Measure
 import Minilib.MeasureCont
 import Minilib.BorelCantelli
+import Minilib.MeasureExamples
 import Minilib.FTC
 import Minilib.Substitution
 import Minilib.IntegralMVT

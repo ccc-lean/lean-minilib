@@ -25,8 +25,8 @@ theorem pow_pred_mod {p : Nat} (hp : 2 ≤ p) : ∀ m : Nat,
   | m + 1 => by
     rw [Nat.pow_succ, Nat.mul_mod, pow_pred_mod hp m, Nat.mod_eq_of_lt (show p - 1 < p by omega)]
     by_cases h : m % 2 = 0
-    · rw [if_pos h, if_neg (by omega), Nat.one_mul, Nat.mod_eq_of_lt (show p - 1 < p by omega)]
-    · rw [if_neg h, if_pos (by omega)]
+    · rw [ite_eq_left h, ite_eq_right (by omega), Nat.one_mul, Nat.mod_eq_of_lt (show p - 1 < p by omega)]
+    · rw [ite_eq_right h, ite_eq_left (by omega)]
       -- `(p − 1)² = p(p − 2) + 1`
       have : (p - 1) * (p - 1) = p * (p - 2) + 1 := by
         obtain ⟨q, rfl⟩ : ∃ q, p = q + 2 := ⟨p - 2, by omega⟩
@@ -62,7 +62,7 @@ theorem mod_four_of_dvd_sq_add_one {p x : Nat} (hp : Prime p) (h2 : p ≠ 2) (h 
     pow_pred_mod hp2] at hf
   by_cases hme : m % 2 = 0
   · omega
-  · rw [if_neg hme] at hf; omega
+  · rw [ite_eq_right hme] at hf; omega
 
 /-- **`−1` 是模 `p` 的平方 ⇔ `p ≡ 1 (mod 4)`**（奇質數 `p`）。 -/
 theorem neg_one_sq_iff {p : Nat} (hp : Prime p) (h2 : p ≠ 2) :

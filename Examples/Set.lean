@@ -134,4 +134,7 @@ example (M : Minilib.MeasureTheory.SigmaAlgebra Nat) (m : Minilib.MeasureTheory.
     (hS : Minilib.Series.HasSum (fun n => m.μ (A n)) S) :
     m.μ (Minilib.MeasureTheory.limsupSet A) = 0 := m.borel_cantelli hA hS
 
+/-- **Dirac 測度是機率測度**（v1.93）。 -/
+example (x : Nat) : (Minilib.MeasureTheory.dirac x).IsProb := Minilib.MeasureTheory.dirac_isProb x
+
 end Examples.Set
