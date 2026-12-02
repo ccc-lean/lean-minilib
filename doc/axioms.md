@@ -23,7 +23,8 @@ kernel 已保證，不需額外公理。
 
 ## 2.6 集合論（`Minilib/SetTheory.lean`）
 
-**無新增公理。** Knaster–Tarski 的最小不動點是謂詞的交集，證明只用集合外延性。
+**無新增公理。** Knaster–Tarski 的最小不動點是謂詞的交集，證明只用集合外延性；
+Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 
 ## 3. 代數（`Minilib/Algebra.lean`）
 

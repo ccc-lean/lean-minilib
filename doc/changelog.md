@@ -76,3 +76,4 @@
 | v0.67 | **Thales 定理** `Point.thales`：`C` 在以 `AB` 為直徑的圓上 ⇒ `(A − C)·(B − C) = 0`（中線長公式＋逆畢氏定理） |
 | v0.68 | **Vieta 公式** `Field.vieta`（`a(r + s) = −b`、`a·rs = c`，任意域）與**二次式因式分解** `Field.quadratic_factor` |
 | v0.69 | **`SetTheory`** 新模組——**Knaster–Tarski 不動點定理**：`Monotone`、`lfp`、`lfp_le`、`lfp_prefixed`、`lfp_fixed`、`lfp_least` |
+| v0.70 | **Schröder–Bernstein 定理** `SetTheory.schroeder_bernstein`（以 Knaster–Tarski 的最小不動點分段定義雙射）；`compl_subset_compl`、`sbMap`、`sbMap_mono` |

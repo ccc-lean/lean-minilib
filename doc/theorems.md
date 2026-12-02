@@ -15,7 +15,7 @@
 | 2 | [`Minilib.NumberTheory`](../Minilib/NumberTheory.lean) | 24 |
 | 3 | [`Minilib.Set`](../Minilib/Set.lean) | 65 |
 | 4 | [`Minilib.Function`](../Minilib/Function.lean) | 17 |
-| 5 | [`Minilib.SetTheory`](../Minilib/SetTheory.lean) | 6 |
+| 5 | [`Minilib.SetTheory`](../Minilib/SetTheory.lean) | 10 |
 | 6 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 87 |
 | 7 | [`Minilib.GroupHom`](../Minilib/GroupHom.lean) | 10 |
 | 8 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
@@ -36,7 +36,7 @@
 | 23 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 73 |
 | 24 | [`Minilib.Complex`](../Minilib/Complex.lean) | 78 |
 
-統計：定理 762、定義 112、類別 8、結構 1、實例 23、公理 4。
+統計：定理 765、定義 113、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -312,6 +312,15 @@
 | `SetTheory.lfp_prefixed` | 定理 | `F (lfp F) ⊆ lfp F`。 |
 | **`SetTheory.lfp_fixed`** | 定理 | **Knaster–Tarski**：單調映射的 `lfp` 是不動點。 |
 | **`SetTheory.lfp_least`** | 定理 | `lfp` 是**最小**的不動點：任何不動點都包含它。 |
+
+### Schröder–Bernstein 定理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `SetTheory.compl_subset_compl` | 定理 | 補集反序：`s ⊆ t ⇒ tᶜ ⊆ sᶜ`。 |
+| `SetTheory.sbMap` | 定義 | Schröder–Bernstein 用的單調映射 `F(S) = (g((f S)ᶜ))ᶜ`。 |
+| `SetTheory.sbMap_mono` | 定理 |  |
+| **`SetTheory.schroeder_bernstein`** | 定理 | **Schröder–Bernstein 定理**：`f : α → β`、`g : β → α` 都是單射 ⇒ 存在雙射 `α → β`。 取 `sbMap` 的最小不動點 `S`：在 `S` 上用 `f`，在 `Sᶜ = g((f S)ᶜ)` 上用 `g⁻¹`。 |
 
 ---
 
