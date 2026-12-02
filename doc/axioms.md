@@ -418,6 +418,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 
 **無新增公理**（類別欄位是內積空間的定義）。
 
+## 11.9 最佳逼近（`Minilib/BestApprox.lean`）
+
+**無新增公理。**
+
 ## 12. 向量微積分（`Minilib/VectorCalculus.lean`）
 
 **無新增公理。** 曲線導數與偏導數都重用一維 `HasDerivAt`，不需完備性；

@@ -68,4 +68,11 @@ example {V : Type} [Minilib.Functional.NormedVS V] (hC : Minilib.Functional.Norm
     ∃ L, Minilib.Functional.NormedVS.Tendsto (Minilib.Functional.NormedVS.vsum u) L :=
   Minilib.Functional.NormedVS.abs_convergent hC hS
 
+/-- **正交分解**（v1.130）。 -/
+example {V : Type} [Minilib.Functional.InnerVS V] (e : Nat → V)
+    (horth : ∀ i j, Minilib.Functional.InnerVS.inner (e i) (e j) = if i = j then 1 else 0) (u : V) (n j : Nat) (hj : j < n) :
+    Minilib.Functional.InnerVS.inner (Minilib.Functional.InnerVS.add u (Minilib.Functional.InnerVS.smul (-1)
+      (Minilib.Functional.InnerVS.lsum (fun i => Minilib.Functional.InnerVS.inner u (e i)) e n))) (e j) = 0 :=
+  Minilib.Functional.InnerVS.proj_orth e horth u n j hj
+
 end Examples.Topology

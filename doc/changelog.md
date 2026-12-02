@@ -236,3 +236,4 @@
 | v1.127 | **一般拓樸 (3)：連通。** **`Connected`** 新模組——**`IsConnected`**、**`connected_image`**、`interval_in_U`、**`connected_Icc`**。行數 25,052 → 25,119 |
 | v1.128 | **泛函分析 (2)：Banach 不動點定理。** **`BanachFixed`** 新模組——`iter`、`dist_step`、`dist_far`、`norm_zero'`、**`banach_fixed_point`**。行數 25,119 → 25,255 |
 | v1.129 | **泛函分析 (3)：絕對收斂的級數。** **`BanachSeries`** 新模組——`vsum`、`sub_add_right`、`norm_vsum_tail`、**`abs_convergent`**。行數 25,255 → 25,320 |
+| v1.130 | **Hilbert 空間 (2)：最佳逼近。** **`BestApprox`** 新模組——`inner_e_lsum`、`inner_lsum_lsum`、**`dist_sq_expand`**、**`best_approx`**、**`proj_orth`**。行數 25,320 → 25,415 |

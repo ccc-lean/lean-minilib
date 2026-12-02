@@ -94,6 +94,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.BanachFixed` | **泛函分析 (2)：Banach 空間的壓縮映射定理**——唯一不動點、迭代收斂（`‖xₙ₊ⱼ − xₙ‖ ≤ kⁿ d/(1 − k)`） | 0 |
 | `Minilib.BanachSeries` | **泛函分析 (3)**：Banach 空間中**絕對收斂的級數收斂**（`‖Σ uᵢ‖ ≤ Σ ‖uᵢ‖`） | 0 |
 | `Minilib.InnerProduct` | **Hilbert 空間 (1)：內積空間**——**Cauchy–Schwarz**、平行四邊形律、Pythagoras、標準正交族的 **Bessel 不等式** | 0 |
+| `Minilib.BestApprox` | **Hilbert 空間 (2)：最佳逼近與正交分解**——`‖u − Σ cᵢeᵢ‖² = ‖u‖² − Σ aᵢ² + Σ (cᵢ − aᵢ)²`、投影是最近點、`u − Pu ⊥ eⱼ` | 0 |
 | `Minilib.Series` | 級數：比較判別法、絕對收斂 ⇒ 收斂、**比值判別法**（極限形式）、**幾何級數**、**調和級數發散**、**交錯級數判別法**；**`exp x = Σ xⁿ/n!`** | 0 |
 | `Minilib.InvSquares` | **`Σ 1/(k + 1)²` 收斂且和 `≤ 2`**（部分和 `≤ 2 − 1/n`：伸縮和比較＋單調收斂） | 0 |
 | `Minilib.QMAM` | **平方平均 ≥ 算術平均** `(Σ aₖ)² ≤ n·Σ aₖ²` | 0 |
@@ -284,6 +285,7 @@ flowchart LR
   BanachFixed --> BanachSeries
   Contraction --> BanachFixed
   NormedSpace --> InnerProduct
+  InnerProduct --> BestApprox
   DoubleSeries --> InnerProduct
   Series --> Contraction
   Series --> EIrrational
