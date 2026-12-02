@@ -120,4 +120,9 @@ example (n : Nat) : Minilib.NumberTheory.cubeSum n
 example (n : Nat) : sqrt5 * Minilib.natCast (Minilib.NumberTheory.fib n) = Minilib.npow phi n - Minilib.npow psi n :=
   binet n
 
+/-- **`Fₙ₊₂/Fₙ₊₁ → φ`**（v1.65）。 -/
+example : Minilib.LinearOrderedField.SeqTendsTo
+    (fun n => Minilib.natCast (Minilib.NumberTheory.fib (n + 2)) * Minilib.Field.inv (Minilib.natCast (Minilib.NumberTheory.fib (n + 1)))) phi :=
+  tendsTo_fib_ratio
+
 end Examples.Sqrt
