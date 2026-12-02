@@ -49,6 +49,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Vandermonde` | **Vandermonde 恆等式** `Σ_{k≤r} C(m, k)·C(n, r − k) = C(m + n, r)` | 0 |
 | `Minilib.CentralBinom` | **中央二項式係數**：`Σ C(n, k)² = C(2n, n)`、`C(2n, n) ≤ 4ⁿ` | 0 |
 | `Minilib.BinomUnimodal` | **二項式係數的單峰性**（`C(2n, k) ≤ C(2n, n)`）與 **`4ⁿ ≤ (2n + 1)·C(2n, n)`** | 0 |
+| `Minilib.Catalan` | **Catalan 數是整數**：`(n + 1)·(C(2n, n) − C(2n, n + 1)) = C(2n, n)`，即 `(n + 1) ∣ C(2n, n)` | 0 |
 | `Minilib.Matrix` | 任意交換環上的 `n×n` 矩陣：有限和、乘法結合律、分配律、單位矩陣、`(AB)ᵀ = BᵀAᵀ`、跡 `tr(AB) = tr(BA)`；2×2 行列式乘法性、伴隨矩陣與反矩陣、**Cramer 法則**、Cayley–Hamilton；3×3 行列式的**乘法性** | 0 |
 | `Minilib.Det` | **一般 `n×n` 行列式**（沿第一列 Laplace 展開）：每列線性、零列 ⇒ 0、某列乘 `c` ⇒ 行列式乘 `c`、**三角矩陣 ⇒ 對角線乘積**、`det I = 1`、與 2×2／3×3 公式一致；**交錯性**（兩列相同 ⇒ 0、交換兩列變號、列運算不變，任意交換環） | 0 |
 | `Minilib.DetMul` | **行列式乘法性** `det(AB) = det A · det B`（一般 `n`，任意交換環）；多線性交錯函數由 `D(I)` 決定（`D A = det A · D(I)`） | 0 |
@@ -165,6 +166,7 @@ flowchart LR
   ChooseIdent --> Vandermonde
   Vandermonde --> CentralBinom
   CentralBinom --> BinomUnimodal
+  BinomUnimodal --> Catalan
   Algebra --> GroupHom
   Set --> GroupHom
   Algebra --> RingHom

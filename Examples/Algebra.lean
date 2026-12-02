@@ -256,4 +256,7 @@ example (n : Nat) : Minilib.Binomial.sumN (fun k => Minilib.Binomial.choose n k 
 example (n : Nat) : 4 ^ n ≤ (n + n + 1) * Minilib.Binomial.choose (n + n) n :=
   Minilib.Binomial.four_pow_le_central n
 
+/-- **`(n + 1) ∣ C(2n, n)`**（v1.84）。 -/
+example (n : Nat) : n + 1 ∣ Minilib.Binomial.choose (n + n) n := Minilib.Binomial.succ_dvd_central n
+
 end Examples.Algebra

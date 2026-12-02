@@ -190,3 +190,4 @@
 | v1.81 | **Fibonacci 求和。** **`FibSums`** 新模組——**`sum_fib`**、**`sum_fib_sq`**、**`fib_odd`**（`F₂ₙ₊₁ = Fₙ² + Fₙ₊₁²`）。行數 19,314 → 19,356 |
 | v1.82 | **加權算幾不等式。** **`WeightedAMGM`** 新模組——**`weighted_am_gm`**（`exp(Σ wₖ log aₖ) ≤ Σ wₖ aₖ`）。行數 19,356 → 19,404 |
 | v1.83 | **二項式係數的單峰性。** **`BinomUnimodal`** 新模組——`choose_le_succ`、`choose_le_central_aux`、**`choose_le_central`**、`sumN_le_mul`、**`four_pow_le_central`**（`4ⁿ ≤ (2n + 1)·C(2n, n)`）。行數 19,404 → 19,474 |
+| v1.84 | **Catalan 數是整數。** **`Catalan`** 新模組——`succ_mul_choose_succ`（`(n + 1)C(2n, n + 1) = n·C(2n, n)`）、`catalan`、**`catalan_mul`**、**`succ_dvd_central`**。行數 19,474 → 19,521 |
