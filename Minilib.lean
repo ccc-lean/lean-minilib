@@ -8,6 +8,7 @@ import Minilib.SetTheory
 import Minilib.Finite
 import Minilib.Algebra
 import Minilib.GroupHom
+import Minilib.RingHom
 import Minilib.Polynomial
 import Minilib.Binomial
 import Minilib.Matrix

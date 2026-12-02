@@ -343,6 +343,11 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `NumberTheory.exists_prime_dvd` | `Nat.exists_prime_and_dvd` | |
 | `GroupHom.hom_one`、`hom_inv` | `map_one`、`map_inv` | Mathlib 用 `MonoidHomClass` |
 | `GroupHom.injective_iff_ker` | `MonoidHom.ker_eq_bot_iff` | |
+| `RingHom.IsRingHom` | `RingHom` | Mathlib 是結構（bundled），本庫是謂詞 |
+| `RingHom.ker_isIdeal` | `RingHom.ker` | Mathlib 直接把核定義成 `Ideal` |
+| `RingHom.injective_iff_ker` | `RingHom.injective_iff_ker_eq_bot` | |
+| `RingHom.field_ideal` | `Ideal.eq_bot_or_top` | |
+| `RingHom.field_hom_injective` | `RingHom.injective` | Mathlib 對除環 |
 | `Fn.Bijective` | `Function.Bijective` | 單射、滿射直接用 Lean core 的 `Function.Injective`／`Surjective` |
 | `Fn.bijective_iff_has_inverse` | `Function.bijective_iff_has_inverse` | 同名 |
 | `Fn.preimage_image_of_injective` | `Function.Injective.preimage_image` | |

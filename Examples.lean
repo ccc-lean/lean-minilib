@@ -13,6 +13,7 @@ lake build Examples
 import Examples.Logic
 import Examples.Set
 import Examples.Algebra
+import Examples.RingHom
 import Examples.Calculus
 import Examples.Geometry
 import Examples.ProbStat

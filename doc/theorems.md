@@ -19,28 +19,29 @@
 | 6 | [`Minilib.Finite`](../Minilib/Finite.lean) | 4 |
 | 7 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 87 |
 | 8 | [`Minilib.GroupHom`](../Minilib/GroupHom.lean) | 11 |
-| 9 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
-| 10 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 27 |
-| 11 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 51 |
-| 12 | [`Minilib.Order`](../Minilib/Order.lean) | 100 |
-| 13 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
-| 14 | [`Minilib.Limits`](../Minilib/Limits.lean) | 52 |
-| 15 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 26 |
-| 16 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 27 |
-| 17 | [`Minilib.Convex`](../Minilib/Convex.lean) | 5 |
-| 18 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 26 |
-| 19 | [`Minilib.Series`](../Minilib/Series.lean) | 52 |
-| 20 | [`Minilib.Contraction`](../Minilib/Contraction.lean) | 7 |
-| 21 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
-| 22 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
-| 23 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
-| 24 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
-| 25 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
-| 26 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
-| 27 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 36 |
-| 28 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
+| 9 | [`Minilib.RingHom`](../Minilib/RingHom.lean) | 16 |
+| 10 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
+| 11 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 27 |
+| 12 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 51 |
+| 13 | [`Minilib.Order`](../Minilib/Order.lean) | 100 |
+| 14 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
+| 15 | [`Minilib.Limits`](../Minilib/Limits.lean) | 52 |
+| 16 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 26 |
+| 17 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 27 |
+| 18 | [`Minilib.Convex`](../Minilib/Convex.lean) | 5 |
+| 19 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 26 |
+| 20 | [`Minilib.Series`](../Minilib/Series.lean) | 52 |
+| 21 | [`Minilib.Contraction`](../Minilib/Contraction.lean) | 7 |
+| 22 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
+| 23 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
+| 24 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
+| 25 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
+| 26 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
+| 27 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
+| 28 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 36 |
+| 29 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
 
-統計：定理 819、定義 115、類別 8、結構 1、實例 23、公理 4。
+統計：定理 831、定義 119、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -496,7 +497,40 @@
 
 ---
 
-## 9. Minilib.Polynomial
+## 9. Minilib.RingHom
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `RingHom.IsRingHom` | 定義 | 環同態：保加法、乘法與 `1`。 |
+| **`RingHom.hom_zero`** | 定理 | **環同態保 `0`**。 |
+| **`RingHom.hom_neg`** | 定理 | **環同態保負元**：`f(−a) = −f(a)`。 |
+| `RingHom.hom_sub` | 定理 | 環同態保減法。 |
+| `RingHom.isRingHom_comp` | 定理 | 環同態的合成是環同態。 |
+| `RingHom.ker` | 定義 | 核：被送到 `0` 的元素。 |
+| **`RingHom.injective_iff_ker`** | 定理 | **環同態是單射 ⇔ 核只有 `0`**。 |
+
+### 理想（交換環）
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `RingHom.IsIdeal` | 定義 | 理想：含 `0`、對加法封閉、吸收乘法。 |
+| `RingHom.ideal_neg` | 定理 | 理想對負元封閉：`−a = (−1)·a`。 |
+| **`RingHom.ker_isIdeal`** | 定理 | **核是理想**。 |
+| `RingHom.span` | 定義 | 主理想 `(a) = {r·a}`。 |
+| **`RingHom.span_isIdeal`** | 定理 | **主理想是理想**，且含 `a`。 |
+| `RingHom.ideal_eq_univ` | 定理 | 含 `1` 的理想是整個環。 |
+| **`RingHom.isIdeal_inter`** | 定理 | **理想的交集是理想**。 |
+
+### 域的理想與同態
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`RingHom.field_ideal`** | 定理 | **域只有平凡理想**：理想含非零元素 ⇒ 是整個域。 |
+| **`RingHom.field_hom_injective`** | 定理 | **從域出發的環同態必是單射**：`f a = 0`、`a ≠ 0` ⇒ `1 = f(a·a⁻¹) = 0`，矛盾。 |
+
+---
+
+## 10. Minilib.Polynomial
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -539,7 +573,7 @@
 
 ---
 
-## 10. Minilib.Binomial
+## 11. Minilib.Binomial
 
 ### 二項式係數
 
@@ -595,7 +629,7 @@
 
 ---
 
-## 11. Minilib.Matrix
+## 12. Minilib.Matrix
 
 ### 對 `Fin n` 的有限和
 
@@ -675,7 +709,7 @@
 
 ---
 
-## 12. Minilib.Order
+## 13. Minilib.Order
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -812,7 +846,7 @@
 
 ---
 
-## 13. Minilib.Real
+## 14. Minilib.Real
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -861,7 +895,7 @@
 
 ---
 
-## 14. Minilib.Limits
+## 15. Minilib.Limits
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -940,7 +974,7 @@
 
 ---
 
-## 15. Minilib.RealAnalysis
+## 16. Minilib.RealAnalysis
 
 ### 中間值定理（Real，第 6 步）
 
@@ -1010,7 +1044,7 @@
 
 ---
 
-## 16. Minilib.Sqrt
+## 17. Minilib.Sqrt
 
 ### 非負數的平方比較（泛型有序域）
 
@@ -1066,7 +1100,7 @@
 
 ---
 
-## 17. Minilib.Convex
+## 18. Minilib.Convex
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1078,7 +1112,7 @@
 
 ---
 
-## 18. Minilib.Sequence
+## 19. Minilib.Sequence
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1126,7 +1160,7 @@
 
 ---
 
-## 19. Minilib.Series
+## 20. Minilib.Series
 
 ### 數列的兩個序性質
 
@@ -1212,7 +1246,7 @@
 
 ---
 
-## 20. Minilib.Contraction
+## 21. Minilib.Contraction
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1226,7 +1260,7 @@
 
 ---
 
-## 21. Minilib.PolyCalculus
+## 22. Minilib.PolyCalculus
 
 ### 連續與導數
 
@@ -1259,7 +1293,7 @@
 
 ---
 
-## 22. Minilib.Geometry
+## 23. Minilib.Geometry
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1346,7 +1380,7 @@
 
 ---
 
-## 23. Minilib.VectorCalculus
+## 24. Minilib.VectorCalculus
 
 ### 平面曲線
 
@@ -1401,7 +1435,7 @@
 
 ---
 
-## 24. Minilib.FDeriv
+## 25. Minilib.FDeriv
 
 ### 一維輔助：導數 ⇔ 線性誤差界
 
@@ -1459,7 +1493,7 @@
 
 ---
 
-## 25. Minilib.Prob
+## 26. Minilib.Prob
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1500,7 +1534,7 @@
 
 ---
 
-## 26. Minilib.Stats
+## 27. Minilib.Stats
 
 ### 有限統計
 
@@ -1532,7 +1566,7 @@
 
 ---
 
-## 27. Minilib.DiscreteProb
+## 28. Minilib.DiscreteProb
 
 ### 均勻分佈：`ProbSpace` 公理的具體模型
 
@@ -1597,7 +1631,7 @@
 
 ---
 
-## 28. Minilib.Complex
+## 29. Minilib.Complex
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
