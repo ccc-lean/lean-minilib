@@ -86,9 +86,7 @@ theorem det_update_row : ∀ (n : Nat) (A : Mat n R) (r : Fin n) (c : R) (u v : 
         = c * (npow (-1 : R) j.val * ((if (0 : Fin (n + 1)) = 0 then u else A 0) j * det n (minor _ j)))
           + npow (-1 : R) j.val * ((if (0 : Fin (n + 1)) = 0 then v else A 0) j * det n (minor _ j))
       rw [ite_eq_left rfl, ite_eq_left rfl, ite_eq_left rfl, hm, hm, hm]
-      generalize det n (minor A j) = M
-      generalize npow (-1 : R) j.val = s
-      ring_ac
+      grind
     | succ r =>
       -- 改第 `r + 1` 列：第 0 列不變，子式改第 `r` 列
       have h0 : ∀ w : Fin (n + 1) → R, updateRow A r.succ w 0 = A 0 := fun w => by
@@ -107,20 +105,15 @@ theorem det_update_row : ∀ (n : Nat) (A : Mat n R) (r : Fin n) (c : R) (u v : 
           + npow (-1 : R) j.val * (updateRow A r.succ v 0 j * det n (minor (updateRow A r.succ v) j))
       rw [h0, h0, h0, hm, hm, hm,
         det_update_row n (minor A j) r c (fun k => u (skip j k)) (fun k => v (skip j k))]
-      generalize det n (updateRow (minor A j) r fun k => u (skip j k)) = X
-      generalize det n (updateRow (minor A j) r fun k => v (skip j k)) = Y
-      generalize npow (-1 : R) j.val = s
-      ring_ac
+      grind
 
 /-- **有一列為零 ⇒ 行列式為零**。 -/
 theorem det_zero_row (n : Nat) (A : Mat n R) (r : Fin n) : det n (updateRow A r (fun _ => 0)) = 0 := by
   have h := det_update_row n A r 1 (fun _ => 0) (fun _ => 0)
   have e : (fun k : Fin n => (1 : R) * (fun _ => (0 : R)) k + (fun _ => (0 : R)) k) = fun _ => 0 := by
     funext k; show (1 : R) * 0 + 0 = 0; rw [mul_zero, add_zero]
-  rw [e, Ring.one_mul] at h
-  have := congrArg (· + -det n (updateRow A r fun _ => 0)) h
-  simp only at this
-  rwa [add_right_neg, add_assoc, add_right_neg, add_zero, eq_comm] at this
+  rw [e] at h
+  grind
 
 /-! ## 三角矩陣 -/
 
@@ -161,6 +154,14 @@ theorem det_one (n : Nat) : det n (one : Mat n R) = 1 := by
 
 /-! ## 與小維度公式一致 -/
 
+theorem npow_neg_one_zero : npow (-1 : R) 0 = 1 := rfl
+
+theorem npow_neg_one_one : npow (-1 : R) 1 = -1 := by
+  show (1 : R) * (-1) = -1; grind
+
+theorem npow_neg_one_two : npow (-1 : R) 2 = 1 := by
+  show (1 : R) * (-1) * (-1) = 1; grind
+
 theorem det_two (A : Mat 2 R) : det 2 A = det2 A := by
   show sumFin 2 _ = A 0 0 * A 1 1 - A 0 1 * A 1 0
   rw [sumFin_two]
@@ -168,12 +169,8 @@ theorem det_two (A : Mat 2 R) : det 2 A = det2 A := by
     + npow (-1 : R) 1 * (A 0 1 * (0 + npow (-1 : R) 0 * (A 1 (skip 1 0) * 1))) = _
   have h1 : skip (0 : Fin 2) 0 = 1 := rfl
   have h2 : skip (1 : Fin 2) 0 = 0 := rfl
-  rw [h1, h2]
-  show One.one * (A 0 0 * (0 + One.one * (A 1 1 * 1)))
-    + One.one * (-1) * (A 0 1 * (0 + One.one * (A 1 0 * 1))) = _
-  generalize A 0 0 = a; generalize A 0 1 = b; generalize A 1 0 = c; generalize A 1 1 = d
-  show (1 : R) * (a * (0 + 1 * (d * 1))) + 1 * (-1) * (b * (0 + 1 * (c * 1))) = a * d - b * c
-  ring_ac
+  rw [h1, h2, npow_neg_one_zero, npow_neg_one_one]
+  grind
 
 /-! ## 第一行為零、上三角、列的縮放 -/
 
@@ -231,11 +228,6 @@ theorem det_scale_row (n : Nat) (A : Mat n R) (r : Fin n) (c : R) (u : Fin n →
   congr 2; funext k; exact (add_zero _).symm
 
 theorem det_three (A : Mat 3 R) : det 3 A = det3 A := by
-  have n0 : npow (-1 : R) 0 = 1 := rfl
-  have n1 : npow (-1 : R) 1 = -1 := by show One.one * (-1) = -1; exact Ring.one_mul _
-  have n2 : npow (-1 : R) 2 = 1 := by
-    show One.one * (-1) * (-1) = (1 : R)
-    rw [show (One.one : R) = 1 from rfl, Ring.one_mul, neg_mul, Ring.one_mul, neg_neg]
   show ((0 + npow (-1 : R) 0 * (A 0 0 * ((0 + npow (-1 : R) 0 * (A 1 1 * (0 + npow (-1 : R) 0 * (A 2 2 * 1))))
         + npow (-1 : R) 1 * (A 1 2 * (0 + npow (-1 : R) 0 * (A 2 1 * 1))))))
       + npow (-1 : R) 1 * (A 0 1 * ((0 + npow (-1 : R) 0 * (A 1 0 * (0 + npow (-1 : R) 0 * (A 2 2 * 1))))
@@ -243,12 +235,10 @@ theorem det_three (A : Mat 3 R) : det 3 A = det3 A := by
       + npow (-1 : R) 2 * (A 0 2 * ((0 + npow (-1 : R) 0 * (A 1 0 * (0 + npow (-1 : R) 0 * (A 2 1 * 1))))
         + npow (-1 : R) 1 * (A 1 1 * (0 + npow (-1 : R) 0 * (A 2 0 * 1)))))
     = det3 A
-  rw [n0, n1, n2]
+  rw [npow_neg_one_zero, npow_neg_one_one, npow_neg_one_two]
   unfold det3
-  generalize A 0 0 = a; generalize A 0 1 = b; generalize A 0 2 = c
-  generalize A 1 0 = d; generalize A 1 1 = e; generalize A 1 2 = f
-  generalize A 2 0 = g; generalize A 2 1 = h; generalize A 2 2 = i
-  ring_ac
+  grind
+
 end Matrix
 
 end Minilib

@@ -78,7 +78,7 @@ flowchart LR
   GroupHom --> FiniteGroup
   NumberTheory --> FiniteGroup
   Set --> RingHom
-  Algebra --> Matrix
+  Grind --> Matrix
   Matrix --> Det
   Algebra --> Order
   Order --> Grind

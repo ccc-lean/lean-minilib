@@ -25,7 +25,7 @@
 | 12 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
 | 13 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 29 |
 | 14 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 64 |
-| 15 | [`Minilib.Det`](../Minilib/Det.lean) | 16 |
+| 15 | [`Minilib.Det`](../Minilib/Det.lean) | 19 |
 | 16 | [`Minilib.Order`](../Minilib/Order.lean) | 100 |
 | 17 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
 | 18 | [`Minilib.Limits`](../Minilib/Limits.lean) | 53 |
@@ -50,7 +50,7 @@
 | 37 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 45 |
 | 38 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
 
-統計：定理 1001、定義 157、類別 8、結構 1、實例 27、公理 4。
+統計：定理 1004、定義 157、類別 8、結構 1、實例 27、公理 4。
 
 ---
 
@@ -811,7 +811,7 @@
 | **`Matrix.detRows_lc_mid`** | 定理 | **多線性**（第二列）：交換到第一列再換回來。 |
 | **`Matrix.detRows_lc_right`** | 定理 | **多線性**（第三列）。 |
 | `Matrix.mul_row` | 定理 | `AB` 的第 `i` 列是 `B` 各列以 `A` 的第 `i` 列為係數的線性組合。 |
-| **`Matrix.det3_mul`** | 定理 | **3×3 行列式乘法性**：`det(AB) = det A · det B`。 把 `AB` 的每一列寫成 `B` 各列的線性組合，用多線性展開成 27 項； 兩列相同的 21 項為 0，其餘 6 項依排列的正負號化成 `± det B`。 |
+| **`Matrix.det3_mul`** | 定理 | **3×3 行列式乘法性**：`det(AB) = det A · det B`。 v1.2 起直接展開（約 288 項）交給 `grind`；結構化的證法（多線性展開成 27 項、 兩列相同的 21 項為 0）見上方的 `detRows` 引理，一般 `n` 的版本見 `Det`。 |
 | **`Matrix.mul_inv2`** | 定理 | **2×2 反矩陣**（域上）：`det A ≠ 0` ⇒ `A · (det A)⁻¹·adj(A) = I`。 |
 | `Matrix.cramer2` | 定理 | 2×2 Cramer：`ax + by = e`、`cx + dy = f`、`D = ad − bc ≠ 0` ⇒ `x = (ed − bf)/D`、`y = (af − ec)/D` 是解。 |
 | `Matrix.cramer2_unique` | 定理 | 解唯一：`ax + by = e`、`cx + dy = f` ⇒ `x·D = ed − bf`、`y·D = af − ec`。 |
@@ -855,6 +855,9 @@
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
+| `Matrix.npow_neg_one_zero` | 定理 |  |
+| `Matrix.npow_neg_one_one` | 定理 |  |
+| `Matrix.npow_neg_one_two` | 定理 |  |
 | `Matrix.det_two` | 定理 |  |
 
 ### 第一行為零、上三角、列的縮放

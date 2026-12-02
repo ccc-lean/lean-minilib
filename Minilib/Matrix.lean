@@ -1,7 +1,7 @@
 /-
 # Minilib.Matrix
 
-任意交換環 `R` 上的 **n×n 矩陣** `Mat n R := Fin n → Fin n → R`。**本層零公理**，只依賴 `Algebra`。
+任意交換環 `R` 上的 **n×n 矩陣** `Mat n R := Fin n → Fin n → R`。**本層零公理**。
 
 - 對 `Fin n` 的有限和 `sumFin`（由 core 的 `Fin.castSucc`／`Fin.last` 遞迴）：
   線性、可交換求和順序（`sumFin_comm`）、指示和（`sumFin_ite`）。
@@ -11,13 +11,15 @@
   **反矩陣** `mul_inv2`（域上、`det ≠ 0`）、`det Aᵀ = det A`、**Cayley–Hamilton** `cayley_hamilton2`；3×3 的 Sarrus 公式 `det3` 與 `det3_transpose`。
 - **2×2 Cramer 法則**（v0.81）`cramer2`：`D = ad − bc ≠ 0` ⇒ `x = (ed − bf)/D`、`y = (af − ec)/D` 是解；
   `cramer2_unique`：任何解都滿足 `xD = ed − bf`、`yD = af − ec`。
-- **3×3 行列式乘法性**（v0.85）`det3_mul`：直接展開（約 288 項）會讓 `ring_ac` 逾時，
-  改證列的**多線性**（`detRows_lc_left` 等）與**交錯性**（兩列相同為 0、交換兩列變號），
-  再把 `AB` 的每列寫成 `B` 各列的線性組合展開成 27 項——一般行列式理論的試點。
-  一般 `n` 的行列式需要排列與交錯多線性理論，暫不做（見 `doc/roadmap.md`）。
+- **3×3 行列式乘法性**（v0.85）`det3_mul`；列的**多線性**（`detRows_lc_left` 等）與
+  **交錯性**（兩列相同為 0、交換兩列變號）——一般行列式理論（`Det`）的試點。
+  v1.2 起這些恆等式都以 `simp only [...]; grind` 直接展開證明（v0.85 時 `ring_ac` 會逾時，
+  才改走多線性的結構化證明）。
+
+依賴 `Grind`（v1.2 起，因而也依賴 `Order`；`grind` 只用到其中的環橋接）。
 -/
 
-import Minilib.Algebra
+import Minilib.Grind
 
 set_option autoImplicit false
 
@@ -44,7 +46,7 @@ theorem sumFin_add (n : Nat) (f g : Fin n → R) :
     show sumFin n (fun i => f i.castSucc + g i.castSucc) + (f (Fin.last n) + g (Fin.last n))
       = sumFin n (fun i => f i.castSucc) + f (Fin.last n)
         + (sumFin n (fun i => g i.castSucc) + g (Fin.last n))
-    rw [ih]; ring_ac
+    rw [ih]; grind
 
 theorem mul_sumFin (n : Nat) (c : R) (f : Fin n → R) :
     c * sumFin n f = sumFin n (fun i => c * f i) := by
@@ -92,33 +94,11 @@ theorem sumFin_ite (n : Nat) (i : Fin n) (x : Fin n → R) :
   | succ n ih =>
     show sumFin n (fun k => if i = k.castSucc then x k.castSucc else 0)
       + (if i = Fin.last n then x (Fin.last n) else 0) = x i
-    cases Nat.lt_or_ge i.val n with
-    | inl hlt =>
-      -- `i = castSucc i'`
-      have hi : i = (⟨i.val, hlt⟩ : Fin n).castSucc := Fin.ext rfl
-      have hne : i ≠ Fin.last n := fun h => by
-        have := congrArg Fin.val h; simp at this; omega
-      rw [ite_eq_right hne, add_zero]
-      have hfun : (fun k : Fin n => if i = k.castSucc then x k.castSucc else 0)
-          = (fun k : Fin n => if (⟨i.val, hlt⟩ : Fin n) = k then x k.castSucc else 0) := by
-        funext k
-        have hiff : (i = k.castSucc) ↔ ((⟨i.val, hlt⟩ : Fin n) = k) := by
-          constructor
-          · intro h; apply Fin.ext; have := congrArg Fin.val h; simpa using this
-          · intro h; apply Fin.ext; rw [← h]; rfl
-        by_cases h : i = k.castSucc
-        · rw [ite_eq_left h, ite_eq_left (hiff.mp h)]
-        · rw [ite_eq_right h, ite_eq_right (fun h' => h (hiff.mpr h'))]
-      rw [hfun, ih ⟨i.val, hlt⟩ (fun k => x k.castSucc), ← hi]
-    | inr hge =>
-      have hi : i = Fin.last n := Fin.ext (by have := i.isLt; simp; omega)
-      rw [ite_eq_left hi, ← hi]
-      have hz : (fun k : Fin n => if i = k.castSucc then x k.castSucc else 0) = fun _ => 0 := by
-        funext k
-        have hne : i ≠ k.castSucc := fun h => by
-          have := congrArg Fin.val h; simp at this; have := k.isLt; omega
-        rw [ite_eq_right hne]
-      rw [hz, sumFin_zero, zero_add]
+    have hl : ∀ k : Fin n, Fin.last n ≠ k.castSucc := fun k h =>
+      absurd (h ▸ Fin.castSucc_lt_last k) (Fin.lt_irrefl _)
+    induction i using Fin.lastCases with
+    | last => simp only [hl, ite_false, ite_true, sumFin_zero]; grind
+    | cast i => simp only [Fin.castSucc_inj, (hl i).symm, ite_false, ih]; grind
 
 /-! ## 矩陣與其運算 -/
 
@@ -189,11 +169,7 @@ theorem one_mul (A : Mat n R) : one * A = A := by
   apply ext; intro i j
   rw [mul_apply]
   have h : (fun k => one i k * A k j) = (fun k => if i = k then A k j else 0) := by
-    funext k
-    show (if i = k then 1 else 0) * A k j = _
-    by_cases hik : i = k
-    · rw [ite_eq_left hik, ite_eq_left hik, Ring.one_mul]
-    · rw [ite_eq_right hik, ite_eq_right hik, zero_mul]
+    funext k; show (if i = k then 1 else 0) * A k j = _; split <;> grind
   rw [h, sumFin_ite]
 
 /-- **`AI = A`**。 -/
@@ -201,11 +177,7 @@ theorem mul_one (A : Mat n R) : A * one = A := by
   apply ext; intro i j
   rw [mul_apply]
   have h : (fun k => A i k * one k j) = (fun k => if j = k then A i k else 0) := by
-    funext k
-    show A i k * (if k = j then 1 else 0) = _
-    by_cases hkj : k = j
-    · rw [ite_eq_left hkj, ite_eq_left hkj.symm, Ring.mul_one]
-    · rw [ite_eq_right hkj, ite_eq_right (fun h => hkj h.symm), mul_zero]
+    funext k; show A i k * (if k = j then 1 else 0) = _; split <;> split <;> grind
   rw [h, sumFin_ite]
 
 omit [CommRing R] in
@@ -230,7 +202,7 @@ theorem mul_smul (c : R) (A B : Mat n R) : A * smul c B = smul c (A * B) := by
   apply ext; intro i j
   show sumFin n (fun k => A i k * (c * B k j)) = c * sumFin n (fun k => A i k * B k j)
   rw [mul_sumFin]
-  apply sumFin_congr; intro k; ring_ac
+  apply sumFin_congr; intro k; grind
 
 /-- `c(dA) = (cd)A`。 -/
 theorem smul_smul (c d : R) (A : Mat n R) : smul c (smul d A) = smul (c * d) A :=
@@ -280,26 +252,11 @@ def det2 (A : Mat 2 R) : R := A 0 0 * A 1 1 - A 0 1 * A 1 0
 
 /-- **2×2 行列式乘法性**：`det(AB) = det A · det B`。 -/
 theorem det2_mul (A B : Mat 2 R) : det2 (A * B) = det2 A * det2 B := by
-  show (A * B) 0 0 * (A * B) 1 1 - (A * B) 0 1 * (A * B) 1 0 = _
-  rw [mul_apply, mul_apply, mul_apply, mul_apply, sumFin_two, sumFin_two, sumFin_two, sumFin_two]
-  show _ = (A 0 0 * A 1 1 - A 0 1 * A 1 0) * (B 0 0 * B 1 1 - B 0 1 * B 1 0)
-  -- 先把八個元素換成變數，讓 `ring_ac` 只比較變數
-  generalize A 0 0 = a
-  generalize A 0 1 = b
-  generalize A 1 0 = c
-  generalize A 1 1 = d
-  generalize B 0 0 = e
-  generalize B 0 1 = f
-  generalize B 1 0 = g
-  generalize B 1 1 = h
-  ring_ac_cancel (a * c * e * f + b * d * g * h)
+  simp only [det2, mul_apply, sumFin_two]; grind
 
 /-- `det I = 1`。 -/
 theorem det2_one : det2 (one : Mat 2 R) = 1 := by
-  show (if (0 : Fin 2) = 0 then (1 : R) else 0) * (if (1 : Fin 2) = 1 then 1 else 0)
-    - (if (0 : Fin 2) = 1 then 1 else 0) * (if (1 : Fin 2) = 0 then 1 else 0) = 1
-  rw [ite_eq_left rfl, ite_eq_left rfl, ite_eq_right (by decide), ite_eq_right (by decide),
-    Ring.one_mul, zero_mul, sub_zero]
+  simp [det2, one]; grind
 
 /-- 2×2 伴隨矩陣 `[[d, −b], [−c, a]]`。 -/
 def adj2 (A : Mat 2 R) : Mat 2 R := fun i j =>
@@ -309,46 +266,17 @@ def adj2 (A : Mat 2 R) : Mat 2 R := fun i j =>
 theorem mul_adj2 (A : Mat 2 R) : A * adj2 A = smul (det2 A) one := by
   apply ext; intro i j
   rw [mul_apply, sumFin_two]
-  show A i 0 * adj2 A 0 j + A i 1 * adj2 A 1 j = det2 A * (if i = j then 1 else 0)
-  have h00 : adj2 A 0 0 = A 1 1 := by
-    show (if (0 : Fin 2) = 0 then _ else _) = _; rw [ite_eq_left rfl, ite_eq_left rfl]
-  have h01 : adj2 A 0 1 = -A 0 1 := by
-    show (if (0 : Fin 2) = 0 then _ else _) = _
-    rw [ite_eq_left rfl, ite_eq_right (by decide)]
-  have h10 : adj2 A 1 0 = -A 1 0 := by
-    show (if (1 : Fin 2) = 0 then _ else _) = _
-    rw [ite_eq_right (by decide), ite_eq_left rfl]
-  have h11 : adj2 A 1 1 = A 0 0 := by
-    show (if (1 : Fin 2) = 0 then _ else _) = _
-    rw [ite_eq_right (by decide), ite_eq_right (by decide)]
-  unfold det2
-  rcases fin2_cases i with rfl | rfl <;> rcases fin2_cases j with rfl | rfl
-  · rw [h00, h10, ite_eq_left rfl, Ring.mul_one]; ring_ac
-  · rw [h01, h11, ite_eq_right (by decide), mul_zero]; ring_ac_cancel (A 0 0 * A 0 1)
-  · rw [h00, h10, ite_eq_right (by decide), mul_zero]; ring_ac_cancel (A 1 0 * A 1 1)
-  · rw [h01, h11, ite_eq_left rfl, Ring.mul_one]; ring_ac
+  rcases fin2_cases i with rfl | rfl <;> rcases fin2_cases j with rfl | rfl <;>
+    simp [adj2, det2, smul, one] <;> grind
 
 /-- **2×2 Cayley–Hamilton 定理**：`A² + det(A)·I = tr(A)·A`（即 `A² − tr(A)A + det(A)I = 0`）。 -/
 theorem cayley_hamilton2 (A : Mat 2 R) : A * A + smul (det2 A) one = smul (trace A) A := by
   apply ext; intro i j
   rw [add_apply, mul_apply, sumFin_two]
-  show A i 0 * A 0 j + A i 1 * A 1 j + det2 A * (if i = j then 1 else 0)
-    = sumFin 2 (fun k => A k k) * A i j
+  show _ + det2 A * (if i = j then 1 else 0) = sumFin 2 (fun k => A k k) * A i j
   rw [sumFin_two]
-  unfold det2
-  rcases fin2_cases i with rfl | rfl <;> rcases fin2_cases j with rfl | rfl
-  · rw [ite_eq_left rfl, Ring.mul_one]
-    generalize A 0 0 = a; generalize A 0 1 = b; generalize A 1 0 = c; generalize A 1 1 = d
-    ring_ac_cancel (b * c)
-  · rw [ite_eq_right (by decide), mul_zero, add_zero]
-    generalize A 0 0 = a; generalize A 0 1 = b; generalize A 1 1 = d
-    ring_ac
-  · rw [ite_eq_right (by decide), mul_zero, add_zero]
-    generalize A 0 0 = a; generalize A 1 0 = c; generalize A 1 1 = d
-    ring_ac
-  · rw [ite_eq_left rfl, Ring.mul_one]
-    generalize A 0 0 = a; generalize A 0 1 = b; generalize A 1 0 = c; generalize A 1 1 = d
-    ring_ac_cancel (b * c)
+  rcases fin2_cases i with rfl | rfl <;> rcases fin2_cases j with rfl | rfl <;>
+    simp [det2] <;> grind
 
 /-- 3×3 行列式（Sarrus 公式）。 -/
 def det3 (A : Mat 3 R) : R :=
@@ -358,15 +286,11 @@ def det3 (A : Mat 3 R) : R :=
 
 /-- **`det Aᵀ = det A`**（3×3）。 -/
 theorem det3_transpose (A : Mat 3 R) : det3 (transpose A) = det3 A := by
-  show A 0 0 * (A 1 1 * A 2 2 - A 2 1 * A 1 2) - A 1 0 * (A 0 1 * A 2 2 - A 2 1 * A 0 2)
-    + A 2 0 * (A 0 1 * A 1 2 - A 1 1 * A 0 2) = det3 A
-  unfold det3
-  ring_ac
+  simp only [det3, transpose]; grind
 
 /-- `det Aᵀ = det A`（2×2）。 -/
 theorem det2_transpose (A : Mat 2 R) : det2 (transpose A) = det2 A := by
-  show A 0 0 * A 1 1 - A 1 0 * A 0 1 = A 0 0 * A 1 1 - A 0 1 * A 1 0
-  ring_ac
+  simp only [det2, transpose]; grind
 
 /-! ## 3×3 行列式的乘法性：多線性＋交錯性 -/
 
@@ -382,48 +306,34 @@ def lc3 (a b c : R) (x y z : Fin 3 → R) : Fin 3 → R := fun j => a * x j + b 
 /-- **多線性**（第一列）：把三個 2×2 子式當成常數，只剩一次式。 -/
 theorem detRows_lc_left (a b c : R) (x y z v w : Fin 3 → R) :
     detRows (lc3 a b c x y z) v w = a * detRows x v w + b * detRows y v w + c * detRows z v w := by
-  show (a * x 0 + b * y 0 + c * z 0) * (v 1 * w 2 - v 2 * w 1)
-      - (a * x 1 + b * y 1 + c * z 1) * (v 0 * w 2 - v 2 * w 0)
-      + (a * x 2 + b * y 2 + c * z 2) * (v 0 * w 1 - v 1 * w 0) = _
-  unfold detRows
-  generalize v 1 * w 2 - v 2 * w 1 = m0
-  generalize v 0 * w 2 - v 2 * w 0 = m1
-  generalize v 0 * w 1 - v 1 * w 0 = m2
-  generalize x 0 = x0; generalize x 1 = x1; generalize x 2 = x2
-  generalize y 0 = y0; generalize y 1 = y1; generalize y 2 = y2
-  generalize z 0 = z0; generalize z 1 = z1; generalize z 2 = z2
-  ring_ac
+  simp only [detRows, lc3]; grind
 
 /-- **交錯性**：兩列相同 ⇒ 行列式為 0。 -/
 theorem detRows_self_left (u w : Fin 3 → R) : detRows u u w = 0 := by
-  unfold detRows; ring_ac_cancel (u 0 * u 1 * w 2 + u 0 * u 2 * w 1 + u 1 * u 2 * w 0)
+  unfold detRows; grind
 
 theorem detRows_self_right (u v : Fin 3 → R) : detRows u v v = 0 := by
-  unfold detRows; ring_ac_cancel (u 0 * v 1 * v 2 + u 1 * v 0 * v 2 + u 2 * v 0 * v 1)
+  unfold detRows; grind
 
 theorem detRows_self_outer (u v : Fin 3 → R) : detRows u v u = 0 := by
-  unfold detRows; ring_ac_cancel (u 0 * u 2 * v 1 + u 0 * u 1 * v 2 + u 1 * u 2 * v 0)
+  unfold detRows; grind
 
 /-- 交換兩列變號。 -/
 theorem detRows_swap_left (u v w : Fin 3 → R) : detRows v u w = -detRows u v w := by
-  unfold detRows; ring_ac
+  unfold detRows; grind
 
 theorem detRows_swap_right (u v w : Fin 3 → R) : detRows u w v = -detRows u v w := by
-  unfold detRows; ring_ac
+  unfold detRows; grind
 
 /-- **多線性**（第二列）：交換到第一列再換回來。 -/
 theorem detRows_lc_mid (a b c : R) (u x y z w : Fin 3 → R) :
     detRows u (lc3 a b c x y z) w = a * detRows u x w + b * detRows u y w + c * detRows u z w := by
-  rw [detRows_swap_left, detRows_lc_left, detRows_swap_left x, detRows_swap_left y,
-    detRows_swap_left z]
-  ring_ac
+  simp only [detRows, lc3]; grind
 
 /-- **多線性**（第三列）。 -/
 theorem detRows_lc_right (a b c : R) (u v x y z : Fin 3 → R) :
     detRows u v (lc3 a b c x y z) = a * detRows u v x + b * detRows u v y + c * detRows u v z := by
-  rw [detRows_swap_right, detRows_lc_mid, detRows_swap_right u x, detRows_swap_right u y,
-    detRows_swap_right u z]
-  ring_ac
+  simp only [detRows, lc3]; grind
 
 /-- `AB` 的第 `i` 列是 `B` 各列以 `A` 的第 `i` 列為係數的線性組合。 -/
 theorem mul_row (A B : Mat 3 R) (i : Fin 3) : (A * B) i = lc3 (A i 0) (A i 1) (A i 2) (B 0) (B 1) (B 2) := by
@@ -431,27 +341,10 @@ theorem mul_row (A B : Mat 3 R) (i : Fin 3) : (A * B) i = lc3 (A i 0) (A i 1) (A
   rw [mul_apply, sumFin_three]; rfl
 
 /-- **3×3 行列式乘法性**：`det(AB) = det A · det B`。
-    把 `AB` 的每一列寫成 `B` 各列的線性組合，用多線性展開成 27 項；
-    兩列相同的 21 項為 0，其餘 6 項依排列的正負號化成 `± det B`。 -/
+    v1.2 起直接展開（約 288 項）交給 `grind`；結構化的證法（多線性展開成 27 項、
+    兩列相同的 21 項為 0）見上方的 `detRows` 引理，一般 `n` 的版本見 `Det`。 -/
 theorem det3_mul (A B : Mat 3 R) : det3 (A * B) = det3 A * det3 B := by
-  rw [det3_eq_detRows, mul_row, mul_row, mul_row]
-  simp only [detRows_lc_left, detRows_lc_mid, detRows_lc_right,
-    detRows_self_left, detRows_self_right, detRows_self_outer, mul_zero, add_zero, zero_add]
-  have p1 : detRows (B 0) (B 2) (B 1) = -detRows (B 0) (B 1) (B 2) := detRows_swap_right _ _ _
-  have p2 : detRows (B 1) (B 0) (B 2) = -detRows (B 0) (B 1) (B 2) := detRows_swap_left _ _ _
-  have p3 : detRows (B 1) (B 2) (B 0) = detRows (B 0) (B 1) (B 2) := by
-    rw [detRows_swap_right, detRows_swap_left, detRows_swap_right, neg_neg]
-  have p4 : detRows (B 2) (B 0) (B 1) = detRows (B 0) (B 1) (B 2) := by
-    rw [detRows_swap_left, detRows_swap_right, detRows_swap_left, neg_neg]
-  have p5 : detRows (B 2) (B 1) (B 0) = -detRows (B 0) (B 1) (B 2) := by
-    rw [detRows_swap_left, detRows_swap_right, detRows_swap_left, detRows_swap_right, neg_neg]
-  rw [p1, p2, p3, p4, p5, ← det3_eq_detRows B, det3_eq_detRows A]
-  generalize det3 B = d
-  unfold detRows
-  generalize A 0 0 = a00; generalize A 0 1 = a01; generalize A 0 2 = a02
-  generalize A 1 0 = a10; generalize A 1 1 = a11; generalize A 1 2 = a12
-  generalize A 2 0 = a20; generalize A 2 1 = a21; generalize A 2 2 = a22
-  ring_ac
+  simp only [det3, mul_apply, sumFin_three]; grind
 
 /-- **2×2 反矩陣**（域上）：`det A ≠ 0` ⇒ `A · (det A)⁻¹·adj(A) = I`。 -/
 theorem mul_inv2 {F : Type} [Field F] (A : Mat 2 F) (h : det2 A ≠ 0) :
@@ -463,11 +356,9 @@ theorem cramer2 {F : Type} [Field F] (a b c d e f : F) (h : a * d - b * c ≠ 0)
     a * ((e * d - b * f) * Field.inv (a * d - b * c)) + b * ((a * f - e * c) * Field.inv (a * d - b * c)) = e ∧
     c * ((e * d - b * f) * Field.inv (a * d - b * c)) + d * ((a * f - e * c) * Field.inv (a * d - b * c)) = f := by
   have key : ∀ (p q X Y t : F), p * (X * t) + q * (Y * t) = (p * X + q * Y) * t := by
-    intro p q X Y t; ring_ac
-  have h1 : a * (e * d - b * f) + b * (a * f - e * c) = e * (a * d - b * c) := by
-    ring_ac_cancel (a * b * f)
-  have h2 : c * (e * d - b * f) + d * (a * f - e * c) = f * (a * d - b * c) := by
-    ring_ac_cancel (c * d * e)
+    intro p q X Y t; grind
+  have h1 : a * (e * d - b * f) + b * (a * f - e * c) = e * (a * d - b * c) := by grind
+  have h2 : c * (e * d - b * f) + d * (a * f - e * c) = f * (a * d - b * c) := by grind
   refine ⟨?_, ?_⟩
   · rw [key, h1, Ring.mul_assoc, Field.mul_inv_cancel _ h, Ring.mul_one]
   · rw [key, h2, Ring.mul_assoc, Field.mul_inv_cancel _ h, Ring.mul_one]
@@ -477,9 +368,7 @@ theorem cramer2_unique {F : Type} [Field F] (a b c d e f x y : F)
     (h1 : a * x + b * y = e) (h2 : c * x + d * y = f) :
     x * (a * d - b * c) = e * d - b * f ∧ y * (a * d - b * c) = a * f - e * c := by
   subst h1 h2
-  refine ⟨?_, ?_⟩
-  · ring_ac_cancel_left (b * d * y)
-  · ring_ac_cancel_left (a * c * x)
+  constructor <;> grind
 
 end Matrix
 
