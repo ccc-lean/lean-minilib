@@ -126,4 +126,7 @@ example (x : Minilib.Real) (n : Nat) (hn : 0 < n)
     Minilib.npow (1 + x * Minilib.Field.inv (Minilib.natCast n)) n ≤ exp x :=
   Minilib.Log.compound_le_exp hn h
 
+/-- **`(1 + 1/n)ⁿ → e`**（v1.50）。 -/
+example : Minilib.LinearOrderedField.SeqTendsTo Minilib.Log.eSeq (exp 1) := Minilib.Log.tendsTo_e
+
 end Examples.Series

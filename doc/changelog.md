@@ -156,3 +156,4 @@
 | v1.47 | **`sin x / x → 1`。** **`SinLimit`** 新模組——`sin_div_bound`（`\|sin x / x − 1\| ≤ x²`）、**`tendsTo_sin_div`**。行數 17,078 → 17,147 |
 | v1.48 | **Nicomachus 定理。** **`Nicomachus`** 新模組——`triSum`、`cubeSum`、`two_mul_triSum`、`four_mul_cubeSum`、**`nicomachus`**（`Σ k³ = (Σ k)²`）。行數 17,147 → 17,197 |
 | v1.49 | **`n` 點 Jensen 不等式。** **`JensenN`** 新模組——`convex_two`、`wsum_bounds`、`partialSum_pos`、**`jensen_n`**、**`jensen_n_one`**。行數 17,197 → 17,321 |
+| v1.50 | **`(1 + 1/n)ⁿ → e`。** **`ELimit`** 新模組——`eSeq`、`eSeq_bounds`（`e − e/(n + 2) ≤ (1 + 1/(n + 1))ⁿ⁺¹ ≤ e`）、**`tendsTo_e`**。行數 17,321 → 17,410 |

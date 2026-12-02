@@ -86,11 +86,12 @@
 | 73 | [`Minilib.AMGM`](../Minilib/AMGM.lean) | 6 |
 | 74 | [`Minilib.ExpGrowth`](../Minilib/ExpGrowth.lean) | 4 |
 | 75 | [`Minilib.ExpPowBound`](../Minilib/ExpPowBound.lean) | 4 |
-| 76 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
-| 77 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
-| 78 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
+| 76 | [`Minilib.ELimit`](../Minilib/ELimit.lean) | 3 |
+| 77 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
+| 78 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
+| 79 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
 
-統計：定理 1389、定義 207、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1391、定義 208、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -3015,7 +3016,17 @@
 
 ---
 
-## 76. Minilib.PolyEst
+## 76. Minilib.ELimit
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Log.eSeq` | 定義 | `(1 + 1/(n + 1))ⁿ⁺¹`。 |
+| `Log.eSeq_bounds` | 定理 | `e·(1 − 1/(n + 2)) ≤ uₙ ≤ e`。 |
+| **`Log.tendsTo_e`** | 定理 | **`(1 + 1/n)ⁿ → e`**。 |
+
+---
+
+## 77. Minilib.PolyEst
 
 ### 模長的補充
 
@@ -3052,7 +3063,7 @@
 
 ---
 
-## 77. Minilib.FTA
+## 78. Minilib.FTA
 
 ### 冪的補充
 
@@ -3090,7 +3101,7 @@
 
 ---
 
-## 78. Minilib.Eigen
+## 79. Minilib.Eigen
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

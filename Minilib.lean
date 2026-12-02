@@ -70,6 +70,7 @@ import Minilib.ExpIneq
 import Minilib.AMGM
 import Minilib.ExpGrowth
 import Minilib.ExpPowBound
+import Minilib.ELimit
 import Minilib.PolyEst
 import Minilib.FTA
 import Minilib.Eigen
