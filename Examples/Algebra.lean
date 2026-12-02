@@ -239,4 +239,8 @@ example {G : Type} [Group G] (elems : List G) (he : FiniteGroup.IsEnum elems) (a
 example {R : Type} [CommRing R] (n : Nat) (A : Matrix.Mat n R) : Matrix.charPoly A n = 1 :=
   Matrix.charPoly_monic n A
 
+/-- **曲棍球棒恆等式**（v1.71）。 -/
+example (k n : Nat) : Minilib.Binomial.sumN (fun i => Minilib.Binomial.choose i k) (n + 1)
+    = Minilib.Binomial.choose (n + 1) (k + 1) := Minilib.Binomial.hockey_stick k n
+
 end Examples.Algebra

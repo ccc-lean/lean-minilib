@@ -182,6 +182,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 **無新增公理**，只依賴 `Algebra`。係數用 `nsmul`（重複加法）乘到環元素上，
 因此對任意交換環成立，不需要自然數嵌入。
 
+## 6.5.5 二項式係數恆等式（`Minilib/ChooseIdent.lean`）
+
+**無新增公理。**
+
 ## 6.6 矩陣（`Minilib/Matrix.lean`）
 
 **無新增公理**，只依賴 `Algebra`。矩陣是 `Fin n → Fin n → R`；單位矩陣用 `Fin` 的可判定相等

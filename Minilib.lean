@@ -26,6 +26,7 @@ import Minilib.GroupOrder
 import Minilib.Polynomial
 import Minilib.PowerSeries
 import Minilib.Binomial
+import Minilib.ChooseIdent
 import Minilib.Matrix
 import Minilib.Det
 import Minilib.DetMul

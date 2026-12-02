@@ -177,3 +177,4 @@
 | v1.68 | **Cesàro 平均。** **`Cesaro`** 新模組——`partialSum_const`、`abs_partialSum_tail`、**`cesaro`**。行數 18,463 → 18,552 |
 | v1.69 | **Fermat 數兩兩互質。** **`FermatNumbers`** 新模組——`fermat`、`prodF`、**`prodF_add_two`**（`F₀⋯Fₙ₋₁ + 2 = Fₙ`）、`fermat_dvd_prodF`、`fermat_odd`、**`fermat_coprime`**。行數 18,552 → 18,621 |
 | v1.70 | **`gcd(Fₘ, Fₙ) = F_{gcd(m, n)}`。** **`FibGcd`** 新模組——`gcd_fib_add`、`gcd_fib_mod`、**`fib_gcd`**。行數 18,621 → 18,666 |
+| v1.71 | **二項式係數恆等式。** **`ChooseIdent`** 新模組——`sumN`、**`hockey_stick`**、`sumN_choose_succ`、**`sum_choose_nat`**、`sumN_shift`、`sumN_mul`、**`sum_mul_choose`**。行數 18,666 → 18,742 |
