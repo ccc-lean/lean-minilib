@@ -159,4 +159,9 @@ example (a b : Nat → Minilib.Real) (ha : ∀ i j, i ≤ j → a i ≤ a j) (hb
     partialSum a n * partialSum b n ≤ Minilib.natCast n * partialSum (fun k => a k * b k) n :=
   chebyshev_sum ha hb n
 
+/-- **Cesàro 平均**（v1.68）。 -/
+example (a : Nat → Minilib.Real) (L : Minilib.Real) (ha : Minilib.LinearOrderedField.SeqTendsTo a L) :
+    Minilib.LinearOrderedField.SeqTendsTo (fun n => partialSum a (n + 1) * Minilib.Field.inv (Minilib.natCast n + 1)) L :=
+  cesaro ha
+
 end Examples.Series

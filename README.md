@@ -62,6 +62,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.QMAM` | **平方平均 ≥ 算術平均** `(Σ aₖ)² ≤ n·Σ aₖ²` | 0 |
 | `Minilib.AMHM` | **算術–調和平均不等式** `n² ≤ (Σ aₖ)(Σ 1/aₖ)`（`aₖ > 0`） | 0 |
 | `Minilib.ChebyshevSum` | **Chebyshev 和不等式**：`a`、`b` 同向單調 ⇒ `(Σ aₖ)(Σ bₖ) ≤ n·Σ aₖbₖ` | 0 |
+| `Minilib.Cesaro` | **Cesàro 平均**：`aₙ → L` ⇒ `(a₀ + ⋯ + aₙ)/(n + 1) → L` | 0 |
 | `Minilib.EIrrational` | **`e` 是無理數**（`N!·e` 與 `N!·Σ_{k≤N} 1/k!` 都是整數，差卻在 `(0, 1)`） | 0 |
 | `Minilib.EBounds` | **`e` 的估計** `8/3 ≤ e ≤ 17/6`（`2 < e < 3`）、**`n! ≥ (n/e)ⁿ`** | 0 |
 | `Minilib.FactUpper` | **階乘的上界** `eⁿ·n! ≤ (n + 1)ⁿ⁺¹`（與 v1.61 合起來 `(n/e)ⁿ ≤ n! ≤ (n + 1)ⁿ⁺¹/eⁿ`）、`e ≤ (1 + 1/m)ᵐ⁺¹` | 0 |
@@ -172,6 +173,7 @@ flowchart LR
   Series --> QMAM
   Series --> AMHM
   Series --> ChebyshevSum
+  Exp --> Cesaro
   Sequence --> Topology
   Series --> Contraction
   Series --> EIrrational
