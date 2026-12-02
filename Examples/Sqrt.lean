@@ -101,4 +101,9 @@ example (n : Nat) : ∃ p, n < p ∧ NumberTheory.Prime p ∧ p % 4 = 3 :=
 example (p x : Nat) (hp : Minilib.NumberTheory.Prime p) (h : x * x % p = 1) :
     x % p = 1 ∨ x % p = p - 1 := Minilib.NumberTheory.sq_eq_one_mod hp h
 
+/-- **`n` 是質數 ⇔ `n ∣ (n − 1)! + 1`**（v1.43）。 -/
+example (n : Nat) (hn : 2 ≤ n) :
+    Minilib.NumberTheory.Prime n ↔ (Minilib.NumberTheory.fact (n - 1) + 1) % n = 0 :=
+  Minilib.NumberTheory.wilson_iff hn
+
 end Examples.Sqrt

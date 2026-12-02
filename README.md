@@ -21,6 +21,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 |---|---|---|
 | `Minilib.Logic` | 命題邏輯、量詞邏輯、Peano 包裝、Russell 悖論 | 1（排中律 `em`） |
 | `Minilib.NumberTheory` | 初等數論：**算術基本定理**、**Bézout 恆等式**、**中國剩餘定理**、**Wilson 定理**、**Euler 定理** `a^φ(n) ≡ 1`、質因數存在、**質數有無限多個**、**Euclid 引理**、`x² = p·y²` 無正整數解（√p 無理的核心）、**費馬小定理** | 0 |
+| `Minilib.WilsonIff` | **Wilson 定理的逆**：`n ≥ 2` 時 **`n` 是質數 ⇔ `n ∣ (n − 1)! + 1`** | 0 |
 | `Minilib.Set` | 謂詞式集合 `α → Prop`：併、交、補、差、映像、原像 | 0 |
 | `Minilib.Function` | 單射、滿射、雙射、合成、反函數、與 `image`／`preimage` 的關係、**Cantor 定理** | 0 |
 | `Minilib.SetTheory` | **Knaster–Tarski 不動點定理**（集合版）、**Schröder–Bernstein 定理**、**可數性**（`ℕ × ℕ ≅ ℕ`、`ℤ ≅ ℕ`、可數個可數集的併可數、`Set ℕ` 不可數） | 0 |
@@ -101,6 +102,7 @@ flowchart LR
   Function --> SetTheory
   Function --> Finite
   NumberTheory --> Sqrt
+  NumberTheory --> WilsonIff
   Binomial --> NumberTheory
   Logic --> Algebra
   Grind --> Polynomial

@@ -2,6 +2,7 @@
 -- Import modules here that should be built as part of the library.
 import Minilib.Logic
 import Minilib.NumberTheory
+import Minilib.WilsonIff
 import Minilib.Set
 import Minilib.Function
 import Minilib.SetTheory
