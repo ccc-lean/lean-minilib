@@ -120,6 +120,7 @@ import Minilib.ExpPowBound
 import Minilib.ELimit
 import Minilib.LogGrowth
 import Minilib.EulerGamma
+import Minilib.LogBounds
 import Minilib.EBounds
 import Minilib.FactUpper
 import Minilib.ExpLimit

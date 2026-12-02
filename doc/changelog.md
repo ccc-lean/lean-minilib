@@ -212,3 +212,4 @@
 | v1.103 | **機率 (2)：二項分布的動差。** **`BernoulliMoments`** 新模組——`P`、`P_succ_zero`、`P_succ_succ`、`P_gt`、`E`、`partialSum_shift`、**`E_succ`**、`E_add`、`E_smul`、`E_congr`、`E_one`、`E_const`、**`E_dev`**、**`E_dev_sq`**、`p_nonneg`、`p_le_one`、`dev`、`E_dev4_succ`、**`E_dev4_le`**。行數 21,459 → 21,648 |
 | v1.104 | **機率 (3)：四階 Markov 不等式。** **`BernoulliMarkov`** 新模組——`cnt_le`、`Ev`、`EvBelow`、`EvBelow_succ`、`EvBelow_meas`、`prob_EvBelow`、`Ev_eq`、**`prob_Ev`**、`Ev_meas`、`E_mono`、**`markov4`**。行數 21,648 → 21,781 |
 | v1.105 | **機率 (4)：強大數法則。** **`StrongLLN`** 新模組——`Bad`、`prob_Bad_le`（`P(Bad) ≤ 3(j+1)⁴/(n+1)²`）、`bad_summable`、**`strong_lln`**。行數 21,781 → 21,925 |
+| v1.106 | **`log` 的二階估計。** **`LogBounds`** 新模組——`logRatio`、`deriv_logRatio`、`logRatio_zero`、`uv_facts`、**`logRatio_bounds`**。行數 21,925 → 22,026 |

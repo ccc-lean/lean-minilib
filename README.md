@@ -113,6 +113,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.ExpLimit` | **`(1 + x/n)ⁿ → eˣ`**（對所有實數 `x`；`(1 − x²/n)eˣ ≤ (1 + x/n)ⁿ ≤ eˣ`） | 0 |
 | `Minilib.LogGrowth` | **對數成長慢於線性**：`x` 夠大時 `log x ≤ ε·x` | 0 |
 | `Minilib.EulerGamma` | **Euler–Mascheroni 常數存在**：`Hₙ − log(n + 1)` 遞增且 `≤ 1`，收斂到 `γ ∈ [0, 1]`；`log(n + 1) ≤ Hₙ ≤ 1 + log n` | 0 |
+| `Minilib.LogBounds` | **`log` 的二階估計**：`0 ≤ t ≤ 1/2` 時 `2t ≤ log(1 + t) − log(1 − t) ≤ 2t + t³`（Stirling 公式用） | 0 |
 | `Minilib.Trig` | `sin`、`cos`（級數定義）、有界係數級數的**逐項微分**、**`sin' = cos`**、**`cos' = −sin`**、**`sin² + cos² = 1`**、**加法公式** | 0 |
 | `Minilib.Integral` | **Riemann 積分**（連續函數）：分割與左端點 Riemann 和、加細估計（共同加細用 `mergeSort`）、積分存在、任何細分割的和趨近積分、**線性**、**單調**、**對區間可加** | 0 |
 | `Minilib.FTC` | **微積分基本定理**（兩部分）、**分部積分** | 0 |
@@ -282,6 +283,7 @@ flowchart LR
   FactUpper --> ExpLimit
   ExpGrowth --> LogGrowth
   ExpIneq --> EulerGamma
+  ExpIneq --> LogBounds
   TrigIneq --> ExpIneq
   Exp --> Trig
   Exp --> TaylorN

@@ -195,4 +195,9 @@ example (a b : Nat → Minilib.Real) (ha : ∀ k, 0 < a k) (hb : ∀ k, 0 < b k)
 /-- **對角線列舉是滿射**（v1.97）。 -/
 example (i j : Nat) : enum (tri (i + j) + i) = (i, j) := enum_surj i j
 
+/-- **`2t ≤ log(1+t) − log(1−t) ≤ 2t + t³`**（v1.106）。 -/
+example (t : Minilib.Real) (h0 : 0 ≤ t) (h1 : t + t ≤ 1) :
+    t + t ≤ Minilib.Log.logRatio t ∧ Minilib.Log.logRatio t ≤ t + t + t * t * t :=
+  Minilib.Log.logRatio_bounds h0 h1
+
 end Examples.Series
