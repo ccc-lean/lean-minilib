@@ -1,6 +1,6 @@
 # minilib 開發者指南：設計想法與證明方法
 
-這份文件不是使用手冊（見 `README.md` 與 `Examples.lean`），
+這份文件不是使用手冊（見 `README.md` 與 `Examples/`），
 而是解釋 minilib **為什麼這樣設計**、以及**函式庫內部的證明是怎麼寫出來的**。
 目標讀者：想讀懂 `Minilib/` 原始碼、或想貢獻新定理的人。
 
@@ -202,7 +202,7 @@ theorem foo ... := by rw [add_zero]      -- 定理裡卻寫 0（= OfNat.ofNat ..
 
 ### 2.6 把具體型別接上層級：`congrArg` 技巧
 
-`Examples.lean` 示範了如何為自訂型別 `MulInt`（包裝 `Int`）寫環實例。
+`Examples/Algebra.lean` 示範了如何為自訂型別 `MulInt`（包裝 `Int`）寫環實例。
 因為運算定義在包裝層（`a + b = ⟨a.val + b.val⟩`），
 結合律這類公理的證明全部化約為「對建構子作用」：
 
@@ -253,7 +253,7 @@ instance : Monoid Two where
    ```
    確認依賴的公理與該層檔頭宣告一致。CI 也會用 `scripts/AxiomAudit.lean`
    檢查全部定理、定義與實例，出現 `sorryAx` 或白名單外公理就失敗。
-4. **在 `Examples.lean` 加一個具體實例**：這既是使用說明，
+4. **在 `Examples/<模組>.lean` 加一個具體實例**：這既是使用說明，
    也是迴歸測試——`lake build` 通過即代表新定理可用且敘述合理。
 5. **更新定理總覽**：執行 `python3 scripts/gen_theorems.py` 重新產生 `doc/theorems.md`
    （CI 會檢查是否同步）；新定理請寫 docstring，招牌結果用 `**粗體**` 標記。

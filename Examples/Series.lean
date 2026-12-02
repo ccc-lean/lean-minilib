@@ -1,0 +1,61 @@
+/-
+# Examples.Series
+
+級數、exp、壓縮映射的範例（同時是迴歸測試：編譯通過即所有範例成立）。
+-/
+
+import Minilib
+
+set_option autoImplicit false
+
+/-! ## 13. 級數與 `exp`（`Minilib.Series`） -/
+
+namespace Examples.Series
+
+open Minilib Series
+
+/-- **比較判別法**。 -/
+example (u v : Nat → Minilib.Real) (T : Minilib.Real) (h0 : ∀ n, 0 ≤ u n) (hle : ∀ n, u n ≤ v n)
+    (hv : HasSum v T) : ∃ S, HasSum u S ∧ S ≤ T := hasSum_of_le h0 hle hv
+
+/-- **絕對收斂 ⇒ 收斂**。 -/
+example (u : Nat → Minilib.Real) (T : Minilib.Real)
+    (h : HasSum (fun n => LinearOrderedField.abs (u n)) T) : ∃ S, HasSum u S := hasSum_of_abs h
+
+/-- `exp x = Σ xⁿ/n!` 對所有實數收斂；`exp 0 = 1`；`x ≥ 0` 時 `1 + x ≤ exp x`。 -/
+example (x : Minilib.Real) : HasSum (expTerm x) (exp x) := hasSum_exp x
+example : exp 0 = 1 := exp_zero
+example (x : Minilib.Real) (hx : 0 ≤ x) : 1 + x ≤ exp x := one_add_le_exp hx
+
+/-- **等差數列求和**（Gauss）：`2·(0 + 1 + ⋯ + n) = n(n + 1)`。 -/
+example (n : Nat) :
+    2 * partialSum (fun k => natCast k) (n + 1) = natCast n * (natCast n + 1) := gauss_sum n
+
+/-- **幾何級數**：`|r| < 1` ⇒ `Σ rⁿ = 1/(1 − r)`；**調和級數發散**。 -/
+example (r : Minilib.Real) (hr : LinearOrderedField.abs r < 1) :
+    HasSum (fun k => npow r k) (Field.inv (1 - r)) := hasSum_geom hr
+example : ¬ ∃ S, HasSum harm S := harmonic_diverges
+
+/-- 奇數和 `= n²`；平方和 `6·Σ k² = n(n + 1)(2n + 1)`。 -/
+example (n : Nat) : partialSum (fun k => 2 * natCast k + 1) n = natCast n * natCast n := sum_odd n
+example (n : Nat) : 6 * partialSum (fun k => natCast k * natCast k) (n + 1)
+    = natCast n * (natCast n + 1) * (2 * natCast n + 1) := sum_sq n
+
+/-- **n 維 Cauchy–Schwarz**：`(Σ aᵢbᵢ)² ≤ (Σ aᵢ²)(Σ bᵢ²)`。 -/
+example (a b : Nat → Minilib.Real) (n : Nat) :
+    partialSum (fun k => a k * b k) n * partialSum (fun k => a k * b k) n
+      ≤ partialSum (fun k => a k * a k) n * partialSum (fun k => b k * b k) n :=
+  cauchy_schwarz_sum a b n
+
+/-- **交錯級數判別法（Leibniz）**。 -/
+example (a : Nat → Minilib.Real) (h0 : ∀ n, 0 ≤ a n) (hdec : ∀ n, a (n + 1) ≤ a n)
+    (hlim : LinearOrderedField.SeqTendsTo a 0) : ∃ S, HasSum (fun k => npow (-1) k * a k) S :=
+  alternating_series h0 hdec hlim
+
+/-- **壓縮映射定理**：迭代收斂到不動點，且不動點唯一。 -/
+example (f : Minilib.Real → Minilib.Real) (k x0 : Minilib.Real) (hk0 : 0 ≤ k) (hk1 : k < 1)
+    (hlip : ∀ x y, LinearOrderedField.abs (f x - f y) ≤ k * LinearOrderedField.abs (x - y)) :
+    ∃ L, LinearOrderedField.SeqTendsTo (Contraction.iter f x0) L ∧ f L = L :=
+  Contraction.contraction_fixed hk0 hk1 hlip x0
+
+end Examples.Series

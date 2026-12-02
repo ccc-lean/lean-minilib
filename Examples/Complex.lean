@@ -1,0 +1,68 @@
+/-
+# Examples.Complex
+
+複數與多項式的範例（同時是迴歸測試：編譯通過即所有範例成立）。
+-/
+
+import Minilib
+
+set_option autoImplicit false
+
+/-! ## 7. 複數與多項式（`Minilib.Complex`、`Minilib.Polynomial`） -/
+
+namespace Examples.Complex
+
+open Minilib Complex Ring
+
+/-- `i² = −1`。 -/
+example : I * I = -1 := I_mul_I
+
+/-- 複數是域：非零元有乘法反元素（`Algebra` 層定理直接可用）。 -/
+example (z : Complex) (hz : z ≠ 0) : z * Field.inv z = 1 := Field.mul_inv_cancel z hz
+
+/-- 域定理自動適用：複數無零因子。 -/
+example (z w : Complex) (h : z * w = 0) : z = 0 ∨ w = 0 := Field.mul_eq_zero z w h
+
+/-- `z · conj z = |z|²`，且模平方乘法性。 -/
+example (z : Complex) : z * conj z = ofReal (normSq z) := mul_conj z
+example (z w : Complex) : normSq (z * w) = normSq z * normSq w := normSq_mul z w
+
+/-- 共軛保乘法。 -/
+example (z w : Complex) : conj (z * w) = conj z * conj w := conj_mul z w
+
+/-- 多項式 `x² + 1` 以 `i` 為根。 -/
+example : Poly.eval ([1, 0, 1] : Poly Complex) I = 0 := by
+  simp only [Poly.eval_cons, Poly.eval_nil, mul_zero, add_zero, zero_add, mul_one, I_mul_I,
+    add_right_neg]
+
+/-- 因式定理：`x² + 1 = (x − i)·q(x)`。 -/
+example (x : Complex) :
+    Poly.eval ([1, 0, 1] : Poly Complex) x
+      = (x - I) * Poly.eval (Poly.divLin [1, 0, 1] I) x :=
+  Poly.factor_of_root (by
+    simp only [Poly.eval_cons, Poly.eval_nil, mul_zero, add_zero, zero_add, mul_one, I_mul_I,
+      add_right_neg]) x
+
+/-- 求值保乘法：`(p·q)(x) = p(x)·q(x)`。 -/
+example (p q : Poly Complex) (x : Complex) :
+    Poly.eval (Poly.mul p q) x = Poly.eval p x * Poly.eval q x := Poly.eval_mul p q x
+
+/-- 模長乘法性與三角不等式。 -/
+example (z w : Complex) : Complex.abs (z * w) = Complex.abs z * Complex.abs w := abs_mul z w
+example (z w : Complex) : Complex.abs (z + w) ≤ Complex.abs z + Complex.abs w := abs_add z w
+
+/-- **複數平方根**：`√z · √z = z`（每個複數都有平方根）。 -/
+example (z : Complex) : csqrt z * csqrt z = z := csqrt_mul_self z
+
+/-- **實係數多項式的根成對出現**：`z` 是根 ⇒ `z̄` 也是根。 -/
+example (p : List Minilib.Real) (z : Complex) (h : Poly.eval (realPoly p) z = 0) :
+    Poly.eval (realPoly p) (conj z) = 0 := conj_root h
+
+/-- 單位複數的倒數是共軛。 -/
+example (z : Complex) (h : Complex.abs z = 1) : Field.inv z = conj z := inv_eq_conj h
+
+/-- **每個複係數二次方程都有根**。 -/
+example (a b c : Complex) (ha : a ≠ 0) : ∃ x, a * x * x + b * x + c = 0 :=
+  quadratic_has_root ha
+
+end Examples.Complex

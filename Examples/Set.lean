@@ -1,0 +1,95 @@
+/-
+# Examples.Set
+
+集合、函數、集合論的範例（同時是迴歸測試：編譯通過即所有範例成立）。
+-/
+
+import Minilib
+
+set_option autoImplicit false
+
+/-! ## 2. 集合（`Minilib.Set`） -/
+
+namespace Examples.Set
+
+open Minilib Set
+
+/-- 偶數集。 -/
+def evens : Set Nat := fun n => n % 2 = 0
+
+/-- 奇數集。 -/
+def odds : Set Nat := fun n => n % 2 = 1
+
+/-- 屬於集合＝謂詞成立，可直接 `rfl` 計算。 -/
+example : 4 ∈ evens := rfl
+
+/-- 不屬於：先脫去 `Membership` 包裝，交給 `omega` 處理餘式。 -/
+example : 5 ∉ evens := fun h => by
+  have h' : (5 : Nat) % 2 = 0 := h
+  omega
+
+/-- 聯集：屬於其一即可。 -/
+example : 4 ∈ evens ∪ odds := Or.inl rfl
+
+/-- 交集：兩個條件都要成立。 -/
+example : 4 ∈ evens ∩ univ := ⟨rfl, trivial⟩
+
+/-- 補集：`5 ∈ evensᶜ` 表示 `5 ∉ evens`。 -/
+example : 5 ∈ compl evens := fun h => by
+  have h' : (5 : Nat) % 2 = 0 := h
+  omega
+
+/-- 原像：`3` 映到 `5`，屬於 `{5}` 的原像。 -/
+example : (3 : Nat) ∈ preimage (fun n => n + 2) (singleton 5) := rfl
+
+/-- 映像對子集單調。 -/
+example (s t : Set Nat) (h : s ⊆ t) :
+    image (fun n : Nat => n + 1) s ⊆ image (fun n : Nat => n + 1) t := image_mono h
+
+/-- 映像：把 `{1}` 平移一格得到 `{2}`。 -/
+example : 2 ∈ image (fun n : Nat => n + 1) (singleton 1) := ⟨1, rfl, rfl⟩
+
+/-- 映像的否定：`3` 不在 `{1}` 的平移像中。 -/
+example : 3 ∉ image (fun n : Nat => n + 1) (singleton 1) := by
+  intro h
+  cases h with
+  | intro a ha =>
+    cases ha with
+    | intro ha hab =>
+      have h1 : a = 1 := ha
+      have h2 : a + 1 = 3 := hab
+      omega
+
+/-- 用外延性證明集合等式：`{1} + 1 的映像 = {2}`。 -/
+example : image (fun n : Nat => n + 1) (singleton 1) = singleton 2 := by
+  refine ext fun b => ?_
+  show b ∈ image (fun n : Nat => n + 1) (singleton 1) ↔ b = 2
+  constructor
+  · intro h
+    cases h with
+    | intro a ha =>
+      cases ha with
+      | intro ha hab =>
+        have h1 : a = 1 := ha
+        calc b = (fun n : Nat => n + 1) a := hab.symm
+          _ = (fun n : Nat => n + 1) 1 := by rw [h1]
+          _ = 2 := rfl
+  · intro h
+    exact ⟨1, rfl, by rw [h]⟩
+
+/-- 合成保持雙射；雙射 ⇔ 有雙邊反函數。 -/
+example (f : Nat → Nat) (g : Nat → Nat) (hf : Fn.Bijective f) (hg : Fn.Bijective g) :
+    Fn.Bijective (fun x => g (f x)) := Fn.bijective_comp hg hf
+
+/-- **Cantor 定理**：`ℕ` 到 `Set ℕ` 沒有滿射。 -/
+example (f : Nat → Set Nat) : ¬ Function.Surjective f := Fn.cantor f
+
+/-- **Schröder–Bernstein**：兩個方向都有單射 ⇒ 有雙射。 -/
+example (f : Nat → Bool) (g : Bool → Nat) (hf : Function.Injective f) (hg : Function.Injective g) :
+    ∃ h : Nat → Bool, Fn.Bijective h := SetTheory.schroeder_bernstein hf hg
+
+/-- **Knaster–Tarski**：單調映射 `Set α → Set α` 的最小不動點。 -/
+example (F : Set Nat → Set Nat) (hF : SetTheory.Monotone F) :
+    F (SetTheory.lfp F) = SetTheory.lfp F := SetTheory.lfp_fixed hF
+
+end Examples.Set

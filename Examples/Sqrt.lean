@@ -1,0 +1,75 @@
+/-
+# Examples.Sqrt
+
+平方根、不等式、數論的範例（同時是迴歸測試：編譯通過即所有範例成立）。
+-/
+
+import Minilib
+
+set_option autoImplicit false
+
+/-! ## 8. 平方根與距離（`Minilib.Sqrt`） -/
+
+namespace Examples.Sqrt
+
+open Minilib Real
+
+/-- 平方根：`√a · √a = a`，且非負平方根唯一。 -/
+example (a : Minilib.Real) (ha : 0 ≤ a) : sqrt a * sqrt a = a := mul_self_sqrt ha
+example : sqrt 2 * sqrt 2 = 2 := mul_self_sqrt_two
+
+/-- `√(ab) = √a √b`。 -/
+example (a b : Minilib.Real) (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    sqrt (a * b) = sqrt a * sqrt b := sqrt_mul ha hb
+
+/-- Cauchy–Schwarz（二維）。 -/
+example (a b c d : Minilib.Real) :
+    a * c + b * d ≤ sqrt (a * a + b * b) * sqrt (c * c + d * d) := cauchy_schwarz a b c d
+
+/-- 平面距離的三角不等式。 -/
+example (p q r : Point) : Point.dist p r ≤ Point.dist p q + Point.dist q r :=
+  Point.dist_triangle p q r
+
+/-- **二次方程求根公式**。 -/
+example (a b c x : Minilib.Real) (ha : a ≠ 0) (hD : 0 ≤ b * b - 4 * a * c) :
+    a * x * x + b * x + c = 0 ↔
+      x = (-b + sqrt (b * b - 4 * a * c)) / (2 * a) ∨
+      x = (-b - sqrt (b * b - 4 * a * c)) / (2 * a) := quadratic_formula ha hD
+
+/-- **√2 是無理數**；**算幾不等式**。 -/
+example (p q : Nat) (hq : q ≠ 0) : natCast p * Field.inv (natCast q) ≠ sqrt 2 :=
+  sqrt_two_irrational p q hq
+example (a b : Minilib.Real) (ha : 0 ≤ a) (hb : 0 ≤ b) : 2 * sqrt (a * b) ≤ a + b := am_gm ha hb
+
+/-- 算術核心：`p² = 2q²` 沒有正整數解。 -/
+example (p q : Nat) (hq : q ≠ 0) : p * p ≠ 2 * q * q := NumberTheory.no_sqrt_two p q hq
+
+/-- **Euclid 引理**；**對每個質數 `p`，√p 是無理數**。 -/
+example (p a b : Nat) (hp : NumberTheory.Prime p) (h : p ∣ a * b) : p ∣ a ∨ p ∣ b :=
+  NumberTheory.euclid_lemma hp h
+example (p x y : Nat) (hp : NumberTheory.Prime p) (hy : y ≠ 0) :
+    natCast x * Field.inv (natCast y) ≠ sqrt (natCast p) := sqrt_prime_irrational hp x y hy
+
+/-- **費馬小定理**：`p ∣ aᵖ − a`；以及 `p ∣ C(p, k)`（`0 < k < p`）。 -/
+example (p a : Nat) (hp : NumberTheory.Prime p) : (p : Int) ∣ (a : Int) ^ p - a :=
+  NumberTheory.fermat_little hp a
+example : (7 : Int) ∣ (3 : Int) ^ 7 - 3 := by decide
+
+/-- **Bézout 恆等式**；**中國剩餘定理**。 -/
+example (a b : Nat) : ∃ x y : Int, x * a + y * b = (Nat.gcd a b : Int) := NumberTheory.bezout a b
+example (m n : Nat) (h : Nat.gcd m n = 1) (a b : Int) :
+    ∃ x : Int, (m : Int) ∣ x - a ∧ (n : Int) ∣ x - b := NumberTheory.crt h a b
+
+/-- **算術基本定理**：質因數分解存在，且在排列意義下唯一。 -/
+example (n : Nat) (h : 1 ≤ n) :
+    ∃ l : List Nat, (∀ p ∈ l, NumberTheory.Prime p) ∧ NumberTheory.prodL l = n :=
+  NumberTheory.exists_prime_factorization n h
+example (l₁ l₂ : List Nat) (h₁ : ∀ p ∈ l₁, NumberTheory.Prime p) (h₂ : ∀ p ∈ l₂, NumberTheory.Prime p)
+    (h : NumberTheory.prodL l₁ = NumberTheory.prodL l₂) : l₁.Perm l₂ :=
+  NumberTheory.prime_factorization_unique h₁ h₂ h
+
+/-- **質數有無限多個**（Euclid）；每個 `n ≥ 2` 都有質因數。 -/
+example (n : Nat) : ∃ p, n < p ∧ NumberTheory.Prime p := NumberTheory.exists_prime_gt n
+example (n : Nat) (h : 2 ≤ n) : ∃ p, NumberTheory.Prime p ∧ p ∣ n := NumberTheory.exists_prime_dvd n h
+
+end Examples.Sqrt

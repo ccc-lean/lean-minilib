@@ -144,7 +144,7 @@ lake env lean scripts/AxiomAudit.lean
 ./scripts/budget.sh
 ```
 
-- `lake build` 建置函式庫與 `Examples.lean`。`Examples.lean` 逐模組示範用法，
+- `lake build` 建置函式庫與範例。範例依模組分檔放在 `Examples/`（`Examples.lean` 匯入全部），
   同時是迴歸測試：編譯通過，所有範例就都成立。
 - `scripts/AxiomAudit.lean` 對全部定理、定義與實例做公理稽核。
 - `scripts/budget.sh` 檢查可讀性規則（單檔 ≤ 1,000 行、單一證明 ≤ 120 行），並記錄總行數。

@@ -1,0 +1,153 @@
+/-
+# Examples.ProbStat
+
+機率與統計的範例（同時是迴歸測試：編譯通過即所有範例成立）。
+-/
+
+import Minilib
+
+set_option autoImplicit false
+
+/-! ## 6. 機率（`Minilib.ProbStat`） -/
+
+namespace Examples.ProbStat
+
+open Minilib ProbSpace Set Ring Stats Real
+
+/-- 公理：空事件機率為零。 -/
+example (Ω : Type) [ProbSpace Ω] : P (∅ : Set Ω) = 0 := p_empty
+
+/-- 公理：全集機率為一。 -/
+example (Ω : Type) [ProbSpace Ω] : P (univ : Set Ω) = 1 := p_full
+
+/-- 公理：機率非負。 -/
+example (Ω : Type) [ProbSpace Ω] (s : Set Ω) : 0 ≤ P s := p_nonneg s
+
+/-- 庫存定理：補集公式。 -/
+example (Ω : Type) [ProbSpace Ω] (s : Set Ω) : P (compl s) = 1 - P s := p_compl s
+
+/-- 結合環層引理推論：`P s + P sᶜ = 1`。 -/
+example (Ω : Type) [ProbSpace Ω] (s : Set Ω) : P s + P (compl s) = 1 := by
+  rw [p_compl, add_comm, sub_eq_add_neg, add_assoc, add_left_neg, add_zero]
+
+/-- 具體模型：非空列表上的均勻分佈滿足全部五條公理。 -/
+noncomputable example (xs : List Nat) (h : xs ≠ []) : ProbSpace Nat :=
+  uniformProbSpace xs h
+
+/-- 在模型上使用庫存定理：均勻分佈也滿足 `P s + P sᶜ = 1`。
+    用 `@` 顯式提供模型實例，再以歸屬後的等式改寫。 -/
+example (xs : List Nat) (h : xs ≠ []) (s : Set Nat) :
+    uniform xs s + uniform xs (compl s) = 1 := by
+  have h1 : uniform xs (compl s) = 1 - uniform xs s :=
+    @p_compl Nat (uniformProbSpace xs h) s
+  rw [h1, add_comm, sub_eq_add_neg, add_assoc, add_left_neg, add_zero]
+
+/-- 模型上的容斥公式。 -/
+example (xs : List Nat) (h : xs ≠ []) (s t : Set Nat) :
+    uniform xs (s ∪ t) = uniform xs s + uniform xs t - uniform xs (s ∩ t) :=
+  @p_union Nat (uniformProbSpace xs h) s t
+
+/-- 模型上的單調性。 -/
+example (xs : List Nat) (h : xs ≠ []) (s t : Set Nat) (hst : s ⊆ t) :
+    uniform xs s ≤ uniform xs t :=
+  @p_mono Nat (uniformProbSpace xs h) s t hst
+
+/-- 模型上的差集公式。 -/
+example (xs : List Nat) (h : xs ≠ []) (s t : Set Nat) :
+    uniform xs (s \ t) = uniform xs s - uniform xs (s ∩ t) :=
+  @p_diff Nat (uniformProbSpace xs h) s t
+
+/-- 交集機率不超過任一事件。 -/
+example (Ω : Type) [ProbSpace Ω] (s t : Set Ω) : P (s ∩ t) ≤ P s :=
+  p_inter_le_left s t
+
+/-- 差集機率不超過被減事件。 -/
+example (Ω : Type) [ProbSpace Ω] (s t : Set Ω) : P (t \ s) ≤ P t :=
+  p_diff_le s t
+
+/-- 條件機率不超過一。 -/
+example (Ω : Type) [ProbSpace Ω] (s t : Set Ω) (ht : P t ≠ 0) :
+    p_cond s t ht ≤ 1 := p_cond_le_one s t ht
+
+/-- Bayes 定理。 -/
+example (Ω : Type) [ProbSpace Ω] (s t : Set Ω) (hs : P s ≠ 0) (ht : P t ≠ 0) :
+    p_cond s t ht = p_cond t s hs * P s / P t := bayes s t hs ht
+
+/-- 條件機率的可加性。 -/
+example (Ω : Type) [ProbSpace Ω] (s₁ s₂ t : Set Ω) (h : Disjoint s₁ s₂)
+    (ht : P t ≠ 0) :
+    p_cond (s₁ ∪ s₂) t ht = p_cond s₁ t ht + p_cond s₂ t ht :=
+  p_cond_add s₁ s₂ t h ht
+
+/-- 獨立性與條件機率的等價。 -/
+example (Ω : Type) [ProbSpace Ω] (s t : Set Ω) (ht : P t ≠ 0) :
+    Independent s t ↔ p_cond s t ht = P s := independent_iff_cond s t ht
+
+/-- 變異數非負。 -/
+example (xs : List Real) : 0 ≤ variance xs := variance_nonneg xs
+
+/-- 變異數計算公式：E[X²] − E[X]²。 -/
+example (xs : List Real) (h : xs ≠ []) :
+    variance xs = mean (xs.map (fun x => Ring.sq x)) - Ring.sq (mean xs) :=
+  variance_eq xs h
+
+/-- 非負資料的平均數非負。 -/
+example (xs : List Real) (h : xs ≠ []) (h2 : ∀ x ∈ xs, (0 : Real) ≤ x) :
+    0 ≤ mean xs := mean_nonneg h h2
+
+/-- 非空常數列表的平均數就是該常數。 -/
+example (xs : List Real) (h : xs ≠ []) (c : Real) :
+    mean (xs.map fun _ => c) = c := mean_map_const h c
+
+/-- 逐點不超過則平均數不超過。 -/
+example (xs : List Real) (h : xs ≠ []) (f g : Real → Real)
+    (hf : ∀ x ∈ xs, f x ≤ g x) : mean (xs.map f) ≤ mean (xs.map g) :=
+  mean_mono h hf
+
+/-- 全非負且總和為零，則每項為零。 -/
+example (xs : List Real) (h : ∀ x ∈ xs, (0 : Real) ≤ x) (hz : listSum xs = 0) :
+    ∀ x ∈ xs, x = 0 := listSum_eq_zero h hz
+
+/-- 機率不超過一。 -/
+example (Ω : Type) [ProbSpace Ω] (s : Set Ω) : P s ≤ 1 := p_le_one s
+
+/-- Archimedean 性質：每個實數小於某個自然數的嵌入。 -/
+example (x : Real) : ∃ n : Nat, x < natCast n := archimedean x
+
+/-- 上確界刻劃：sup 與上界差 ε 內必有集合元素。 -/
+example (s : Set Real) (L ε : Real) (hε : 0 < ε)
+    (hne : ∃ x, x ∈ s) (hbd : ∃ b, ∀ x ∈ s, x ≤ b)
+    (hL : (∀ x ∈ s, x ≤ L) ∧ (∀ b, (∀ x ∈ s, x ≤ b) → L ≤ b)) :
+    ∃ x, x ∈ s ∧ L - ε < x := exists_lt_of_sup hε hne hbd hL
+
+/-- 均勻分佈：命中樣本點的事件機率嚴格為正。 -/
+example (xs : List Nat) (h : xs ≠ []) (s : Set Nat)
+    (hs : ∃ x, x ∈ xs ∧ s x) : 0 < uniform xs s := uniform_pos h hs
+
+/-- Markov 不等式。 -/
+example (xs : List Nat) (h : xs ≠ []) (f : Nat → Real)
+    (hpos : ∀ x ∈ xs, (0 : Real) ≤ f x) (c : Real) (hc : 0 < c) :
+    uniform xs (fun x => c ≤ f x) ≤ expectation xs f / c :=
+  markov xs h f hpos c hc
+
+/-- Chebyshev 不等式（平方形式）。 -/
+example (xs : List Real) (h : xs ≠ []) (c : Real) (hc : 0 < c) :
+    uniform xs (fun x => c ≤ Ring.sq (x - mean xs)) ≤ variance xs / c :=
+  chebyshev xs h c hc
+
+/-- 平均數平移不變性。 -/
+example (xs : List Real) (h : xs ≠ []) (c : Real) :
+    mean (xs.map fun x => x + c) = mean xs + c := mean_add_const h c
+
+/-- 變異數：`Var(X + c) = Var(X)`、`Var(cX) = c²·Var(X)`；Boole 不等式。 -/
+example (xs : List Minilib.Real) (hne : xs ≠ []) (c : Minilib.Real) :
+    variance (xs.map fun x => x + c) = variance xs := variance_add_const hne c
+example (xs : List Minilib.Real) (c : Minilib.Real) :
+    variance (xs.map fun x => c * x) = c * c * variance xs := variance_const_mul xs c
+
+/-- **期望值的線性性**。 -/
+example (xs : List Nat) (f g : Nat → Minilib.Real) :
+    expectation xs (fun x => f x + g x) = expectation xs f + expectation xs g :=
+  expectation_add xs f g
+
+end Examples.ProbStat

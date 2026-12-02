@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# budget.sh — 檢查可讀性規則（見 doc/roadmap.md §2）：單一檔案與單一證明的長度。
+# budget.sh — 檢查可讀性規則（見 doc/roadmap.md §2）：單一檔案（函式庫與範例）與單一證明的長度。
 # 總行數只記錄、不設上限。超標只印警告；加 --strict 則以非零碼結束（供 CI 擋下）。
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -13,7 +13,7 @@ fail=0
 total=$(cat Minilib/*.lean | wc -l | tr -d ' ')
 echo "函式庫總行數：$total（只記錄，不設上限）"
 
-for f in Minilib/*.lean; do
+for f in Minilib/*.lean Examples/*.lean; do
   n=$(wc -l < "$f" | tr -d ' ')
   (( n > MAX_FILE )) && { echo "⚠ $f：$n 行（上限 $MAX_FILE）"; fail=1; }
 done

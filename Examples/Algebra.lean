@@ -1,0 +1,154 @@
+/-
+# Examples.Algebra
+
+代數（群、環、域、二項式、矩陣、群同態）的範例（同時是迴歸測試：編譯通過即所有範例成立）。
+-/
+
+import Minilib
+
+set_option autoImplicit false
+
+/-! ## 3. 代數（`Minilib.Algebra`）
+
+core 已內建 `Mul Nat`/`Mul Int` 實例，為避免衝突，示範時用自訂的小型型別。
+-/
+
+namespace Examples.Algebra
+
+open Minilib
+
+/-! ### 3.1 二元素群：`{e, a}`，其中 `a * a = e` -/
+
+/-- 兩個元素的型別。 -/
+inductive Two where
+  | e | a
+
+instance : Mul Two := ⟨fun x y =>
+  match x, y with
+  | .e, y => y
+  | .a, .e => .a
+  | .a, .a => .e⟩
+
+/-- 以乘法表接上么半群類別（證明全是窮舉＋計算）。 -/
+instance : Monoid Two where
+  one := .e
+  mul_assoc := by intro x y z; cases x <;> cases y <;> cases z <;> rfl
+  one_mul := by intro x; cases x <;> rfl
+  mul_one := by intro x; cases x <;> rfl
+
+/-- 加上反元素即成群（每個元素自己就是自己的反元素）。 -/
+instance : Group Two where
+  inv x := x
+  mul_left_inv := by intro x; cases x <;> rfl
+
+open Two in
+/-- 庫存定理直接可用：`a * a⁻¹ = e`。 -/
+example : a * Group.inv a = e := Group.mul_right_inv a
+
+open Two in
+/-- 庫存定理直接可用：左消去律。 -/
+example (x y : Two) (h : e * x = e * y) : x = y := Group.mul_left_cancel e x y h
+
+/-! ### 3.1.5 群同態 -/
+
+/-- **同態是單射 ⇔ 核只有單位元**；核是子群。 -/
+example {G H : Type} [Group G] [Group H] (f : G → H) (hf : GroupHom.IsHom f) :
+    Function.Injective f ↔ ∀ a, f a = Monoid.one → a = Monoid.one := GroupHom.injective_iff_ker hf
+example {G H : Type} [Group G] [Group H] (f : G → H) (hf : GroupHom.IsHom f) :
+    GroupHom.IsSubgroup (GroupHom.ker f) := GroupHom.ker_isSubgroup hf
+
+/-! ### 3.2 包裝的整數：環實例的撰寫示範 -/
+
+/-- 包裝一層整數（避免與 core 的 `Int` 實例衝突）。 -/
+structure MulInt where
+  val : Int
+
+namespace MulInt
+
+instance : Zero MulInt := ⟨⟨0⟩⟩
+
+instance : One MulInt := ⟨⟨1⟩⟩
+
+instance : Add MulInt := ⟨fun a b => ⟨a.val + b.val⟩⟩
+
+instance : Mul MulInt := ⟨fun a b => ⟨a.val * b.val⟩⟩
+
+instance : Neg MulInt := ⟨fun a => ⟨-a.val⟩⟩
+
+/-- 把環公理逐條化約到 `Int` 的既有事實。 -/
+instance : Ring MulInt where
+  add_assoc a b c := congrArg MulInt.mk (Int.add_assoc a.val b.val c.val)
+  add_comm a b := congrArg MulInt.mk (Int.add_comm a.val b.val)
+  add_zero a := congrArg MulInt.mk (Int.add_zero a.val)
+  add_left_neg a := congrArg MulInt.mk (Int.add_left_neg a.val)
+  mul_assoc a b c := congrArg MulInt.mk (Int.mul_assoc a.val b.val c.val)
+  one_mul a := congrArg MulInt.mk (Int.one_mul a.val)
+  mul_one a := congrArg MulInt.mk (Int.mul_one a.val)
+  left_distrib a b c := congrArg MulInt.mk (Int.mul_add a.val b.val c.val)
+  right_distrib a b c := congrArg MulInt.mk (Int.add_mul a.val b.val c.val)
+  zero_ne_one := fun h => absurd (MulInt.mk.inj h) (by decide)
+
+open Ring in
+/-- 環定理直接可用：加法消去律。 -/
+example (a x y : MulInt) (h : a + x = a + y) : x = y := add_left_cancel a x y h
+
+open Ring in
+/-- 環定理直接可用：`0 * a = 0`。 -/
+example (a : MulInt) : 0 * a = 0 := zero_mul a
+
+open Ring in
+/-- 環定理直接可用：`a - a = 0`，並且可用字面值 `0`。 -/
+example (a : MulInt) : a - a = 0 := sub_self a
+
+open Ring in
+/-- 封閉計算也可行。 -/
+example : (MulInt.mk 2 - MulInt.mk 5) + MulInt.mk 5 = MulInt.mk 2 := rfl
+
+end MulInt
+
+/-- `ring_ac`：交換環恆等式的迷你正規化。 -/
+example {R : Type} [CommRing R] (a b c : R) : (a + b) * c = c * b + a * c := by ring_ac
+
+/-- `ring_ac_cancel`：左邊展開出 `a*b` 與 `-(a*b)`，指名消去。 -/
+example {R : Type} [CommRing R] (a b : R) : (a + b) * (a - b) = a * a - b * b := by
+  ring_ac_cancel (a * b)
+
+/-- **二項式定理**（任意交換環）。 -/
+example {R : Type} [CommRing R] (a b : R) (n : Nat) :
+    npow (a + b) n = Binomial.sumRange (Binomial.term a b n) (n + 1) := Binomial.binomial a b n
+
+/-- **等比數列求和**：`(1 − r)·Σ_{k<n} rᵏ = 1 − rⁿ`。 -/
+example {R : Type} [CommRing R] (r : R) (n : Nat) :
+    (1 - r) * Binomial.sumRange (fun k => npow r k) n = 1 - npow r n := Binomial.geom_sum r n
+
+/-- **Vieta 公式**與二次式的因式分解（任意域）。 -/
+example {F : Type} [Field F] (t a b c d x : F) (ht : t = 1 + 1) (h2 : t ≠ 0) (ha : a ≠ 0)
+    (hd : b * b - t * t * a * c = d * d) :
+    a * x * x + b * x + c = a * ((x - (-b + d) / (t * a)) * (x - (-b - d) / (t * a))) :=
+  Field.quadratic_factor ht h2 ha hd x
+
+/-- Pascal 三角形：`C(4, 2) = 6`。 -/
+example : Binomial.choose 4 2 = 6 := rfl
+
+/-- **矩陣乘法結合律**與 `(AB)ᵀ = BᵀAᵀ`（任意 `n`、任意交換環）。 -/
+example {R : Type} [CommRing R] (n : Nat) (A B C : Matrix.Mat n R) :
+    A * B * C = A * (B * C) := Matrix.mul_assoc A B C
+example {R : Type} [CommRing R] (n : Nat) (A B : Matrix.Mat n R) :
+    Matrix.transpose (A * B) = Matrix.transpose B * Matrix.transpose A := Matrix.transpose_mul A B
+
+/-- **2×2 Cayley–Hamilton**：`A² + det(A)·I = tr(A)·A`。 -/
+example {R : Type} [CommRing R] (A : Matrix.Mat 2 R) :
+    A * A + Matrix.smul (Matrix.det2 A) Matrix.one = Matrix.smul (Matrix.trace A) A :=
+  Matrix.cayley_hamilton2 A
+
+/-- **`tr(AB) = tr(BA)`**。 -/
+example {R : Type} [CommRing R] (n : Nat) (A B : Matrix.Mat n R) :
+    Matrix.trace (A * B) = Matrix.trace (B * A) := Matrix.trace_mul_comm A B
+
+/-- 2×2：**`det(AB) = det A · det B`**、伴隨矩陣公式。 -/
+example {R : Type} [CommRing R] (A B : Matrix.Mat 2 R) :
+    Matrix.det2 (A * B) = Matrix.det2 A * Matrix.det2 B := Matrix.det2_mul A B
+example {R : Type} [CommRing R] (A : Matrix.Mat 2 R) :
+    A * Matrix.adj2 A = Matrix.smul (Matrix.det2 A) Matrix.one := Matrix.mul_adj2 A
+
+end Examples.Algebra
