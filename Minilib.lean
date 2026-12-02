@@ -50,6 +50,7 @@ import Minilib.Substitution
 import Minilib.IntegralMVT
 import Minilib.IntegralCS
 import Minilib.LogIntegral
+import Minilib.SinSqIntegral
 import Minilib.Fubini
 import Minilib.EVT2
 import Minilib.PolyCalculus

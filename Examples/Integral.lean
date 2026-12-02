@@ -87,4 +87,8 @@ example (f g : Minilib.Real → Minilib.Real) (a b : Minilib.Real) (hab : a ≤ 
 example (x : Minilib.Real) (hx : 1 ≤ x) :
     integral (fun t => Minilib.Field.inv t) 1 x = Minilib.Log.log x := Minilib.FTC.integral_inv_eq_log hx
 
+/-- **`∫₀^π sin² = π/2`**（v1.52）。 -/
+example : (1 + 1) * integral (fun x => Minilib.Trig.sin x * Minilib.Trig.sin x) 0 Minilib.Trig.pi = Minilib.Trig.pi :=
+  Minilib.FTC.integral_sin_sq
+
 end Examples.Integral

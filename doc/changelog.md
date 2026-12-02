@@ -158,3 +158,4 @@
 | v1.49 | **`n` 點 Jensen 不等式。** **`JensenN`** 新模組——`convex_two`、`wsum_bounds`、`partialSum_pos`、**`jensen_n`**、**`jensen_n_one`**。行數 17,197 → 17,321 |
 | v1.50 | **`(1 + 1/n)ⁿ → e`。** **`ELimit`** 新模組——`eSeq`、`eSeq_bounds`（`e − e/(n + 2) ≤ (1 + 1/(n + 1))ⁿ⁺¹ ≤ e`）、**`tendsTo_e`**。行數 17,321 → 17,410 |
 | v1.51 | **`∫₁ˣ 1/t dt = log x`。** **`LogIntegral`** 新模組——`continuousOn_inv`、**`integral_inv_eq_log`**。行數 17,410 → 17,442 |
+| v1.52 | **倍角公式與 `∫₀^π sin² = π/2`。** **`SinSqIntegral`** 新模組——`sin_double`、`cos_double`、`deriv_sin_sq_anti`、**`integral_sin_sq`**。行數 17,442 → 17,489 |
