@@ -75,6 +75,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Substitution` | **變數變換** `∫ₐᵇ f(g x) g'(x) dx = ∫_{g a}^{g b} f`、`∫₀^π sin = 2`、`∫₀^{π/2} cos = 1`、`∫₀^{2π} sin = 0`、`∫₀ˣ 2t e^{t²} = e^{x²} − 1` | 0 |
 | `Minilib.IntegralMVT` | **積分均值定理** `∫ₐᵇ f = f(c)(b − a)`、`∫ₐᵇ xⁿ = (bⁿ⁺¹ − aⁿ⁺¹)/(n + 1)` | 0 |
 | `Minilib.IntegralCS` | **積分的 Cauchy–Schwarz** `(∫ fg)² ≤ ∫ f² · ∫ g²`（二次式 `∫ (s f + t g)² ≥ 0`，不用除法） | 0 |
+| `Minilib.LogIntegral` | **`∫₁ˣ 1/t dt = log x`**（微積分基本定理＋`log' = 1/x`） | 0 |
 | `Minilib.Fubini` | 一致連續模 `UnifOn`／`UnifOn2`、等分 Riemann 和的收斂與誤差估計、**Fubini 定理**（矩形上一致連續 ⇒ 累次積分可交換順序） | 0 |
 | `Minilib.EVT2` | 夾住 `clamp`（一致連續模 ⇒ 雙側連續）、模版本的極值定理、**矩形上的極值定理** | 0 |
 | `Minilib.Green` | **矩形上的 Green 定理** `∬ (Qₓ − P_y) = ∮ P dx + Q dy`；一致連續模版本的微積分基本定理與積分線性；面積範例 | 0 |
@@ -206,6 +207,8 @@ flowchart LR
   FTC --> Substitution
   FTC --> IntegralMVT
   Integral --> IntegralCS
+  FTC --> LogIntegral
+  Log --> LogIntegral
   Pi --> Substitution
   Complex --> PolyEst
   EVT2 --> PolyEst

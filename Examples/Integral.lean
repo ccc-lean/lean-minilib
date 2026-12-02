@@ -83,4 +83,8 @@ example (f g : Minilib.Real → Minilib.Real) (a b : Minilib.Real) (hab : a ≤ 
       ≤ integral (fun x => f x * f x) a b * integral (fun x => g x * g x) a b :=
   integral_cauchy_schwarz hab hf hg
 
+/-- **`∫₁ˣ 1/t dt = log x`**（v1.51）。 -/
+example (x : Minilib.Real) (hx : 1 ≤ x) :
+    integral (fun t => Minilib.Field.inv t) 1 x = Minilib.Log.log x := Minilib.FTC.integral_inv_eq_log hx
+
 end Examples.Integral
