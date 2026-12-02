@@ -59,6 +59,7 @@ import Minilib
 #print axioms Minilib.Trig.sin_sq_add_cos_sq
 #print axioms Minilib.Trig.sin_add_cos_add
 #print axioms Minilib.Integral.rsum_close
+#print axioms Minilib.Integral.integral_add_interval
 #print axioms Minilib.Series.ratio_test_abs
 #print axioms Minilib.RealAnalysis.monotone_of_deriv_nonneg
 #print axioms Minilib.NumberTheory.no_sqrt_two

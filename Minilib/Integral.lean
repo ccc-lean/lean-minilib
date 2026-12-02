@@ -11,9 +11,13 @@ Riemann 積分（連續函數）。**本層零公理**。
   `|S(zs) − S(ps)| ≤ ε·(b − a)`（`ε`、`δ` 來自一致連續）。證明時在 `zs` 中找到下一個分割點，
   前段用局部估計、後段歸納。
 - **兩個細分割的和很接近**（`rsum_close`）：用 core 的 `mergeSort` 取共同加細，誤差 `≤ 2ε·(b − a)`。
+- **積分**（v0.93）`integral f a b`：`n + 1` 等分的 Riemann 和的極限；連續時存在（`R_cauchy`，Cauchy 判準），
+  且**任何夠細分割的和都趨近積分**（`integral_approx`）。
+- 性質：`∫ c = c(b − a)`、**線性**、**單調**、`m(b − a) ≤ ∫ f ≤ M(b − a)`、**對區間可加**（`integral_add_interval`）。
 -/
 
 import Minilib.RealAnalysis
+import Minilib.Series
 
 set_option autoImplicit false
 
@@ -251,6 +255,317 @@ theorem rsum_close {f : Real → Real} {a b ε δ : Real} (hε : 0 ≤ ε)
   refine le_trans _ _ _ (abs_triangle _ _) ?_
   rw [abs_neg, add_comm (ε * (b - a))]
   exact add_le_add h2 h1
+
+/-! ## Riemann 和的代數性質 -/
+
+theorem rsum_add (f g : Real → Real) : ∀ (a : Real) (ps : List Real),
+    rsum (fun x => f x + g x) a ps = rsum f a ps + rsum g a ps
+  | _, [] => by show (0 : Real) = 0 + 0; rw [add_zero]
+  | a, y :: t => by
+    show (f a + g a) * (y - a) + rsum (fun x => f x + g x) y t
+      = f a * (y - a) + rsum f y t + (g a * (y - a) + rsum g y t)
+    rw [rsum_add f g y t]; ring_ac
+
+theorem rsum_const_mul (c : Real) (f : Real → Real) : ∀ (a : Real) (ps : List Real),
+    rsum (fun x => c * f x) a ps = c * rsum f a ps
+  | _, [] => by show (0 : Real) = c * 0; rw [mul_zero]
+  | a, y :: t => by
+    show c * f a * (y - a) + rsum (fun x => c * f x) y t = c * (f a * (y - a) + rsum f y t)
+    rw [rsum_const_mul c f y t]; ring_ac
+
+/-- 常函數：`Σ c·Δxᵢ = c·(b − a)`。 -/
+theorem rsum_const (c : Real) : ∀ (a : Real) (ps : List Real),
+    rsum (fun _ => c) a ps = c * (lastPt a ps - a)
+  | a, [] => by show (0 : Real) = c * (a - a); rw [sub_self, mul_zero]
+  | a, y :: t => by
+    show c * (y - a) + rsum (fun _ => c) y t = c * (lastPt y t - a)
+    rw [rsum_const c y t]; ring_ac_cancel (c * y)
+
+/-- 分割點上 `f ≤ g` ⇒ `S(f) ≤ S(g)`。 -/
+theorem rsum_mono {f g : Real → Real} : ∀ (a : Real) (ps : List Real),
+    List.Pairwise (· ≤ ·) (a :: ps) → (∀ p, p ∈ a :: ps → f p ≤ g p) →
+    rsum f a ps ≤ rsum g a ps
+  | _, [], _, _ => le_refl _
+  | a, y :: t, h, hfg => by
+    have h' := List.pairwise_cons.mp h
+    refine add_le_add (mul_le_mul_right (hfg a List.mem_cons_self)
+      (sub_nonneg (h'.1 y List.mem_cons_self))) ?_
+    exact rsum_mono y t h'.2 (fun p hp => hfg p (List.mem_cons_of_mem _ hp))
+
+/-- 接起兩個分割：`S([a, b] ++ [b, c]) = S([a, b]) + S([b, c])`。 -/
+theorem rsum_concat (f : Real → Real) : ∀ (a : Real) (ps qs : List Real),
+    rsum f a (ps ++ qs) = rsum f a ps + rsum f (lastPt a ps) qs
+  | _, [], _ => by show _ = 0 + _; rw [zero_add]; rfl
+  | a, y :: t, qs => by
+    show f a * (y - a) + rsum f y (t ++ qs) = f a * (y - a) + rsum f y t + _
+    rw [rsum_concat f y t qs, add_assoc]; rfl
+
+theorem lastPt_concat : ∀ (a : Real) (ps qs : List Real),
+    lastPt a (ps ++ qs) = lastPt (lastPt a ps) qs
+  | _, [], _ => rfl
+  | _, y :: t, qs => lastPt_concat y t qs
+
+theorem pairwise_concat {a : Real} {ps qs : List Real} (hp : List.Pairwise (· ≤ ·) (a :: ps))
+    (hq : List.Pairwise (· ≤ ·) (lastPt a ps :: qs)) : List.Pairwise (· ≤ ·) (a :: (ps ++ qs)) := by
+  have hle := le_lastPt a ps hp
+  have hq' := List.pairwise_cons.mp hq
+  have hmid : ∀ p, p ∈ a :: ps → ∀ q, q ∈ qs → p ≤ q := fun p hp' q hq'' =>
+    le_trans _ _ _ (hle p hp') (hq'.1 q hq'')
+  rw [← List.cons_append]
+  exact List.pairwise_append.mpr ⟨hp, hq'.2, hmid⟩
+
+theorem fine_concat {δ : Real} : ∀ (a : Real) (ps qs : List Real),
+    Fine δ a ps → Fine δ (lastPt a ps) qs → Fine δ a (ps ++ qs)
+  | _, [], _, _, hq => hq
+  | _, y :: t, qs, hp, hq => ⟨hp.1, fine_concat y t qs hp.2 hq⟩
+
+/-! ## 等分分割 -/
+
+/-- 等分點 `a + h, a + 2h, …, a + n·h`。 -/
+noncomputable def unifPts (a h : Real) : Nat → List Real
+  | 0 => []
+  | n + 1 => (a + h) :: unifPts (a + h) h n
+
+theorem unif_lastPt (h : Real) : ∀ (a : Real) (n : Nat), lastPt a (unifPts a h n) = a + natCast n * h
+  | a, 0 => by show a = a + natCast 0 * h; rw [show natCast 0 = (0 : Real) from rfl, zero_mul, add_zero]
+  | a, n + 1 => by
+    show lastPt (a + h) (unifPts (a + h) h n) = a + (natCast n + 1) * h
+    rw [unif_lastPt h (a + h) n]; ring_ac
+
+theorem unif_ge {h : Real} (hh : 0 ≤ h) : ∀ (a : Real) (n : Nat) (p : Real),
+    p ∈ unifPts a h n → a ≤ p
+  | _, 0, _, hp => absurd hp List.not_mem_nil
+  | a, n + 1, p, hp => by
+    have ha : a ≤ a + h := le_add_of_nonneg_right hh
+    rcases List.mem_cons.mp hp with e | hp'
+    · rw [e]; exact ha
+    · exact le_trans _ _ _ ha (unif_ge hh (a + h) n p hp')
+
+theorem unif_sorted {h : Real} (hh : 0 ≤ h) : ∀ (a : Real) (n : Nat),
+    List.Pairwise (· ≤ ·) (a :: unifPts a h n)
+  | a, 0 => List.pairwise_singleton _ a
+  | a, n + 1 => List.pairwise_cons.mpr ⟨fun p hp => unif_ge hh a (n + 1) p hp, unif_sorted hh (a + h) n⟩
+
+theorem unif_fine {h δ : Real} (hhδ : h < δ) : ∀ (a : Real) (n : Nat), Fine δ a (unifPts a h n)
+  | _, 0 => trivial
+  | a, n + 1 => ⟨by rw [show a + h - a = h by ring_ac_cancel a]; exact hhδ, unif_fine hhδ (a + h) n⟩
+
+theorem natCast_succ_pos (n : Nat) : (0 : Real) < natCast n + 1 :=
+  lt_of_le_of_lt (natCast_nonneg n) (lt_add_one _)
+
+/-- `[a, b]` 的 `n + 1` 等分：步長 `(b − a)/(n + 1)`。 -/
+noncomputable def step (a b : Real) (n : Nat) : Real := (b - a) * inv (natCast n + 1)
+
+noncomputable def unif (a b : Real) (n : Nat) : List Real := unifPts a (step a b n) (n + 1)
+
+theorem step_nonneg {a b : Real} (hab : a ≤ b) (n : Nat) : 0 ≤ step a b n :=
+  mul_nonneg (sub_nonneg hab) (le_of_lt (inv_pos (natCast_succ_pos n)))
+
+theorem unif_last (a b : Real) (n : Nat) : lastPt a (unif a b n) = b := by
+  unfold unif step
+  rw [unif_lastPt, show natCast (n + 1) = natCast n + 1 from rfl, CommRing.mul_comm (b - a),
+    ← mul_assoc, Field.mul_inv_cancel _ (Ne.symm (natCast_succ_pos n).right), one_mul]
+  ring_ac_cancel a
+
+theorem unif_sorted' {a b : Real} (hab : a ≤ b) (n : Nat) : List.Pairwise (· ≤ ·) (a :: unif a b n) :=
+  unif_sorted (step_nonneg hab n) a (n + 1)
+
+/-- 步長趨近於 0：`∀ δ > 0, ∃ N, ∀ n ≥ N, step < δ`。 -/
+theorem step_small (a b : Real) {δ : Real} (hδ : 0 < δ) : ∃ N, ∀ n, N ≤ n → abs (step a b n) < δ := by
+  obtain ⟨N, hN⟩ := seq_const_mul (b - a) seq_inv_nat δ hδ
+  refine ⟨N, fun n hn => ?_⟩
+  have := hN n hn
+  rwa [mul_zero, sub_zero] at this
+
+/-! ## 積分的定義 -/
+
+/-- 等分 Riemann 和。 -/
+noncomputable def R (f : Real → Real) (a b : Real) (n : Nat) : Real := rsum f a (unif a b n)
+
+open scoped Classical in
+/-- **Riemann 積分** `∫ₐᵇ f`：等分 Riemann 和的極限（連續時存在，見 `R_tendsTo`）。 -/
+noncomputable def integral (f : Real → Real) (a b : Real) : Real :=
+  if h : ∃ L, SeqTendsTo (R f a b) L then Classical.choose h else 0
+
+/-- 一致連續 ⇒ 給定 `ε`，有 `δ` 使「每段 `< δ` 的分割」的和兩兩相差 `≤ 2ε(b − a)`。 -/
+theorem close_of_cont {f : Real → Real} {a b : Real} (hab : a ≤ b) (hf : ContinuousOn f a b)
+    {ε : Real} (hε : 0 < ε) : ∃ δ, 0 < δ ∧ ∀ ps qs : List Real,
+    List.Pairwise (· ≤ ·) (a :: ps) → List.Pairwise (· ≤ ·) (a :: qs) →
+    Fine δ a ps → Fine δ a qs → lastPt a ps = b → lastPt a qs = b →
+    abs (rsum f a ps - rsum f a qs) ≤ (ε + ε) * (b - a) := by
+  obtain ⟨δ, hδ, hu⟩ := heine_cantor hab hf ε hε
+  exact ⟨δ, hδ, fun ps qs hp hq hpf hqf hpl hql =>
+    rsum_close (le_of_lt hε) (fun p q h1 h2 h3 h4 h5 => le_of_lt (hu p q h1 h2 h3 h4 h5))
+      hp hq hpf hqf hpl hql⟩
+
+/-- `|x| ≤ ε·K` 對所有 `ε > 0` 成立 ⇒ `x = 0`。 -/
+theorem eq_zero_of_abs_le {x K : Real} (hK : 0 ≤ K) (h : ∀ ε, 0 < ε → abs x ≤ ε * K) : x = 0 := by
+  refine by_contra fun hx => ?_
+  have hpos := abs_pos_of_ne hx
+  have hK1 : 0 < K + 1 := lt_of_le_of_lt hK (lt_add_one K)
+  have hε : 0 < abs x * inv (K + 1) := mul_pos hpos (inv_pos hK1)
+  have h1 := h _ hε
+  have h2 : abs x * inv (K + 1) * K < abs x * inv (K + 1) * (K + 1) := mul_lt_mul_left (lt_add_one K) hε
+  rw [mul_assoc (abs x) (inv (K + 1)) (K + 1), Field.inv_mul_cancel _ (Ne.symm hK1.right),
+    mul_one] at h2
+  exact lt_irrefl _ (lt_of_le_of_lt h1 h2)
+
+/-- **連續 ⇒ 等分 Riemann 和收斂**（Cauchy 判準）。 -/
+theorem R_cauchy {f : Real → Real} {a b : Real} (hab : a ≤ b) (hf : ContinuousOn f a b) :
+    ∃ L, SeqTendsTo (R f a b) L := by
+  apply tendsTo_of_cauchy
+  intro ε hε
+  -- 取 `ε₀` 使 `2ε₀(b − a) < ε`
+  have hK : 0 < (b - a + 1) + (b - a + 1) :=
+    add_pos (lt_of_le_of_lt (sub_nonneg hab) (lt_add_one _)) (lt_of_le_of_lt (sub_nonneg hab) (lt_add_one _))
+  let ε₀ := ε * inv ((b - a + 1) + (b - a + 1))
+  have hε₀ : 0 < ε₀ := mul_pos hε (inv_pos hK)
+  obtain ⟨δ, hδ, hclose⟩ := close_of_cont hab hf hε₀
+  obtain ⟨N, hN⟩ := step_small a b hδ
+  refine ⟨N, fun m n hm hn => lt_of_le_of_lt (hclose _ _ (unif_sorted' hab m) (unif_sorted' hab n)
+    (unif_fine (lt_of_le_of_lt (le_abs_self _) (hN m hm)) a (m + 1))
+    (unif_fine (lt_of_le_of_lt (le_abs_self _) (hN n hn)) a (n + 1))
+    (unif_last a b m) (unif_last a b n)) ?_⟩
+  -- `(ε₀ + ε₀)(b − a) < ε₀·((b − a + 1) + (b − a + 1)) = ε`
+  have e : (ε₀ + ε₀) * (b - a) < ε₀ * ((b - a + 1) + (b - a + 1)) := by
+    rw [right_distrib, left_distrib]
+    exact add_lt_add_of_lt_of_le (mul_lt_mul_left (lt_add_one _) hε₀)
+      (mul_le_mul_left (le_of_lt (lt_add_one _)) ε₀ (le_of_lt hε₀))
+  refine lt_of_lt_of_le e (le_of_eq ?_)
+  show ε * inv _ * _ = ε
+  rw [mul_assoc, Field.inv_mul_cancel _ (Ne.symm hK.right), mul_one]
+
+/-- 連續 ⇒ 等分 Riemann 和收斂到積分。 -/
+theorem R_tendsTo {f : Real → Real} {a b : Real} (hab : a ≤ b) (hf : ContinuousOn f a b) :
+    SeqTendsTo (R f a b) (integral f a b) := by
+  have h := R_cauchy hab hf
+  unfold integral
+  simp only [h, ↓reduceDIte]
+  exact Classical.choose_spec h
+
+/-- 等分 Riemann 和收斂到 `L` ⇒ 積分就是 `L`。 -/
+theorem integral_eq_of_tendsTo {f : Real → Real} {a b L : Real} (h : SeqTendsTo (R f a b) L) :
+    integral f a b = L := by
+  have hex : ∃ L, SeqTendsTo (R f a b) L := ⟨L, h⟩
+  unfold integral
+  simp only [hex, ↓reduceDIte]
+  exact seq_unique (Classical.choose_spec hex) h
+
+/-- 平移 `N` 項：`uₙ → L` ⇒ `uₙ₊N → L`。 -/
+theorem seq_shift' (N : Nat) {u : Nat → Real} {L : Real} (hu : SeqTendsTo u L) :
+    SeqTendsTo (fun n => u (n + N)) L := fun ε hε => by
+  obtain ⟨M, hM⟩ := hu ε hε
+  exact ⟨M, fun n hn => hM (n + N) (by omega)⟩
+
+/-- 數列每項 `|uₙ| ≤ K` 且 `uₙ → L` ⇒ `|L| ≤ K`。 -/
+theorem abs_le_of_tendsTo {u : Nat → Real} {L K : Real} (hu : SeqTendsTo u L)
+    (h : ∀ n, abs (u n) ≤ K) : abs L ≤ K := by
+  have hle := Series.lim_le_of_le (fun n => le_trans _ _ _ (le_abs_self _) (h n)) hu
+  have hge := Series.lim_le_of_le (fun n => le_trans _ _ _ (neg_le_abs_self _) (h n)) (seq_neg hu)
+  refine abs_le.mpr ⟨?_, hle⟩
+  have := neg_le_neg hge; rwa [neg_neg] at this
+
+/-- 等分分割的點都在 `[a, b]` 內。 -/
+theorem unif_bounds {a b : Real} (hab : a ≤ b) (n : Nat) (p : Real) (hp : p ∈ a :: unif a b n) :
+    a ≤ p ∧ p ≤ b := by
+  refine ⟨?_, ?_⟩
+  · rcases List.mem_cons.mp hp with e | h
+    · rw [e]; exact le_refl a
+    · exact (List.pairwise_cons.mp (unif_sorted' hab n)).1 p h
+  · rw [← unif_last a b n]; exact le_lastPt a _ (unif_sorted' hab n) p hp
+
+/-- **任何夠細的分割，其 Riemann 和都接近積分**。 -/
+theorem integral_approx {f : Real → Real} {a b : Real} (hab : a ≤ b) (hf : ContinuousOn f a b)
+    {ε : Real} (hε : 0 < ε) : ∃ δ, 0 < δ ∧ ∀ ps : List Real,
+    List.Pairwise (· ≤ ·) (a :: ps) → Fine δ a ps → lastPt a ps = b →
+    abs (rsum f a ps - integral f a b) ≤ (ε + ε) * (b - a) := by
+  obtain ⟨δ, hδ, hclose⟩ := close_of_cont hab hf hε
+  obtain ⟨N, hN⟩ := step_small a b hδ
+  refine ⟨δ, hδ, fun ps hp hpf hpl => ?_⟩
+  have hlim := seq_add (seq_const (rsum f a ps)) (seq_neg (seq_shift' N (R_tendsTo hab hf)))
+  refine abs_le_of_tendsTo hlim (fun n => ?_)
+  exact hclose ps _ hp (unif_sorted' hab (n + N)) hpf
+    (unif_fine (lt_of_le_of_lt (le_abs_self _) (hN (n + N) (Nat.le_add_left N n))) a _) hpl
+    (unif_last a b _)
+
+/-! ## 積分的性質 -/
+
+/-- **常數的積分** `∫ₐᵇ c = c·(b − a)`。 -/
+theorem integral_const (c a b : Real) : integral (fun _ => c) a b = c * (b - a) := by
+  apply integral_eq_of_tendsTo
+  have e : R (fun _ => c) a b = fun _ => c * (b - a) := by
+    funext n; unfold R; rw [rsum_const, unif_last]
+  rw [e]; exact seq_const _
+
+/-- **線性**：`∫ (f + g) = ∫ f + ∫ g`。 -/
+theorem integral_add {f g : Real → Real} {a b : Real} (hab : a ≤ b) (hf : ContinuousOn f a b)
+    (hg : ContinuousOn g a b) :
+    integral (fun x => f x + g x) a b = integral f a b + integral g a b := by
+  apply integral_eq_of_tendsTo
+  have e : R (fun x => f x + g x) a b = fun n => R f a b n + R g a b n := by
+    funext n; exact rsum_add f g a _
+  rw [e]; exact seq_add (R_tendsTo hab hf) (R_tendsTo hab hg)
+
+/-- **線性**：`∫ c·f = c·∫ f`。 -/
+theorem integral_const_mul (c : Real) {f : Real → Real} {a b : Real} (hab : a ≤ b)
+    (hf : ContinuousOn f a b) : integral (fun x => c * f x) a b = c * integral f a b := by
+  apply integral_eq_of_tendsTo
+  have e : R (fun x => c * f x) a b = fun n => c * R f a b n := by
+    funext n; exact rsum_const_mul c f a _
+  rw [e]; exact seq_const_mul c (R_tendsTo hab hf)
+
+/-- **單調**：`[a, b]` 上 `f ≤ g` ⇒ `∫ f ≤ ∫ g`。 -/
+theorem integral_mono {f g : Real → Real} {a b : Real} (hab : a ≤ b) (hf : ContinuousOn f a b)
+    (hg : ContinuousOn g a b) (hfg : ∀ x, a ≤ x → x ≤ b → f x ≤ g x) :
+    integral f a b ≤ integral g a b := by
+  have hlim := seq_add (R_tendsTo hab hf) (seq_neg (R_tendsTo hab hg))
+  have hn : ∀ n, R f a b n + -R g a b n ≤ 0 := fun n => by
+    have hm := rsum_mono a _ (unif_sorted' hab n)
+      (fun p hp => hfg p (unif_bounds hab n p hp).1 (unif_bounds hab n p hp).2)
+    have := add_le_add_right hm (-R g a b n)
+    exact le_trans _ _ _ this (le_of_eq (add_right_neg (R g a b n)))
+  have h := Series.lim_le_of_le hn hlim
+  have := add_le_add_right h (integral g a b)
+  rwa [zero_add, add_assoc, add_left_neg, add_zero] at this
+
+/-- 估計：`[a, b]` 上 `m ≤ f ≤ M` ⇒ `m(b − a) ≤ ∫ f ≤ M(b − a)`。 -/
+theorem integral_bounds {f : Real → Real} {a b m M : Real} (hab : a ≤ b) (hf : ContinuousOn f a b)
+    (hm : ∀ x, a ≤ x → x ≤ b → m ≤ f x) (hM : ∀ x, a ≤ x → x ≤ b → f x ≤ M) :
+    m * (b - a) ≤ integral f a b ∧ integral f a b ≤ M * (b - a) := by
+  have hc : ∀ c : Real, ContinuousOn (fun _ => c) a b := fun c x _ _ => continuousAt_const c x
+  refine ⟨?_, ?_⟩
+  · rw [← integral_const m a b]; exact integral_mono hab (hc m) hf hm
+  · rw [← integral_const M a b]; exact integral_mono hab hf (hc M) hM
+
+/-- **對區間可加**：`∫ₐᶜ f = ∫ₐᵇ f + ∫ᵦᶜ f`（`a ≤ b ≤ c`）。
+    `[a, b]` 與 `[b, c]` 的等分分割接起來是 `[a, c]` 的細分割，用 `integral_approx`。 -/
+theorem integral_add_interval {f : Real → Real} {a b c : Real} (hab : a ≤ b) (hbc : b ≤ c)
+    (hf : ContinuousOn f a c) : integral f a c = integral f a b + integral f b c := by
+  have hac := le_trans _ _ _ hab hbc
+  have hf1 : ContinuousOn f a b := fun x h1 h2 => hf x h1 (le_trans _ _ _ h2 hbc)
+  have hf2 : ContinuousOn f b c := fun x h1 h2 => hf x (le_trans _ _ _ hab h1) h2
+  have hK : 0 ≤ (c - a) + (c - a) := add_nonneg (sub_nonneg hac) (sub_nonneg hac)
+  have key := eq_zero_of_abs_le hK (fun ε hε => by
+    obtain ⟨δ, hδ, happ⟩ := integral_approx hac hf hε
+    obtain ⟨N₁, hN₁⟩ := step_small a b hδ
+    obtain ⟨N₂, hN₂⟩ := step_small b c hδ
+    have hlim := seq_add (seq_add (seq_shift' (N₁ + N₂) (R_tendsTo hab hf1))
+      (seq_shift' (N₁ + N₂) (R_tendsTo hbc hf2))) (seq_neg (seq_const (integral f a c)))
+    refine le_trans _ _ _ (abs_le_of_tendsTo hlim (fun n => ?_)) (le_of_eq
+      (show (ε + ε) * (c - a) = ε * ((c - a) + (c - a)) by rw [right_distrib, left_distrib]))
+    have hp := unif_sorted' hab (n + (N₁ + N₂))
+    have hq := unif_sorted' hbc (n + (N₁ + N₂))
+    have hla := unif_last a b (n + (N₁ + N₂))
+    have h := happ (unif a b (n + (N₁ + N₂)) ++ unif b c (n + (N₁ + N₂)))
+      (pairwise_concat hp (by rw [hla]; exact hq))
+      (fine_concat a _ _ (unif_fine (lt_of_le_of_lt (le_abs_self _) (hN₁ _ (by omega))) a _)
+        (by rw [hla]; exact unif_fine (lt_of_le_of_lt (le_abs_self _) (hN₂ _ (by omega))) b _))
+      (by rw [lastPt_concat, hla, unif_last])
+    rw [rsum_concat, hla] at h
+    exact h)
+  have := congrArg (· + integral f a c) key
+  rw [zero_add] at this
+  rw [← this]; ring_ac_cancel (integral f a c)
 
 end Integral
 

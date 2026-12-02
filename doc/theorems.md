@@ -35,7 +35,7 @@
 | 22 | [`Minilib.Exp`](../Minilib/Exp.lean) | 20 |
 | 23 | [`Minilib.Log`](../Minilib/Log.lean) | 13 |
 | 24 | [`Minilib.Trig`](../Minilib/Trig.lean) | 20 |
-| 25 | [`Minilib.Integral`](../Minilib/Integral.lean) | 10 |
+| 25 | [`Minilib.Integral`](../Minilib/Integral.lean) | 47 |
 | 26 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
 | 27 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
 | 28 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
@@ -45,7 +45,7 @@
 | 32 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 36 |
 | 33 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
 
-統計：定理 916、定義 138、類別 8、結構 1、實例 23、公理 4。
+統計：定理 948、定義 143、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -1442,6 +1442,63 @@
 | **`Integral.rsum_local`** | 定理 | **局部估計**：分割點上 `\|f − c\| ≤ ε` ⇒ `\|S − c·(b − a)\| ≤ ε·(b − a)`。 |
 | **`Integral.rsum_refine`** | 定理 | **加細估計**：`f` 在 `[lo, hi]` 上「距離 `< δ` ⇒ 函數值差 `≤ ε`」，`ps` 每段 `< δ`， 遞增串列 `zs` 含 `ps` 的所有點、終點相同 ⇒ `\|S(zs) − S(ps)\| ≤ ε·(b − a)`。 |
 | **`Integral.rsum_close`** | 定理 | **兩個細分割的 Riemann 和很接近**：`ps`、`qs` 都是 `[a, b]` 上每段 `< δ` 的分割 ⇒ `\|S(ps) − S(qs)\| ≤ 2ε·(b − a)`。共同加細取 `mergeSort (ps ++ qs)`。 |
+
+### Riemann 和的代數性質
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Integral.rsum_add` | 定理 |  |
+| `Integral.rsum_const_mul` | 定理 |  |
+| `Integral.rsum_const` | 定理 | 常函數：`Σ c·Δxᵢ = c·(b − a)`。 |
+| `Integral.rsum_mono` | 定理 | 分割點上 `f ≤ g` ⇒ `S(f) ≤ S(g)`。 |
+| `Integral.rsum_concat` | 定理 | 接起兩個分割：`S([a, b] ++ [b, c]) = S([a, b]) + S([b, c])`。 |
+| `Integral.lastPt_concat` | 定理 |  |
+| `Integral.pairwise_concat` | 定理 |  |
+| `Integral.fine_concat` | 定理 |  |
+
+### 等分分割
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Integral.unifPts` | 定義 | 等分點 `a + h, a + 2h, …, a + n·h`。 |
+| `Integral.unif_lastPt` | 定理 |  |
+| `Integral.unif_ge` | 定理 |  |
+| `Integral.unif_sorted` | 定理 |  |
+| `Integral.unif_fine` | 定理 |  |
+| `Integral.natCast_succ_pos` | 定理 |  |
+| `Integral.step` | 定義 | `[a, b]` 的 `n + 1` 等分：步長 `(b − a)/(n + 1)`。 |
+| `Integral.unif` | 定義 |  |
+| `Integral.step_nonneg` | 定理 |  |
+| `Integral.unif_last` | 定理 |  |
+| `Integral.unif_sorted'` | 定理 |  |
+| `Integral.step_small` | 定理 | 步長趨近於 0：`∀ δ > 0, ∃ N, ∀ n ≥ N, step < δ`。 |
+
+### 積分的定義
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Integral.R` | 定義 | 等分 Riemann 和。 |
+| **`Integral.integral`** | 定義 | **Riemann 積分** `∫ₐᵇ f`：等分 Riemann 和的極限（連續時存在，見 `R_tendsTo`）。 |
+| `Integral.close_of_cont` | 定理 | 一致連續 ⇒ 給定 `ε`，有 `δ` 使「每段 `< δ` 的分割」的和兩兩相差 `≤ 2ε(b − a)`。 |
+| `Integral.eq_zero_of_abs_le` | 定理 | `\|x\| ≤ ε·K` 對所有 `ε > 0` 成立 ⇒ `x = 0`。 |
+| **`Integral.R_cauchy`** | 定理 | **連續 ⇒ 等分 Riemann 和收斂**（Cauchy 判準）。 |
+| `Integral.R_tendsTo` | 定理 | 連續 ⇒ 等分 Riemann 和收斂到積分。 |
+| `Integral.integral_eq_of_tendsTo` | 定理 | 等分 Riemann 和收斂到 `L` ⇒ 積分就是 `L`。 |
+| `Integral.seq_shift'` | 定理 | 平移 `N` 項：`uₙ → L` ⇒ `uₙ₊N → L`。 |
+| `Integral.abs_le_of_tendsTo` | 定理 | 數列每項 `\|uₙ\| ≤ K` 且 `uₙ → L` ⇒ `\|L\| ≤ K`。 |
+| `Integral.unif_bounds` | 定理 | 等分分割的點都在 `[a, b]` 內。 |
+| **`Integral.integral_approx`** | 定理 | **任何夠細的分割，其 Riemann 和都接近積分**。 |
+
+### 積分的性質
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Integral.integral_const`** | 定理 | **常數的積分** `∫ₐᵇ c = c·(b − a)`。 |
+| **`Integral.integral_add`** | 定理 | **線性**：`∫ (f + g) = ∫ f + ∫ g`。 |
+| **`Integral.integral_const_mul`** | 定理 | **線性**：`∫ c·f = c·∫ f`。 |
+| **`Integral.integral_mono`** | 定理 | **單調**：`[a, b]` 上 `f ≤ g` ⇒ `∫ f ≤ ∫ g`。 |
+| `Integral.integral_bounds` | 定理 | 估計：`[a, b]` 上 `m ≤ f ≤ M` ⇒ `m(b − a) ≤ ∫ f ≤ M(b − a)`。 |
+| **`Integral.integral_add_interval`** | 定理 | **對區間可加**：`∫ₐᶜ f = ∫ₐᵇ f + ∫ᵦᶜ f`（`a ≤ b ≤ c`）。 `[a, b]` 與 `[b, c]` 的等分分割接起來是 `[a, c]` 的細分割，用 `integral_approx`。 |
 
 ---
 

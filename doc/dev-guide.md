@@ -399,6 +399,9 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `Trig.deriv_sin`、`deriv_cos` | `Real.hasDerivAt_sin`、`hasDerivAt_cos` | |
 | `Trig.sin_sq_add_cos_sq` | `Real.sin_sq_add_cos_sq` | |
 | `Trig.sin_add_cos_add` | `Real.sin_add`、`Real.cos_add` | |
+| `Integral.integral` | `intervalIntegral` | Mathlib 用 Lebesgue 積分 |
+| `Integral.integral_add_interval` | `intervalIntegral.integral_add_adjacent_intervals` | |
+| `Integral.integral_mono` | `intervalIntegral.integral_mono_on` | |
 | `deriv_inverse_local` | `HasStrictDerivAt.to_localInverse` | |
 | `Contraction.contraction_fixed` | `ContractingWith.exists_fixedPoint` | Mathlib 對完備度量空間 |
 | `Series.alternating_series` | `Antitone.tendsto_alternating_series_of_tendsto_zero` | |
