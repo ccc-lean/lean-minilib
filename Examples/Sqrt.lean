@@ -106,4 +106,9 @@ example (n : Nat) (hn : 2 ≤ n) :
     Minilib.NumberTheory.Prime n ↔ (Minilib.NumberTheory.fact (n - 1) + 1) % n = 0 :=
   Minilib.NumberTheory.wilson_iff hn
 
+/-- **Cassini 恆等式**（v1.45）。 -/
+example (n : Nat) : (Minilib.NumberTheory.fib n : Int) * Minilib.NumberTheory.fib (n + 2)
+    - Minilib.NumberTheory.fib (n + 1) * Minilib.NumberTheory.fib (n + 1) = (-1) ^ (n + 1) :=
+  Minilib.NumberTheory.cassini n
+
 end Examples.Sqrt

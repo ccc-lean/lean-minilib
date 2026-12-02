@@ -3,6 +3,7 @@
 import Minilib.Logic
 import Minilib.NumberTheory
 import Minilib.WilsonIff
+import Minilib.Fibonacci
 import Minilib.Set
 import Minilib.Function
 import Minilib.SetTheory
