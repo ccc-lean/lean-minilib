@@ -217,6 +217,10 @@ example {R : Type} [CommRing R] : CommRing (PS R) := inferInstance
 example {R : Type} [CommRing R] (f : PS R) (k : Nat) :
     ((PS.T : PS R) * f) (k + 1) = f k := by rw [PS.T_mul_apply]; rfl
 
+/-- **Cayley–Hamilton 定理**（v1.15，一般 `n`）：`χ_A(A) = Σ c_k Aᵏ = 0`。 -/
+example {R : Type} [CommRing R] (n : Nat) (A : Matrix.Mat (n + 1) R) :
+    Matrix.aeval (Matrix.charPoly A) A (n + 2) = 0 := Matrix.cayley_hamilton A
+
 /-- **3×3 行列式乘法性**。 -/
 example {R : Type} [CommRing R] (A B : Matrix.Mat 3 R) :
     Matrix.det3 (A * B) = Matrix.det3 A * Matrix.det3 B := Matrix.det3_mul A B

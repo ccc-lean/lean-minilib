@@ -158,6 +158,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 
 **無新增公理。** 行的多線性與交錯性都對 `n` 歸納（沿第 0 列展開）；`det Aᵀ = det A` 由多線性交錯函數的唯一性得到。
 
+## 6.11 Cayley–Hamilton（`Minilib/CayleyHamilton.lean`）
+
+**無新增公理。** 特徵多項式取在形式冪級數環上；`(tI − A)·adj(tI − A) = χ·I` 逐係數比較後做伸縮和，再用次數上界。
+
 ## 7. 多項式（`Minilib/Polynomial.lean`）
 
 **無新增公理**，只依賴 `Algebra`。交換環 `R` 上的多項式為係數串列

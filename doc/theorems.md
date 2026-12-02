@@ -30,32 +30,33 @@
 | 17 | [`Minilib.DetMul`](../Minilib/DetMul.lean) | 24 |
 | 18 | [`Minilib.Adjugate`](../Minilib/Adjugate.lean) | 14 |
 | 19 | [`Minilib.Transpose`](../Minilib/Transpose.lean) | 20 |
-| 20 | [`Minilib.Order`](../Minilib/Order.lean) | 100 |
-| 21 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
-| 22 | [`Minilib.Limits`](../Minilib/Limits.lean) | 53 |
-| 23 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 26 |
-| 24 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 27 |
-| 25 | [`Minilib.Convex`](../Minilib/Convex.lean) | 5 |
-| 26 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 26 |
-| 27 | [`Minilib.Series`](../Minilib/Series.lean) | 52 |
-| 28 | [`Minilib.Topology`](../Minilib/Topology.lean) | 13 |
-| 29 | [`Minilib.Contraction`](../Minilib/Contraction.lean) | 7 |
-| 30 | [`Minilib.Exp`](../Minilib/Exp.lean) | 20 |
-| 31 | [`Minilib.Log`](../Minilib/Log.lean) | 13 |
-| 32 | [`Minilib.Trig`](../Minilib/Trig.lean) | 20 |
-| 33 | [`Minilib.Integral`](../Minilib/Integral.lean) | 47 |
-| 34 | [`Minilib.FTC`](../Minilib/FTC.lean) | 7 |
-| 35 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
-| 36 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
-| 37 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
-| 38 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
-| 39 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
-| 40 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
-| 41 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 45 |
-| 42 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
-| 43 | [`Minilib.CExp`](../Minilib/CExp.lean) | 22 |
+| 20 | [`Minilib.CayleyHamilton`](../Minilib/CayleyHamilton.lean) | 20 |
+| 21 | [`Minilib.Order`](../Minilib/Order.lean) | 100 |
+| 22 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
+| 23 | [`Minilib.Limits`](../Minilib/Limits.lean) | 53 |
+| 24 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 26 |
+| 25 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 27 |
+| 26 | [`Minilib.Convex`](../Minilib/Convex.lean) | 5 |
+| 27 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 26 |
+| 28 | [`Minilib.Series`](../Minilib/Series.lean) | 52 |
+| 29 | [`Minilib.Topology`](../Minilib/Topology.lean) | 13 |
+| 30 | [`Minilib.Contraction`](../Minilib/Contraction.lean) | 7 |
+| 31 | [`Minilib.Exp`](../Minilib/Exp.lean) | 20 |
+| 32 | [`Minilib.Log`](../Minilib/Log.lean) | 13 |
+| 33 | [`Minilib.Trig`](../Minilib/Trig.lean) | 20 |
+| 34 | [`Minilib.Integral`](../Minilib/Integral.lean) | 47 |
+| 35 | [`Minilib.FTC`](../Minilib/FTC.lean) | 7 |
+| 36 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
+| 37 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
+| 38 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
+| 39 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
+| 40 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
+| 41 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
+| 42 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 45 |
+| 43 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
+| 44 | [`Minilib.CExp`](../Minilib/CExp.lean) | 22 |
 
-統計：定理 1140、定義 179、類別 8、結構 1、實例 33、公理 4。
+統計：定理 1151、定義 184、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -1129,7 +1130,51 @@
 
 ---
 
-## 20. Minilib.Order
+## 20. Minilib.CayleyHamilton
+
+### 矩陣環（非交換）與冪
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `—` | 實例 | 零矩陣。 |
+| `—` | 實例 |  |
+| `—` | 實例 |  |
+| `Matrix.matRing` | 實例 | `(n + 1)×(n + 1)` 矩陣構成（非交換）環。 |
+| `Matrix.rsum` | 定義 | 環上的有限和（`Binomial.sumRange` 需要交換環）。 |
+| **`Matrix.telescope`** | 定理 | **伸縮和**：`Bp k = A·B k + c k`、`Bp 0 = 0`、`Bp (k + 1) = B k` ⇒ `Σ_{k ≤ N} Aᵏ c k + A^{N+1} B N = 0`。 |
+
+### 特徵多項式
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Matrix.charMat` | 定義 | 特徵矩陣 `tI − A`（係數在冪級數環 `PS R`）。 |
+| **`Matrix.charPoly`** | 定義 | **特徵多項式** `χ_A(t) = det(tI − A)`；`charPoly A k` 是 `tᵏ` 的係數。 |
+| `Matrix.PS_sumFin_apply` | 定理 | 係數取在 `sumFin` 裡面。 |
+| `Matrix.charMat_mul_apply` | 定理 | `((tI − A)ᵢₗ · P)ₖ = [i = l] P_{k−1} − Aᵢₗ Pₖ`。 |
+| `Matrix.adjCoeff` | 定義 | 伴隨矩陣 `adj(tI − A)` 的第 `k` 個係數矩陣 `B_k`。 |
+| **`Matrix.adjCoeff_rec`** | 定理 | **逐係數比較** `(tI − A)·adj(tI − A) = χ·I`：`B_{k−1} = A·B_k + c_k I`（`B_{−1} = 0`）。 |
+
+### 次數上界
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Matrix.degLe_sumFin` | 定理 |  |
+| `Matrix.degLe_sign` | 定理 |  |
+| `Matrix.degLe_det` | 定理 | 各元素次數 `≤ 1` ⇒ `m×m` 行列式次數 `≤ m`。 |
+| `Matrix.degLe_charMat` | 定理 |  |
+| `Matrix.degLe_charPoly` | 定理 | 特徵多項式的次數 `≤ n`。 |
+| `Matrix.adjCoeff_eq_zero` | 定理 | `adj(tI − A)` 的次數 `≤ n`（`(n + 1)×(n + 1)`），所以 `k > n` 時 `B_k = 0`。 |
+
+### Cayley–Hamilton
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Matrix.aeval` | 定義 | 以 `c` 為係數的多項式在矩陣 `A` 的值 `Σ_{k<N} c_k Aᵏ`。 |
+| **`Matrix.cayley_hamilton`** | 定理 | **Cayley–Hamilton 定理**：`χ_A(A) = 0`（一般 `n`，任意交換環）。 `χ_A` 的次數 `≤ n + 1`，所以 `aeval (charPoly A) A (n + 2)` 就是整個 `χ_A(A)`。 |
+
+---
+
+## 21. Minilib.Order
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1266,7 +1311,7 @@
 
 ---
 
-## 21. Minilib.Real
+## 22. Minilib.Real
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1315,7 +1360,7 @@
 
 ---
 
-## 22. Minilib.Limits
+## 23. Minilib.Limits
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1395,7 +1440,7 @@
 
 ---
 
-## 23. Minilib.RealAnalysis
+## 24. Minilib.RealAnalysis
 
 ### 中間值定理（Real，第 6 步）
 
@@ -1465,7 +1510,7 @@
 
 ---
 
-## 24. Minilib.Sqrt
+## 25. Minilib.Sqrt
 
 ### 非負數的平方比較（泛型有序域）
 
@@ -1521,7 +1566,7 @@
 
 ---
 
-## 25. Minilib.Convex
+## 26. Minilib.Convex
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1533,7 +1578,7 @@
 
 ---
 
-## 26. Minilib.Sequence
+## 27. Minilib.Sequence
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1581,7 +1626,7 @@
 
 ---
 
-## 27. Minilib.Series
+## 28. Minilib.Series
 
 ### 數列的兩個序性質
 
@@ -1667,7 +1712,7 @@
 
 ---
 
-## 28. Minilib.Topology
+## 29. Minilib.Topology
 
 ### 開集
 
@@ -1704,7 +1749,7 @@
 
 ---
 
-## 29. Minilib.Contraction
+## 30. Minilib.Contraction
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1718,7 +1763,7 @@
 
 ---
 
-## 30. Minilib.Exp
+## 31. Minilib.Exp
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1765,7 +1810,7 @@
 
 ---
 
-## 31. Minilib.Log
+## 32. Minilib.Log
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1785,7 +1830,7 @@
 
 ---
 
-## 32. Minilib.Trig
+## 33. Minilib.Trig
 
 ### 級數和
 
@@ -1824,7 +1869,7 @@
 
 ---
 
-## 33. Minilib.Integral
+## 34. Minilib.Integral
 
 ### 分割與 Riemann 和
 
@@ -1900,7 +1945,7 @@
 
 ---
 
-## 34. Minilib.FTC
+## 35. Minilib.FTC
 
 ### 第二部分
 
@@ -1926,7 +1971,7 @@
 
 ---
 
-## 35. Minilib.PolyCalculus
+## 36. Minilib.PolyCalculus
 
 ### 連續與導數
 
@@ -1959,7 +2004,7 @@
 
 ---
 
-## 36. Minilib.Geometry
+## 37. Minilib.Geometry
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2046,7 +2091,7 @@
 
 ---
 
-## 37. Minilib.VectorCalculus
+## 38. Minilib.VectorCalculus
 
 ### 平面曲線
 
@@ -2101,7 +2146,7 @@
 
 ---
 
-## 38. Minilib.FDeriv
+## 39. Minilib.FDeriv
 
 ### 一維輔助：導數 ⇔ 線性誤差界
 
@@ -2159,7 +2204,7 @@
 
 ---
 
-## 39. Minilib.Prob
+## 40. Minilib.Prob
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2200,7 +2245,7 @@
 
 ---
 
-## 40. Minilib.Stats
+## 41. Minilib.Stats
 
 ### 有限統計
 
@@ -2232,7 +2277,7 @@
 
 ---
 
-## 41. Minilib.DiscreteProb
+## 42. Minilib.DiscreteProb
 
 ### 均勻分佈：`ProbSpace` 公理的具體模型
 
@@ -2306,7 +2351,7 @@
 
 ---
 
-## 42. Minilib.Complex
+## 43. Minilib.Complex
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2432,7 +2477,7 @@
 
 ---
 
-## 43. Minilib.CExp
+## 44. Minilib.CExp
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
