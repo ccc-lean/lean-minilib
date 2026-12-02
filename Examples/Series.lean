@@ -154,4 +154,9 @@ example : 8 ≤ 3 * Minilib.Series.e ∧ 6 * Minilib.Series.e ≤ 17 := e_bounds
 example (n : Nat) : exp (Minilib.natCast n) * Minilib.natCast (Minilib.NumberTheory.fact n)
     ≤ Minilib.npow (Minilib.natCast n + 1) (n + 1) := Minilib.Log.exp_mul_fact_le n
 
+/-- **Chebyshev 和不等式**（v1.67）。 -/
+example (a b : Nat → Minilib.Real) (ha : ∀ i j, i ≤ j → a i ≤ a j) (hb : ∀ i j, i ≤ j → b i ≤ b j) (n : Nat) :
+    partialSum a n * partialSum b n ≤ Minilib.natCast n * partialSum (fun k => a k * b k) n :=
+  chebyshev_sum ha hb n
+
 end Examples.Series

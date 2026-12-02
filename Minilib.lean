@@ -39,6 +39,7 @@ import Minilib.Series
 import Minilib.InvSquares
 import Minilib.QMAM
 import Minilib.AMHM
+import Minilib.ChebyshevSum
 import Minilib.JensenN
 import Minilib.Topology
 import Minilib.Contraction
