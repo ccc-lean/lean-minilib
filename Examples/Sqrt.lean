@@ -148,4 +148,8 @@ example (n x y : Nat) (hy : y ≠ 0)
 example (n : Nat) (hp : Minilib.NumberTheory.Prime (2 ^ n - 1)) : Minilib.NumberTheory.Prime n :=
   Minilib.NumberTheory.prime_of_mersenne hp
 
+/-- **`Σ_{k≤n} Fₖ² = FₙFₙ₊₁`**（v1.81）。 -/
+example (n : Nat) : Minilib.Binomial.sumN (fun k => Minilib.NumberTheory.fib k * Minilib.NumberTheory.fib k) (n + 1)
+    = Minilib.NumberTheory.fib n * Minilib.NumberTheory.fib (n + 1) := Minilib.NumberTheory.sum_fib_sq n
+
 end Examples.Sqrt

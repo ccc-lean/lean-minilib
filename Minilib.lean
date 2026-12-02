@@ -9,6 +9,7 @@ import Minilib.Binet
 import Minilib.GoldenRatio
 import Minilib.FermatNumbers
 import Minilib.FibGcd
+import Minilib.FibSums
 import Minilib.RationalRoot
 import Minilib.Mersenne
 import Minilib.Set

@@ -76,6 +76,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 
 **無新增公理。**
 
+## 2.18.5 Fibonacci 求和（`Minilib/FibSums.lean`）
+
+**無新增公理。**
+
 ## 2.19 有理根定理（`Minilib/RationalRoot.lean`）
 
 **無新增公理。**

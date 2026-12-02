@@ -28,6 +28,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.GoldenRatio` | **`Fₙ₊₁/Fₙ → φ`**（`Fₙ₊₁ − φFₙ = ψⁿ`，`\|ψ\| < 1`）、`2 < √5 < 3` | 0 |
 | `Minilib.FermatNumbers` | **Fermat 數兩兩互質**：`F₀F₁⋯Fₙ₋₁ = Fₙ − 2`（`Fₙ = 2^(2ⁿ) + 1`） | 0 |
 | `Minilib.FibGcd` | **`gcd(Fₘ, Fₙ) = F_{gcd(m, n)}`**（Fibonacci 數；沿 Euclid 演算法歸納） | 0 |
+| `Minilib.FibSums` | **Fibonacci 求和**：`Σ_{k<n} Fₖ = Fₙ₊₁ − 1`、`Σ_{k≤n} Fₖ² = FₙFₙ₊₁`、`F₂ₙ₊₁ = Fₙ² + Fₙ₊₁²` | 0 |
 | `Minilib.RationalRoot` | **有理根定理**：`p/q`（既約）是整係數多項式的根 ⇒ `p ∣ a₀`、`q ∣ aₙ` | 0 |
 | `Minilib.Mersenne` | **Mersenne／Fermat 質數的必要條件**：`2ⁿ − 1` 質數 ⇒ `n` 質數；`2ⁿ + 1` 質數 ⇒ `n` 沒有大於 1 的奇因數 | 0 |
 | `Minilib.Set` | 謂詞式集合 `α → Prop`：併、交、補、差、映像、原像 | 0 |
@@ -146,6 +147,8 @@ flowchart LR
   Fibonacci --> Binet
   Binet --> GoldenRatio
   Fibonacci --> FibGcd
+  Fibonacci --> FibSums
+  ChooseIdent --> FibSums
   NumberTheory --> RationalRoot
   NumberTheory --> Mersenne
   NumberTheory --> FermatNumbers
