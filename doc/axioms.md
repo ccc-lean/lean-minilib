@@ -606,6 +606,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 
 **無新增公理**（用到完備性）。
 
+## 14.10.17 三角函數系的正交性（`Minilib/FourierOrtho.lean`）
+
+**無新增公理**（用到完備性）。
+
 ## 14.11 Fubini（`Minilib/Fubini.lean`）
 
 **無新增公理**（用到完備性：Riemann 和的 Cauchy 收斂）。改用一致連續模（`UnifOn`、`UnifOn2`），

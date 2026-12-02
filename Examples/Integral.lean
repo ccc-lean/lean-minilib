@@ -129,4 +129,9 @@ example (f : Minilib.Real → Minilib.Real) (hf : ∀ x, Minilib.LinearOrderedFi
         - integral f a b) ≤ ε :=
   lattice_riemann hf hab hε
 
+/-- **三角函數系的正交性**（v1.120）。 -/
+example (m n : Nat) (h : m ≠ n) :
+    integral (fun t => Minilib.Trig.sin (Minilib.natCast m * t) * Minilib.Trig.sin (Minilib.natCast n * t)) 0
+      (Minilib.Trig.pi + Minilib.Trig.pi) = 0 := Minilib.FTC.integral_sin_sin h
+
 end Examples.Integral
