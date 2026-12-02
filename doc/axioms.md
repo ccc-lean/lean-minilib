@@ -382,6 +382,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 
 **無新增公理**（選擇公理用來替每個開集選代表）。
 
+## 11.7 賦範向量空間（`Minilib/NormedSpace.lean`）
+
+**無新增公理**（類別欄位只是「什麼叫賦範空間」的定義；`ℝ` 的完備性來自完備性公理）。
+
 ## 12. 向量微積分（`Minilib/VectorCalculus.lean`）
 
 **無新增公理。** 曲線導數與偏導數都重用一維 `HasDerivAt`，不需完備性；

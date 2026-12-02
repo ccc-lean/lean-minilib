@@ -36,4 +36,7 @@ example {α β : Type} (T : Minilib.TopSp.TopSpace α) (T' : Minilib.TopSp.TopSp
     (hf : Minilib.TopSp.Continuous T T' f) (K : Set α) (hK : T.IsCompact K) :
     T'.IsCompact (Minilib.Set.image f K) := Minilib.TopSp.compact_image hf hK
 
+/-- **`ℝ` 是 Banach 空間**（v1.118）。 -/
+example : Minilib.Functional.NormedVS.Complete Minilib.Real := Minilib.Functional.real_complete
+
 end Examples.Topology
