@@ -49,7 +49,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Geometry` | 座標點、距離（平方）、內外積、共線、畢氏定理、平行四邊形定律、三角不等式、**外心存在** | 0 |
 | `Minilib.Prob` | 機率空間公理、Bayes、獨立性、Boole 不等式 | 類別欄位 |
 | `Minilib.Stats` | 有限統計：總和、平均數、變異數、`Var = E[X²] − E[X]²` | 0 |
-| `Minilib.DiscreteProb` | 均勻模型、n-ary 全機率、期望值、Markov、Chebyshev、**二項分布**（期望值 `np`） | 0 |
+| `Minilib.DiscreteProb` | 均勻模型、n-ary 全機率、期望值、Markov、Chebyshev、**二項分布**（期望值 `np`、變異數 `np(1 − p)`）、**弱大數法則** | 0 |
 | `Minilib.Complex` | 複數域、共軛、模平方與模長（乘法性、三角不等式）、**複數平方根**、複係數二次方程有根、實係數多項式的根成對 | 0 |
 
 上層只依賴下層：
@@ -106,6 +106,7 @@ flowchart LR
   Prob --> DiscreteProb
   Stats --> DiscreteProb
   Binomial --> DiscreteProb
+  Sequence --> DiscreteProb
   Sqrt --> Complex
   Polynomial --> Complex
 ```
@@ -127,7 +128,7 @@ flowchart LR
 | 不等式 | **n 維 Cauchy–Schwarz**、三角不等式與反向三角不等式、**Jensen 不等式**（凸函數）、**Bernoulli 不等式**、Cauchy–Schwarz、Minkowski、**算幾不等式**、Markov、Chebyshev |
 | 拓撲 | 開集與閉集、**連續 ⇔ 開集的原像是開集**、**Heine–Borel**（有界閉集中的數列有聚點在集合內）、**緊集上的最大值定理** |
 | 幾何 | **畢氏定理**、**餘弦定理**、**Thales 定理**、**外心存在**、中線長公式（Apollonius）、平行四邊形定律、距離三角不等式、圓的切線垂直半徑 |
-| 機率 | **Bayes 定理**、**二項分布的期望值 `np`**、期望值的線性性、Boole 不等式、變異數的平移與縮放、全機率公式、獨立性、變異數公式 `E[X²] − E[X]²` |
+| 機率 | **Bayes 定理**、**二項分布的期望值 `np` 與變異數 `np(1 − p)`**、**弱大數法則**（Bernoulli）、期望值的線性性、Boole 不等式、變異數的平移與縮放、全機率公式、獨立性、變異數公式 `E[X²] − E[X]²` |
 
 完整清單見 [`doc/theorems.md`](doc/theorems.md)（由原始碼自動產生）。
 

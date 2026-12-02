@@ -157,4 +157,13 @@ example (n : Nat) (p : Minilib.Real) :
     Binomial.sumRange (fun k => natCast k * binomPmf n p k) (n + 1) = natCast n * p :=
   binom_mean n p
 
+/-- **二項分布的變異數** `np(1 − p)`。 -/
+example (n : Nat) (p : Minilib.Real) :
+    Binomial.sumRange (fun k => (natCast k - natCast n * p) * (natCast k - natCast n * p) * binomPmf n p k)
+      (n + 1) = natCast n * p * (1 - p) := binom_var n p
+
+/-- **弱大數法則**：`P(|X/n − p| ≥ ε) → 0`。 -/
+example (p ε : Minilib.Real) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hε : 0 < ε) :
+    LinearOrderedField.SeqTendsTo (fun n => devProb (n + 1) p ε) 0 := weak_lln_tendsTo hp0 hp1 hε
+
 end Examples.ProbStat

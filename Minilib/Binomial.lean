@@ -10,7 +10,8 @@
 - **對稱性** `C(n, k) = C(n, n − k)`（`choose_symm`）、**二項式係數和** `Σ C(n, k) = 2ⁿ`（`sum_choose`）。
 - **二項式定理**（`binomial`）：`(a + b)ⁿ = Σ_{k=0}^{n} C(n, k)·aᵏ·bⁿ⁻ᵏ`。
 - **吸收恆等式** `(k + 1)·C(n + 1, k + 1) = (n + 1)·C(n, k)`（`succ_mul_choose`）與
-  `Σ k·C(n+1, k)·aᵏ·bⁿ⁺¹⁻ᵏ = (n+1)·a·(a + b)ⁿ`（`sum_nsmul_term`，二項分布期望值的核心）。
+  `Σ k·C(n+1, k)·aᵏ·bⁿ⁺¹⁻ᵏ = (n+1)·a·(a + b)ⁿ`（`sum_nsmul_term`，二項分布期望值的核心）；
+  二階版 `Σ k(k − 1)·C(n+2, k)·aᵏ·bⁿ⁺²⁻ᵏ = (n+2)(n+1)·a²·(a + b)ⁿ`（`sum_nsmul2_term`，變異數的核心）。
 -/
 
 import Minilib.Algebra
@@ -273,6 +274,31 @@ theorem sum_nsmul_term (a b : R) (n : Nat) :
     = nsmul (n + 1) 1 * (a * nsmul (choose n j) (npow a j * npow b (n - j)))
   rw [← nsmul_mul, succ_mul_choose, nsmul_mul, nsmul_eq_mul (n + 1),
     show n + 1 - (j + 1) = n - j by omega, ← mul_npow, mul_assoc, ← mul_nsmul, ← mul_nsmul]
+
+/-- 二階吸收恆等式：`(k + 2)(k + 1)·C(n + 2, k + 2) = (n + 2)(n + 1)·C(n, k)`。 -/
+theorem succ_succ_mul_choose (n k : Nat) :
+    (k + 2) * (k + 1) * choose (n + 2) (k + 2) = (n + 2) * (n + 1) * choose n k := by
+  have h1 := succ_mul_choose (n + 1) (k + 1)
+  have h2 := succ_mul_choose n k
+  rw [Nat.mul_comm (k + 2) (k + 1), Nat.mul_assoc, h1, Nat.mul_left_comm, h2, ← Nat.mul_assoc]
+
+/-- **二項式的二階階乘動差**：`Σ k(k − 1)·C(n+2, k)·aᵏ·bⁿ⁺²⁻ᵏ = (n+2)(n+1)·a²·(a + b)ⁿ`。 -/
+theorem sum_nsmul2_term (a b : R) (n : Nat) :
+    sumRange (fun k => nsmul (k * (k - 1)) (term a b (n + 2) k)) (n + 3)
+      = nsmul ((n + 2) * (n + 1)) (a * a * npow (a + b) n) := by
+  rw [sumRange_shift, sumRange_shift]
+  show nsmul 0 _ + (nsmul 0 _ + _) = _
+  rw [nsmul_zero, nsmul_zero, zero_add, zero_add, binomial, nsmul_eq_mul, mul_sumRange,
+    mul_sumRange]
+  apply sumRange_congr
+  intro j _
+  show nsmul ((j + 1 + 1) * (j + 1 + 1 - 1))
+      (nsmul (choose (n + 2) (j + 1 + 1)) (npow a (j + 1 + 1) * npow b (n + 2 - (j + 1 + 1))))
+    = nsmul ((n + 2) * (n + 1)) 1 * (a * a * nsmul (choose n j) (npow a j * npow b (n - j)))
+  rw [← nsmul_mul, show j + 1 + 1 - 1 = j + 1 by omega, show j + 1 + 1 = j + 2 by omega,
+    succ_succ_mul_choose, nsmul_mul, nsmul_eq_mul ((n + 2) * (n + 1)),
+    show n + 2 - (j + 2) = n - j by omega, ← mul_npow, ← mul_npow, mul_assoc, mul_assoc,
+    ← mul_nsmul, ← mul_nsmul, mul_assoc]
 
 end Binomial
 

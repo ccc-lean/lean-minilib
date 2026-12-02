@@ -105,3 +105,4 @@
 | v0.96 | **`Det`** 新模組——`sumFin_succ`、`prodFin`、`skip`、`minor`、**`det`**（Laplace 展開）、`updateRow`、**每列線性** `det_update_row`、`det_zero_row`、**下三角** `det_lower_triangular`、`det_one`、`det_two`、`det_three` |
 | v0.97 | `Det`（二）——`det_first_col_zero`、**`det_upper_triangular`**、`det_scale_row`；交錯性與一般 `det(AB)` 依 roadmap 的風險對策移到 v1.1 |
 | v0.98 | **`Topology`** 新模組——`IsOpen`、`isOpen_univ`、`isOpen_empty`、`isOpen_inter`、`isOpen_iUnion`、**`isOpen_ball`**、`IsClosed`、**`continuous_iff_isOpen_preimage`**、`isClosed_Icc`、`mem_of_tendsTo`、**`heine_borel`**、`lt_of_continuousAt`、**`exists_max`**（緊集上的最大值） |
+| v0.99 | `Binomial`：二階吸收恆等式 `succ_succ_mul_choose`、`sum_nsmul2_term`；`DiscreteProb`：`binom_fact2`（`E[X(X − 1)] = n(n − 1)p²`）、**`binom_var`**（`np(1 − p)`）、`binom_chebyshev`、`devProb`、**弱大數法則** `weak_lln`、`weak_lln_tendsTo`；`sumRange_le`、`sumRange_nonneg` |

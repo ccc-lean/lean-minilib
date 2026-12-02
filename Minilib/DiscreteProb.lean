@@ -7,12 +7,14 @@
 - **n-ary 全機率公式** `p_total_list`。
 - **期望值** `expectation` 與其線性性、**Markov 不等式**、**Chebyshev 不等式**、
   平均數平移、變異數的平移與縮放。
-- **二項分布** `binomPmf`：機率非負、總和為 1（二項式定理）、**期望值 `np`**（`binom_mean`，用吸收恆等式）。
+- **二項分布** `binomPmf`：機率非負、總和為 1（二項式定理）、**期望值 `np`**（`binom_mean`，用吸收恆等式）、
+  **變異數 `np(1 − p)`**（`binom_var`）、Chebyshev 不等式、**弱大數法則**（`weak_lln`、`weak_lln_tendsTo`）。
 -/
 
 import Minilib.Prob
 import Minilib.Stats
 import Minilib.Binomial
+import Minilib.Sequence
 
 set_option autoImplicit false
 
@@ -472,6 +474,141 @@ theorem binom_mean (n : Nat) (p : Real) :
     intro k _
     show natCast k * term p (1 - p) (m + 1) k = nsmul k (term p (1 - p) (m + 1) k)
     rw [natCast_eq_nsmul, ← nsmul_eq_mul]
+
+/-- `k(k − 1) + k = k²`（嵌入實數）。 -/
+theorem natCast_sq_eq (k : Nat) : natCast (k * (k - 1)) + natCast k = natCast k * (natCast k : Real) := by
+  rw [← natCast_add, ← natCast_mul]
+  congr 1
+  cases k with
+  | zero => rfl
+  | succ k => rw [Nat.add_sub_cancel, Nat.mul_succ]
+
+/-- **二項分布的二階階乘動差** `E[X(X − 1)] = n(n − 1)p²`。 -/
+theorem binom_fact2 (n : Nat) (p : Real) :
+    sumRange (fun k => natCast (k * (k - 1)) * binomPmf n p k) (n + 1) = natCast (n * (n - 1)) * (p * p) := by
+  match n with
+  | 0 =>
+    show (0 : Real) + natCast (0 * (0 - 1)) * binomPmf 0 p 0 = natCast (0 * (0 - 1)) * (p * p)
+    rw [show natCast (0 * (0 - 1)) = (0 : Real) from rfl, zero_mul, zero_mul, add_zero]
+  | 1 =>
+    show (0 : Real) + natCast (0 * (0 - 1)) * binomPmf 1 p 0 + natCast (1 * (1 - 1)) * binomPmf 1 p 1
+      = natCast (1 * (1 - 1)) * (p * p)
+    rw [show natCast (0 * (0 - 1)) = (0 : Real) from rfl, zero_mul, zero_mul, zero_mul, add_zero,
+      add_zero]
+  | m + 2 =>
+    have h := sum_nsmul2_term p (1 - p) m
+    rw [add_comm p (1 - p), sub_add_cancel, one_npow, mul_one] at h
+    rw [show m + 2 - 1 = m + 1 by omega, natCast_eq_nsmul, ← nsmul_eq_mul, ← h]
+    apply sumRange_congr
+    intro k _
+    show natCast (k * (k - 1)) * term p (1 - p) (m + 2) k = nsmul (k * (k - 1)) (term p (1 - p) (m + 2) k)
+    rw [natCast_eq_nsmul, ← nsmul_eq_mul]
+
+/-- **二項分布的變異數** `Var X = Σ (k − np)²·P(X = k) = np(1 − p)`。 -/
+theorem binom_var (n : Nat) (p : Real) :
+    sumRange (fun k => (natCast k - natCast n * p) * (natCast k - natCast n * p) * binomPmf n p k) (n + 1)
+      = natCast n * p * (1 - p) := by
+  have hpt : ∀ k, (natCast k - natCast n * p) * (natCast k - natCast n * p) * binomPmf n p k
+      = natCast (k * (k - 1)) * binomPmf n p k
+        + (1 + -(natCast n * p + natCast n * p)) * (natCast k * binomPmf n p k)
+        + natCast n * p * (natCast n * p) * binomPmf n p k := fun k => by
+    have e := natCast_sq_eq k
+    generalize natCast (k * (k - 1)) = A at e ⊢
+    generalize (natCast k : Real) = K at e ⊢
+    generalize (natCast n : Real) = N
+    generalize binomPmf n p k = q
+    rw [show (K - N * p) * (K - N * p) * q = K * K * q + -(N * p + N * p) * K * q + N * p * (N * p) * q
+      by ring_ac, ← e]
+    ring_ac
+  rw [sumRange_congr (fun k _ => hpt k), sumRange_add, sumRange_add, ← mul_sumRange, ← mul_sumRange,
+    binom_fact2, binom_mean, binomPmf_sum, mul_one]
+  have e := natCast_sq_eq n
+  generalize natCast (n * (n - 1)) = A at e ⊢
+  generalize (natCast n : Real) = N at e ⊢
+  -- `A = N² − N`
+  have hA : A = N * N + -N := by rw [← e]; ring_ac_cancel_left N
+  rw [hA]
+  ring_ac_cancel (N * N * (p * p) + N * N * (p * p))
+
+/-- 逐項 `≤` ⇒ 有限和 `≤`。 -/
+theorem sumRange_le {f g : Nat → Real} (h : ∀ k, f k ≤ g k) (n : Nat) : sumRange f n ≤ sumRange g n := by
+  induction n with
+  | zero => exact le_refl _
+  | succ n ih => exact add_le_add ih (h n)
+
+theorem sumRange_nonneg {f : Nat → Real} (h : ∀ k, 0 ≤ f k) (n : Nat) : 0 ≤ sumRange f n := by
+  induction n with
+  | zero => exact le_refl _
+  | succ n ih => exact add_nonneg ih (h n)
+
+open scoped Classical in
+/-- **二項分布的 Chebyshev 不等式**：`c² · P(|X − np| ≥ c) ≤ np(1 − p)`。 -/
+theorem binom_chebyshev {p c : Real} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hc : 0 < c) (n : Nat) :
+    c * c * sumRange (fun k => if c ≤ abs (natCast k - natCast n * p) then binomPmf n p k else 0) (n + 1)
+      ≤ natCast n * p * (1 - p) := by
+  rw [← binom_var, mul_sumRange]
+  apply sumRange_le
+  intro k
+  have hq := binomPmf_nonneg hp0 hp1 n k
+  generalize natCast k - natCast n * p = d
+  by_cases h : c ≤ abs d
+  · rw [ite_eq_left h]
+    refine mul_le_mul_right ?_ hq
+    have h1 : c * c ≤ abs d * abs d :=
+      le_trans _ _ _ (mul_le_mul_left h c (le_of_lt hc)) (mul_le_mul_right h (abs_nonneg d))
+    rwa [← abs_mul, abs_of_nonneg (sq_nonneg d)] at h1
+  · rw [ite_eq_right h, mul_zero]
+    exact mul_nonneg (sq_nonneg d) hq
+
+open scoped Classical in
+/-- `n` 次試驗中「`|X − np| ≥ nε`」的機率（即 `|X/n − p| ≥ ε`）。 -/
+noncomputable def devProb (n : Nat) (p ε : Real) : Real :=
+  sumRange (fun k => if natCast n * ε ≤ abs (natCast k - natCast n * p) then binomPmf n p k else 0) (n + 1)
+
+/-- **弱大數法則（Bernoulli）**：`n·ε²·P(|X/n − p| ≥ ε) ≤ p(1 − p)`。 -/
+theorem weak_lln {p ε : Real} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hε : 0 < ε) (n : Nat) :
+    natCast (n + 1) * (ε * ε) * devProb (n + 1) p ε ≤ p * (1 - p) := by
+  have hN : (0 : Real) < natCast (n + 1) := natCast_pos _ (Nat.succ_pos n)
+  have h := binom_chebyshev hp0 hp1 (mul_pos hN hε) (n + 1)
+  -- 兩邊除以 `N`
+  have h2 := mul_le_mul_left h (inv (natCast (n + 1))) (le_of_lt (inv_pos hN))
+  have e1 : inv (natCast (n + 1)) * (natCast (n + 1) * ε * (natCast (n + 1) * ε) * devProb (n + 1) p ε)
+      = natCast (n + 1) * (ε * ε) * devProb (n + 1) p ε := by
+    rw [show natCast (n + 1) * ε * (natCast (n + 1) * ε) * devProb (n + 1) p ε
+        = natCast (n + 1) * (natCast (n + 1) * (ε * ε) * devProb (n + 1) p ε) by ring_ac,
+      ← mul_assoc, Field.inv_mul_cancel _ (Ne.symm hN.right), one_mul]
+  have e2 : inv (natCast (n + 1)) * (natCast (n + 1) * p * (1 - p)) = p * (1 - p) := by
+    rw [mul_assoc (natCast (n + 1)), ← mul_assoc, Field.inv_mul_cancel _ (Ne.symm hN.right), one_mul]
+  unfold devProb at e1 ⊢
+  rwa [e1, e2] at h2
+
+/-- **弱大數法則（極限形式）**：`P(|X/n − p| ≥ ε) → 0`。 -/
+theorem weak_lln_tendsTo {p ε : Real} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hε : 0 < ε) :
+    SeqTendsTo (fun n => devProb (n + 1) p ε) 0 := by
+  let K := p * (1 - p) * inv (ε * ε)
+  have hεε : 0 < ε * ε := mul_pos hε hε
+  have hupper : ∀ n, devProb (n + 1) p ε ≤ K * inv (natCast n + 1) := fun n => by
+    have hN : (0 : Real) < natCast (n + 1) := natCast_pos _ (Nat.succ_pos n)
+    have h := mul_le_mul_right (weak_lln hp0 hp1 hε n)
+      (le_of_lt (mul_pos (inv_pos hεε) (inv_pos hN)))
+    have e : natCast (n + 1) * (ε * ε) * devProb (n + 1) p ε * (inv (ε * ε) * inv (natCast (n + 1)))
+        = devProb (n + 1) p ε := by
+      generalize devProb (n + 1) p ε = P
+      rw [show natCast (n + 1) * (ε * ε) * P * (inv (ε * ε) * inv (natCast (n + 1)))
+          = P * ((ε * ε) * inv (ε * ε)) * (natCast (n + 1) * inv (natCast (n + 1))) by ring_ac,
+        Field.mul_inv_cancel _ (Ne.symm hεε.right), Field.mul_inv_cancel _ (Ne.symm hN.right),
+        mul_one, mul_one]
+    rw [e] at h
+    refine le_trans _ _ _ h (le_of_eq ?_)
+    exact (mul_assoc (p * (1 - p)) (inv (ε * ε)) (inv (natCast n + 1))).symm
+  have hnn : ∀ n, 0 ≤ devProb (n + 1) p ε := fun n =>
+    sumRange_nonneg (fun k => by
+      split
+      · exact binomPmf_nonneg hp0 hp1 _ _
+      · exact le_refl 0) _
+  have hw := seq_const_mul K RealAnalysis.seq_inv_nat
+  rw [mul_zero] at hw
+  exact seq_squeeze hnn hupper (seq_const 0) hw
 
 end Stats
 end Minilib

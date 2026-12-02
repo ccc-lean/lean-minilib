@@ -491,3 +491,4 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `Stats.markov` | `MeasureTheory.mul_meas_ge_le_integral` | |
 | `Stats.chebyshev` | `ProbabilityTheory.meas_ge_le_variance_div_sq` | |
 | `Stats.binom_mean` | `ProbabilityTheory.integral_of_hasLaw_binomial` | Mathlib 用測度與積分 |
+| `Stats.weak_lln_tendsTo` | `ProbabilityTheory.strong_law_ae` 等 | Mathlib 有一般的大數法則（含強大數法則） |

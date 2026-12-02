@@ -22,7 +22,7 @@
 | 9 | [`Minilib.RingHom`](../Minilib/RingHom.lean) | 16 |
 | 10 | [`Minilib.FiniteGroup`](../Minilib/FiniteGroup.lean) | 11 |
 | 11 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
-| 12 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 27 |
+| 12 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 29 |
 | 13 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 64 |
 | 14 | [`Minilib.Det`](../Minilib/Det.lean) | 16 |
 | 15 | [`Minilib.Order`](../Minilib/Order.lean) | 100 |
@@ -46,10 +46,10 @@
 | 33 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
 | 34 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
 | 35 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
-| 36 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 36 |
+| 36 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 45 |
 | 37 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
 
-統計：定理 985、定義 153、類別 8、結構 1、實例 23、公理 4。
+統計：定理 995、定義 154、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -689,6 +689,8 @@
 | `Binomial.nsmul_eq_mul` | 定理 | `m·x = (m·1)·x`。 |
 | `Binomial.nsmul_mul` | 定理 | `(ab)·x = a·(b·x)`。 |
 | **`Binomial.sum_nsmul_term`** | 定理 | **二項式的「平均」恆等式**：`Σ k·C(n+1, k)·aᵏ·bⁿ⁺¹⁻ᵏ = (n+1)·a·(a + b)ⁿ`。 |
+| `Binomial.succ_succ_mul_choose` | 定理 | 二階吸收恆等式：`(k + 2)(k + 1)·C(n + 2, k + 2) = (n + 2)(n + 1)·C(n, k)`。 |
+| **`Binomial.sum_nsmul2_term`** | 定理 | **二項式的二階階乘動差**：`Σ k(k − 1)·C(n+2, k)·aᵏ·bⁿ⁺²⁻ᵏ = (n+2)(n+1)·a²·(a + b)ⁿ`。 |
 
 ---
 
@@ -2005,6 +2007,15 @@
 | `Stats.binomPmf_nonneg` | 定理 | `0 ≤ p ≤ 1` ⇒ 每個機率非負。 |
 | `Stats.binomPmf_sum` | 定理 | 機率總和為 1：`Σ_k C(n, k)·pᵏ·(1 − p)ⁿ⁻ᵏ = (p + (1 − p))ⁿ = 1`（二項式定理）。 |
 | **`Stats.binom_mean`** | 定理 | **二項分布的期望值** `E[X] = Σ_k k·P(X = k) = np`。 |
+| `Stats.natCast_sq_eq` | 定理 | `k(k − 1) + k = k²`（嵌入實數）。 |
+| **`Stats.binom_fact2`** | 定理 | **二項分布的二階階乘動差** `E[X(X − 1)] = n(n − 1)p²`。 |
+| **`Stats.binom_var`** | 定理 | **二項分布的變異數** `Var X = Σ (k − np)²·P(X = k) = np(1 − p)`。 |
+| `Stats.sumRange_le` | 定理 | 逐項 `≤` ⇒ 有限和 `≤`。 |
+| `Stats.sumRange_nonneg` | 定理 |  |
+| **`Stats.binom_chebyshev`** | 定理 | **二項分布的 Chebyshev 不等式**：`c² · P(\|X − np\| ≥ c) ≤ np(1 − p)`。 |
+| `Stats.devProb` | 定義 | `n` 次試驗中「`\|X − np\| ≥ nε`」的機率（即 `\|X/n − p\| ≥ ε`）。 |
+| **`Stats.weak_lln`** | 定理 | **弱大數法則（Bernoulli）**：`n·ε²·P(\|X/n − p\| ≥ ε) ≤ p(1 − p)`。 |
+| **`Stats.weak_lln_tendsTo`** | 定理 | **弱大數法則（極限形式）**：`P(\|X/n − p\| ≥ ε) → 0`。 |
 
 ---
 
