@@ -577,6 +577,40 @@ theorem quadratic_eq_zero_iff {t a b c s x : F} (ht : t = 1 + 1) (h2 : t ≠ 0) 
     | inl h' => exact absurd h' h4a
     | inr h' => exact h'
 
+/-- **Vieta 公式**（任意域，`t = 1 + 1` 代表 2）：兩根 `r = (−b + d)/(ta)`、`s = (−b − d)/(ta)`
+    （`d² = b² − t²ac`）滿足 `a(r + s) = −b`、`a·rs = c`。 -/
+theorem vieta {t a b c d : F} (ht : t = 1 + 1) (h2 : t ≠ 0) (ha : a ≠ 0)
+    (hd : b * b - t * t * a * c = d * d) :
+    a * ((-b + d) / (t * a) + (-b - d) / (t * a)) = -b ∧
+      a * ((-b + d) / (t * a) * ((-b - d) / (t * a))) = c := by
+  have hta : t * a ≠ 0 := fun h => by
+    cases mul_eq_zero _ _ h with
+    | inl h' => exact h2 h'
+    | inr h' => exact ha h'
+  have hk : t * a * inv (t * a) = 1 := mul_inv_cancel _ hta
+  rw [div_eq_mul_inv, div_eq_mul_inv]
+  generalize inv (t * a) = k at hk
+  constructor
+  · have e : a * ((-b + d) * k + (-b - d) * k) = -b * (t * a * k) := by
+      rw [ht]; ring_ac_cancel (a * d * k)
+    rw [e, hk, mul_one]
+  · have hbd : b * b - d * d = t * t * a * c := by rw [← hd]; ring_ac_cancel (b * b)
+    have e : a * ((-b + d) * k * ((-b - d) * k)) = a * k * k * (b * b - d * d) := by
+      ring_ac_cancel (a * b * d * k * k)
+    have e2 : a * k * k * (t * t * a * c) = c * ((t * a * k) * (t * a * k)) := by ring_ac
+    rw [e, hbd, e2, hk, mul_one, mul_one]
+
+/-- **二次式的因式分解**：`ax² + bx + c = a(x − r)(x − s)`（`r, s` 如 `vieta`）。 -/
+theorem quadratic_factor {t a b c d : F} (ht : t = 1 + 1) (h2 : t ≠ 0) (ha : a ≠ 0)
+    (hd : b * b - t * t * a * c = d * d) (x : F) :
+    a * x * x + b * x + c
+      = a * ((x - (-b + d) / (t * a)) * (x - (-b - d) / (t * a))) := by
+  obtain ⟨hsum, hprod⟩ := vieta ht h2 ha hd
+  generalize (-b + d) / (t * a) = r at hsum hprod ⊢
+  generalize (-b - d) / (t * a) = s at hsum hprod ⊢
+  have e : a * ((x - r) * (x - s)) = a * x * x + -(a * (r + s)) * x + a * (r * s) := by ring_ac
+  rw [e, hsum, hprod, neg_neg]
+
 end Field
 
 end Minilib

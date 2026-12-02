@@ -74,3 +74,4 @@
 | v0.65 | **一維不動點定理** `fixed_point`：連續 `f : [a, b] → [a, b]` 必有不動點（對 `x − f(x)` 用 IVT） |
 | v0.66 | **2×2 Cayley–Hamilton** `cayley_hamilton2`：`A² + det(A)·I = tr(A)·A` |
 | v0.67 | **Thales 定理** `Point.thales`：`C` 在以 `AB` 為直徑的圓上 ⇒ `(A − C)·(B − C) = 0`（中線長公式＋逆畢氏定理） |
+| v0.68 | **Vieta 公式** `Field.vieta`（`a(r + s) = −b`、`a·rs = c`，任意域）與**二次式因式分解** `Field.quadratic_factor` |

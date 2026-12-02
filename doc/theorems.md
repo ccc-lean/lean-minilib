@@ -15,7 +15,7 @@
 | 2 | [`Minilib.NumberTheory`](../Minilib/NumberTheory.lean) | 24 |
 | 3 | [`Minilib.Set`](../Minilib/Set.lean) | 65 |
 | 4 | [`Minilib.Function`](../Minilib/Function.lean) | 17 |
-| 5 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 85 |
+| 5 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 87 |
 | 6 | [`Minilib.GroupHom`](../Minilib/GroupHom.lean) | 10 |
 | 7 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
 | 8 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 20 |
@@ -35,7 +35,7 @@
 | 22 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 73 |
 | 23 | [`Minilib.Complex`](../Minilib/Complex.lean) | 78 |
 
-統計：定理 756、定義 110、類別 8、結構 1、實例 23、公理 4。
+統計：定理 758、定義 110、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -420,6 +420,8 @@
 | `Field.eq_or_eq_neg_of_mul_self_eq` | 定理 | `y² = s²` ⇒ `y = s ∨ y = −s`（域沒有零因子）。 |
 | `Field.complete_square` | 定理 | 配方（`t` 代表 `2`）：`t²a(ax² + bx + c) = (tax + b)² − (b² − t²ac)`。 |
 | **`Field.quadratic_eq_zero_iff`** | 定理 | **二次方程求根公式（任意域）**：`t = 1 + 1 ≠ 0`、`a ≠ 0`，且 `s² = b² − t²ac`（判別式）時， `ax² + bx + c = 0 ⇔ x = (−b + s)/(ta) ∨ x = (−b − s)/(ta)`。 `t` 是「2」：實數上取字面值 `2`，其他域取 `1 + 1`。 |
+| **`Field.vieta`** | 定理 | **Vieta 公式**（任意域，`t = 1 + 1` 代表 2）：兩根 `r = (−b + d)/(ta)`、`s = (−b − d)/(ta)` （`d² = b² − t²ac`）滿足 `a(r + s) = −b`、`a·rs = c`。 |
+| **`Field.quadratic_factor`** | 定理 | **二次式的因式分解**：`ax² + bx + c = a(x − r)(x − s)`（`r, s` 如 `vieta`）。 |
 
 ---
 

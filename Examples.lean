@@ -232,6 +232,12 @@ example {R : Type} [CommRing R] (a b : R) (n : Nat) :
 example {R : Type} [CommRing R] (r : R) (n : Nat) :
     (1 - r) * Binomial.sumRange (fun k => npow r k) n = 1 - npow r n := Binomial.geom_sum r n
 
+/-- **Vieta 公式**與二次式的因式分解（任意域）。 -/
+example {F : Type} [Field F] (t a b c d x : F) (ht : t = 1 + 1) (h2 : t ≠ 0) (ha : a ≠ 0)
+    (hd : b * b - t * t * a * c = d * d) :
+    a * x * x + b * x + c = a * ((x - (-b + d) / (t * a)) * (x - (-b - d) / (t * a))) :=
+  Field.quadratic_factor ht h2 ha hd x
+
 /-- Pascal 三角形：`C(4, 2) = 6`。 -/
 example : Binomial.choose 4 2 = 6 := rfl
 
