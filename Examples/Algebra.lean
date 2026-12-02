@@ -243,4 +243,9 @@ example {R : Type} [CommRing R] (n : Nat) (A : Matrix.Mat n R) : Matrix.charPoly
 example (k n : Nat) : Minilib.Binomial.sumN (fun i => Minilib.Binomial.choose i k) (n + 1)
     = Minilib.Binomial.choose (n + 1) (k + 1) := Minilib.Binomial.hockey_stick k n
 
+/-- **Vandermonde 恆等式**（v1.72）。 -/
+example (m n r : Nat) : Minilib.Binomial.sumN
+    (fun k => Minilib.Binomial.choose m k * Minilib.Binomial.choose n (r - k)) (r + 1)
+    = Minilib.Binomial.choose (m + n) r := Minilib.Binomial.vandermonde n m r
+
 end Examples.Algebra
