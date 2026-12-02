@@ -120,6 +120,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.BinomLog` | **二項機率的對數分解**：`C(n,k)·k!·(n−k)! = n!`、`log(xᵏ) = k log x`、`2 log P(Sₙ = k)` 用 Stirling 數列 `D_m` 表示 | 0 |
 | `Minilib.LocalLimit` | **機率 (5)：局部極限定理**（對數形式、一致）：`(k − np)² ≤ Bn` 時 `\|2 log P(Sₙ = k) + log(2πnpq) + (k − np)²/(npq)\| → 0` | 0 |
 | `Minilib.CLTPrep` | **機率 (6)：CLT 的準備**——常態密度 `φ`、`P(Sₙ = k) = h·φ(xₖ)·e^{η/2}`、`(a, b]` 中的格點是一段連續的 `k` | 0 |
+| `Minilib.CLT` | **機率 (7)：中央極限定理**（de Moivre–Laplace）：`P(a < (Sₙ − np)/√(npq) ≤ b) → ∫ₐᵇ e^{−x²/2}/√(2π) dx` | 0 |
 | `Minilib.Trig` | `sin`、`cos`（級數定義）、有界係數級數的**逐項微分**、**`sin' = cos`**、**`cos' = −sin`**、**`sin² + cos² = 1`**、**加法公式** | 0 |
 | `Minilib.Integral` | **Riemann 積分**（連續函數）：分割與左端點 Riemann 和、加細估計（共同加細用 `mergeSort`）、積分存在、任何細分割的和趨近積分、**線性**、**單調**、**對區間可加** | 0 |
 | `Minilib.FTC` | **微積分基本定理**（兩部分）、**分部積分** | 0 |
@@ -297,6 +298,8 @@ flowchart LR
   Stirling --> BinomLog
   BinomLog --> LocalLimit
   LocalLimit --> CLTPrep
+  CLTPrep --> CLT
+  BernoulliMarkov --> CLT
   LatticeRiemann --> CLTPrep
   LogTaylor --> LocalLimit
   BernoulliProc --> BinomLog

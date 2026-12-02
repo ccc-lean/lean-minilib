@@ -220,3 +220,4 @@
 | v1.111 | **機率 (5)：局部極限定理。** **`LocalLimit`** 新模組——`prod_bound`、**`llt_alg`**（誤差的代數界）、`taylor_r`、`natCast_sub'`、`two_log_binom_expand`、`binomP`、`llt_pointwise`、`eq_inv_of_mul`、`u_bounds`、`nat_ge_of`、**`local_limit`**。行數 22,510 → 22,830 |
 | v1.112 | **格點上的 Riemann 和。** **`LatticeRiemann`** 新模組——`continuousOn_of_all`、`lat`、`lat_succ`、`lat_mono`、`telescope_integral`、`integral_near_const`、`partialSum_two_sided`、`exists_small`、`key_alg`、`abs_two_sided`、`bound_end`、`final_combine`、**`lattice_riemann`**。行數 22,830 → 23,044 |
 | v1.113 | **機率 (6)：CLT 的準備。** **`CLTPrep`** 新模組——`phi`、`phi_pos`、`log_sqrt`、`two_inv_half`、**`binom_eq_phi`**、`llt_xsq`、`lin_mono`、**`lattice_block`**、`zero_sum`、**`indicator_sum`**。行數 23,044 → 23,207 |
+| v1.114 | **機率 (7)：中央極限定理。** **`CLT`** 新模組——`xnk`、`xnk_lin`、`clt_block`、`phi_continuous`、`sum_mult_close`、`le_of_sq_le`、`lt_of_sq_lt`、`binomP_pos`、`final_eps`、`clt_thresholds`、`clt_at`、**`clt`**（de Moivre–Laplace）。行數 23,207 → 23,553 |

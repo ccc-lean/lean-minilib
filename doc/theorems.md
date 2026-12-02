@@ -144,17 +144,18 @@
 | 131 | [`Minilib.BinomLog`](../Minilib/BinomLog.lean) | 4 |
 | 132 | [`Minilib.LocalLimit`](../Minilib/LocalLimit.lean) | 11 |
 | 133 | [`Minilib.CLTPrep`](../Minilib/CLTPrep.lean) | 10 |
-| 134 | [`Minilib.EBounds`](../Minilib/EBounds.lean) | 2 |
-| 135 | [`Minilib.FactUpper`](../Minilib/FactUpper.lean) | 3 |
-| 136 | [`Minilib.ExpLimit`](../Minilib/ExpLimit.lean) | 3 |
-| 137 | [`Minilib.Rpow`](../Minilib/Rpow.lean) | 12 |
-| 138 | [`Minilib.Young`](../Minilib/Young.lean) | 2 |
-| 139 | [`Minilib.Holder`](../Minilib/Holder.lean) | 3 |
-| 140 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
-| 141 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
-| 142 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
+| 134 | [`Minilib.CLT`](../Minilib/CLT.lean) | 12 |
+| 135 | [`Minilib.EBounds`](../Minilib/EBounds.lean) | 2 |
+| 136 | [`Minilib.FactUpper`](../Minilib/FactUpper.lean) | 3 |
+| 137 | [`Minilib.ExpLimit`](../Minilib/ExpLimit.lean) | 3 |
+| 138 | [`Minilib.Rpow`](../Minilib/Rpow.lean) | 12 |
+| 139 | [`Minilib.Young`](../Minilib/Young.lean) | 2 |
+| 140 | [`Minilib.Holder`](../Minilib/Holder.lean) | 3 |
+| 141 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
+| 142 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
+| 143 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
 
-統計：定理 1717、定義 273、類別 8、結構 5、實例 37、公理 4。
+統計：定理 1728、定義 274、類別 8、結構 5、實例 37、公理 4。
 
 ---
 
@@ -3858,7 +3859,26 @@
 
 ---
 
-## 134. Minilib.EBounds
+## 134. Minilib.CLT
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `MeasureTheory.BernoulliProc.xnk` | 定義 | 標準化 `xₙₖ = (k − np)/√(npq)`。 |
+| `MeasureTheory.BernoulliProc.xnk_lin` | 定理 |  |
+| **`MeasureTheory.BernoulliProc.clt_block`** | 定理 | **步驟 1**：事件機率 = 區塊和。 |
+| `MeasureTheory.phi_continuous` | 定理 |  |
+| `MeasureTheory.sum_mult_close` | 定理 | `tᵢ ≥ 0`、`\|eᵢ − 1\| ≤ ρ` ⇒ `\|Σ tᵢeᵢ − Σ tᵢ\| ≤ ρ Σ tᵢ`（兩側形式）。 |
+| `MeasureTheory.le_of_sq_le` | 定理 | `x, y ≥ 0`、`y² ≤ x²` ⇒ `y ≤ x`。 |
+| `MeasureTheory.lt_of_sq_lt` | 定理 | `x, y ≥ 0`、`y² < x²` ⇒ `y < x`。 |
+| `MeasureTheory.binomP_pos` | 定理 |  |
+| `MeasureTheory.final_eps` | 定理 |  |
+| `MeasureTheory.clt_thresholds` | 定理 | `n` 夠大時的三個條件（`σ = √(npq)`）。 |
+| **`MeasureTheory.BernoulliProc.clt_at`** | 定理 | **固定 `n` 的估計**：所有「`n` 夠大」的條件都列為假設。 |
+| **`MeasureTheory.BernoulliProc.clt`** | 定理 | **中央極限定理**（de Moivre–Laplace）：`P(a < (Sₙ − np)/√(npq) ≤ b) → ∫ₐᵇ φ`。 |
+
+---
+
+## 135. Minilib.EBounds
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3867,7 +3887,7 @@
 
 ---
 
-## 135. Minilib.FactUpper
+## 136. Minilib.FactUpper
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3877,7 +3897,7 @@
 
 ---
 
-## 136. Minilib.ExpLimit
+## 137. Minilib.ExpLimit
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3887,7 +3907,7 @@
 
 ---
 
-## 137. Minilib.Rpow
+## 138. Minilib.Rpow
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3906,7 +3926,7 @@
 
 ---
 
-## 138. Minilib.Young
+## 139. Minilib.Young
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3915,7 +3935,7 @@
 
 ---
 
-## 139. Minilib.Holder
+## 140. Minilib.Holder
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3925,7 +3945,7 @@
 
 ---
 
-## 140. Minilib.PolyEst
+## 141. Minilib.PolyEst
 
 ### 模長的補充
 
@@ -3962,7 +3982,7 @@
 
 ---
 
-## 141. Minilib.FTA
+## 142. Minilib.FTA
 
 ### 冪的補充
 
@@ -4000,7 +4020,7 @@
 
 ---
 
-## 142. Minilib.Eigen
+## 143. Minilib.Eigen
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

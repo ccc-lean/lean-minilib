@@ -207,4 +207,11 @@ example (p : Minilib.Real) (hp : 0 < p) (hq : 0 < 1 - p) (B : Minilib.Real) (hB 
 /-- **`φ > 0`**（v1.113）。 -/
 example (x : Minilib.Real) : 0 < Minilib.Log.phi x := Minilib.Log.phi_pos x
 
+/-- **中央極限定理**（v1.114）。 -/
+example {α : Type} {M : Minilib.MeasureTheory.SigmaAlgebra α} {m : Minilib.MeasureTheory.FiniteMeasure M}
+    (B : Minilib.MeasureTheory.BernoulliProc m) (hp : 0 < B.p) (hq : 0 < 1 - B.p) (a b : Minilib.Real) (hab : a < b) :
+    Minilib.LinearOrderedField.SeqTendsTo (fun n => m.μ (B.Ev n fun k => a < B.xnk n k ∧ B.xnk n k ≤ b))
+      (Minilib.Integral.integral Minilib.Log.phi a b) :=
+  B.clt hp hq hab
+
 end Examples.ProbStat
