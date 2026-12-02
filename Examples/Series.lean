@@ -203,4 +203,8 @@ example (t : Minilib.Real) (h0 : 0 ≤ t) (h1 : t + t ≤ 1) :
 /-- **Stirling 數列收斂**（v1.107）。 -/
 example : ∃ D, Minilib.LinearOrderedField.SeqTendsTo Minilib.Log.stirD D := Minilib.Log.stirling_converges
 
+/-- **Stirling 公式**（v1.108）。 -/
+example : Minilib.LinearOrderedField.SeqTendsTo (fun n => exp (Minilib.Log.stirD n)) (Minilib.Trig.pi + Minilib.Trig.pi) :=
+  Minilib.Log.stirling_exp
+
 end Examples.Series

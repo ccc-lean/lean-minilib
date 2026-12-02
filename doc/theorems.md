@@ -138,17 +138,18 @@
 | 125 | [`Minilib.EulerGamma`](../Minilib/EulerGamma.lean) | 5 |
 | 126 | [`Minilib.LogBounds`](../Minilib/LogBounds.lean) | 5 |
 | 127 | [`Minilib.StirlingSeq`](../Minilib/StirlingSeq.lean) | 5 |
-| 128 | [`Minilib.EBounds`](../Minilib/EBounds.lean) | 2 |
-| 129 | [`Minilib.FactUpper`](../Minilib/FactUpper.lean) | 3 |
-| 130 | [`Minilib.ExpLimit`](../Minilib/ExpLimit.lean) | 3 |
-| 131 | [`Minilib.Rpow`](../Minilib/Rpow.lean) | 12 |
-| 132 | [`Minilib.Young`](../Minilib/Young.lean) | 2 |
-| 133 | [`Minilib.Holder`](../Minilib/Holder.lean) | 3 |
-| 134 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
-| 135 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
-| 136 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
+| 128 | [`Minilib.Stirling`](../Minilib/Stirling.lean) | 10 |
+| 129 | [`Minilib.EBounds`](../Minilib/EBounds.lean) | 2 |
+| 130 | [`Minilib.FactUpper`](../Minilib/FactUpper.lean) | 3 |
+| 131 | [`Minilib.ExpLimit`](../Minilib/ExpLimit.lean) | 3 |
+| 132 | [`Minilib.Rpow`](../Minilib/Rpow.lean) | 12 |
+| 133 | [`Minilib.Young`](../Minilib/Young.lean) | 2 |
+| 134 | [`Minilib.Holder`](../Minilib/Holder.lean) | 3 |
+| 135 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
+| 136 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
+| 137 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
 
-統計：定理 1669、定義 269、類別 8、結構 5、實例 37、公理 4。
+統計：定理 1678、定義 270、類別 8、結構 5、實例 37、公理 4。
 
 ---
 
@@ -3758,7 +3759,24 @@
 
 ---
 
-## 128. Minilib.EBounds
+## 128. Minilib.Stirling
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Log.Dm` | 定義 | `Dm m = 2 log(m!) − (2m + 1) log m + 2m`。 |
+| `Log.stirD_eq` | 定理 |  |
+| `Log.Dm_succ` | 定理 |  |
+| `Log.wallis_pos` | 定理 |  |
+| `Log.log_two_mul` | 定理 |  |
+| `Log.log_wallis_succ` | 定理 | `log(2W_{k+1}) = log(2Wₖ) + 2 log(2k + 2) − log(2k + 1) − log(2k + 3)`。 |
+| **`Log.log_wallis`** | 定理 | **`log(2Wₖ) = 2 Dm k − Dm (2k) + log k − log(2k + 1)`**（`k ≥ 1`）。 |
+| `Log.two_eq` | 定理 |  |
+| **`Log.stirling`** | 定理 | **Stirling 公式**：`Dₙ → log(2π)`。 |
+| **`Log.stirling_exp`** | 定理 | **Stirling 公式**（指數形式）：`(m!)² e^{2m} / m^{2m+1} = e^{Dₙ} → 2π`。 |
+
+---
+
+## 129. Minilib.EBounds
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3767,7 +3785,7 @@
 
 ---
 
-## 129. Minilib.FactUpper
+## 130. Minilib.FactUpper
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3777,7 +3795,7 @@
 
 ---
 
-## 130. Minilib.ExpLimit
+## 131. Minilib.ExpLimit
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3787,7 +3805,7 @@
 
 ---
 
-## 131. Minilib.Rpow
+## 132. Minilib.Rpow
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3806,7 +3824,7 @@
 
 ---
 
-## 132. Minilib.Young
+## 133. Minilib.Young
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3815,7 +3833,7 @@
 
 ---
 
-## 133. Minilib.Holder
+## 134. Minilib.Holder
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3825,7 +3843,7 @@
 
 ---
 
-## 134. Minilib.PolyEst
+## 135. Minilib.PolyEst
 
 ### 模長的補充
 
@@ -3862,7 +3880,7 @@
 
 ---
 
-## 135. Minilib.FTA
+## 136. Minilib.FTA
 
 ### 冪的補充
 
@@ -3900,7 +3918,7 @@
 
 ---
 
-## 136. Minilib.Eigen
+## 137. Minilib.Eigen
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
