@@ -52,15 +52,16 @@
 | 39 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
 | 40 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
 | 41 | [`Minilib.LineIntegral`](../Minilib/LineIntegral.lean) | 7 |
-| 42 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
-| 43 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
-| 44 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 45 |
-| 45 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
-| 46 | [`Minilib.CExp`](../Minilib/CExp.lean) | 22 |
-| 47 | [`Minilib.Pi`](../Minilib/Pi.lean) | 24 |
-| 48 | [`Minilib.Polar`](../Minilib/Polar.lean) | 4 |
+| 42 | [`Minilib.Green`](../Minilib/Green.lean) | 8 |
+| 43 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
+| 44 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
+| 45 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 45 |
+| 46 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
+| 47 | [`Minilib.CExp`](../Minilib/CExp.lean) | 22 |
+| 48 | [`Minilib.Pi`](../Minilib/Pi.lean) | 24 |
+| 49 | [`Minilib.Polar`](../Minilib/Polar.lean) | 4 |
 
-統計：定理 1201、定義 189、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1209、定義 189、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -2254,7 +2255,27 @@
 
 ---
 
-## 42. Minilib.Prob
+## 42. Minilib.Green
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Integral.R_congr` | 定理 | 等分 Riemann 和只用到 `[a, b]` 上的值。 |
+| **`Integral.integral_congr`** | 定理 | **積分只看 `[a, b]` 上的值**。 |
+| `Integral.R_sub` | 定理 |  |
+| `Integral.integral_sub'` | 定理 | 一致連續模版本的線性：`∫ (f − g) = ∫ f − ∫ g`。 |
+| **`Integral.ftc2'`** | 定理 | 一致連續模版本的**微積分基本定理**（第二部分）。 |
+
+### Green 定理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Integral.green_rect`** | 定理 | **矩形上的 Green 定理**：`∬ (Qₓ − P_y) = ∮ P dx + Q dy`（邊界按對邊分組）。 |
+| `Integral.unifOn2_const` | 定理 |  |
+| `Integral.green_area` | 定理 | 範例：`Q = x`、`P = 0`（`Qₓ = 1`、`P_y = 0`）給出矩形面積 `∬ 1 = (b − a)(d − c)`。 |
+
+---
+
+## 43. Minilib.Prob
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2295,7 +2316,7 @@
 
 ---
 
-## 43. Minilib.Stats
+## 44. Minilib.Stats
 
 ### 有限統計
 
@@ -2327,7 +2348,7 @@
 
 ---
 
-## 44. Minilib.DiscreteProb
+## 45. Minilib.DiscreteProb
 
 ### 均勻分佈：`ProbSpace` 公理的具體模型
 
@@ -2401,7 +2422,7 @@
 
 ---
 
-## 45. Minilib.Complex
+## 46. Minilib.Complex
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2527,7 +2548,7 @@
 
 ---
 
-## 46. Minilib.CExp
+## 47. Minilib.CExp
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2571,7 +2592,7 @@
 
 ---
 
-## 47. Minilib.Pi
+## 48. Minilib.Pi
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2602,7 +2623,7 @@
 
 ---
 
-## 48. Minilib.Polar
+## 49. Minilib.Polar
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

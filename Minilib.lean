@@ -38,6 +38,7 @@ import Minilib.Geometry
 import Minilib.VectorCalculus
 import Minilib.FDeriv
 import Minilib.LineIntegral
+import Minilib.Green
 import Minilib.ProbStat
 import Minilib.Complex
 import Minilib.CExp

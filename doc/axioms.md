@@ -287,6 +287,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 **無新增公理**（用到完備性：Riemann 和的 Cauchy 收斂）。改用一致連續模（`UnifOn`、`UnifOn2`），
 因為 `ContinuousOn` 要求端點的雙側連續；兩個累次積分都逼近同一個雙重 Riemann 和。
 
+## 14.12 Green 定理（`Minilib/Green.lean`）
+
+**無新增公理。** 由 Fubini 與（一致連續模版本的）微積分基本定理得到。
+
 ## 15. 初等數論（`Minilib/NumberTheory.lean`）
 
 **無新增公理**，只依賴 Lean core 的 `Nat`。`no_sqrt_prime`（`x² = p·y²` 無正整數解，`p` 質數）

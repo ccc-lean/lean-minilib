@@ -58,4 +58,9 @@ example (f : Minilib.Real → Minilib.Real → Minilib.Real) (a b c d : Minilib.
     integral (fun x => integral (f x) c d) a b = integral (fun y => integral (fun x => f x y) a b) c d :=
   fubini hab hcd hu
 
+/-- **Green 定理**（v1.20）的範例：矩形面積 `∬ 1 = (b − a)(d − c)`。 -/
+example (a b c d : Minilib.Real) (hab : a ≤ b) (hcd : c ≤ d) :
+    integral (fun _ => integral (fun _ => (1 : Minilib.Real) - 0) c d) a b = (b - a) * (d - c) :=
+  green_area hab hcd
+
 end Examples.Integral
