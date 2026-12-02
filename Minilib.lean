@@ -11,6 +11,7 @@ import Minilib.Binomial
 import Minilib.Matrix
 import Minilib.Calculus
 import Minilib.Sqrt
+import Minilib.Convex
 import Minilib.Sequence
 import Minilib.Series
 import Minilib.PolyCalculus

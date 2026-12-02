@@ -20,21 +20,22 @@
 | 7 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
 | 8 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 20 |
 | 9 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 48 |
-| 10 | [`Minilib.Order`](../Minilib/Order.lean) | 95 |
+| 10 | [`Minilib.Order`](../Minilib/Order.lean) | 97 |
 | 11 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
 | 12 | [`Minilib.Limits`](../Minilib/Limits.lean) | 52 |
 | 13 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 21 |
 | 14 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 27 |
-| 15 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 26 |
-| 16 | [`Minilib.Series`](../Minilib/Series.lean) | 40 |
-| 17 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
-| 18 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 61 |
-| 19 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
-| 20 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
-| 21 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 73 |
-| 22 | [`Minilib.Complex`](../Minilib/Complex.lean) | 78 |
+| 15 | [`Minilib.Convex`](../Minilib/Convex.lean) | 5 |
+| 16 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 26 |
+| 17 | [`Minilib.Series`](../Minilib/Series.lean) | 40 |
+| 18 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
+| 19 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 61 |
+| 20 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
+| 21 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
+| 22 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 73 |
+| 23 | [`Minilib.Complex`](../Minilib/Complex.lean) | 78 |
 
-統計：定理 742、定義 108、類別 8、結構 1、實例 23、公理 4。
+統計：定理 748、定義 109、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -727,6 +728,8 @@
 | `LinearOrderedField.abs_sub_lt_left` | 定理 | `x < t ≤ a` ⇒ `\|t − a\| < \|x − a\|`。 |
 | **`LinearOrderedField.abs_abs_sub_le`** | 定理 | **反向三角不等式**：`\|\|a\| − \|b\|\| ≤ \|a − b\|`。 |
 | `LinearOrderedField.add_pos` | 定理 | 正數相加為正。 |
+| `LinearOrderedField.lt_of_sub_pos` | 定理 | `0 < b − a` ⇒ `a < b`（`sub_pos` 的反方向）。 |
+| `LinearOrderedField.le_of_sub_nonneg'` | 定理 | `0 ≤ b − a` ⇒ `a ≤ b`。 |
 
 ---
 
@@ -964,7 +967,19 @@
 
 ---
 
-## 15. Minilib.Sequence
+## 15. Minilib.Convex
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`RealAnalysis.ConvexOn`** | 定義 | 在 `[a, b]` 上**凸**（兩點 Jensen 不等式）。 |
+| `RealAnalysis.mvt_between'` | 定理 | 均值定理（保留 `c` 在子區間 `(x, y)` 內的資訊）。 |
+| **`RealAnalysis.convex_of_deriv_mono`** | 定理 | **導數遞增 ⇒ 凸**：設 `z = t·x + (1 − t)·y`，在 `[x, z]`、`[z, y]` 各用一次均值定理得 `c₁ < z < c₂`， 於是 `t·f(x) + (1 − t)·f(y) − f(z) = t(1 − t)(y − x)(f'(c₂) − f'(c₁)) ≥ 0`。 |
+| **`RealAnalysis.convex_of_deriv2_nonneg`** | 定理 | **二階導數非負 ⇒ 凸**：`f'' ≥ 0` 使 `f'` 遞增，再用 `convex_of_deriv_mono`。 |
+| **`RealAnalysis.jensen_midpoint`** | 定理 | **Jensen（中點形式）**：凸函數滿足 `f((x + y)/2) ≤ (f(x) + f(y))/2`。 |
+
+---
+
+## 16. Minilib.Sequence
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1012,7 +1027,7 @@
 
 ---
 
-## 16. Minilib.Series
+## 17. Minilib.Series
 
 ### 數列的兩個序性質
 
@@ -1076,7 +1091,7 @@
 
 ---
 
-## 17. Minilib.PolyCalculus
+## 18. Minilib.PolyCalculus
 
 ### 連續與導數
 
@@ -1109,7 +1124,7 @@
 
 ---
 
-## 18. Minilib.Geometry
+## 19. Minilib.Geometry
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1187,7 +1202,7 @@
 
 ---
 
-## 19. Minilib.VectorCalculus
+## 20. Minilib.VectorCalculus
 
 ### 平面曲線
 
@@ -1242,7 +1257,7 @@
 
 ---
 
-## 20. Minilib.FDeriv
+## 21. Minilib.FDeriv
 
 ### 一維輔助：導數 ⇔ 線性誤差界
 
@@ -1300,7 +1315,7 @@
 
 ---
 
-## 21. Minilib.ProbStat
+## 22. Minilib.ProbStat
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1415,7 +1430,7 @@
 
 ---
 
-## 22. Minilib.Complex
+## 23. Minilib.Complex
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

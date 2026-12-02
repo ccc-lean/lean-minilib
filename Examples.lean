@@ -446,6 +446,13 @@ example (f g : Minilib.Real → Minilib.Real) (a f' : Minilib.Real) (hf : HasDer
     (hfg : ∀ y, f (g y) = y) (hga : g (f a) = a) (hgc : ContinuousAt g (f a)) :
     HasDerivAt g (f a) (Field.inv f') := deriv_inverse hf hf' hfg hga hgc
 
+/-- **二階導數非負 ⇒ 凸**；Jensen 中點形式。 -/
+example (f f' f'' : Minilib.Real → Minilib.Real) (a b : Minilib.Real) (hcont : ContinuousOn f a b)
+    (hdiff : ∀ t, a < t → t < b → HasDerivAt f t (f' t))
+    (hdiff2 : ∀ t, a < t → t < b → HasDerivAt f' t (f'' t))
+    (hpos : ∀ t, a < t → t < b → 0 ≤ f'' t) : RealAnalysis.ConvexOn f a b :=
+  RealAnalysis.convex_of_deriv2_nonneg hcont hdiff hdiff2 hpos
+
 /-- **夾擠定理**。 -/
 example (f g h : Minilib.Real → Minilib.Real) (a L : Minilib.Real)
     (hfg : ∀ x, x ≠ a → f x ≤ g x) (hgh : ∀ x, x ≠ a → g x ≤ h x)
@@ -976,4 +983,5 @@ end Examples.FDeriv
 #print axioms Minilib.Series.harmonic_diverges
 #print axioms Minilib.GroupHom.injective_iff_ker
 #print axioms Minilib.LinearOrderedField.deriv_inverse
+#print axioms Minilib.RealAnalysis.convex_of_deriv2_nonneg
 #print axioms Minilib.Real.sqrt_two_irrational

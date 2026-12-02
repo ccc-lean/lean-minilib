@@ -761,6 +761,16 @@ theorem abs_abs_sub_le (a b : F) : abs (abs a - abs b) ≤ abs (a - b) := by
 theorem add_pos {a b : F} (ha : 0 < a) (hb : 0 < b) : 0 < a + b :=
   lt_of_lt_of_le ha (le_add_of_nonneg_right (le_of_lt hb))
 
+/-- `0 < b − a` ⇒ `a < b`（`sub_pos` 的反方向）。 -/
+theorem lt_of_sub_pos {a b : F} (h : 0 < b - a) : a < b := by
+  have := add_lt_add_right h a
+  rwa [zero_add, Ring.sub_add_cancel] at this
+
+/-- `0 ≤ b − a` ⇒ `a ≤ b`。 -/
+theorem le_of_sub_nonneg' {a b : F} (h : 0 ≤ b - a) : a ≤ b := by
+  have := add_le_add_right h a
+  rwa [zero_add, Ring.sub_add_cancel] at this
+
 end LinearOrderedField
 
 end Minilib
