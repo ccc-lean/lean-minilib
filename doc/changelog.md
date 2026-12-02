@@ -78,3 +78,4 @@
 | v0.69 | **`SetTheory`** 新模組——**Knaster–Tarski 不動點定理**：`Monotone`、`lfp`、`lfp_le`、`lfp_prefixed`、`lfp_fixed`、`lfp_least` |
 | v0.70 | **Schröder–Bernstein 定理** `SetTheory.schroeder_bernstein`（以 Knaster–Tarski 的最小不動點分段定義雙射）；`compl_subset_compl`、`sbMap`、`sbMap_mono` |
 | v0.71 | **`Contraction`** 新模組——**壓縮映射定理**：`iter`、`npow_add`、`iter_step`、`iter_dist`、`partialSum_geom_le`、**`contraction_fixed`**（迭代收斂到不動點）、**`contraction_unique`**；`Order` 新增 `le_of_eq` |
+| v0.72 | **Darboux 定理** `darboux`（導函數具有中間值性質）；`lt_right_of_deriv_neg`、`lt_left_of_deriv_pos`；`Order` 新增 `lt_of_neg_sub_pos` |

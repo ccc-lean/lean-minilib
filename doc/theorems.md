@@ -21,10 +21,10 @@
 | 8 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
 | 9 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 20 |
 | 10 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 49 |
-| 11 | [`Minilib.Order`](../Minilib/Order.lean) | 98 |
+| 11 | [`Minilib.Order`](../Minilib/Order.lean) | 99 |
 | 12 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
 | 13 | [`Minilib.Limits`](../Minilib/Limits.lean) | 52 |
-| 14 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 23 |
+| 14 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 26 |
 | 15 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 27 |
 | 16 | [`Minilib.Convex`](../Minilib/Convex.lean) | 5 |
 | 17 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 26 |
@@ -37,7 +37,7 @@
 | 24 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 73 |
 | 25 | [`Minilib.Complex`](../Minilib/Complex.lean) | 78 |
 
-統計：定理 772、定義 114、類別 8、結構 1、實例 23、公理 4。
+統計：定理 776、定義 114、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -770,6 +770,7 @@
 | `LinearOrderedField.lt_of_sub_pos` | 定理 | `0 < b − a` ⇒ `a < b`（`sub_pos` 的反方向）。 |
 | `LinearOrderedField.le_of_sub_nonneg'` | 定理 | `0 ≤ b − a` ⇒ `a ≤ b`。 |
 | `LinearOrderedField.le_of_eq` | 定理 | `a = b` ⇒ `a ≤ b`。 |
+| `LinearOrderedField.lt_of_neg_sub_pos` | 定理 | `0 < −(x − y)` ⇒ `x < y`。 |
 
 ---
 
@@ -946,6 +947,14 @@
 |---|---|---|
 | **`RealAnalysis.deriv_npow`** | 定理 | **`(xⁿ)' = n·xⁿ⁻¹`**（`n = 0` 時右邊為 `0`）。 |
 | **`RealAnalysis.IVT`** | 定理 | **中間值定理**：`f` 在 `[a,b]` 連續、`f a ≤ c ≤ f b`，則存在 `x ∈ [a,b]` 使 `f x = c`。 |
+
+### Darboux 定理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `RealAnalysis.lt_right_of_deriv_neg` | 定理 | 差商在 `a` 右側為負 ⇒ 右側某點的函數值比 `f a` 小（`f'(a) < 0` 的局部意義）。 |
+| `RealAnalysis.lt_left_of_deriv_pos` | 定理 | 對稱版本：`g'(b) > 0` ⇒ `b` 左側某點的函數值比 `g b` 小。 |
+| **`RealAnalysis.darboux`** | 定理 | **Darboux 定理**：導函數具有中間值性質（即使不連續）。 `f` 在 `[a, b]` 上可微、`f'(a) < c < f'(b)` ⇒ 存在 `x ∈ (a, b)` 使 `f'(x) = c`。 `g(x) = f(x) − cx` 的最小值不在端點，再用 Fermat 引理。 |
 
 ### 一維不動點定理
 

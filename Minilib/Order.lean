@@ -774,6 +774,10 @@ theorem le_of_sub_nonneg' {a b : F} (h : 0 ≤ b - a) : a ≤ b := by
 /-- `a = b` ⇒ `a ≤ b`。 -/
 theorem le_of_eq {a b : F} (h : a = b) : a ≤ b := h ▸ le_refl a
 
+/-- `0 < −(x − y)` ⇒ `x < y`。 -/
+theorem lt_of_neg_sub_pos {x y : F} (h : 0 < -(x - y)) : x < y := by
+  rw [← sub_swap] at h; exact lt_of_sub_pos h
+
 end LinearOrderedField
 
 end Minilib

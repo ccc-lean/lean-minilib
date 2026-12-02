@@ -425,6 +425,11 @@ example (f f' : Real → Real) (a b : Real) (hab : a < b)
     ∃ c, a < c ∧ c < b ∧ f' c = (f b - f a) / (b - a) :=
   RealAnalysis.MVT hab hcont hdiff
 
+/-- **Darboux 定理**：導函數具有中間值性質。 -/
+example (f f' : Minilib.Real → Minilib.Real) (a b c : Minilib.Real) (hab : a < b)
+    (hf : ∀ x, a ≤ x → x ≤ b → HasDerivAt f x (f' x)) (hca : f' a < c) (hcb : c < f' b) :
+    ∃ x, a < x ∧ x < b ∧ f' x = c := RealAnalysis.darboux hab hf hca hcb
+
 /-- **一維不動點定理**：連續的 `f : [a, b] → [a, b]` 有不動點。 -/
 example (f : Minilib.Real → Minilib.Real) (a b : Minilib.Real) (hab : a ≤ b) (hcont : ContinuousOn f a b)
     (hmap : ∀ x, a ≤ x → x ≤ b → a ≤ f x ∧ f x ≤ b) : ∃ c, a ≤ c ∧ c ≤ b ∧ f c = c :=

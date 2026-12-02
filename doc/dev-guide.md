@@ -369,6 +369,7 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `RealAnalysis.convex_of_deriv_mono` | `MonotoneOn.convexOn_of_deriv` | Mathlib 對任意凸集 |
 | `RealAnalysis.convex_of_deriv2_nonneg` | `convexOn_of_deriv2_nonneg` | |
 | `RealAnalysis.taylor2` | `taylor_mean_remainder_lagrange` | Mathlib 對任意階數 |
+| `RealAnalysis.darboux` | `exists_hasDerivWithinAt_eq_of_gt_of_lt` | |
 | `RealAnalysis.cauchy_mvt` | `exists_ratio_hasDerivAt_eq_ratio_slope` | |
 | `RealAnalysis.lhopital` | `HasDerivAt.lhopital_zero_nhds` | Mathlib 只要求在 `a` 的去心鄰域可微 |
 | `LinearOrderedField.tendsTo_squeeze` | `tendsto_of_tendsto_of_tendsto_of_le_of_le` | Mathlib 用濾子，只需「最終」成立 |

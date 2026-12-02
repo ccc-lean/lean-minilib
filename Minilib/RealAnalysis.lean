@@ -6,7 +6,7 @@
 
 內容：區間歸納原理、連續 ⇒ 有界、極值定理 EVT、中間值定理 IVT、Rolle 定理、均值定理 MVT
 與其推論（導數符號決定單調、導數為零則常數）、Cauchy 均值定理、L'Hôpital 法則、二階 Taylor 定理、冪函數的導數、
-Heine–Cantor（閉區間上連續 ⇒ 均勻連續）、一維不動點定理。
+Heine–Cantor（閉區間上連續 ⇒ 均勻連續）、一維不動點定理、Darboux 定理（導函數的中間值性質）。
 -/
 
 import Minilib.Real
@@ -627,6 +627,91 @@ theorem IVT {f : Real → Real} {a b c : Real}
             ⟨le_trans a s x hSA (le_of_lt hsx), hxbound, hfxc⟩
           exact lt_irrefl s (lt_of_lt_of_le hsx (hs.left x hxS))
     exact ⟨s, hSA, hSB, le_antisymm (f s) c hfsle hcfsle⟩
+
+/-! ## Darboux 定理 -/
+
+/-- 差商在 `a` 右側為負 ⇒ 右側某點的函數值比 `f a` 小（`f'(a) < 0` 的局部意義）。 -/
+theorem lt_right_of_deriv_neg {g : Real → Real} {a b d : Real} (hab : a < b)
+    (hg : HasDerivAt g a d) (hd : d < 0) : ∃ t, a < t ∧ t ≤ b ∧ g t < g a := by
+  obtain ⟨δ, hδ, hq⟩ := tendsTo_eventually_pos (neg_pos_of_neg hd) (lim_neg hg)
+  have hm : 0 < min δ (b - a) := lt_min hδ (sub_pos hab)
+  let t := a + half (min δ (b - a))
+  have hta : t - a = half (min δ (b - a)) := by show a + _ - a = _; ring_ac_cancel a
+  have htpos : 0 < t - a := by rw [hta]; exact half_pos hm
+  have htb : t ≤ b := by
+    have h1 : t - a ≤ b - a := by
+      rw [hta]; exact le_trans _ _ _ (le_of_lt (half_lt_self hm)) (min_le_right _ _)
+    have := add_le_add_right h1 a
+    rwa [Ring.sub_add_cancel, Ring.sub_add_cancel] at this
+  have hdist : abs (t - a) < δ := by
+    rw [abs_of_nonneg (le_of_lt htpos), hta]
+    exact lt_of_lt_of_le (half_lt_self hm) (min_le_left _ _)
+  have hneg := hq t (fun h => (Ne.symm htpos.right) (by rw [h, sub_self])) hdist
+  -- `−(g t − g a)/(t − a) > 0` 且 `t − a > 0` ⇒ `g t − g a < 0`
+  have hprod : 0 < -((g t - g a) / (t - a)) * (t - a) := mul_pos hneg htpos
+  rw [neg_mul, div_mul_cancel _ _ (Ne.symm htpos.right)] at hprod
+  exact ⟨t, lt_of_sub_pos htpos, htb, lt_of_neg_sub_pos hprod⟩
+
+/-- 對稱版本：`g'(b) > 0` ⇒ `b` 左側某點的函數值比 `g b` 小。 -/
+theorem lt_left_of_deriv_pos {g : Real → Real} {a b d : Real} (hab : a < b)
+    (hg : HasDerivAt g b d) (hd : 0 < d) : ∃ t, a ≤ t ∧ t < b ∧ g t < g b := by
+  obtain ⟨δ, hδ, hq⟩ := tendsTo_eventually_pos hd hg
+  have hm : 0 < min δ (b - a) := lt_min hδ (sub_pos hab)
+  let t := b - half (min δ (b - a))
+  have hbt : b - t = half (min δ (b - a)) := by show b - (b - _) = _; exact sub_sub_self _ _
+  have hbtpos : 0 < b - t := by rw [hbt]; exact half_pos hm
+  have hat : a ≤ t := by
+    have h1 : b - t ≤ b - a := by
+      rw [hbt]; exact le_trans _ _ _ (le_of_lt (half_lt_self hm)) (min_le_right _ _)
+    have h2 := add_le_add_right (add_le_add_left h1 (-b)) (t + a)
+    have e1 : -b + (b - t) + (t + a) = a := by ring_ac_cancel (b + t)
+    have e2 : -b + (b - a) + (t + a) = t := by ring_ac_cancel (a + b)
+    rwa [e1, e2] at h2
+  have hdist : abs (t - b) < δ := by
+    rw [abs_sub_of_le (le_of_lt (lt_of_sub_pos hbtpos)), hbt]
+    exact lt_of_lt_of_le (half_lt_self hm) (min_le_left _ _)
+  have htne : t ≠ b := fun h => (Ne.symm hbtpos.right) (by rw [h, sub_self])
+  have hpos := hq t htne hdist
+  have hprod : 0 < (g t - g b) / (t - b) * (b - t) := mul_pos hpos hbtpos
+  have htb0 : t - b ≠ 0 := fun h => htne (sub_eq_zero h)
+  rw [sub_swap b t, mul_neg, div_mul_cancel _ _ htb0] at hprod
+  exact ⟨t, hat, lt_of_sub_pos hbtpos, lt_of_neg_sub_pos hprod⟩
+
+/-- **Darboux 定理**：導函數具有中間值性質（即使不連續）。
+    `f` 在 `[a, b]` 上可微、`f'(a) < c < f'(b)` ⇒ 存在 `x ∈ (a, b)` 使 `f'(x) = c`。
+    `g(x) = f(x) − cx` 的最小值不在端點，再用 Fermat 引理。 -/
+theorem darboux {f f' : Real → Real} {a b c : Real} (hab : a < b)
+    (hf : ∀ x, a ≤ x → x ≤ b → HasDerivAt f x (f' x)) (hca : f' a < c) (hcb : c < f' b) :
+    ∃ x, a < x ∧ x < b ∧ f' x = c := by
+  let g : Real → Real := fun x => f x - c * x
+  have hg : ∀ x, a ≤ x → x ≤ b → HasDerivAt g x (f' x - c) := fun x h1 h2 =>
+    deriv_eq_of (deriv_sub (hf x h1 h2) (deriv_const_mul c (deriv_id x)))
+      (by rw [Ring.mul_one])
+  obtain ⟨x0, hax, hxb, hmin⟩ := EVT_min (le_of_lt hab)
+    (fun x h1 h2 => continuousAt_of_deriv (hg x h1 h2))
+  -- 最小值不在 `a`
+  have hxa : a < x0 := by
+    refine ⟨hax, fun he => ?_⟩
+    obtain ⟨t, hat, htb, hlt⟩ := lt_right_of_deriv_neg hab (hg a (le_refl a) (le_of_lt hab))
+      (by have := add_lt_add_right hca (-c); rwa [add_right_neg, ← sub_eq_add_neg] at this)
+    have := hmin t (le_of_lt hat) htb
+    rw [← he] at this
+    exact lt_irrefl _ (lt_of_lt_of_le hlt this)
+  -- 最小值不在 `b`
+  have hxb' : x0 < b := by
+    refine ⟨hxb, fun he => ?_⟩
+    obtain ⟨t, hat, htb, hlt⟩ := lt_left_of_deriv_pos hab (hg b (le_of_lt hab) (le_refl b))
+      (sub_pos hcb)
+    have := hmin t hat (le_of_lt htb)
+    rw [he] at this
+    exact lt_irrefl _ (lt_of_lt_of_le hlt this)
+  -- 內部極小值：`−g` 的局部極大值，Fermat 引理
+  have hloc := local_max_of_global (f := fun x => -g x) (M := -g x0) hxa hxb'
+    (fun y h1 h2 => neg_le_neg (hmin y h1 h2)) rfl
+  have hz := fermat hloc (deriv_neg (hg x0 (le_of_lt hxa) (le_of_lt hxb')))
+  refine ⟨x0, hxa, hxb', ?_⟩
+  have h0 : f' x0 - c = 0 := by rw [← neg_neg (f' x0 - c), hz, neg_zero]
+  exact sub_eq_zero h0
 
 /-! ## 一維不動點定理 -/
 
