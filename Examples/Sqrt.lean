@@ -111,4 +111,9 @@ example (n : Nat) : (Minilib.NumberTheory.fib n : Int) * Minilib.NumberTheory.fi
     - Minilib.NumberTheory.fib (n + 1) * Minilib.NumberTheory.fib (n + 1) = (-1) ^ (n + 1) :=
   Minilib.NumberTheory.cassini n
 
+/-- **Nicomachus 定理**（v1.48）。 -/
+example (n : Nat) : Minilib.NumberTheory.cubeSum n
+    = Minilib.NumberTheory.triSum n * Minilib.NumberTheory.triSum n :=
+  Minilib.NumberTheory.nicomachus n
+
 end Examples.Sqrt
