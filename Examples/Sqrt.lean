@@ -93,4 +93,8 @@ example (n : Nat) (h : 2 ≤ n) : ∃ p, NumberTheory.Prime p ∧ p ∣ n := Num
 example (n : Nat) : ∃ p, n < p ∧ NumberTheory.Prime p ∧ p % 4 = 1 :=
   NumberTheory.exists_prime_mod_four_one n
 
+/-- **`4k + 3` 型質數有無限多個**（v1.32）。 -/
+example (n : Nat) : ∃ p, n < p ∧ NumberTheory.Prime p ∧ p % 4 = 3 :=
+  NumberTheory.exists_prime_mod_four_three n
+
 end Examples.Sqrt

@@ -8,6 +8,7 @@ import Minilib.SetTheory
 import Minilib.Finite
 import Minilib.TwoSquares
 import Minilib.QuadResidue
+import Minilib.PrimeThree
 import Minilib.Algebra
 import Minilib.Grind
 import Minilib.GroupHom
