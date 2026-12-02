@@ -93,4 +93,9 @@ example (q : Poly Complex) (k : Complex) (hk : k ≠ 0) (hq : q ≠ []) (M : Min
 example (q : Poly Complex) (k : Complex) (hk : k ≠ 0) (hq : q ≠ []) :
     ∃ z, Poly.eval (q ++ [k]) z = 0 := fta hk hq
 
+/-- **每個複方陣都有特徵值**（v1.29）。 -/
+example (n : Nat) (A : Matrix.Mat (n + 1) Complex) :
+    ∃ l : Complex, Matrix.det (n + 1) (fun i j => (if i = j then l else 0) - A i j) = 0 :=
+  Matrix.exists_eigenvalue A
+
 end Examples.Complex

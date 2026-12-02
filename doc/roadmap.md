@@ -362,7 +362,7 @@ flowchart LR
 | v1.26 ✅ | **有限群中 `a^|G| = 1`**：元素的階整除群的階（對循環子群用 Lagrange）；推論：質數階群是循環群 | `FiniteGroup`、`GroupHom` | 實測 135 行 |
 | v1.27 ✅ | **定積分的變數變換** `∫_{g a}^{g b} f = ∫ₐᵇ f(g x) g'(x) dx`（`g` 遞增、C¹）；範例 `∫₀^π sin = 2`、`∫₀^{π/2} cos = 1` | `FTC`、`Limits`（鏈式法則）、`Pi` | 實測 79 行 |
 | v1.28 ✅ | **特徵多項式是首一的 `n` 次多項式**：`charPoly A` 的第 `n` 個係數為 1；把它轉成 `Poly`（係數串列）以便用代數基本定理 | `CayleyHamilton`、`PowerSeries`、`Polynomial` | 實測 186 行 |
-| v1.29 | **每個複方陣都有特徵值**：`χ_A(λ) = 0` ⇒ `det(λI − A) = 0` ⇒ 有非零的 `v` 使 `Av = λv`（`det M = 0` ⇒ `M` 有非零核：對 `n` 歸納，用伴隨矩陣或列運算） | `FTA`、`Adjugate`、`Transpose` | 300–500 |
+| v1.29 ✅ | **每個複方陣都有特徵值**：`χ_A(λ) = 0` ⇒ `det(λI − A) = 0` ⇒ 有非零的 `v` 使 `Av = λv`（`det M = 0` ⇒ `M` 有非零核：對 `n` 歸納，用伴隨矩陣或列運算） | `FTA`、`Adjugate`、`Transpose` | 實測 64 行 |
 | v1.30 | **`n` 階 Taylor 定理**（Lagrange 餘項），推廣 `taylor2`；範例：`exp`、`sin` 的多項式逼近誤差 | `RealAnalysis`、`Exp`、`Trig` | 250–400 |
 
 風險最高的是 v1.29（域上「行列式為零 ⇒ 有非零核」需要一段線性代數）；若超過 500 行，先只做

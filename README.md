@@ -76,6 +76,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Polar` | `cos (−x) = cos x`、`[0, π]` 上 `sin ≥ 0`、**單位複數都是 `cis θ`**、**極座標** `z = \|z\| cis θ`（`0 ≤ θ < 2π`） | 0 |
 | `Minilib.PolyEst` | 複係數多項式的估計：`\|p(z)\| ≤ Σ\|aᵢ\|Rⁱ`、Lipschitz 估計、`\|p\|` 在矩形上一致連續、**`\|p(z)\| → ∞`** | 0 |
 | `Minilib.FTA` | 複數 `k` 次方根、多項式平移、**d'Alembert 引理**、**代數基本定理**（次數 `≥ 1` 的複係數多項式有根） | 0 |
+| `Minilib.Eigen` | **每個複方陣都有特徵值**：`χ_A` 首一，由代數基本定理有根 `λ`，`det(λI − A) = 0`，`λI − A` 不可逆 | 0 |
 
 上層只依賴下層：
 
@@ -164,6 +165,8 @@ flowchart LR
   Complex --> PolyEst
   EVT2 --> PolyEst
   PolyEst --> FTA
+  FTA --> Eigen
+  CharPoly --> Eigen
   Polar --> FTA
 ```
 

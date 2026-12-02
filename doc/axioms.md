@@ -224,6 +224,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 
 **無新增公理**（用到完備性：矩形上的極值定理、`log` 的存在）。d'Alembert 最小模論證。
 
+## 8.10 特徵值（`Minilib/Eigen.lean`）
+
+**無新增公理**（用到完備性：代數基本定理）。
+
 ## 9. 平方根（`Minilib/Sqrt.lean`）
 
 **無新增公理。** 平方根的存在性由中間值定理 IVT 得到，所以

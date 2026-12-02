@@ -68,8 +68,9 @@
 | 55 | [`Minilib.Polar`](../Minilib/Polar.lean) | 4 |
 | 56 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
 | 57 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
+| 58 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
 
-統計：定理 1297、定義 197、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1301、定義 199、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -2830,3 +2831,16 @@
 | 名稱 | 種類 | 說明 |
 |---|---|---|
 | **`Complex.fta`** | 定理 | **代數基本定理**：`p = q ++ [k]`（首項係數 `k ≠ 0`、次數 `= \|q\| ≥ 1`）有複數根。 |
+
+---
+
+## 58. Minilib.Eigen
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Matrix.coeffs` | 定義 | 前 `n` 個係數組成的多項式串列。 |
+| `Matrix.length_coeffs` | 定理 |  |
+| `Matrix.eval_coeffs` | 定理 | 其值就是截斷求值。 |
+| **`Matrix.exists_eigenvalue`** | 定理 | **每個複方陣都有特徵值**：有 `λ` 使 `det(λI − A) = 0`。 |
+| `Matrix.eigMat` | 定義 | `λI − A`。 |
+| `Matrix.not_invertible_eigen` | 定理 | 推論：在特徵值 `λ` 處 `λI − A` 沒有反矩陣。 |
