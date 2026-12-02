@@ -818,6 +818,11 @@ example (p a : Nat) (hp : NumberTheory.Prime p) : (p : Int) ∣ (a : Int) ^ p - 
   NumberTheory.fermat_little hp a
 example : (7 : Int) ∣ (3 : Int) ^ 7 - 3 := by decide
 
+/-- **Bézout 恆等式**；**中國剩餘定理**。 -/
+example (a b : Nat) : ∃ x y : Int, x * a + y * b = (Nat.gcd a b : Int) := NumberTheory.bezout a b
+example (m n : Nat) (h : Nat.gcd m n = 1) (a b : Int) :
+    ∃ x : Int, (m : Int) ∣ x - a ∧ (n : Int) ∣ x - b := NumberTheory.crt h a b
+
 /-- **算術基本定理**：質因數分解存在，且在排列意義下唯一。 -/
 example (n : Nat) (h : 1 ≤ n) :
     ∃ l : List Nat, (∀ p ∈ l, NumberTheory.Prime p) ∧ NumberTheory.prodL l = n :=

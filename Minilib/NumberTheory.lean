@@ -10,6 +10,7 @@
   再對 `a` 歸納並用 `Binomial` 的二項式定理（為此給 core 的 `Int` 建了 `CommRing` 實例）。
 - **算術基本定理**：每個 `n ≥ 1` 都是質數的乘積（`exists_prime_factorization`），
   且分解在排列意義下唯一（`prime_factorization_unique`，借用 core 的 `List.Perm`）。
+- **Bézout 恆等式**（`bezout`）與**中國剩餘定理**（`crt`，兩個互質模數）。
 - 質數 `Prime`、階乘 `fact`；**每個 `n ≥ 2` 都有質因數**（`exists_prime_dvd`，強歸納）；
   **質數有無限多個**（`exists_prime_gt`，Euclid：`n! + 1` 的質因數大於 `n`）。
   整除 `∣` 與其基本引理沿用 Lean core。
@@ -357,6 +358,50 @@ theorem prime_factorization_unique :
     have herase : ∀ q ∈ l₂.erase p, Prime q := fun q hq => h₂ q (List.mem_of_mem_erase hq)
     have ih := prime_factorization_unique (fun q hq => h₁ q (List.mem_cons_of_mem p hq)) herase hcancel
     exact List.Perm.trans (List.Perm.cons p ih) hperm.symm
+
+/-! ## Bézout 恆等式與中國剩餘定理 -/
+
+/-- **Bézout 恆等式**：存在整數 `x, y` 使 `x·a + y·b = gcd(a, b)`（輾轉相除法，對 `a` 強歸納）。 -/
+theorem bezout (a : Nat) : ∀ b : Nat, ∃ x y : Int, x * a + y * b = (Nat.gcd a b : Int) := by
+  induction a using Nat.strongRecOn with
+  | _ a ih =>
+    intro b
+    cases Nat.eq_zero_or_pos a with
+    | inl h0 =>
+      subst h0
+      exact ⟨0, 1, by rw [Nat.gcd_zero_left]; omega⟩
+    | inr hpos =>
+      obtain ⟨x', y', h'⟩ := ih (b % a) (Nat.mod_lt b hpos) a
+      rw [← Nat.gcd_rec] at h'
+      -- `b % a = b − a·(b / a)`
+      have hmod : ((b % a : Nat) : Int) = (b : Int) - (a : Int) * ((b / a : Nat) : Int) := by
+        have h := Nat.mod_add_div b a
+        have hc : ((b % a : Nat) : Int) + (a : Int) * ((b / a : Nat) : Int) = (b : Int) := by
+          exact_mod_cast h
+        omega
+      refine ⟨y' - x' * ((b / a : Nat) : Int), x', ?_⟩
+      rw [← h', hmod]
+      generalize ((b / a : Nat) : Int) = q
+      generalize (a : Int) = A
+      generalize (b : Int) = B
+      ring_ac
+
+/-- **中國剩餘定理**（兩個模數）：`gcd(m, n) = 1` ⇒ 對任意整數 `a, b`，
+    存在 `x` 使 `m ∣ x − a` 且 `n ∣ x − b`。取 `x = a·v·n + b·u·m`（`u·m + v·n = 1`）。 -/
+theorem crt {m n : Nat} (h : Nat.gcd m n = 1) (a b : Int) :
+    ∃ x : Int, (m : Int) ∣ x - a ∧ (n : Int) ∣ x - b := by
+  obtain ⟨u, v, huv⟩ := bezout m n
+  rw [h] at huv
+  generalize (m : Int) = M at huv ⊢
+  generalize (n : Int) = N at huv ⊢
+  refine ⟨a * v * N + b * u * M, ⟨b * u - a * u, ?_⟩, ⟨a * v - b * v, ?_⟩⟩
+  · -- `x − a = a(vN − 1) + buM = M(bu − au)`
+    have e : a * v * N + b * u * M - a = a * (v * N - 1) + b * u * M := by ring_ac
+    rw [e, show v * N - 1 = -(u * M) by omega]
+    ring_ac
+  · have e : a * v * N + b * u * M - b = a * v * N + b * (u * M - 1) := by ring_ac
+    rw [e, show u * M - 1 = -(v * N) by omega]
+    ring_ac
 
 end NumberTheory
 

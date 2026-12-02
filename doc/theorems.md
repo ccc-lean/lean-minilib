@@ -12,7 +12,7 @@
 | # | 模組 | 宣告數 |
 |---|---|---|
 | 1 | [`Minilib.Logic`](../Minilib/Logic.lean) | 22 |
-| 2 | [`Minilib.NumberTheory`](../Minilib/NumberTheory.lean) | 24 |
+| 2 | [`Minilib.NumberTheory`](../Minilib/NumberTheory.lean) | 26 |
 | 3 | [`Minilib.Set`](../Minilib/Set.lean) | 65 |
 | 4 | [`Minilib.Function`](../Minilib/Function.lean) | 17 |
 | 5 | [`Minilib.SetTheory`](../Minilib/SetTheory.lean) | 10 |
@@ -37,7 +37,7 @@
 | 24 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 73 |
 | 25 | [`Minilib.Complex`](../Minilib/Complex.lean) | 78 |
 
-統計：定理 786、定義 114、類別 8、結構 1、實例 23、公理 4。
+統計：定理 788、定義 114、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -147,6 +147,13 @@
 | **`NumberTheory.exists_prime_factorization`** | 定理 | **存在性**：每個 `n ≥ 1` 都是一串質數的乘積。 |
 | `NumberTheory.prime_mem_of_dvd_prodL` | 定理 | 質數整除質數串列的乘積 ⇒ 它出現在串列中。 |
 | **`NumberTheory.prime_factorization_unique`** | 定理 | **唯一性**：兩串質數乘積相同 ⇒ 只差排列順序。 |
+
+### Bézout 恆等式與中國剩餘定理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`NumberTheory.bezout`** | 定理 | **Bézout 恆等式**：存在整數 `x, y` 使 `x·a + y·b = gcd(a, b)`（輾轉相除法，對 `a` 強歸納）。 |
+| **`NumberTheory.crt`** | 定理 | **中國剩餘定理**（兩個模數）：`gcd(m, n) = 1` ⇒ 對任意整數 `a, b`， 存在 `x` 使 `m ∣ x − a` 且 `n ∣ x − b`。取 `x = a·v·n + b·u·m`（`u·m + v·n = 1`）。 |
 
 ---
 
