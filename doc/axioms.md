@@ -206,6 +206,11 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 **無新增公理。** `log y` 以 `Classical.choose` 取 `exp x = y` 的解（存在性由 IVT）；
 其餘性質都由 `exp` 單射推出。
 
+## 14.8 三角函數（`Minilib/Trig.lean`）
+
+**無新增公理。** 級數和 `psum` 以 `Classical.choose` 取極限；`sin² + cos² = 1` 與加法公式
+都用「導數為零 ⇒ 常數」（MVT），不需要幾何或角度的概念。
+
 ## 15. 初等數論（`Minilib/NumberTheory.lean`）
 
 **無新增公理**，只依賴 Lean core 的 `Nat`。`no_sqrt_prime`（`x² = p·y²` 無正整數解，`p` 質數）

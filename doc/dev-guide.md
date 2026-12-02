@@ -395,6 +395,10 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `Log.log` | `Real.log` | Mathlib 對 `x ≤ 0` 取 `log \|x\|`，本庫取 `0` |
 | `Log.log_mul` | `Real.log_mul` | |
 | `Log.deriv_log` | `Real.hasDerivAt_log` | |
+| `Trig.sin`、`Trig.cos` | `Real.sin`、`Real.cos` | Mathlib 由複數指數定義 |
+| `Trig.deriv_sin`、`deriv_cos` | `Real.hasDerivAt_sin`、`hasDerivAt_cos` | |
+| `Trig.sin_sq_add_cos_sq` | `Real.sin_sq_add_cos_sq` | |
+| `Trig.sin_add_cos_add` | `Real.sin_add`、`Real.cos_add` | |
 | `deriv_inverse_local` | `HasStrictDerivAt.to_localInverse` | |
 | `Contraction.contraction_fixed` | `ContractingWith.exists_fixedPoint` | Mathlib 對完備度量空間 |
 | `Series.alternating_series` | `Antitone.tendsto_alternating_series_of_tendsto_zero` | |

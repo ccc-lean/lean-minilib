@@ -36,6 +36,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Convex` | 凸函數：**導數遞增 ⇒ 凸**、**f'' ≥ 0 ⇒ 凸**、Jensen（兩點與中點形式） | 0 |
 | `Minilib.Exp` | 指數函數：部分和的 Taylor 估計、**`exp' = exp`**、**加法公式**、`exp > 0`、嚴格遞增；**ODE 唯一性** `f' = k·f` ⇒ `f = f(0)·e^{kx}` | 0 |
 | `Minilib.Log` | 自然對數（`exp` 的反函數）：**`log(xy) = log x + log y`**、嚴格遞增、連續、**`log' = 1/x`** | 0 |
+| `Minilib.Trig` | `sin`、`cos`（級數定義）、有界係數級數的**逐項微分**、**`sin' = cos`**、**`cos' = −sin`**、**`sin² + cos² = 1`**、**加法公式** | 0 |
 | `Minilib.Contraction` | **壓縮映射定理**（Banach，實數版）：不動點存在、唯一、迭代收斂 | 0 |
 | `Minilib.Sqrt` | 平方根（由 IVT）、Cauchy–Schwarz、Minkowski 三角不等式、二次方程求根公式 | 0 |
 | `Minilib.VectorCalculus` | 平面曲線的導數、圓的切線垂直半徑、偏導數、梯度、散度、旋度、**Schwarz 定理** | 0 |
@@ -80,6 +81,7 @@ flowchart LR
   Series --> Exp
   RealAnalysis --> Exp
   Exp --> Log
+  Exp --> Trig
   Polynomial --> PolyCalculus
   RealAnalysis --> PolyCalculus
   Sqrt --> Geometry
@@ -108,7 +110,7 @@ flowchart LR
 | 代數 | **二項式定理**（任意交換環）、**Vieta 公式**與二次式因式分解、群（環）同態單射 ⇔ 核平凡、環同態的核是理想、域只有平凡理想、矩陣乘法結合律、2×2 與 3×3 的 `det(AB) = det A · det B`、**Cramer 法則**與 **Cayley–Hamilton**、複數是域（`instance : Field Complex`）、`i² = −1`、`\|zw\| = \|z\|\|w\|`、**每個複數都有平方根**、**複係數二次方程必有根** |
 | 多項式 | 求值是環同態、因式定理、`n` 次多項式至多 `n` 個根、**奇次實多項式必有實根**、實係數多項式的複數根成對 |
 | 實數 | Archimedean 性質、√2 存在、**對每個質數 p，√p 是無理數**、非負實數開方、**二次方程求根公式**（對任意域） |
-| 級數 | **幾何級數** `Σ rⁿ = 1/(1 − r)`、**調和級數發散**、**交錯級數判別法**、等差與等比數列求和、平方和與奇數和、比較判別法、絕對收斂 ⇒ 收斂、**比值判別法**（`\|aₙ₊₁/aₙ\| → L < 1`）、`exp` 收斂、`exp 0 = 1`、**`exp' = exp`**、`exp(x + y) = exp x · exp y`、`1 + x ≤ exp x`、`log(xy) = log x + log y`、`log' = 1/x` |
+| 級數 | **幾何級數** `Σ rⁿ = 1/(1 − r)`、**調和級數發散**、**交錯級數判別法**、等差與等比數列求和、平方和與奇數和、比較判別法、絕對收斂 ⇒ 收斂、**比值判別法**（`\|aₙ₊₁/aₙ\| → L < 1`）、`exp` 收斂、`exp 0 = 1`、**`exp' = exp`**、`exp(x + y) = exp x · exp y`、`1 + x ≤ exp x`、`log(xy) = log x + log y`、`log' = 1/x`、**`sin² + cos² = 1`** 與三角加法公式 |
 | 分析 | ε-δ 極限與導數（含商的求導法則、鏈式法則、反函數的導數、`(xⁿ)' = n·xⁿ⁻¹`）、夾擠定理、導數符號決定單調、**L'Hôpital 法則**、**Taylor 定理**（二階、Lagrange 餘項）、**中間值定理**、**極值定理**、Rolle、**均值定理**、**單調收斂定理**、**Bolzano–Weierstrass**、**Cauchy 判準**（收斂 ⇔ Cauchy）、**Heine–Cantor**（均勻連續）、**一維不動點定理**、**壓縮映射定理**、**Darboux 定理**（導函數的中間值性質）、連續 ⇔ 保持數列收斂、**Schwarz 定理**（混合偏導可交換）、全微分與多變數鏈式法則 |
 | 不等式 | **n 維 Cauchy–Schwarz**、三角不等式與反向三角不等式、**Jensen 不等式**（凸函數）、**Bernoulli 不等式**、Cauchy–Schwarz、Minkowski、**算幾不等式**、Markov、Chebyshev |
 | 幾何 | **畢氏定理**、**餘弦定理**、**Thales 定理**、**外心存在**、中線長公式（Apollonius）、平行四邊形定律、距離三角不等式、圓的切線垂直半徑 |

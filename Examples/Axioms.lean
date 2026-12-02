@@ -56,6 +56,8 @@ import Minilib
 #print axioms Minilib.Exp.ode_solution
 #print axioms Minilib.Log.log_mul
 #print axioms Minilib.Log.deriv_log
+#print axioms Minilib.Trig.sin_sq_add_cos_sq
+#print axioms Minilib.Trig.sin_add_cos_add
 #print axioms Minilib.Series.ratio_test_abs
 #print axioms Minilib.RealAnalysis.monotone_of_deriv_nonneg
 #print axioms Minilib.NumberTheory.no_sqrt_two

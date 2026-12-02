@@ -48,6 +48,15 @@ example (x y : Minilib.Real) (hx : 0 < x) (hy : 0 < y) :
 example (y : Minilib.Real) (hy : 0 < y) :
     LinearOrderedField.HasDerivAt Log.log y (Field.inv y) := Log.deriv_log hy
 
+/-- **三角函數**：`sin' = cos`、`cos' = −sin`、`sin² + cos² = 1`、加法公式。 -/
+example (x : Minilib.Real) : LinearOrderedField.HasDerivAt Trig.sin x (Trig.cos x) :=
+  Trig.deriv_sin x
+example (x : Minilib.Real) : Trig.sin x * Trig.sin x + Trig.cos x * Trig.cos x = 1 :=
+  Trig.sin_sq_add_cos_sq x
+example (x y : Minilib.Real) :
+    Trig.sin (x + y) = Trig.sin x * Trig.cos y + Trig.cos x * Trig.sin y :=
+  (Trig.sin_add_cos_add x y).1
+
 /-- **ODE 唯一性**：`f' = k·f` 的解必為 `f(0)·exp(k·x)`。 -/
 example (f : Minilib.Real → Minilib.Real) (k : Minilib.Real)
     (hf : ∀ t, LinearOrderedField.HasDerivAt f t (k * f t)) (x : Minilib.Real) :

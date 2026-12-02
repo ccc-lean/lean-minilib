@@ -97,3 +97,4 @@
 | v0.88 | **`Exp`** 新模組——**`exp' = exp`** `deriv_exp`：逐項導數 `deriv_expTerm`、部分和導數、一致界 `abs_partialSum_expTerm_le`、Taylor 估計 `taylor_partialSum`、`exp_quadratic_bound`、**二次誤差 ⇒ 可微** `deriv_of_quadratic_bound`；roadmap 調整 v0.88–v0.91 路線並記錄 CLT／SLLN 的決定 |
 | v0.89 | `Exp`：**ODE 唯一性** `ode_unique`、`ode_solution`（`f' = k·f` ⇒ `f = f(0)·exp(kx)`）、**加法公式** `exp_add`、`exp_neg_mul_exp`、`exp_neg`、`exp_ne_zero`、**`exp_pos`**、**`exp_lt_exp`**、`eq_of_deriv_zero`（全域版）、`deriv_exp_mul` |
 | v0.90 | **`Log`** 新模組——`exists_exp_eq`、`log`、`exp_log`、`log_exp`、`log_one`、**`log_mul`**、`log_inv`、`log_lt_log`、`log_continuousAt`、**`deriv_log`**、`exp_injective`、`exp_le_exp`；`Limits`：反函數求導的局部版 `deriv_inverse_local`（`deriv_inverse` 改為其推論） |
+| v0.91 | **`Trig`** 新模組——級數和 `psum`、有界係數級數的收斂 `summable_coef` 與**逐項微分** `deriv_psum`、`psum_zero`、`psum_neg`；係數遞迴 `cs`；`sin`、`cos`、**`deriv_sin`**、**`deriv_cos`**、**`sin_sq_add_cos_sq`**、**加法公式** `sin_add_cos_add`（能量法） |

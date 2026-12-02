@@ -34,16 +34,17 @@
 | 21 | [`Minilib.Contraction`](../Minilib/Contraction.lean) | 7 |
 | 22 | [`Minilib.Exp`](../Minilib/Exp.lean) | 20 |
 | 23 | [`Minilib.Log`](../Minilib/Log.lean) | 13 |
-| 24 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
-| 25 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
-| 26 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
-| 27 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
-| 28 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
-| 29 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
-| 30 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 36 |
-| 31 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
+| 24 | [`Minilib.Trig`](../Minilib/Trig.lean) | 20 |
+| 25 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
+| 26 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
+| 27 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
+| 28 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
+| 29 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
+| 30 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
+| 31 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 36 |
+| 32 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
 
-統計：定理 893、定義 131、類別 8、結構 1、實例 23、公理 4。
+統計：定理 909、定義 135、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -1385,7 +1386,46 @@
 
 ---
 
-## 24. Minilib.PolyCalculus
+## 24. Minilib.Trig
+
+### 級數和
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Trig.psum` | 定義 | 級數和（收斂時取極限，否則為 `0`）。 |
+| `Trig.hasSum_psum` | 定理 |  |
+| `Trig.summable_coef` | 定理 | `\|aₙ\| ≤ 1` ⇒ `Σ aₙ xⁿ/n!` 收斂（被 `Σ \|x\|ⁿ/n! = exp \|x\|` 控制，絕對收斂）。 |
+| `Trig.abs_partialSum_coef_le` | 定理 | 係數版的部分和界：`\|aₙ\| ≤ 1`、`\|c\| ≤ B` ⇒ `\|Σ_{k<n} aₖ cᵏ/k!\| ≤ exp B`。 |
+| `Trig.deriv_partialSum_coef` | 定理 | 部分和的導數：`(Σ_{k<n+1} aₖ xᵏ/k!)' = Σ_{k<n} aₖ₊₁ xᵏ/k!`。 |
+
+### 逐項微分
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Trig.taylor_partialSum_coef` | 定理 | 係數版 Taylor 估計（`\|h\| ≤ 1`）。 |
+| **`Trig.deriv_psum`** | 定理 | **逐項微分**：`\|aₙ\| ≤ 1` ⇒ `(Σ aₙ xⁿ/n!)' = Σ aₙ₊₁ xⁿ/n!`。 |
+| `Trig.psum_zero` | 定理 | 在 `0` 的值：`Σ aₙ 0ⁿ/n! = a₀`。 |
+| `Trig.psum_neg` | 定理 | 級數和對負號線性：`Σ (−uₙ) = −Σ uₙ`（`Σ uₙ` 收斂時）。 |
+
+### `sin` 與 `cos`
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Trig.cs` | 定義 | 係數 `(sin, cos)`：`(0, 1), (1, 0), (0, −1), (−1, 0), …`。 |
+| `Trig.cs_bound` | 定理 |  |
+| **`Trig.sin`** | 定義 | **正弦** `sin x = x − x³/3! + x⁵/5! − ⋯`。 |
+| **`Trig.cos`** | 定義 | **餘弦** `cos x = 1 − x²/2! + x⁴/4! − ⋯`。 |
+| `Trig.sin_zero` | 定理 |  |
+| `Trig.cos_zero` | 定理 |  |
+| **`Trig.deriv_sin`** | 定理 | **`sin' = cos`**。 |
+| **`Trig.deriv_cos`** | 定理 | **`cos' = −sin`**。 |
+| **`Trig.sin_sq_add_cos_sq`** | 定理 | **`sin² x + cos² x = 1`**：導數 `2 sin cos − 2 cos sin = 0`，且在 `0` 的值為 `1`。 |
+| `Trig.eq_zero_of_sq_add_sq` | 定理 | 兩數平方和為零 ⇒ 兩者皆零。 |
+| **`Trig.sin_add_cos_add`** | 定理 | **加法公式**：`sin(x + y) = sin x cos y + cos x sin y`、`cos(x + y) = cos x cos y − sin x sin y`。 令 `F`、`G` 為兩式的差，則 `F' = G`、`G' = −F`，`F² + G²` 導數為零且在 `0` 為零。 |
+
+---
+
+## 25. Minilib.PolyCalculus
 
 ### 連續與導數
 
@@ -1418,7 +1458,7 @@
 
 ---
 
-## 25. Minilib.Geometry
+## 26. Minilib.Geometry
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1505,7 +1545,7 @@
 
 ---
 
-## 26. Minilib.VectorCalculus
+## 27. Minilib.VectorCalculus
 
 ### 平面曲線
 
@@ -1560,7 +1600,7 @@
 
 ---
 
-## 27. Minilib.FDeriv
+## 28. Minilib.FDeriv
 
 ### 一維輔助：導數 ⇔ 線性誤差界
 
@@ -1618,7 +1658,7 @@
 
 ---
 
-## 28. Minilib.Prob
+## 29. Minilib.Prob
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1659,7 +1699,7 @@
 
 ---
 
-## 29. Minilib.Stats
+## 30. Minilib.Stats
 
 ### 有限統計
 
@@ -1691,7 +1731,7 @@
 
 ---
 
-## 30. Minilib.DiscreteProb
+## 31. Minilib.DiscreteProb
 
 ### 均勻分佈：`ProbSpace` 公理的具體模型
 
@@ -1756,7 +1796,7 @@
 
 ---
 
-## 31. Minilib.Complex
+## 32. Minilib.Complex
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
