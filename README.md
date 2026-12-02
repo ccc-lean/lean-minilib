@@ -86,6 +86,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Sequence` | 數列極限、`1/(n+1) → 0`、**單調收斂定理**、**Bolzano–Weierstrass**、**Cauchy 判準**、連續的數列刻劃 | 0 |
 | `Minilib.UniformLimit` | **一致收斂的極限是連續函數**（ε/3 論證；任意有序域） | 0 |
 | `Minilib.Topology` | 度量拓撲：開集、閉集、開球、**連續 ⇔ 開集原像為開**、閉集含數列極限、**Heine–Borel**（數列版）、**緊集上的最大值定理** | 0 |
+| `Minilib.GenTopology` | **一般拓樸 (1)**：拓樸空間、連續、開覆蓋**緊緻**、**緊緻集的連續像緊緻**、閉子集緊緻、**Hausdorff 中緊緻集是閉集**、度量拓樸 | 0 |
 | `Minilib.Series` | 級數：比較判別法、絕對收斂 ⇒ 收斂、**比值判別法**（極限形式）、**幾何級數**、**調和級數發散**、**交錯級數判別法**；**`exp x = Σ xⁿ/n!`** | 0 |
 | `Minilib.InvSquares` | **`Σ 1/(k + 1)²` 收斂且和 `≤ 2`**（部分和 `≤ 2 − 1/n`：伸縮和比較＋單調收斂） | 0 |
 | `Minilib.QMAM` | **平方平均 ≥ 算術平均** `(Σ aₖ)² ≤ n·Σ aₖ²` | 0 |
@@ -262,6 +263,7 @@ flowchart LR
   Series --> ChebyshevSum
   Exp --> Cesaro
   Sequence --> Topology
+  Topology --> GenTopology
   Series --> Contraction
   Series --> EIrrational
   EIrrational --> EBounds

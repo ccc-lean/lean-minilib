@@ -378,6 +378,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 **無新增公理。** 開集對任意 `DistSpace` 定義；Heine–Borel 由 Bolzano–Weierstrass（完備性），
 緊集上的最大值用完備性取上確界、`Classical.choose` 取逼近數列。
 
+## 11.6 一般拓樸空間（`Minilib/GenTopology.lean`）
+
+**無新增公理**（選擇公理用來替每個開集選代表）。
+
 ## 12. 向量微積分（`Minilib/VectorCalculus.lean`）
 
 **無新增公理。** 曲線導數與偏導數都重用一維 `HasDerivAt`，不需完備性；

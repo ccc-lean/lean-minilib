@@ -31,4 +31,9 @@ example (S : Set Minilib.Real) (hS : IsClosed (F := Minilib.Real) S) (B : Minili
     (f : Minilib.Real → Minilib.Real) (hf : ∀ x, x ∈ S → LinearOrderedField.ContinuousAt f x) :
     ∃ x, x ∈ S ∧ ∀ y, y ∈ S → f y ≤ f x := exists_max hS hB hne hf
 
+/-- **緊緻集的連續像是緊緻**（v1.117）。 -/
+example {α β : Type} (T : Minilib.TopSp.TopSpace α) (T' : Minilib.TopSp.TopSpace β) (f : α → β)
+    (hf : Minilib.TopSp.Continuous T T' f) (K : Set α) (hK : T.IsCompact K) :
+    T'.IsCompact (Minilib.Set.image f K) := Minilib.TopSp.compact_image hf hK
+
 end Examples.Topology
