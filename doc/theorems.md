@@ -12,7 +12,7 @@
 | # | 模組 | 宣告數 |
 |---|---|---|
 | 1 | [`Minilib.Logic`](../Minilib/Logic.lean) | 22 |
-| 2 | [`Minilib.NumberTheory`](../Minilib/NumberTheory.lean) | 19 |
+| 2 | [`Minilib.NumberTheory`](../Minilib/NumberTheory.lean) | 24 |
 | 3 | [`Minilib.Set`](../Minilib/Set.lean) | 65 |
 | 4 | [`Minilib.Function`](../Minilib/Function.lean) | 17 |
 | 5 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 85 |
@@ -35,7 +35,7 @@
 | 22 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 73 |
 | 23 | [`Minilib.Complex`](../Minilib/Complex.lean) | 78 |
 
-統計：定理 748、定義 109、類別 8、結構 1、實例 23、公理 4。
+統計：定理 752、定義 110、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -135,6 +135,16 @@
 | `NumberTheory.dvd_sumRange` | 定理 | 每項都被 `d` 整除 ⇒ 有限和被 `d` 整除。 |
 | `NumberTheory.add_one_pow_prime` | 定理 | `(x + 1)ᵖ = xᵖ + 1 + M`，其中 `p ∣ M`（`p` 質數；二項式定理的中間項）。 |
 | **`NumberTheory.fermat_little`** | 定理 | **費馬小定理**：`p` 質數 ⇒ `p ∣ aᵖ − a`（對每個自然數 `a`）。 對 `a` 歸納：`(a+1)ᵖ − (a+1) = M + (aᵖ − a)`，`M` 是二項式展開的中間項。 |
+
+### 算術基本定理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.prodL` | 定義 | 串列的乘積。 |
+| `NumberTheory.prodL_perm` | 定理 | 排列不改變乘積。 |
+| **`NumberTheory.exists_prime_factorization`** | 定理 | **存在性**：每個 `n ≥ 1` 都是一串質數的乘積。 |
+| `NumberTheory.prime_mem_of_dvd_prodL` | 定理 | 質數整除質數串列的乘積 ⇒ 它出現在串列中。 |
+| **`NumberTheory.prime_factorization_unique`** | 定理 | **唯一性**：兩串質數乘積相同 ⇒ 只差排列順序。 |
 
 ---
 

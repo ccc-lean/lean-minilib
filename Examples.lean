@@ -778,6 +778,14 @@ example (p a : Nat) (hp : NumberTheory.Prime p) : (p : Int) ∣ (a : Int) ^ p - 
   NumberTheory.fermat_little hp a
 example : (7 : Int) ∣ (3 : Int) ^ 7 - 3 := by decide
 
+/-- **算術基本定理**：質因數分解存在，且在排列意義下唯一。 -/
+example (n : Nat) (h : 1 ≤ n) :
+    ∃ l : List Nat, (∀ p ∈ l, NumberTheory.Prime p) ∧ NumberTheory.prodL l = n :=
+  NumberTheory.exists_prime_factorization n h
+example (l₁ l₂ : List Nat) (h₁ : ∀ p ∈ l₁, NumberTheory.Prime p) (h₂ : ∀ p ∈ l₂, NumberTheory.Prime p)
+    (h : NumberTheory.prodL l₁ = NumberTheory.prodL l₂) : l₁.Perm l₂ :=
+  NumberTheory.prime_factorization_unique h₁ h₂ h
+
 /-- **質數有無限多個**（Euclid）；每個 `n ≥ 2` 都有質因數。 -/
 example (n : Nat) : ∃ p, n < p ∧ NumberTheory.Prime p := NumberTheory.exists_prime_gt n
 example (n : Nat) (h : 2 ≤ n) : ∃ p, NumberTheory.Prime p ∧ p ∣ n := NumberTheory.exists_prime_dvd n h
@@ -984,4 +992,5 @@ end Examples.FDeriv
 #print axioms Minilib.GroupHom.injective_iff_ker
 #print axioms Minilib.LinearOrderedField.deriv_inverse
 #print axioms Minilib.RealAnalysis.convex_of_deriv2_nonneg
+#print axioms Minilib.NumberTheory.prime_factorization_unique
 #print axioms Minilib.Real.sqrt_two_irrational

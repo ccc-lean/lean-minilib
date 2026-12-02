@@ -8,6 +8,8 @@
   `no_sqrt_two` 是 `p = 2` 的特例。實數版本 `Real.sqrt_prime_irrational` 在 `Sqrt`。
 - **費馬小定理**（`fermat_little`）：`p ∣ aᵖ − a`。用吸收恆等式與 Euclid 引理證 `p ∣ C(p, k)`，
   再對 `a` 歸納並用 `Binomial` 的二項式定理（為此給 core 的 `Int` 建了 `CommRing` 實例）。
+- **算術基本定理**：每個 `n ≥ 1` 都是質數的乘積（`exists_prime_factorization`），
+  且分解在排列意義下唯一（`prime_factorization_unique`，借用 core 的 `List.Perm`）。
 - 質數 `Prime`、階乘 `fact`；**每個 `n ≥ 2` 都有質因數**（`exists_prime_dvd`，強歸納）；
   **質數有無限多個**（`exists_prime_gt`，Euclid：`n! + 1` 的質因數大於 `n`）。
   整除 `∣` 與其基本引理沿用 Lean core。
@@ -268,6 +270,93 @@ theorem fermat_little {p : Nat} (hp : Prime p) (a : Nat) : (p : Int) ∣ (a : In
       omega
     rw [e]
     exact Int.dvd_add hM ih
+
+/-! ## 算術基本定理 -/
+
+/-- 串列的乘積。 -/
+def prodL : List Nat → Nat
+  | [] => 1
+  | a :: l => a * prodL l
+
+/-- 排列不改變乘積。 -/
+theorem prodL_perm {l₁ l₂ : List Nat} (h : l₁.Perm l₂) : prodL l₁ = prodL l₂ := by
+  induction h with
+  | nil => rfl
+  | cons x _ ih => show x * prodL _ = x * prodL _; rw [ih]
+  | swap x y l => show y * (x * prodL l) = x * (y * prodL l); rw [Nat.mul_left_comm]
+  | trans _ _ ih1 ih2 => rw [ih1, ih2]
+
+/-- **存在性**：每個 `n ≥ 1` 都是一串質數的乘積。 -/
+theorem exists_prime_factorization (n : Nat) :
+    1 ≤ n → ∃ l : List Nat, (∀ p ∈ l, Prime p) ∧ prodL l = n := by
+  induction n using Nat.strongRecOn with
+  | _ n ih =>
+    intro hn
+    cases Nat.lt_or_ge n 2 with
+    | inl h1 =>
+      have : n = 1 := by omega
+      exact ⟨[], fun p hp => absurd hp (List.not_mem_nil), by rw [this]; rfl⟩
+    | inr h2 =>
+      obtain ⟨p, hp, ⟨m, hm⟩⟩ := exists_prime_dvd n h2
+      have hp2 := hp.left
+      have hm1 : 1 ≤ m := by
+        refine Nat.pos_of_ne_zero fun h0 => ?_
+        rw [h0, Nat.mul_zero] at hm; omega
+      have hmn : m < n := by
+        rw [hm]
+        have : 1 * m < p * m := Nat.mul_lt_mul_of_pos_right (by omega) hm1
+        omega
+      obtain ⟨l, hl, hprod⟩ := ih m hmn hm1
+      refine ⟨p :: l, fun q hq => ?_, ?_⟩
+      · cases List.mem_cons.mp hq with
+        | inl h => rw [h]; exact hp
+        | inr h => exact hl q h
+      · show p * prodL l = n; rw [hprod, hm]
+
+/-- 質數整除質數串列的乘積 ⇒ 它出現在串列中。 -/
+theorem prime_mem_of_dvd_prodL {p : Nat} (hp : Prime p) :
+    ∀ {l : List Nat}, (∀ q ∈ l, Prime q) → p ∣ prodL l → p ∈ l
+  | [], _, h => by
+    have h1 : p ∣ 1 := h
+    have := Nat.le_of_dvd (by decide) h1
+    have := hp.left
+    omega
+  | q :: l, hl, h => by
+    cases euclid_lemma hp h with
+    | inl hq =>
+      cases (hl q (List.mem_cons_self ..)).right p hq with
+      | inl h1 => exact absurd h1 (by have := hp.left; omega)
+      | inr h2 => rw [h2]; exact List.mem_cons_self ..
+    | inr hrest =>
+      exact List.mem_cons_of_mem q (prime_mem_of_dvd_prodL hp (fun r hr => hl r (List.mem_cons_of_mem q hr)) hrest)
+
+/-- **唯一性**：兩串質數乘積相同 ⇒ 只差排列順序。 -/
+theorem prime_factorization_unique :
+    ∀ {l₁ l₂ : List Nat}, (∀ p ∈ l₁, Prime p) → (∀ p ∈ l₂, Prime p) →
+      prodL l₁ = prodL l₂ → l₁.Perm l₂
+  | [], l₂, _, h₂, h => by
+    cases l₂ with
+    | nil => exact List.Perm.nil
+    | cons q l =>
+      have hq := (h₂ q (List.mem_cons_self ..)).left
+      have hpos : 0 < prodL l := by
+        refine Nat.pos_of_ne_zero fun h0 => ?_
+        have : prodL (q :: l) = 0 := by show q * prodL l = 0; rw [h0, Nat.mul_zero]
+        rw [← h] at this; exact absurd this (by decide)
+      have : q * prodL l = 1 := h.symm
+      have h2 : 2 * 1 ≤ q * prodL l := Nat.mul_le_mul hq hpos
+      omega
+  | p :: l₁, l₂, h₁, h₂, h => by
+    have hp := h₁ p (List.mem_cons_self ..)
+    have hmem : p ∈ l₂ := prime_mem_of_dvd_prodL hp h₂ ⟨prodL l₁, by rw [← h]; rfl⟩
+    have hperm := List.perm_cons_erase hmem
+    have hprod : p * prodL l₁ = p * prodL (l₂.erase p) := by
+      show prodL (p :: l₁) = prodL (p :: l₂.erase p)
+      rw [h, prodL_perm hperm]
+    have hcancel := Nat.eq_of_mul_eq_mul_left (by have := hp.left; omega) hprod
+    have herase : ∀ q ∈ l₂.erase p, Prime q := fun q hq => h₂ q (List.mem_of_mem_erase hq)
+    have ih := prime_factorization_unique (fun q hq => h₁ q (List.mem_cons_of_mem p hq)) herase hcancel
+    exact List.Perm.trans (List.Perm.cons p ih) hperm.symm
 
 end NumberTheory
 

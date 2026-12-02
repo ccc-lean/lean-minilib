@@ -68,3 +68,4 @@
 | v0.60 | **`GroupHom`** 新模組——`IsHom`、`hom_one`、`hom_inv`、`isHom_comp`、`IsSubgroup`、`ker`、`range`、**核與像是子群**、**同態單射 ⇔ 核平凡** `injective_iff_ker` |
 | v0.61 | **反函數的導數** `deriv_inverse`（`g'(f a) = 1/f'(a)`；右反函數 `f(g y) = y` 已蘊含所需的單射）；`Field.inv_eq_of_mul_eq_one`、`Field.div_eq_inv_div` |
 | v0.62 | **`Convex`** 新模組——`ConvexOn`（兩點 Jensen 形式）、`mvt_between'`、**導數遞增 ⇒ 凸** `convex_of_deriv_mono`、**f'' ≥ 0 ⇒ 凸** `convex_of_deriv2_nonneg`、**Jensen 中點形式** `jensen_midpoint`；`Order` 新增 `lt_of_sub_pos`、`le_of_sub_nonneg'` |
+| v0.63 | **算術基本定理**：`prodL`、`prodL_perm`、**存在性** `exists_prime_factorization`、`prime_mem_of_dvd_prodL`、**唯一性** `prime_factorization_unique`（在 `List.Perm` 意義下） |

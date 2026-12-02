@@ -385,6 +385,8 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `Real.mul_self_sqrt` | `Real.mul_self_sqrt` | 同名 |
 | `Real.sqrt_two_irrational` | `irrational_sqrt_two` | Mathlib 用 `Irrational` 謂詞 |
 | `NumberTheory.euclid_lemma` | `Nat.Prime.dvd_mul` | |
+| `NumberTheory.exists_prime_factorization` | `Nat.prod_primeFactorsList` | Mathlib 直接給出分解串列 |
+| `NumberTheory.prime_factorization_unique` | `Nat.primeFactorsList_unique` | |
 | `NumberTheory.fermat_little` | `Int.ModEq.pow_prime_eq_self` | Mathlib 寫成同餘 `n ^ p ≡ n [ZMOD p]` |
 | `NumberTheory.prime_dvd_choose` | `Nat.Prime.dvd_choose_self` | |
 | `NumberTheory.choose_absorb` | `Nat.add_one_mul_choose_eq` | 兩邊對調 |
