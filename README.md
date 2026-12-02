@@ -94,7 +94,7 @@ flowchart LR
 | 分析 | ε-δ 極限與導數（含商的求導法則、鏈式法則、反函數的導數、`(xⁿ)' = n·xⁿ⁻¹`）、夾擠定理、導數符號決定單調、**L'Hôpital 法則**、**Taylor 定理**（二階、Lagrange 餘項）、**中間值定理**、**極值定理**、Rolle、**均值定理**、**單調收斂定理**、**Bolzano–Weierstrass**、**Cauchy 判準**（收斂 ⇔ Cauchy）、**Heine–Cantor**（均勻連續）、**一維不動點定理**、**壓縮映射定理**、**Darboux 定理**（導函數的中間值性質）、連續 ⇔ 保持數列收斂、**Schwarz 定理**（混合偏導可交換）、全微分與多變數鏈式法則 |
 | 不等式 | **n 維 Cauchy–Schwarz**、三角不等式與反向三角不等式、**Jensen 不等式**（凸函數）、**Bernoulli 不等式**、Cauchy–Schwarz、Minkowski、**算幾不等式**、Markov、Chebyshev |
 | 幾何 | **畢氏定理**、**餘弦定理**、**Thales 定理**、中線長公式（Apollonius）、平行四邊形定律、距離三角不等式、圓的切線垂直半徑 |
-| 機率 | **Bayes 定理**、期望值的線性性、全機率公式、獨立性、變異數公式 `E[X²] − E[X]²` |
+| 機率 | **Bayes 定理**、期望值的線性性、Boole 不等式、變異數的平移與縮放、全機率公式、獨立性、變異數公式 `E[X²] − E[X]²` |
 
 完整清單見 [`doc/theorems.md`](doc/theorems.md)（由原始碼自動產生）。
 

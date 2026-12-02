@@ -82,3 +82,4 @@
 | v0.73 | **交錯級數判別法（Leibniz）** `alternating_series`（偶數項部分和遞增、奇數項遞減並夾住前者）；`npow_neg_one_even`、`npow_neg_one_odd` |
 | v0.74 | **n 維 Cauchy–Schwarz** `Series.cauchy_schwarz_sum`（判別式法）；`partialSum_add`、`partialSum_const_mul`、`partialSum_nonneg`、`partialSum_zero`、`eq_zero_of_partialSum_eq_zero`、`partialSum_congr_lt` |
 | v0.75 | **Bézout 恆等式** `bezout`（輾轉相除，強歸納）、**中國剩餘定理** `crt`（兩個互質模數） |
+| v0.76 | 小項目：`ProbSpace.p_union_le`（Boole 不等式）、`Stats.mean_map_mul`、`mean_const_mul`、**`variance_add_const`**、**`variance_const_mul`**；`Complex.normSq_add_sub`（複數平行四邊形定律）；`GroupHom.isSubgroup_inter`（子群的交集是子群） |

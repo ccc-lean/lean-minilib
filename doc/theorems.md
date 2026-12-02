@@ -17,7 +17,7 @@
 | 4 | [`Minilib.Function`](../Minilib/Function.lean) | 17 |
 | 5 | [`Minilib.SetTheory`](../Minilib/SetTheory.lean) | 10 |
 | 6 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 87 |
-| 7 | [`Minilib.GroupHom`](../Minilib/GroupHom.lean) | 10 |
+| 7 | [`Minilib.GroupHom`](../Minilib/GroupHom.lean) | 11 |
 | 8 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
 | 9 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 20 |
 | 10 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 49 |
@@ -34,10 +34,10 @@
 | 21 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 62 |
 | 22 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
 | 23 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
-| 24 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 73 |
-| 25 | [`Minilib.Complex`](../Minilib/Complex.lean) | 78 |
+| 24 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 78 |
+| 25 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
 
-統計：定理 788、定義 114、類別 8、結構 1、實例 23、公理 4。
+統計：定理 795、定義 114、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -477,6 +477,7 @@
 | **`GroupHom.ker_isSubgroup`** | 定理 | **核是子群**。 |
 | **`GroupHom.range_isSubgroup`** | 定理 | **像是子群**。 |
 | **`GroupHom.injective_iff_ker`** | 定理 | **同態是單射 ⇔ 核只有單位元**。 |
+| **`GroupHom.isSubgroup_inter`** | 定理 | **子群的交集是子群**。 |
 
 ---
 
@@ -1429,6 +1430,7 @@
 | `ProbSpace.p_le_one` | 定理 | 機率不超過一。 |
 | `ProbSpace.p_mono` | 定理 | 單調性：子事件的機率不超過父事件。 |
 | `ProbSpace.p_union` | 定理 | 容斥公式：`P (s ∪ t) = P s + P t − P (s ∩ t)`。 |
+| **`ProbSpace.p_union_le`** | 定理 | **Boole 不等式（聯集上界）**：`P(s ∪ t) ≤ P s + P t`。 |
 | `ProbSpace.p_compl_union` | 定理 | 補集的容斥形式。 |
 | `ProbSpace.p_inter_le_left` | 定理 | 交集機率不超過左事件。 |
 | `ProbSpace.p_inter_le_right` | 定理 | 交集機率不超過右事件。 |
@@ -1530,6 +1532,10 @@
 |---|---|---|
 | `Stats.mean_add_const` | 定理 | 平均數平移不變性：`mean (map (·+c) xs) = mean xs + c`。 |
 | **`Stats.chebyshev`** | 定理 | **Chebyshev 不等式**（平方形式）：`c > 0` 時，偏離平均平方超過 `c` 的樣本點比例不超過 `variance xs / c`。 |
+| `Stats.mean_map_mul` | 定理 | 平均數的常數倍：`mean(k·f(x)) = k·mean(f(x))`。 |
+| `Stats.mean_const_mul` | 定理 | `mean(c·x) = c·mean(x)`。 |
+| **`Stats.variance_add_const`** | 定理 | **變異數平移不變**：`Var(X + c) = Var(X)`。 |
+| **`Stats.variance_const_mul`** | 定理 | **變異數的縮放**：`Var(cX) = c²·Var(X)`。 |
 
 ---
 
@@ -1655,3 +1661,4 @@
 | **`Complex.eval_conj`** | 定理 | **`p(z̄) = conj(p(z))`**（係數為實數）。 |
 | **`Complex.conj_root`** | 定理 | **實係數多項式的根成對出現**：`p(z) = 0` ⇒ `p(z̄) = 0`。 |
 | **`Complex.inv_eq_conj`** | 定理 | **單位複數的倒數是共軛**：`\|z\| = 1` ⇒ `z⁻¹ = z̄`。 |
+| **`Complex.normSq_add_sub`** | 定理 | **複數的平行四邊形定律**：`\|z + w\|² + \|z − w\|² = 2(\|z\|² + \|w\|²)`。 |

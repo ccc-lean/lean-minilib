@@ -118,6 +118,10 @@ theorem p_union (s t : Set Ω) : P (s ∪ t) = P s + P t - P (s ∩ t) := by
   have h3 : P (t \ s) = P t - P (s ∩ t) := eq_sub_of_add_eq h2.symm
   rw [h1, h3, sub_eq_add_neg, ← add_assoc, ← sub_eq_add_neg]
 
+/-- **Boole 不等式（聯集上界）**：`P(s ∪ t) ≤ P s + P t`。 -/
+theorem p_union_le (s t : Set Ω) : P (s ∪ t) ≤ P s + P t := by
+  rw [p_union]; exact sub_le_self (p_nonneg _)
+
 /-- 補集的容斥形式。 -/
 theorem p_compl_union (s t : Set Ω) :
     P (compl (s ∪ t)) = 1 - (P s + P t - P (s ∩ t)) := by
@@ -890,6 +894,42 @@ theorem chebyshev (xs : List Real) (hne : xs ≠ []) (c : Real) (hc : 0 < c) :
     uniform xs (fun x => c ≤ Ring.sq (x - mean xs)) ≤ variance xs / c :=
   markov xs hne (fun x => Ring.sq (x - mean xs))
     (fun x (_ : x ∈ xs) => sq_nonneg (x - mean xs)) c hc
+
+/-- 平均數的常數倍：`mean(k·f(x)) = k·mean(f(x))`。 -/
+theorem mean_map_mul (xs : List Real) (k : Real) (f : Real → Real) :
+    mean (xs.map fun x => k * f x) = k * mean (xs.map f) := by
+  show listSum (xs.map fun x => k * f x) * inv (natCast (xs.map fun x => k * f x).length)
+    = k * (listSum (xs.map f) * inv (natCast (xs.map f).length))
+  rw [List.length_map, List.length_map, listSum_map_const_mul, Ring.mul_assoc]
+
+/-- `mean(c·x) = c·mean(x)`。 -/
+theorem mean_const_mul (xs : List Real) (c : Real) :
+    mean (xs.map fun x => c * x) = c * mean xs := by
+  have h := mean_map_mul xs c (fun x => x)
+  rwa [List.map_id'] at h
+
+/-- **變異數平移不變**：`Var(X + c) = Var(X)`。 -/
+theorem variance_add_const {xs : List Real} (hne : xs ≠ []) (c : Real) :
+    variance (xs.map fun x => x + c) = variance xs := by
+  show mean ((xs.map fun x => x + c).map fun y => Ring.sq (y - mean (xs.map fun x => x + c)))
+    = mean (xs.map fun x => Ring.sq (x - mean xs))
+  rw [mean_add_const hne, List.map_map]
+  apply mean_congr hne
+  intro x _
+  show Ring.sq (x + c - (mean xs + c)) = Ring.sq (x - mean xs)
+  congr 1; ring_ac_cancel c
+
+/-- **變異數的縮放**：`Var(cX) = c²·Var(X)`。 -/
+theorem variance_const_mul (xs : List Real) (c : Real) :
+    variance (xs.map fun x => c * x) = c * c * variance xs := by
+  show mean ((xs.map fun x => c * x).map fun y => Ring.sq (y - mean (xs.map fun x => c * x)))
+    = c * c * mean (xs.map fun x => Ring.sq (x - mean xs))
+  rw [mean_const_mul, List.map_map, ← mean_map_mul]
+  congr 1
+  apply List.map_congr_left
+  intro x _
+  show Ring.sq (c * x - c * mean xs) = c * c * Ring.sq (x - mean xs)
+  unfold Ring.sq; ring_ac
 
 end Chebyshev
 

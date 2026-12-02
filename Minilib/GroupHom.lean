@@ -82,6 +82,13 @@ theorem injective_iff_ker {f : G → H} (hf : IsHom f) :
     have h2 : a * inv b * b = one * b := by rw [hker _ h1]
     rwa [Monoid.mul_assoc, mul_left_inv, Monoid.mul_one, Monoid.one_mul] at h2
 
+/-- **子群的交集是子群**。 -/
+theorem isSubgroup_inter {S T : Set G} (hS : IsSubgroup S) (hT : IsSubgroup T) :
+    IsSubgroup (S ∩ T) :=
+  ⟨⟨hS.left, hT.left⟩,
+    fun a b ha hb => ⟨hS.right.left a b ha.left hb.left, hT.right.left a b ha.right hb.right⟩,
+    fun a ha => ⟨hS.right.right a ha.left, hT.right.right a ha.right⟩⟩
+
 end GroupHom
 
 end Minilib

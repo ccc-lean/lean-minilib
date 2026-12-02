@@ -439,5 +439,6 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `Point.fderiv_continuousAt` | `HasFDerivAt.continuousAt` | |
 | `Point.fderiv_comp_curve` | `HasFDerivAt.comp_hasDerivAt` | |
 | `ProbSpace.bayes` | `ProbabilityTheory.cond_eq_inv_mul_cond_mul` | Mathlib 用測度 |
+| `ProbSpace.p_union_le` | `MeasureTheory.measure_union_le` | Mathlib 對外測度 |
 | `Stats.markov` | `MeasureTheory.mul_meas_ge_le_integral` | |
 | `Stats.chebyshev` | `ProbabilityTheory.meas_ge_le_variance_div_sq` | |

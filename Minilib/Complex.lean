@@ -375,6 +375,16 @@ theorem inv_eq_conj {z : Complex} (h : abs z = 1) : Field.inv z = conj z := by
     rw [mul_conj, ← mul_self_abs, h, mul_one]; rfl
   exact Field.mul_left_cancel z hz _ _ (by rw [Field.mul_inv_cancel z hz, h1])
 
+/-- **複數的平行四邊形定律**：`|z + w|² + |z − w|² = 2(|z|² + |w|²)`。 -/
+theorem normSq_add_sub (z w : Complex) :
+    normSq (z + w) + normSq (z - w) = 2 * (normSq z + normSq w) := by
+  show (z.re + w.re) * (z.re + w.re) + (z.im + w.im) * (z.im + w.im)
+      + ((z.re + -w.re) * (z.re + -w.re) + (z.im + -w.im) * (z.im + -w.im))
+    = 2 * (z.re * z.re + z.im * z.im + (w.re * w.re + w.im * w.im))
+  rw [Real.two_eq]
+  generalize z.re = a; generalize z.im = b; generalize w.re = c; generalize w.im = d
+  ring_ac_cancel (a * c + a * c + b * d + b * d)
+
 end Complex
 
 end Minilib

@@ -705,6 +705,12 @@ example (xs : List Real) (h : xs ≠ []) (c : Real) (hc : 0 < c) :
 example (xs : List Real) (h : xs ≠ []) (c : Real) :
     mean (xs.map fun x => x + c) = mean xs + c := mean_add_const h c
 
+/-- 變異數：`Var(X + c) = Var(X)`、`Var(cX) = c²·Var(X)`；Boole 不等式。 -/
+example (xs : List Minilib.Real) (hne : xs ≠ []) (c : Minilib.Real) :
+    variance (xs.map fun x => x + c) = variance xs := variance_add_const hne c
+example (xs : List Minilib.Real) (c : Minilib.Real) :
+    variance (xs.map fun x => c * x) = c * c * variance xs := variance_const_mul xs c
+
 /-- **期望值的線性性**。 -/
 example (xs : List Nat) (f g : Nat → Minilib.Real) :
     expectation xs (fun x => f x + g x) = expectation xs f + expectation xs g :=
