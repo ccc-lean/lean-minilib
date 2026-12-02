@@ -117,6 +117,10 @@ example (f : Nat → Nat) (g : Nat → Nat) (hf : Fn.Bijective f) (hg : Fn.Bijec
 /-- **Cantor 定理**：`ℕ` 到 `Set ℕ` 沒有滿射。 -/
 example (f : Nat → Set Nat) : ¬ Function.Surjective f := Fn.cantor f
 
+/-- **Knaster–Tarski**：單調映射 `Set α → Set α` 的最小不動點。 -/
+example (F : Set Nat → Set Nat) (hF : SetTheory.Monotone F) :
+    F (SetTheory.lfp F) = SetTheory.lfp F := SetTheory.lfp_fixed hF
+
 end Examples.Set
 
 /-! ## 3. 代數（`Minilib.Algebra`）
@@ -1021,4 +1025,5 @@ end Examples.FDeriv
 #print axioms Minilib.RealAnalysis.convex_of_deriv2_nonneg
 #print axioms Minilib.NumberTheory.prime_factorization_unique
 #print axioms Minilib.RealAnalysis.taylor2
+#print axioms Minilib.SetTheory.lfp_fixed
 #print axioms Minilib.Real.sqrt_two_irrational

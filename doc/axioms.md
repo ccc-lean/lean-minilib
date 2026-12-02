@@ -21,6 +21,10 @@ kernel 已保證，不需額外公理。
 **無新增公理。** `Injective`／`Surjective`／`LeftInverse`／`RightInverse` 沿用 Lean core 的定義；
 `bijective_iff_has_inverse` 的「⇒」方向用 `Classical.choose` 選原像。
 
+## 2.6 集合論（`Minilib/SetTheory.lean`）
+
+**無新增公理。** Knaster–Tarski 的最小不動點是謂詞的交集，證明只用集合外延性。
+
 ## 3. 代數（`Minilib/Algebra.lean`）
 
 類別（class）欄位即為該結構的公理清單：

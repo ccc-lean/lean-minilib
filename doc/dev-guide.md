@@ -348,6 +348,7 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `Fn.preimage_image_of_injective` | `Function.Injective.preimage_image` | |
 | `Fn.image_preimage_of_surjective` | `Function.Surjective.image_preimage` | |
 | `Fn.cantor` | `Function.cantor_surjective` | |
+| `SetTheory.lfp_fixed` | `OrderHom.map_lfp` | Mathlib 對任意完備格 |
 | `completeness` | `Real.exists_isLUB` | 本庫是公理；Mathlib 由構造實數證明 |
 | `Real.archimedean` | `exists_nat_gt` | Mathlib 對任何 Archimedean 有序體 |
 | `LinearOrderedField.lim_unique` | `tendsto_nhds_unique` | Mathlib 用濾子，對 Hausdorff 空間 |
