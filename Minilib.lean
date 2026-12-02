@@ -77,6 +77,7 @@ import Minilib.LebesgueOuter
 import Minilib.HeineBorelCover
 import Minilib.IntervalLength
 import Minilib.LebesgueMeasure
+import Minilib.BernoulliProc
 import Minilib.FTC
 import Minilib.Substitution
 import Minilib.IntegralMVT

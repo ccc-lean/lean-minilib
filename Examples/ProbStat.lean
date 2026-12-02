@@ -166,4 +166,10 @@ example (n : Nat) (p : Minilib.Real) :
 example (p ε : Minilib.Real) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hε : 0 < ε) :
     LinearOrderedField.SeqTendsTo (fun n => devProb (n + 1) p ε) 0 := weak_lln_tendsTo hp0 hp1 hε
 
+/-- **二項分布**（v1.102）。 -/
+example {α : Type} {M : Minilib.MeasureTheory.SigmaAlgebra α} {m : Minilib.MeasureTheory.FiniteMeasure M}
+    (B : Minilib.MeasureTheory.BernoulliProc m) (n k : Nat) :
+    m.μ (B.Sev n k) = Minilib.natCast (Minilib.Binomial.choose n k) * Minilib.npow B.p k * Minilib.npow (1 - B.p) (n - k) :=
+  B.prob_Sev n k
+
 end Examples.ProbStat

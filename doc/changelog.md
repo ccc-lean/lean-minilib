@@ -208,3 +208,4 @@
 | v1.99 | **測度論 (11)：Heine–Borel（開覆蓋版）。** **`HeineBorelCover`** 新模組——**`finite_subcover`**。行數 21,008 → 21,059 |
 | v1.100 | **測度論 (12)：區間的外測度等於長度。** **`IntervalLength`** 新模組——`removeAt`、`partialSum_removeAt`、**`finite_cover_length`**、`le_of_forall_pos_le`、`Icc`、`single_cover`、**`lebOuter_Icc`**。行數 21,059 → 21,178 |
 | v1.101 | **測度論 (13)：`[0, 1]` 上的 Lebesgue 測度。** **`LebesgueMeasure`** 新模組——`Iic`、`split_length`、`le_of_forall_pos_le2`、`exists_hasSum_le`、**`isCara_Iic`**、`Ioc`、`isCara_Ioc`、**`lebesgue`**、**`lebesgue_Ioc`**、**`lebesgue_isProb`**。行數 21,178 → 21,315 |
+| v1.102 | **機率 (1)：Bernoulli 過程與二項分布。** **`BernoulliProc`** 新模組——`Determined`、**`BernoulliProc`**、`cnt`、`cnt_congr`、`Sev`、`Sev_determined`、`Sev_zero_zero`、`Sev_zero_succ`、`Sev_succ_zero`、`Sev_succ_succ`、`Sev_meas`、`indep_diff`、**`prob_Sev`**。行數 21,315 → 21,459 |
