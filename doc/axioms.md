@@ -342,6 +342,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 
 **無新增公理**（用到完備性：`exp`）。
 
+## 14.4.2 階乘的上界（`Minilib/FactUpper.lean`）
+
+**無新增公理**（用到完備性：`exp`、`log`）。
+
 ## 14.4.5 `n` 維範數（`Minilib/VectorNorm.lean`）
 
 **無新增公理**（用到完備性：平方根）。

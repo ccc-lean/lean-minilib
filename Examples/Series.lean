@@ -150,4 +150,8 @@ example (a : Nat → Minilib.Real) (ha : ∀ k, 0 < a k) (n : Nat) :
 /-- **`8/3 ≤ e ≤ 17/6`**（v1.61）。 -/
 example : 8 ≤ 3 * Minilib.Series.e ∧ 6 * Minilib.Series.e ≤ 17 := e_bounds
 
+/-- **`eⁿ·n! ≤ (n + 1)ⁿ⁺¹`**（v1.62）。 -/
+example (n : Nat) : exp (Minilib.natCast n) * Minilib.natCast (Minilib.NumberTheory.fact n)
+    ≤ Minilib.npow (Minilib.natCast n + 1) (n + 1) := Minilib.Log.exp_mul_fact_le n
+
 end Examples.Series

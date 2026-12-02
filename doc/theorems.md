@@ -98,11 +98,12 @@
 | 85 | [`Minilib.LogGrowth`](../Minilib/LogGrowth.lean) | 1 |
 | 86 | [`Minilib.EulerGamma`](../Minilib/EulerGamma.lean) | 5 |
 | 87 | [`Minilib.EBounds`](../Minilib/EBounds.lean) | 2 |
-| 88 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
-| 89 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
-| 90 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
+| 88 | [`Minilib.FactUpper`](../Minilib/FactUpper.lean) | 3 |
+| 89 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
+| 90 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
+| 91 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
 
-統計：定理 1430、定義 213、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1433、定義 213、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -3158,7 +3159,17 @@
 
 ---
 
-## 88. Minilib.PolyEst
+## 88. Minilib.FactUpper
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Log.npow_mul'` | 定理 |  |
+| `Log.e_mul_npow_le` | 定理 | `m > 0` ⇒ `e ≤ ((m + 1)/m)ᵐ⁺¹`，以 `m^{k}·e ≤ (m + 1)^{k}`（`k = m + 1`）的形式。 |
+| **`Log.exp_mul_fact_le`** | 定理 | **`eⁿ·n! ≤ (n + 1)ⁿ⁺¹`**。 |
+
+---
+
+## 89. Minilib.PolyEst
 
 ### 模長的補充
 
@@ -3195,7 +3206,7 @@
 
 ---
 
-## 89. Minilib.FTA
+## 90. Minilib.FTA
 
 ### 冪的補充
 
@@ -3233,7 +3244,7 @@
 
 ---
 
-## 90. Minilib.Eigen
+## 91. Minilib.Eigen
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
