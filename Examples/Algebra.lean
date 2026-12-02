@@ -212,6 +212,11 @@ example {R : Type} [CommRing R] (n : Nat) (A : Matrix.Mat n R) :
 example {F : Type} [Field F] (n : Nat) (A B : Matrix.Mat (n + 1) F) (h : A * B = Matrix.one) :
     B * A = Matrix.one := Matrix.mul_eq_one_comm h
 
+/-- **形式冪級數環**（v1.14）：任意交換環上的 `ℕ → R` 是交換環；乘 `t` 是平移。 -/
+example {R : Type} [CommRing R] : CommRing (PS R) := inferInstance
+example {R : Type} [CommRing R] (f : PS R) (k : Nat) :
+    ((PS.T : PS R) * f) (k + 1) = f k := by rw [PS.T_mul_apply]; rfl
+
 /-- **3×3 行列式乘法性**。 -/
 example {R : Type} [CommRing R] (A B : Matrix.Mat 3 R) :
     Matrix.det3 (A * B) = Matrix.det3 A * Matrix.det3 B := Matrix.det3_mul A B

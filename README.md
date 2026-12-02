@@ -36,6 +36,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Adjugate` | **沿任意一列的 Laplace 展開**、**伴隨矩陣** `A · adj A = det A · I`、域上 **`A` 有反矩陣 ⇔ `det A ≠ 0`** | 0 |
 | `Minilib.Transpose` | **`det Aᵀ = det A`**、行的多線性與交錯性、**沿任意一行展開**、`adj A · A = det A · I`、域上右反矩陣也是左反矩陣 | 0 |
 | `Minilib.Polynomial` | 係數串列多項式、求值同態、因式定理、`n` 次至多 `n` 根 | 0 |
+| `Minilib.PowerSeries` | **形式冪級數環** `ℕ → R`（卷積乘法，任意交換環）、單項式與平移、`C` 是環同態、次數上界 `deg(fg) ≤ deg f + deg g` | 0 |
 | `Minilib.Order` | 泛型線性有序域、序引理、`abs`／`min`／`max` | 類別欄位 |
 | `Minilib.Grind` | 把 `CommRing`、`LinearOrderedField` 橋接到 core `grind` 的類別：任意交換環上的環恆等式、任意有序域上的線性不等式都可一行 `grind` | 0 |
 | `Minilib.Real` | 公理化實數、自然數嵌入、Archimedean、√2 | 3 |
@@ -76,6 +77,7 @@ flowchart LR
   Logic --> Algebra
   Grind --> Polynomial
   Grind --> Binomial
+  Binomial --> PowerSeries
   Algebra --> GroupHom
   Set --> GroupHom
   Algebra --> RingHom

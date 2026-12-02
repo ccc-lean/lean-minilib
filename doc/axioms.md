@@ -169,6 +169,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 **`card_roots_le`**（域上 `n` 次多項式至多 `n` 個相異根）。
 `#print axioms Minilib.Poly.eval_eq_divLin` 只依賴 `propext`。
 
+## 7.5 形式冪級數（`Minilib/PowerSeries.lean`）
+
+**無新增公理。** `PS R := ℕ → R`，環公理逐係數驗證；卷積的結合律化成三重和 `Σ_{i+j+l=k}`。
+
 ## 8. 複數（`Minilib/Complex.lean`）
 
 **無新增公理。** `Complex` 是實部 `re`、虛部 `im` 的結構，

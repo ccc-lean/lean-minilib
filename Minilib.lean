@@ -12,6 +12,7 @@ import Minilib.GroupHom
 import Minilib.RingHom
 import Minilib.FiniteGroup
 import Minilib.Polynomial
+import Minilib.PowerSeries
 import Minilib.Binomial
 import Minilib.Matrix
 import Minilib.Det
