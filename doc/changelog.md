@@ -141,3 +141,4 @@
 | v1.32 | **`4k + 3` 型質數有無限多個。** **`PrimeThree`** 新模組——`mod_four_of_factors`（質因數全是 `4k + 1` 型 ⇒ 本身也是）、**`exists_prime_mod_four_three`**。行數 16,068 → 16,126 |
 | v1.33 | **積分均值定理與冪函數的積分。** **`IntegralMVT`** 新模組——**`integral_mvt`**（極值定理＋中間值定理）、**`integral_npow`**。行數 16,126 → 16,187 |
 | v1.34 | **單位根。** **`RootsOfUnity`** 新模組——`cis_nat_mul_two_pi`、**`root_of_unity`**（`cis(2πk/n)ⁿ = 1`）、`sin_pos_of_lt_pi`、`eq_zero_of_cis_eq_one`、**`cis_injOn`**（`cis` 在 `[0, 2π)` 上單射）、**`roots_distinct`**。行數 16,187 → 16,291 |
+| v1.35 | **`n` 維範數與三角不等式。** **`VectorNorm`** 新模組——`dotN`、`normN`、`dotN_self_nonneg`、`normN_nonneg`、`normN_mul_self`、**`abs_dot_le`**（Cauchy–Schwarz 的範數形式）、**`norm_add_le`**、`dist_triangle_n`。行數 16,291 → 16,360 |

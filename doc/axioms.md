@@ -294,6 +294,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 
 **無新增公理**（用到完備性：`exp` 的和）。
 
+## 14.4.5 `n` 維範數（`Minilib/VectorNorm.lean`）
+
+**無新增公理**（用到完備性：平方根）。
+
 ## 14.5 壓縮映射（`Minilib/Contraction.lean`）
 
 **無新增公理。** 經由 Cauchy 判準取極限，因此依賴完備性。

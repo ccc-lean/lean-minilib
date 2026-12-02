@@ -33,6 +33,7 @@ import Minilib.Series
 import Minilib.Topology
 import Minilib.Contraction
 import Minilib.EIrrational
+import Minilib.VectorNorm
 import Minilib.Exp
 import Minilib.TaylorN
 import Minilib.Log

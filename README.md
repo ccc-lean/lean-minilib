@@ -53,6 +53,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Topology` | 度量拓撲：開集、閉集、開球、**連續 ⇔ 開集原像為開**、閉集含數列極限、**Heine–Borel**（數列版）、**緊集上的最大值定理** | 0 |
 | `Minilib.Series` | 級數：比較判別法、絕對收斂 ⇒ 收斂、**比值判別法**（極限形式）、**幾何級數**、**調和級數發散**、**交錯級數判別法**；**`exp x = Σ xⁿ/n!`** | 0 |
 | `Minilib.EIrrational` | **`e` 是無理數**（`N!·e` 與 `N!·Σ_{k≤N} 1/k!` 都是整數，差卻在 `(0, 1)`） | 0 |
+| `Minilib.VectorNorm` | `n` 維向量的內積與歐氏範數、Cauchy–Schwarz `\|a·b\| ≤ ‖a‖‖b‖`、**三角不等式** `‖a + b‖ ≤ ‖a‖ + ‖b‖` | 0 |
 | `Minilib.Convex` | 凸函數：**導數遞增 ⇒ 凸**、**f'' ≥ 0 ⇒ 凸**、Jensen（兩點與中點形式） | 0 |
 | `Minilib.Exp` | 指數函數：部分和的 Taylor 估計、**`exp' = exp`**、**加法公式**、`exp > 0`、嚴格遞增；**ODE 唯一性** `f' = k·f` ⇒ `f = f(0)·e^{kx}` | 0 |
 | `Minilib.TaylorN` | **`n` 階 Taylor 定理**（Lagrange 餘項，係數用 `hᵏ/k!`）、Taylor 和的導數伸縮、`exp` 的 Taylor 誤差 | 0 |
@@ -129,6 +130,8 @@ flowchart LR
   Sequence --> Topology
   Series --> Contraction
   Series --> EIrrational
+  Series --> VectorNorm
+  Sqrt --> VectorNorm
   NumberTheory --> EIrrational
   NumberTheory --> TwoSquares
   Finite --> TwoSquares

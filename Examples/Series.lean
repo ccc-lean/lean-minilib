@@ -101,4 +101,8 @@ example (x : Minilib.Real) (hx : 0 < x) (n : Nat) :
     ∃ ξ, 0 < ξ ∧ ξ < x ∧ exp x - partialSum (expTerm x) (n + 1) = exp ξ * expTerm x (n + 1) :=
   Exp.exp_taylor hx n
 
+/-- **`n` 維三角不等式**（v1.35）。 -/
+example (n : Nat) (a b : Nat → Minilib.Real) :
+    normN n (fun k => a k + b k) ≤ normN n a + normN n b := norm_add_le n a b
+
 end Examples.Series
