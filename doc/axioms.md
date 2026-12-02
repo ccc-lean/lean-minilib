@@ -632,6 +632,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 
 **無新增公理**（`cnt` 用排中律判斷 `x ∈ Aₙ`）。
 
+## 16.15 二項分布的動差（`Minilib/BernoulliMoments.lean`）
+
+**無新增公理。**
+
 ## 已知可再緊縮處
 
 - 環的 `right_distrib` 可由 `left_distrib`＋`mul_comm` 導出（僅在交換環中）；

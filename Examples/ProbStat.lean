@@ -172,4 +172,10 @@ example {α : Type} {M : Minilib.MeasureTheory.SigmaAlgebra α} {m : Minilib.Mea
     m.μ (B.Sev n k) = Minilib.natCast (Minilib.Binomial.choose n k) * Minilib.npow B.p k * Minilib.npow (1 - B.p) (n - k) :=
   B.prob_Sev n k
 
+/-- **四階中心動差 `≤ 3n²`**（v1.103）。 -/
+example {α : Type} {M : Minilib.MeasureTheory.SigmaAlgebra α} {m : Minilib.MeasureTheory.FiniteMeasure M}
+    (B : Minilib.MeasureTheory.BernoulliProc m) (n : Nat) :
+    B.E n (fun k => B.dev n k * B.dev n k * B.dev n k * B.dev n k) ≤ 3 * (Minilib.natCast n * Minilib.natCast n) :=
+  B.E_dev4_le n
+
 end Examples.ProbStat
