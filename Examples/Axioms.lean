@@ -84,6 +84,7 @@ import Minilib
 #print axioms Minilib.Matrix.det_transpose
 #print axioms Minilib.Matrix.cayley_hamilton
 #print axioms Minilib.Complex.euler_identity
+#print axioms Minilib.Complex.fta
 #print axioms Minilib.Matrix.det_update_row
 #print axioms Minilib.Matrix.det_lower_triangular
 #print axioms Minilib.Matrix.det_upper_triangular

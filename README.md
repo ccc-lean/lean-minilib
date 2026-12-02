@@ -70,6 +70,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Pi` | **圓周率 `π`**（`cos` 的第一個正零點的兩倍）、`sin (π/2) = 1`、`cos π = −1`、週期 `2π`、**Euler 恆等式** `e^{iπ} + 1 = 0` | 0 |
 | `Minilib.Polar` | `cos (−x) = cos x`、`[0, π]` 上 `sin ≥ 0`、**單位複數都是 `cis θ`**、**極座標** `z = \|z\| cis θ`（`0 ≤ θ < 2π`） | 0 |
 | `Minilib.PolyEst` | 複係數多項式的估計：`\|p(z)\| ≤ Σ\|aᵢ\|Rⁱ`、Lipschitz 估計、`\|p\|` 在矩形上一致連續、**`\|p(z)\| → ∞`** | 0 |
+| `Minilib.FTA` | 複數 `k` 次方根、多項式平移、**d'Alembert 引理**、**代數基本定理**（次數 `≥ 1` 的複係數多項式有根） | 0 |
 
 上層只依賴下層：
 
@@ -148,6 +149,8 @@ flowchart LR
   Pi --> Polar
   Complex --> PolyEst
   EVT2 --> PolyEst
+  PolyEst --> FTA
+  Polar --> FTA
 ```
 
 `Minilib.Calculus` 是匯入 `Order`、`Real`、`Limits`、`RealAnalysis` 的彙總檔；
@@ -159,7 +162,7 @@ flowchart LR
 |---|---|
 | 數論 | **算術基本定理**（質因數分解存在且唯一）、**Bézout 恆等式**、**中國剩餘定理**、**費馬小定理** `p ∣ aᵖ − a`、**Euler 定理** `a^φ(n) ≡ 1 (mod n)`、**Wilson 定理** `(p − 1)! ≡ −1 (mod p)`、**質數有無限多個**（Euclid）、每個 `n ≥ 2` 都有質因數、**Euclid 引理**、`x² = p·y²` 無正整數解 |
 | 集合與函數 | 德摩根律、**Knaster–Tarski 不動點定理**、**Schröder–Bernstein 定理**、**`ℕ × ℕ ≅ ℕ`** 與可數併、**鴿籠原理**、**雙射 ⇔ 有雙邊反函數**、**Cantor 定理**（無 `α → Set α` 的滿射） |
-| 代數 | **二項式定理**（任意交換環）、**Vieta 公式**與二次式因式分解、**Lagrange 定理**、群（環）同態單射 ⇔ 核平凡、環同態的核是理想、域只有平凡理想、矩陣乘法結合律、一般 `n×n` 的 `det(AB) = det A · det B`、交錯性、`det Aᵀ = det A`、伴隨矩陣、**Cramer 法則**、**Cayley–Hamilton**（一般 `n`）、複數是域（`instance : Field Complex`）、`i² = −1`、`\|zw\| = \|z\|\|w\|`、**每個複數都有平方根**、**複係數二次方程必有根**、**Euler 公式** `e^{iy} = cos y + i sin y` 與 De Moivre、**Euler 恆等式** `e^{iπ} + 1 = 0` |
+| 代數 | **二項式定理**（任意交換環）、**Vieta 公式**與二次式因式分解、**Lagrange 定理**、群（環）同態單射 ⇔ 核平凡、環同態的核是理想、域只有平凡理想、矩陣乘法結合律、一般 `n×n` 的 `det(AB) = det A · det B`、交錯性、`det Aᵀ = det A`、伴隨矩陣、**Cramer 法則**、**Cayley–Hamilton**（一般 `n`）、複數是域（`instance : Field Complex`）、`i² = −1`、`\|zw\| = \|z\|\|w\|`、**每個複數都有平方根**、**複係數二次方程必有根**、**代數基本定理**、**Euler 公式** `e^{iy} = cos y + i sin y` 與 De Moivre、**Euler 恆等式** `e^{iπ} + 1 = 0` |
 | 多項式 | 求值是環同態、因式定理、`n` 次多項式至多 `n` 個根、**奇次實多項式必有實根**、實係數多項式的複數根成對 |
 | 實數 | Archimedean 性質、√2 存在、**對每個質數 p，√p 是無理數**、非負實數開方、**二次方程求根公式**（對任意域） |
 | 級數 | **幾何級數** `Σ rⁿ = 1/(1 − r)`、**調和級數發散**、**交錯級數判別法**、等差與等比數列求和、平方和與奇數和、比較判別法、絕對收斂 ⇒ 收斂、**比值判別法**（`\|aₙ₊₁/aₙ\| → L < 1`）、`exp` 收斂、`exp 0 = 1`、**`exp' = exp`**、`exp(x + y) = exp x · exp y`、`1 + x ≤ exp x`、`log(xy) = log x + log y`、`log' = 1/x`、**`sin² + cos² = 1`** 與三角加法公式 |

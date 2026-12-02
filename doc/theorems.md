@@ -62,8 +62,9 @@
 | 49 | [`Minilib.Pi`](../Minilib/Pi.lean) | 24 |
 | 50 | [`Minilib.Polar`](../Minilib/Polar.lean) | 4 |
 | 51 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
+| 52 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
 
-統計：定理 1231、定義 192、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1244、定義 193、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -2684,3 +2685,41 @@
 | `Complex.bnd_mul_le` | 定理 | `r ≥ 1` ⇒ `r · bnd q r ≤ bnd q 1 · r^{\|q\|}`。 |
 | `Complex.le_of_mul_le_mul_left'` | 定理 |  |
 | **`Complex.abs_eval_ge`** | 定理 | **`\|p(z)\| → ∞`**：`p = q ++ [k]`、`k ≠ 0`、`q ≠ []`（次數 `≥ 1`）⇒ `\|z\|` 夠大時 `\|p(z)\| ≥ M`。 |
+
+---
+
+## 52. Minilib.FTA
+
+### 冪的補充
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Complex.npow_add'` | 定理 |  |
+| `Complex.npow_mul_distrib` | 定理 |  |
+| `Complex.npow_ofReal` | 定理 |  |
+| `Complex.exp_npow` | 定理 |  |
+| **`Complex.exists_npow_eq`** | 定理 | **`k` 次方根**：`w ≠ 0`、`k ≥ 1` ⇒ 有 `u` 使 `uᵏ = w`。 |
+
+### 平移與第一個非零係數
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Complex.shift` | 定義 | 平移：`eval (shift z₀ p) h = eval p (z₀ + h)`。 |
+| `Complex.eval_shift` | 定理 |  |
+| `Complex.zeros_or` | 定理 | 串列要嘛全是 0，要嘛是「若干個 0、一個非零的 `c`、其餘」。 |
+| `Complex.eval_all_zero` | 定理 |  |
+| `Complex.eval_zeros_cons` | 定理 |  |
+| `Complex.npow_pos'` | 定理 |  |
+| `Complex.npow_le_one'` | 定理 |  |
+
+### d'Alembert 引理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Complex.dalembert`** | 定理 | **d'Alembert 引理**：`p(z₀) ≠ 0`、`p` 不是常數 ⇒ 有 `z` 使 `\|p(z)\| < \|p(z₀)\|`。 |
+
+### 代數基本定理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Complex.fta`** | 定理 | **代數基本定理**：`p = q ++ [k]`（首項係數 `k ≠ 0`、次數 `= \|q\| ≥ 1`）有複數根。 |

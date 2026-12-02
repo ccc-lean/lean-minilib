@@ -154,7 +154,7 @@ theorem UnifOn2.swap {f : Real → Real → Real} {a b c d : Real} (hu : UnifOn2
   exact ⟨δ, hδ, fun y y' x x' h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 => h x x' y y' h5 h6 h7 h8 h1 h2 h3 h4 h10 h9⟩
 
 /-- 固定 `x`，對 `y` 一致連續（同一個模）。 -/
-theorem UnifOn2.slice {f : Real → Real → Real} {a b c d x : Real} (hu : UnifOn2 f a b c d)
+theorem UnifOn2.slice {f : Real → Real → Real} {a b c d x : Real} (_hu : UnifOn2 f a b c d)
     (hx1 : a ≤ x) (hx2 : x ≤ b) {ε δ : Real}
     (hmod : ∀ x x' y y', a ≤ x → x ≤ b → a ≤ x' → x' ≤ b → c ≤ y → y ≤ d → c ≤ y' → y' ≤ d →
       abs (x - x') < δ → abs (y - y') < δ → abs (f x y - f x' y') ≤ ε) (hδ : 0 < δ) :

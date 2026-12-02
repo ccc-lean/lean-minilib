@@ -89,4 +89,8 @@ example (z : Complex) (hz : z ≠ 0) :
 example (q : Poly Complex) (k : Complex) (hk : k ≠ 0) (hq : q ≠ []) (M : Minilib.Real) :
     ∃ R, 0 ≤ R ∧ ∀ z, R ≤ abs z → M ≤ abs (Poly.eval (q ++ [k]) z) := abs_eval_ge hk hq M
 
+/-- **代數基本定理**（v1.23）：首項係數非零、次數 `≥ 1` 的複係數多項式有根。 -/
+example (q : Poly Complex) (k : Complex) (hk : k ≠ 0) (hq : q ≠ []) :
+    ∃ z, Poly.eval (q ++ [k]) z = 0 := fta hk hq
+
 end Examples.Complex
