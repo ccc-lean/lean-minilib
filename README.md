@@ -19,6 +19,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Set` | 謂詞式集合 `α → Prop`：併、交、補、差、映像、原像 | 0 |
 | `Minilib.Function` | 單射、滿射、雙射、合成、反函數、與 `image`／`preimage` 的關係、**Cantor 定理** | 0 |
 | `Minilib.SetTheory` | **Knaster–Tarski 不動點定理**（集合版）、**Schröder–Bernstein 定理** | 0 |
+| `Minilib.Finite` | **鴿籠原理**：`Fin n → Fin m` 單射 ⇒ `n ≤ m`、碰撞形式 | 0 |
 | `Minilib.Algebra` | 群、環、交換環、域；`ring_ac` 迷你正規化 tactic | 類別欄位 |
 | `Minilib.GroupHom` | 群同態（保單位元、反元素）、子群、核與像是子群、**單射 ⇔ 核平凡** | 0 |
 | `Minilib.Binomial` | 二項式係數（Pascal、對稱性、`Σ C(n,k) = 2ⁿ`）、自然數倍、有限和、等比數列求和、**二項式定理**（任意交換環） | 0 |
@@ -50,6 +51,7 @@ flowchart LR
   Logic --> NumberTheory
   Set --> Function
   Function --> SetTheory
+  Function --> Finite
   NumberTheory --> Sqrt
   Binomial --> NumberTheory
   Logic --> Algebra
@@ -92,7 +94,7 @@ flowchart LR
 | 領域 | 定理 |
 |---|---|
 | 數論 | **算術基本定理**（質因數分解存在且唯一）、**Bézout 恆等式**、**中國剩餘定理**、**費馬小定理** `p ∣ aᵖ − a`、**質數有無限多個**（Euclid）、每個 `n ≥ 2` 都有質因數、**Euclid 引理**、`x² = p·y²` 無正整數解 |
-| 集合與函數 | 德摩根律、**Knaster–Tarski 不動點定理**、**Schröder–Bernstein 定理**、**雙射 ⇔ 有雙邊反函數**、**Cantor 定理**（無 `α → Set α` 的滿射） |
+| 集合與函數 | 德摩根律、**Knaster–Tarski 不動點定理**、**Schröder–Bernstein 定理**、**鴿籠原理**、**雙射 ⇔ 有雙邊反函數**、**Cantor 定理**（無 `α → Set α` 的滿射） |
 | 代數 | **二項式定理**（任意交換環）、**Vieta 公式**與二次式因式分解、群同態單射 ⇔ 核平凡、矩陣乘法結合律、2×2 的 `det(AB) = det A · det B` 與 **Cayley–Hamilton**、複數是域（`instance : Field Complex`）、`i² = −1`、`\|zw\| = \|z\|\|w\|`、**每個複數都有平方根**、**複係數二次方程必有根** |
 | 多項式 | 求值是環同態、因式定理、`n` 次多項式至多 `n` 個根、**奇次實多項式必有實根**、實係數多項式的複數根成對 |
 | 實數 | Archimedean 性質、√2 存在、**對每個質數 p，√p 是無理數**、非負實數開方、**二次方程求根公式**（對任意域） |

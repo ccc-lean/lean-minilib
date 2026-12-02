@@ -92,4 +92,14 @@ example (f : Nat → Bool) (g : Bool → Nat) (hf : Function.Injective f) (hg : 
 example (F : Set Nat → Set Nat) (hF : SetTheory.Monotone F) :
     F (SetTheory.lfp F) = SetTheory.lfp F := SetTheory.lfp_fixed hF
 
+/-! ## 鴿籠原理（`Minilib.Finite`） -/
+
+/-- `Fin n → Fin m` 單射 ⇒ `n ≤ m`。 -/
+example (n m : Nat) (f : Fin n → Fin m) (hf : Function.Injective f) : n ≤ m :=
+  Fin.le_of_injective f hf
+
+/-- 13 個人中必有兩人同月生日。 -/
+example (birthMonth : Fin 13 → Fin 12) : ∃ i j, i ≠ j ∧ birthMonth i = birthMonth j :=
+  pigeonhole birthMonth (by decide)
+
 end Examples.Set

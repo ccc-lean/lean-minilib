@@ -72,6 +72,8 @@ import Minilib
 #print axioms Minilib.RealAnalysis.taylor2
 #print axioms Minilib.SetTheory.lfp_fixed
 #print axioms Minilib.SetTheory.schroeder_bernstein
+#print axioms Minilib.Fin.le_of_injective
+#print axioms Minilib.pigeonhole
 #print axioms Minilib.Contraction.contraction_fixed
 #print axioms Minilib.Series.cauchy_schwarz_sum
 #print axioms Minilib.Real.sqrt_two_irrational

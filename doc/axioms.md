@@ -26,6 +26,11 @@ kernel 已保證，不需額外公理。
 **無新增公理。** Knaster–Tarski 的最小不動點是謂詞的交集，證明只用集合外延性；
 Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 
+## 2.7 有限計數（`Minilib/Finite.lean`）
+
+**無新增公理。** 鴿籠原理（單射形式）對籠子數歸納，完全構造性；
+碰撞形式 `pigeonhole` 用排中律（`by_contra`）從「不單射」得到兩個撞在一起的點。
+
 ## 3. 代數（`Minilib/Algebra.lean`）
 
 類別（class）欄位即為該結構的公理清單：
