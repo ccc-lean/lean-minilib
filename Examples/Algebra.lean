@@ -206,6 +206,12 @@ example {R : Type} [CommRing R] (n : Nat) (A : Matrix.Mat (n + 1) R) :
 example {F : Type} [Field F] (n : Nat) (A : Matrix.Mat (n + 1) F) :
     (∃ B, A * B = Matrix.one) ↔ Matrix.det (n + 1) A ≠ 0 := Matrix.exists_right_inv_iff A
 
+/-- **轉置不變**（v1.13）與域上「右反矩陣也是左反矩陣」。 -/
+example {R : Type} [CommRing R] (n : Nat) (A : Matrix.Mat n R) :
+    Matrix.det n (Matrix.transpose A) = Matrix.det n A := Matrix.det_transpose n A
+example {F : Type} [Field F] (n : Nat) (A B : Matrix.Mat (n + 1) F) (h : A * B = Matrix.one) :
+    B * A = Matrix.one := Matrix.mul_eq_one_comm h
+
 /-- **3×3 行列式乘法性**。 -/
 example {R : Type} [CommRing R] (A B : Matrix.Mat 3 R) :
     Matrix.det3 (A * B) = Matrix.det3 A * Matrix.det3 B := Matrix.det3_mul A B

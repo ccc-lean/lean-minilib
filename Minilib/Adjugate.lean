@@ -11,7 +11,7 @@
   `(A · adj A)ᵢₖ` 是「第 `k` 列換成第 `i` 列」的矩陣沿第 `k` 列的展開，`i ≠ k` 時兩列相同而為 0。
 - 域上：**`det A ≠ 0` ⇔ `A` 有右反矩陣**（`exists_right_inv_iff`），反矩陣是 `(det A)⁻¹ adj A`。
 
-刻意不做：沿行展開（需要轉置不變）、`adj A · A = det A · I`。
+沿行展開與 `adj A · A = det A · I` 在 `Transpose`（v1.13）。
 -/
 
 import Minilib.DetMul

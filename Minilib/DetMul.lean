@@ -12,7 +12,7 @@
   `moveRow j` 的值 `(−1)ʲ D(I)`（`Multilinear.moveRow_eq`，用 `j` 次交換）。
 - **乘法性**（`det_mul`）：`A ↦ det(AB)` 多線性且交錯，所以 `det(AB) = det A · det(IB)`。
 
-刻意不做：用排列（`Fin n ≃ Fin n`）與符號函數的 Leibniz 公式；轉置不變 `det Aᵀ = det A`。
+刻意不做：用排列（`Fin n ≃ Fin n`）與符號函數的 Leibniz 公式（轉置不變見 `Transpose`）。
 -/
 
 import Minilib.Det

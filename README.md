@@ -34,6 +34,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Det` | **一般 `n×n` 行列式**（沿第一列 Laplace 展開）：每列線性、零列 ⇒ 0、某列乘 `c` ⇒ 行列式乘 `c`、**三角矩陣 ⇒ 對角線乘積**、`det I = 1`、與 2×2／3×3 公式一致；**交錯性**（兩列相同 ⇒ 0、交換兩列變號、列運算不變，任意交換環） | 0 |
 | `Minilib.DetMul` | **行列式乘法性** `det(AB) = det A · det B`（一般 `n`，任意交換環）；多線性交錯函數由 `D(I)` 決定（`D A = det A · D(I)`） | 0 |
 | `Minilib.Adjugate` | **沿任意一列的 Laplace 展開**、**伴隨矩陣** `A · adj A = det A · I`、域上 **`A` 有反矩陣 ⇔ `det A ≠ 0`** | 0 |
+| `Minilib.Transpose` | **`det Aᵀ = det A`**、行的多線性與交錯性、**沿任意一行展開**、`adj A · A = det A · I`、域上右反矩陣也是左反矩陣 | 0 |
 | `Minilib.Polynomial` | 係數串列多項式、求值同態、因式定理、`n` 次至多 `n` 根 | 0 |
 | `Minilib.Order` | 泛型線性有序域、序引理、`abs`／`min`／`max` | 類別欄位 |
 | `Minilib.Grind` | 把 `CommRing`、`LinearOrderedField` 橋接到 core `grind` 的類別：任意交換環上的環恆等式、任意有序域上的線性不等式都可一行 `grind` | 0 |
@@ -85,6 +86,7 @@ flowchart LR
   Matrix --> Det
   Det --> DetMul
   DetMul --> Adjugate
+  Adjugate --> Transpose
   Algebra --> Order
   Order --> Grind
   Grind --> Real
@@ -134,7 +136,7 @@ flowchart LR
 |---|---|
 | 數論 | **算術基本定理**（質因數分解存在且唯一）、**Bézout 恆等式**、**中國剩餘定理**、**費馬小定理** `p ∣ aᵖ − a`、**Euler 定理** `a^φ(n) ≡ 1 (mod n)`、**Wilson 定理** `(p − 1)! ≡ −1 (mod p)`、**質數有無限多個**（Euclid）、每個 `n ≥ 2` 都有質因數、**Euclid 引理**、`x² = p·y²` 無正整數解 |
 | 集合與函數 | 德摩根律、**Knaster–Tarski 不動點定理**、**Schröder–Bernstein 定理**、**`ℕ × ℕ ≅ ℕ`** 與可數併、**鴿籠原理**、**雙射 ⇔ 有雙邊反函數**、**Cantor 定理**（無 `α → Set α` 的滿射） |
-| 代數 | **二項式定理**（任意交換環）、**Vieta 公式**與二次式因式分解、**Lagrange 定理**、群（環）同態單射 ⇔ 核平凡、環同態的核是理想、域只有平凡理想、矩陣乘法結合律、一般 `n×n` 的 `det(AB) = det A · det B` 與交錯性、**Cramer 法則**與 **Cayley–Hamilton**、複數是域（`instance : Field Complex`）、`i² = −1`、`\|zw\| = \|z\|\|w\|`、**每個複數都有平方根**、**複係數二次方程必有根**、**Euler 公式** `e^{iy} = cos y + i sin y` 與 De Moivre |
+| 代數 | **二項式定理**（任意交換環）、**Vieta 公式**與二次式因式分解、**Lagrange 定理**、群（環）同態單射 ⇔ 核平凡、環同態的核是理想、域只有平凡理想、矩陣乘法結合律、一般 `n×n` 的 `det(AB) = det A · det B`、交錯性、`det Aᵀ = det A`、伴隨矩陣、**Cramer 法則**與 **Cayley–Hamilton**、複數是域（`instance : Field Complex`）、`i² = −1`、`\|zw\| = \|z\|\|w\|`、**每個複數都有平方根**、**複係數二次方程必有根**、**Euler 公式** `e^{iy} = cos y + i sin y` 與 De Moivre |
 | 多項式 | 求值是環同態、因式定理、`n` 次多項式至多 `n` 個根、**奇次實多項式必有實根**、實係數多項式的複數根成對 |
 | 實數 | Archimedean 性質、√2 存在、**對每個質數 p，√p 是無理數**、非負實數開方、**二次方程求根公式**（對任意域） |
 | 級數 | **幾何級數** `Σ rⁿ = 1/(1 − r)`、**調和級數發散**、**交錯級數判別法**、等差與等比數列求和、平方和與奇數和、比較判別法、絕對收斂 ⇒ 收斂、**比值判別法**（`\|aₙ₊₁/aₙ\| → L < 1`）、`exp` 收斂、`exp 0 = 1`、**`exp' = exp`**、`exp(x + y) = exp x · exp y`、`1 + x ≤ exp x`、`log(xy) = log x + log y`、`log' = 1/x`、**`sin² + cos² = 1`** 與三角加法公式 |

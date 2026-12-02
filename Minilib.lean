@@ -17,6 +17,7 @@ import Minilib.Matrix
 import Minilib.Det
 import Minilib.DetMul
 import Minilib.Adjugate
+import Minilib.Transpose
 import Minilib.Calculus
 import Minilib.Sqrt
 import Minilib.Convex

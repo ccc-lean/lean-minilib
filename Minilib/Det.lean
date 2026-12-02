@@ -14,7 +14,7 @@
   把某列的倍數加到另一列不變（`det_add_mul_row`）。關鍵是前兩列相同的情形（`det_eq_zero_of_row01`）：
   沿第 0、1 列展開兩次成雙重和 `Σⱼ Σₗ F j l`，`F` 反對稱且對角線為零，用配對消去
   （`sumFin_sumFin_antisymm`）而不是「`2S = 0 ⇒ S = 0`」，所以在特徵 2 的環上也成立。
-- `det(AB) = det A · det B`（一般 `n`）在 `DetMul`（v1.9）。暫未完成：轉置不變。
+- `det(AB) = det A · det B`（一般 `n`）在 `DetMul`（v1.9）。轉置不變在 `Transpose`（v1.13）。
 - 與小維度公式一致：`det 2 A = det2 A`、`det 3 A = det3 A`。
 -/
 
