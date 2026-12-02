@@ -40,6 +40,7 @@ import Minilib.Trig
 import Minilib.Integral
 import Minilib.FTC
 import Minilib.Substitution
+import Minilib.IntegralMVT
 import Minilib.Fubini
 import Minilib.EVT2
 import Minilib.PolyCalculus

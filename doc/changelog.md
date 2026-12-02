@@ -139,3 +139,4 @@
 | v1.30 | **`n` 階 Taylor 定理。** **`TaylorN`** 新模組——`expTerm_pos`、`expTerm_zero_succ`、`deriv_expTerm_sub`、`taylorSum`、**`deriv_taylorSum`**（導數伸縮）、`taylorSum_self`、**`taylor`**（Lagrange 餘項）、`exp_taylor`。第二輪擴充（v1.24–v1.30）完成。行數 15,868 → 15,971 |
 | v1.31 | **`−1` 何時是平方、`4k + 1` 型質數無限多。** **`QuadResidue`** 新模組——`pow_pred_mod`、`odd_of_prime`、**`mod_four_of_dvd_sq_add_one`**（奇質數 `p ∣ x² + 1` ⇒ `p ≡ 1 (mod 4)`，由費馬小定理）、**`neg_one_sq_iff`**、**`exists_prime_mod_four_one`**。行數 15,971 → 16,068 |
 | v1.32 | **`4k + 3` 型質數有無限多個。** **`PrimeThree`** 新模組——`mod_four_of_factors`（質因數全是 `4k + 1` 型 ⇒ 本身也是）、**`exists_prime_mod_four_three`**。行數 16,068 → 16,126 |
+| v1.33 | **積分均值定理與冪函數的積分。** **`IntegralMVT`** 新模組——**`integral_mvt`**（極值定理＋中間值定理）、**`integral_npow`**。行數 16,126 → 16,187 |

@@ -71,4 +71,9 @@ example (g : Minilib.Real → Minilib.Real → Minilib.Real) (a b c d : Minilib.
 /-- **變數變換**（v1.27）：`∫₀^π sin = 2`。 -/
 example : integral Trig.sin 0 Trig.pi = 2 := FTC.integral_sin_pi
 
+/-- **積分均值定理**（v1.33）。 -/
+example (f : Minilib.Real → Minilib.Real) (a b : Minilib.Real) (hab : a < b)
+    (hf : LinearOrderedField.ContinuousOn f a b) :
+    ∃ c, a ≤ c ∧ c ≤ b ∧ integral f a b = f c * (b - a) := FTC.integral_mvt hab hf
+
 end Examples.Integral
