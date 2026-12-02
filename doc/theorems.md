@@ -19,7 +19,7 @@
 | 6 | [`Minilib.GroupHom`](../Minilib/GroupHom.lean) | 10 |
 | 7 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
 | 8 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 20 |
-| 9 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 48 |
+| 9 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 49 |
 | 10 | [`Minilib.Order`](../Minilib/Order.lean) | 97 |
 | 11 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
 | 12 | [`Minilib.Limits`](../Minilib/Limits.lean) | 52 |
@@ -35,7 +35,7 @@
 | 22 | [`Minilib.ProbStat`](../Minilib/ProbStat.lean) | 73 |
 | 23 | [`Minilib.Complex`](../Minilib/Complex.lean) | 78 |
 
-統計：定理 754、定義 110、類別 8、結構 1、實例 23、公理 4。
+統計：定理 755、定義 110、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -602,6 +602,7 @@
 | `Matrix.det2_one` | 定理 | `det I = 1`。 |
 | `Matrix.adj2` | 定義 | 2×2 伴隨矩陣 `[[d, −b], [−c, a]]`。 |
 | **`Matrix.mul_adj2`** | 定理 | **伴隨矩陣公式**：`A · adj(A) = det(A) · I`。 |
+| **`Matrix.cayley_hamilton2`** | 定理 | **2×2 Cayley–Hamilton 定理**：`A² + det(A)·I = tr(A)·A`（即 `A² − tr(A)A + det(A)I = 0`）。 |
 | `Matrix.det3` | 定義 | 3×3 行列式（Sarrus 公式）。 |
 | **`Matrix.det3_transpose`** | 定理 | **`det Aᵀ = det A`**（3×3）。 |
 | `Matrix.det2_transpose` | 定理 | `det Aᵀ = det A`（2×2）。 |

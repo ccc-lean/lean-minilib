@@ -8,7 +8,7 @@
 - 矩陣加法、乘法、單位矩陣、純量倍、轉置；
   **乘法結合律**、分配律、`IA = AI = A`、`(AB)ᵀ = BᵀAᵀ`。
 - 小維度行列式（v0.53）：2×2 的**乘法性** `det2_mul`、**伴隨矩陣公式** `mul_adj2`、
-  **反矩陣** `mul_inv2`（域上、`det ≠ 0`）、`det Aᵀ = det A`；3×3 的 Sarrus 公式 `det3` 與 `det3_transpose`。
+  **反矩陣** `mul_inv2`（域上、`det ≠ 0`）、`det Aᵀ = det A`、**Cayley–Hamilton** `cayley_hamilton2`；3×3 的 Sarrus 公式 `det3` 與 `det3_transpose`。
   3×3 乘法性用 `ring_ac` 直接展開（約 288 項）逾時，需要多線性＋交錯性，歸入一般行列式的規劃。
   一般 `n` 的行列式需要排列與交錯多線性理論，暫不做（見 `doc/roadmap.md`）。
 -/
@@ -323,6 +323,28 @@ theorem mul_adj2 (A : Mat 2 R) : A * adj2 A = smul (det2 A) one := by
   · rw [h01, h11, ite_eq_right (by decide), mul_zero]; ring_ac_cancel (A 0 0 * A 0 1)
   · rw [h00, h10, ite_eq_right (by decide), mul_zero]; ring_ac_cancel (A 1 0 * A 1 1)
   · rw [h01, h11, ite_eq_left rfl, Ring.mul_one]; ring_ac
+
+/-- **2×2 Cayley–Hamilton 定理**：`A² + det(A)·I = tr(A)·A`（即 `A² − tr(A)A + det(A)I = 0`）。 -/
+theorem cayley_hamilton2 (A : Mat 2 R) : A * A + smul (det2 A) one = smul (trace A) A := by
+  apply ext; intro i j
+  rw [add_apply, mul_apply, sumFin_two]
+  show A i 0 * A 0 j + A i 1 * A 1 j + det2 A * (if i = j then 1 else 0)
+    = sumFin 2 (fun k => A k k) * A i j
+  rw [sumFin_two]
+  unfold det2
+  rcases fin2_cases i with rfl | rfl <;> rcases fin2_cases j with rfl | rfl
+  · rw [ite_eq_left rfl, Ring.mul_one]
+    generalize A 0 0 = a; generalize A 0 1 = b; generalize A 1 0 = c; generalize A 1 1 = d
+    ring_ac_cancel (b * c)
+  · rw [ite_eq_right (by decide), mul_zero, add_zero]
+    generalize A 0 0 = a; generalize A 0 1 = b; generalize A 1 1 = d
+    ring_ac
+  · rw [ite_eq_right (by decide), mul_zero, add_zero]
+    generalize A 0 0 = a; generalize A 1 0 = c; generalize A 1 1 = d
+    ring_ac
+  · rw [ite_eq_left rfl, Ring.mul_one]
+    generalize A 0 0 = a; generalize A 0 1 = b; generalize A 1 0 = c; generalize A 1 1 = d
+    ring_ac_cancel (b * c)
 
 /-- 3×3 行列式（Sarrus 公式）。 -/
 def det3 (A : Mat 3 R) : R :=

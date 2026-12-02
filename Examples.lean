@@ -241,6 +241,11 @@ example {R : Type} [CommRing R] (n : Nat) (A B C : Matrix.Mat n R) :
 example {R : Type} [CommRing R] (n : Nat) (A B : Matrix.Mat n R) :
     Matrix.transpose (A * B) = Matrix.transpose B * Matrix.transpose A := Matrix.transpose_mul A B
 
+/-- **2×2 Cayley–Hamilton**：`A² + det(A)·I = tr(A)·A`。 -/
+example {R : Type} [CommRing R] (A : Matrix.Mat 2 R) :
+    A * A + Matrix.smul (Matrix.det2 A) Matrix.one = Matrix.smul (Matrix.trace A) A :=
+  Matrix.cayley_hamilton2 A
+
 /-- **`tr(AB) = tr(BA)`**。 -/
 example {R : Type} [CommRing R] (n : Nat) (A B : Matrix.Mat n R) :
     Matrix.trace (A * B) = Matrix.trace (B * A) := Matrix.trace_mul_comm A B
