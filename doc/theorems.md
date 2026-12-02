@@ -137,17 +137,18 @@
 | 124 | [`Minilib.LogGrowth`](../Minilib/LogGrowth.lean) | 1 |
 | 125 | [`Minilib.EulerGamma`](../Minilib/EulerGamma.lean) | 5 |
 | 126 | [`Minilib.LogBounds`](../Minilib/LogBounds.lean) | 5 |
-| 127 | [`Minilib.EBounds`](../Minilib/EBounds.lean) | 2 |
-| 128 | [`Minilib.FactUpper`](../Minilib/FactUpper.lean) | 3 |
-| 129 | [`Minilib.ExpLimit`](../Minilib/ExpLimit.lean) | 3 |
-| 130 | [`Minilib.Rpow`](../Minilib/Rpow.lean) | 12 |
-| 131 | [`Minilib.Young`](../Minilib/Young.lean) | 2 |
-| 132 | [`Minilib.Holder`](../Minilib/Holder.lean) | 3 |
-| 133 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
-| 134 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
-| 135 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
+| 127 | [`Minilib.StirlingSeq`](../Minilib/StirlingSeq.lean) | 5 |
+| 128 | [`Minilib.EBounds`](../Minilib/EBounds.lean) | 2 |
+| 129 | [`Minilib.FactUpper`](../Minilib/FactUpper.lean) | 3 |
+| 130 | [`Minilib.ExpLimit`](../Minilib/ExpLimit.lean) | 3 |
+| 131 | [`Minilib.Rpow`](../Minilib/Rpow.lean) | 12 |
+| 132 | [`Minilib.Young`](../Minilib/Young.lean) | 2 |
+| 133 | [`Minilib.Holder`](../Minilib/Holder.lean) | 3 |
+| 134 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
+| 135 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
+| 136 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
 
-統計：定理 1665、定義 268、類別 8、結構 5、實例 37、公理 4。
+統計：定理 1669、定義 269、類別 8、結構 5、實例 37、公理 4。
 
 ---
 
@@ -3745,7 +3746,19 @@
 
 ---
 
-## 127. Minilib.EBounds
+## 127. Minilib.StirlingSeq
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Log.stirD` | 定義 | `Dₙ = 2 log(m!) − (2m + 1) log m + 2m`（`m = n + 1`）。 |
+| `Log.fact_pos_real` | 定理 |  |
+| `Log.log_fact_succ` | 定理 | `log((m + 1)!) = log(m!) + log(m + 1)`。 |
+| **`Log.stirD_diff`** | 定理 | **`0 ≤ Dₙ − Dₙ₊₁ ≤ 1/(n+1)²`**。 |
+| **`Log.stirling_converges`** | 定理 | **Stirling 數列收斂**。 |
+
+---
+
+## 128. Minilib.EBounds
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3754,7 +3767,7 @@
 
 ---
 
-## 128. Minilib.FactUpper
+## 129. Minilib.FactUpper
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3764,7 +3777,7 @@
 
 ---
 
-## 129. Minilib.ExpLimit
+## 130. Minilib.ExpLimit
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3774,7 +3787,7 @@
 
 ---
 
-## 130. Minilib.Rpow
+## 131. Minilib.Rpow
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3793,7 +3806,7 @@
 
 ---
 
-## 131. Minilib.Young
+## 132. Minilib.Young
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3802,7 +3815,7 @@
 
 ---
 
-## 132. Minilib.Holder
+## 133. Minilib.Holder
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3812,7 +3825,7 @@
 
 ---
 
-## 133. Minilib.PolyEst
+## 134. Minilib.PolyEst
 
 ### 模長的補充
 
@@ -3849,7 +3862,7 @@
 
 ---
 
-## 134. Minilib.FTA
+## 135. Minilib.FTA
 
 ### 冪的補充
 
@@ -3887,7 +3900,7 @@
 
 ---
 
-## 135. Minilib.Eigen
+## 136. Minilib.Eigen
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

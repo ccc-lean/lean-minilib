@@ -200,4 +200,7 @@ example (t : Minilib.Real) (h0 : 0 ≤ t) (h1 : t + t ≤ 1) :
     t + t ≤ Minilib.Log.logRatio t ∧ Minilib.Log.logRatio t ≤ t + t + t * t * t :=
   Minilib.Log.logRatio_bounds h0 h1
 
+/-- **Stirling 數列收斂**（v1.107）。 -/
+example : ∃ D, Minilib.LinearOrderedField.SeqTendsTo Minilib.Log.stirD D := Minilib.Log.stirling_converges
+
 end Examples.Series

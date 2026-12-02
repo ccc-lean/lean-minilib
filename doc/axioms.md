@@ -496,6 +496,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 
 **無新增公理**（用到完備性：均值定理）。
 
+## 14.7.18 Stirling 數列（`Minilib/StirlingSeq.lean`）
+
+**無新增公理**（用到完備性）。
+
 ## 14.8 三角函數（`Minilib/Trig.lean`）
 
 **無新增公理。** 級數和 `psum` 以 `Classical.choose` 取極限；`sin² + cos² = 1` 與加法公式

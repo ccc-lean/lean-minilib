@@ -121,6 +121,7 @@ import Minilib.ELimit
 import Minilib.LogGrowth
 import Minilib.EulerGamma
 import Minilib.LogBounds
+import Minilib.StirlingSeq
 import Minilib.EBounds
 import Minilib.FactUpper
 import Minilib.ExpLimit
