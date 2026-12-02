@@ -36,6 +36,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 
 **無新增公理。** 用 Wilson 定理與鴿籠原理（Thue 引理）；整數運算沿用 Lean core 的 `Int`。
 
+## 2.9 `−1` 的平方根與 `4k + 1` 型質數（`Minilib/QuadResidue.lean`）
+
+**無新增公理。**
+
 ## 3. 代數（`Minilib/Algebra.lean`）
 
 類別（class）欄位即為該結構的公理清單：

@@ -26,6 +26,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.SetTheory` | **Knaster–Tarski 不動點定理**（集合版）、**Schröder–Bernstein 定理**、**可數性**（`ℕ × ℕ ≅ ℕ`、`ℤ ≅ ℕ`、可數個可數集的併可數、`Set ℕ` 不可數） | 0 |
 | `Minilib.Finite` | **鴿籠原理**：`Fin n → Fin m` 單射 ⇒ `n ≤ m`、碰撞形式 | 0 |
 | `Minilib.TwoSquares` | **Fermat 二平方和定理**：質數 `p ≡ 1 (mod 4)` 是兩平方數之和（Wilson 定理給 `x² ≡ −1`，Thue 引理用鴿籠原理） | 0 |
+| `Minilib.QuadResidue` | **`−1` 是模 `p` 的平方 ⇔ `p ≡ 1 (mod 4)`**、**`4k + 1` 型質數有無限多個** | 0 |
 | `Minilib.Algebra` | 群、環、交換環、域；`ring_ac` 迷你正規化 tactic | 類別欄位 |
 | `Minilib.GroupHom` | 群同態（保單位元、反元素）、子群、核與像是子群、**單射 ⇔ 核平凡** | 0 |
 | `Minilib.FiniteGroup` | 有限群（列舉串列）、陪集與 `H` 一樣大、**Lagrange 定理**、質數階群的子群 | 0 |
@@ -128,6 +129,7 @@ flowchart LR
   NumberTheory --> EIrrational
   NumberTheory --> TwoSquares
   Finite --> TwoSquares
+  TwoSquares --> QuadResidue
   Series --> Exp
   RealAnalysis --> Exp
   Exp --> Log
