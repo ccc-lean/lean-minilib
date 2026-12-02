@@ -41,3 +41,4 @@ import Minilib.ProbStat
 import Minilib.Complex
 import Minilib.CExp
 import Minilib.Pi
+import Minilib.Polar

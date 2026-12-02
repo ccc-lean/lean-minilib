@@ -81,4 +81,8 @@ example : cexp (I * ofReal Trig.pi) + 1 = 0 := euler_identity'
 example : 0 < Trig.pi := Trig.pi_pos
 example (x : Minilib.Real) : cis (x + (Trig.pi + Trig.pi)) = cis x := cis_add_two_pi x
 
+/-- **極座標**（v1.18）：每個非零複數都是 `|z| · cis θ`，`0 ≤ θ < 2π`。 -/
+example (z : Complex) (hz : z ≠ 0) :
+    ∃ θ, 0 ≤ θ ∧ θ < Trig.pi + Trig.pi ∧ z = ofReal (abs z) * cis θ := polar hz
+
 end Examples.Complex

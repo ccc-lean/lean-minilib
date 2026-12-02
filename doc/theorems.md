@@ -57,8 +57,9 @@
 | 44 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
 | 45 | [`Minilib.CExp`](../Minilib/CExp.lean) | 22 |
 | 46 | [`Minilib.Pi`](../Minilib/Pi.lean) | 24 |
+| 47 | [`Minilib.Polar`](../Minilib/Polar.lean) | 4 |
 
-統計：定理 1179、定義 187、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1183、定義 187、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -2565,3 +2566,14 @@
 | `Complex.euler_identity'` | 定理 |  |
 | `Complex.cexp_two_pi_I` | 定理 | `e^{2πi} = 1`，以及 `cis` 的週期 `2π`。 |
 | `Complex.cis_add_two_pi` | 定理 |  |
+
+---
+
+## 47. Minilib.Polar
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Trig.cos_neg_sin_neg` | 定理 | `cos (−x) = cos x`、`sin (−x) = −sin x`。 |
+| `Trig.sin_nonneg_of_le_pi` | 定理 | `[0, π]` 上 `sin ≥ 0`。 |
+| **`Complex.polar_unit`** | 定理 | **單位複數都是 `cis θ`**，`0 ≤ θ < 2π`。 |
+| **`Complex.polar`** | 定理 | **極座標** `z = \|z\| · cis θ`（`z ≠ 0`，`0 ≤ θ < 2π`）。 |
