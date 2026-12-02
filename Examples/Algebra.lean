@@ -259,4 +259,9 @@ example (n : Nat) : 4 ^ n ≤ (n + n + 1) * Minilib.Binomial.choose (n + n) n :=
 /-- **`(n + 1) ∣ C(2n, n)`**（v1.84）。 -/
 example (n : Nat) : n + 1 ∣ Minilib.Binomial.choose (n + n) n := Minilib.Binomial.succ_dvd_central n
 
+/-- **`C(n,k)·k!·(n−k)! = n!`**（v1.110）。 -/
+example (n k : Nat) (hk : k ≤ n) :
+    Minilib.Binomial.choose n k * Minilib.NumberTheory.fact k * Minilib.NumberTheory.fact (n - k)
+      = Minilib.NumberTheory.fact n := Minilib.Log.choose_mul_fact n k hk
+
 end Examples.Algebra

@@ -124,6 +124,7 @@ import Minilib.LogBounds
 import Minilib.StirlingSeq
 import Minilib.Stirling
 import Minilib.LogTaylor
+import Minilib.BinomLog
 import Minilib.EBounds
 import Minilib.FactUpper
 import Minilib.ExpLimit
