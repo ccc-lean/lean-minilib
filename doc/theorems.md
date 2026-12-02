@@ -29,7 +29,7 @@
 | 16 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 27 |
 | 17 | [`Minilib.Convex`](../Minilib/Convex.lean) | 5 |
 | 18 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 26 |
-| 19 | [`Minilib.Series`](../Minilib/Series.lean) | 50 |
+| 19 | [`Minilib.Series`](../Minilib/Series.lean) | 53 |
 | 20 | [`Minilib.Contraction`](../Minilib/Contraction.lean) | 7 |
 | 21 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
 | 22 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
@@ -40,7 +40,7 @@
 | 27 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 31 |
 | 28 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
 
-統計：定理 808、定義 114、類別 8、結構 1、實例 23、公理 4。
+統計：定理 811、定義 114、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -1139,6 +1139,9 @@
 | **`Series.hasSum_of_le`** | 定理 | **比較判別法**：`0 ≤ uₙ ≤ vₙ` 且 `Σ vₙ = T` ⇒ `Σ uₙ` 收斂，和 `≤ T`。 |
 | **`Series.hasSum_of_abs`** | 定理 | **絕對收斂 ⇒ 收斂**：`Σ \|uₙ\|` 收斂 ⇒ `Σ uₙ` 收斂。 拆成正部 `max uₙ 0` 與負部 `max (−uₙ) 0`，兩者都被 `\|uₙ\|` 控制。 |
 | **`Series.hasSum_of_ratio_half`** | 定理 | **比值判別法（1/2 版）**：非負項，且從第 `N` 項起 `2·uₙ₊₁ ≤ uₙ` ⇒ 收斂。 不變量：`Sₙ + 2uₙ` 從 `N` 起遞減，所以部分和以 `S_N + 2u_N` 為上界。 |
+| **`Series.hasSum_of_ratio_le`** | 定理 | **比值判別法**（一般比值 `r < 1`）：非負項，且從第 `N` 項起 `uₙ₊₁ ≤ r·uₙ` ⇒ 收斂。 令 `c = 1 − r > 0`，不變量 `c·Sₙ + uₙ` 從 `N` 起遞減，所以部分和有界。 |
+| **`Series.ratio_test`** | 定理 | **比值判別法（極限形式）**：正項，且 `uₙ₊₁/uₙ → L < 1` ⇒ `Σ uₙ` 收斂。 取 `r = L + (1 − L)/2`，從某項起比值 `< r`，再用 `hasSum_of_ratio_le`。 |
+| **`Series.ratio_test_abs`** | 定理 | **比值判別法（絕對值、極限形式）**：`aₙ ≠ 0` 且 `\|aₙ₊₁\|/\|aₙ\| → L < 1` ⇒ `Σ aₙ` 收斂（絕對收斂）。 |
 | **`Series.gauss_sum`** | 定理 | **等差數列求和（Gauss）**：`2·(0 + 1 + ⋯ + n) = n(n + 1)`。 |
 | **`Series.sum_odd`** | 定理 | **奇數和**：`1 + 3 + ⋯ + (2n − 1) = n²`。 |
 | `Series.six_eq` | 定理 | `6 = 1 + 1 + 1 + 1 + 1 + 1`。 |

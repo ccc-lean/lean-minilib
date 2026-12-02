@@ -5,7 +5,8 @@
 
 - 部分和 `partialSum`、級數和 `HasSum u S`（部分和收斂到 `S`）；**等差數列求和** `gauss_sum`。
 - 收斂判別：非負且部分和有界 ⇒ 收斂；**比較判別法**；**絕對收斂 ⇒ 收斂**（拆成正部與負部）；
-  **比值判別法（1/2 版）**：從某項起 `2·uₙ₊₁ ≤ uₙ`（以不變量 `Sₙ + 2uₙ` 遞減證明，不需幾何級數）。
+  **比值判別法（1/2 版）**：從某項起 `2·uₙ₊₁ ≤ uₙ`（以不變量 `Sₙ + 2uₙ` 遞減證明，不需幾何級數）；
+  一般比值 `r < 1` 版 `hasSum_of_ratio_le`（不變量 `(1 − r)Sₙ + uₙ`）與**極限形式** `ratio_test`、`ratio_test_abs`。
 - **幾何級數** `Σ rⁿ = 1/(1 − r)`（`|r| < 1`，`hasSum_geom`）、**調和級數發散**（`harmonic_diverges`）、
   **交錯級數判別法**（`alternating_series`）、**n 維 Cauchy–Schwarz**（`cauchy_schwarz_sum`）。
 - **`exp x = Σ xⁿ/n!`**：收斂、`exp 0 = 1`、`x ≥ 0` 時 `exp x ≥ 1 + x`。
@@ -161,6 +162,68 @@ theorem hasSum_of_ratio_half {u : Nat → Real} (h0 : ∀ n, 0 ≤ u n) (N : Nat
   | inr hn =>
     obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hn
     exact le_trans _ _ _ (le_add_of_nonneg_right (add_nonneg (h0 _) (h0 _))) (hinv k)
+
+/-- **比值判別法**（一般比值 `r < 1`）：非負項，且從第 `N` 項起 `uₙ₊₁ ≤ r·uₙ` ⇒ 收斂。
+    令 `c = 1 − r > 0`，不變量 `c·Sₙ + uₙ` 從 `N` 起遞減，所以部分和有界。 -/
+theorem hasSum_of_ratio_le {u : Nat → Real} {r : Real} (h0 : ∀ n, 0 ≤ u n) (hr1 : r < 1)
+    (N : Nat) (hr : ∀ n, N ≤ n → u (n + 1) ≤ r * u n) :
+    ∃ S, HasSum u S ∧ ∀ n, partialSum u n ≤ S := by
+  have hc : 0 < 1 - r := sub_pos hr1
+  have hinv : ∀ k, (1 - r) * partialSum u (N + k) + u (N + k)
+      ≤ (1 - r) * partialSum u N + u N := by
+    intro k
+    induction k with
+    | zero => exact le_refl _
+    | succ k ih =>
+      have h1 := hr (N + k) (Nat.le_add_right N k)
+      have e : (1 - r) * partialSum u (N + (k + 1)) + u (N + (k + 1))
+          = (1 - r) * partialSum u (N + k) + ((1 - r) * u (N + k) + u (N + k + 1)) := by
+        show (1 - r) * (partialSum u (N + k) + u (N + k)) + u (N + k + 1) = _
+        ring_ac
+      have e2 : (1 - r) * u (N + k) + r * u (N + k) = u (N + k) := by
+        ring_ac_cancel (r * u (N + k))
+      rw [e]
+      refine le_trans _ _ _ (add_le_add_left (add_le_add_left h1 _) _) ?_
+      rw [e2]
+      exact ih
+  -- `c·Sₙ ≤ B` ⇒ `Sₙ ≤ B·c⁻¹`
+  have hdiv : ∀ x B : Real, (1 - r) * x ≤ B → x ≤ inv (1 - r) * B := by
+    intro x B h
+    have h2 := mul_le_mul_left h (inv (1 - r)) (le_of_lt (inv_pos hc))
+    rwa [← mul_assoc, inv_mul_cancel _ (Ne.symm hc.right), one_mul] at h2
+  let B := (1 - r) * partialSum u N + u N
+  refine hasSum_of_nonneg_bdd h0 ⟨inv (1 - r) * B, fun n => hdiv _ _ ?_⟩
+  have hSN : (1 - r) * partialSum u N ≤ B := le_add_of_nonneg_right (h0 N)
+  cases Nat.le_total n N with
+  | inl hn =>
+    exact le_trans _ _ _
+      (mul_le_mul_left (mono_le (partialSum_mono h0) hn) _ (le_of_lt hc)) hSN
+  | inr hn =>
+    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hn
+    exact le_trans _ _ _ (le_add_of_nonneg_right (h0 _)) (hinv k)
+
+/-- **比值判別法（極限形式）**：正項，且 `uₙ₊₁/uₙ → L < 1` ⇒ `Σ uₙ` 收斂。
+    取 `r = L + (1 − L)/2`，從某項起比值 `< r`，再用 `hasSum_of_ratio_le`。 -/
+theorem ratio_test {u : Nat → Real} {L : Real} (h0 : ∀ n, 0 < u n)
+    (hL : SeqTendsTo (fun n => u (n + 1) * inv (u n)) L) (hL1 : L < 1) :
+    ∃ S, HasSum u S := by
+  have hε : 0 < half (1 - L) := half_pos (sub_pos hL1)
+  obtain ⟨N, hN⟩ := hL _ hε
+  have hr1 : L + half (1 - L) < 1 := by
+    have h := add_lt_add_left (half_lt_self (sub_pos hL1)) L
+    rwa [add_comm L (1 - L), sub_add_cancel] at h
+  obtain ⟨S, hS, _⟩ := hasSum_of_ratio_le (fun n => le_of_lt (h0 n)) hr1 N fun n hn => by
+    have hlt := lt_of_abs_sub_lt_hi (hN n hn)
+    have h2 := mul_le_mul_right (le_of_lt hlt) (le_of_lt (h0 n))
+    rwa [mul_assoc, inv_mul_cancel _ (Ne.symm (h0 n).right), mul_one] at h2
+  exact ⟨S, hS⟩
+
+/-- **比值判別法（絕對值、極限形式）**：`aₙ ≠ 0` 且 `|aₙ₊₁|/|aₙ| → L < 1` ⇒ `Σ aₙ` 收斂（絕對收斂）。 -/
+theorem ratio_test_abs {a : Nat → Real} {L : Real} (h0 : ∀ n, a n ≠ 0)
+    (hL : SeqTendsTo (fun n => abs (a (n + 1)) * inv (abs (a n))) L) (hL1 : L < 1) :
+    ∃ S, HasSum a S := by
+  obtain ⟨T, hT⟩ := ratio_test (fun n => abs_pos_of_ne (h0 n)) hL hL1
+  exact hasSum_of_abs hT
 
 /-- **等差數列求和（Gauss）**：`2·(0 + 1 + ⋯ + n) = n(n + 1)`。 -/
 theorem gauss_sum (n : Nat) :

@@ -22,6 +22,12 @@ example (u v : Nat → Minilib.Real) (T : Minilib.Real) (h0 : ∀ n, 0 ≤ u n) 
 example (u : Nat → Minilib.Real) (T : Minilib.Real)
     (h : HasSum (fun n => LinearOrderedField.abs (u n)) T) : ∃ S, HasSum u S := hasSum_of_abs h
 
+/-- **比值判別法（極限形式）**：`|aₙ₊₁|/|aₙ| → L < 1` ⇒ `Σ aₙ` 收斂。 -/
+example (a : Nat → Minilib.Real) (L : Minilib.Real) (h0 : ∀ n, a n ≠ 0)
+    (hL : LinearOrderedField.SeqTendsTo
+      (fun n => LinearOrderedField.abs (a (n + 1)) * Field.inv (LinearOrderedField.abs (a n))) L)
+    (hL1 : L < 1) : ∃ S, HasSum a S := ratio_test_abs h0 hL hL1
+
 /-- `exp x = Σ xⁿ/n!` 對所有實數收斂；`exp 0 = 1`；`x ≥ 0` 時 `1 + x ≤ exp x`。 -/
 example (x : Minilib.Real) : HasSum (expTerm x) (exp x) := hasSum_exp x
 example : exp 0 = 1 := exp_zero

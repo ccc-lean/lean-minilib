@@ -377,6 +377,8 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `LinearOrderedField.tendsTo_squeeze` | `tendsto_of_tendsto_of_tendsto_of_le_of_le` | Mathlib 用濾子，只需「最終」成立 |
 | `Series.hasSum_of_le` | `Summable.of_nonneg_of_le` | Mathlib 用無窮和 `tsum` 與濾子 |
 | `Series.hasSum_of_abs` | `Summable.of_norm` | |
+| `Series.hasSum_of_ratio_le` | `summable_of_ratio_norm_eventually_le` | |
+| `Series.ratio_test_abs` | `summable_of_ratio_test_tendsto_lt_one` | Mathlib 對完備賦範群 |
 | `Series.exp` | `Real.exp` | Mathlib 由複數指數定義 |
 | `Contraction.contraction_fixed` | `ContractingWith.exists_fixedPoint` | Mathlib 對完備度量空間 |
 | `Series.alternating_series` | `Antitone.tendsto_alternating_series_of_tendsto_zero` | |
