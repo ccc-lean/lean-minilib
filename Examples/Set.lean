@@ -92,6 +92,18 @@ example (f : Nat → Bool) (g : Bool → Nat) (hf : Function.Injective f) (hg : 
 example (F : Set Nat → Set Nat) (hF : SetTheory.Monotone F) :
     F (SetTheory.lfp F) = SetTheory.lfp F := SetTheory.lfp_fixed hF
 
+/-! ## 可數性（`Minilib.SetTheory`） -/
+
+/-- **`ℕ × ℕ` 與 `ℕ` 一一對應**；`ℤ` 可數；`Set ℕ` 不可數。 -/
+example : Fn.Bijective SetTheory.pair := SetTheory.pair_bijective
+example : SetTheory.pair (2, 1) = 7 := rfl
+example : SetTheory.Countable Int := SetTheory.countable_int
+example : ¬ SetTheory.Countable (Set Nat) := SetTheory.not_countable_set_nat
+
+/-- **可數個可數集的併可數**。 -/
+example {α : Type} (S : Nat → Set α) (h : ∀ i, SetTheory.CountableSet (S i)) :
+    SetTheory.CountableSet (fun x => ∃ i, x ∈ S i) := SetTheory.countable_iUnion S h
+
 /-! ## 鴿籠原理（`Minilib.Finite`） -/
 
 /-- `Fin n → Fin m` 單射 ⇒ `n ≤ m`。 -/

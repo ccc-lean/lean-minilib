@@ -25,6 +25,7 @@ kernel 已保證，不需額外公理。
 
 **無新增公理。** Knaster–Tarski 的最小不動點是謂詞的交集，證明只用集合外延性；
 Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
+可數性的配對與 `ℤ ≅ ℕ` 不用任何公理；`countable_iUnion` 用 `Classical.choose` 挑出每個集合的單射。
 
 ## 2.7 有限計數（`Minilib/Finite.lean`）
 

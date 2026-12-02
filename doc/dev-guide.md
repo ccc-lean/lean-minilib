@@ -356,6 +356,9 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `Fn.cantor` | `Function.cantor_surjective` | |
 | `SetTheory.lfp_fixed` | `OrderHom.map_lfp` | Mathlib 對任意完備格 |
 | `SetTheory.schroeder_bernstein` | `Function.Embedding.schroeder_bernstein` | |
+| `SetTheory.pair_bijective` | `Nat.pairEquiv` | Mathlib 用另一種配對公式 |
+| `SetTheory.zigzag_bijective` | `Equiv.intEquivNat` | |
+| `SetTheory.countable_iUnion` | `Set.countable_iUnion` | |
 | `Fin.le_of_injective` | `Fin.le_of_injective` | |
 | `pigeonhole` | `Fintype.exists_ne_map_eq_of_card_lt` | Mathlib 對任意有限型別 |
 | `completeness` | `Real.exists_isLUB` | 本庫是公理；Mathlib 由構造實數證明 |

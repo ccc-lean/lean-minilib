@@ -80,6 +80,8 @@ import Minilib
 #print axioms Minilib.RealAnalysis.taylor2
 #print axioms Minilib.SetTheory.lfp_fixed
 #print axioms Minilib.SetTheory.schroeder_bernstein
+#print axioms Minilib.SetTheory.pair_bijective
+#print axioms Minilib.SetTheory.countable_iUnion
 #print axioms Minilib.Fin.le_of_injective
 #print axioms Minilib.pigeonhole
 #print axioms Minilib.Contraction.contraction_fixed

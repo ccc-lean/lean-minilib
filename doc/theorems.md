@@ -15,7 +15,7 @@
 | 2 | [`Minilib.NumberTheory`](../Minilib/NumberTheory.lean) | 37 |
 | 3 | [`Minilib.Set`](../Minilib/Set.lean) | 65 |
 | 4 | [`Minilib.Function`](../Minilib/Function.lean) | 17 |
-| 5 | [`Minilib.SetTheory`](../Minilib/SetTheory.lean) | 10 |
+| 5 | [`Minilib.SetTheory`](../Minilib/SetTheory.lean) | 26 |
 | 6 | [`Minilib.Finite`](../Minilib/Finite.lean) | 4 |
 | 7 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 87 |
 | 8 | [`Minilib.GroupHom`](../Minilib/GroupHom.lean) | 11 |
@@ -41,7 +41,7 @@
 | 28 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 36 |
 | 29 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
 
-統計：定理 850、定義 124、類別 8、結構 1、實例 23、公理 4。
+統計：定理 860、定義 130、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -350,6 +350,27 @@
 | `SetTheory.sbMap` | 定義 | Schröder–Bernstein 用的單調映射 `F(S) = (g((f S)ᶜ))ᶜ`。 |
 | `SetTheory.sbMap_mono` | 定理 |  |
 | **`SetTheory.schroeder_bernstein`** | 定理 | **Schröder–Bernstein 定理**：`f : α → β`、`g : β → α` 都是單射 ⇒ 存在雙射 `α → β`。 取 `sbMap` 的最小不動點 `S`：在 `S` 上用 `f`，在 `Sᶜ = g((f S)ᶜ)` 上用 `g⁻¹`。 |
+
+### 可數性
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `SetTheory.Countable` | 定義 | 可數：存在到 `ℕ` 的單射。 |
+| `SetTheory.tri` | 定義 | 三角數 `T d = 0 + 1 + ⋯ + d`（遞迴定義，免除法）。 |
+| `SetTheory.tri_add_lt` | 定理 | `s < t` ⇒ `T s + s < T t`：對角線 `s` 上的編號都小於下一條對角線。 |
+| **`SetTheory.pair`** | 定義 | **Cantor 配對**：`(a, b) ↦ T(a + b) + b`（沿對角線編號）。 |
+| `SetTheory.unpair` | 定義 | 配對的逆：沿對角線走 `n` 步。 |
+| `SetTheory.pair_unpair` | 定理 | `pair (unpair n) = n`。 |
+| `SetTheory.pair_injective` | 定理 | 配對是單射：對角線編號區間互不重疊。 |
+| **`SetTheory.pair_bijective`** | 定理 | **`ℕ × ℕ` 與 `ℕ` 一一對應**（Cantor 配對是雙射）。 |
+| `SetTheory.zigzag` | 定義 | `ℤ → ℕ` 的「之字形」編號：`0, −1, 1, −2, 2, …` ↦ `0, 1, 2, 3, 4, …`。 |
+| **`SetTheory.zigzag_bijective`** | 定理 | **`ℤ` 與 `ℕ` 一一對應**。 |
+| `SetTheory.countable_nat` | 定理 |  |
+| `SetTheory.countable_int` | 定理 |  |
+| **`SetTheory.countable_prod`** | 定理 | **可數集的乘積可數**。 |
+| `SetTheory.CountableSet` | 定義 | 集合 `s` 可數：在 `s` 上有到 `ℕ` 的單射。 |
+| **`SetTheory.countable_iUnion`** | 定理 | **可數個可數集的併仍可數**（用選擇公理挑出每個集合的單射與每點所屬的集合）。 |
+| **`SetTheory.not_countable_set_nat`** | 定理 | **`ℕ` 的子集全體不可數**（由 Cantor 定理）：沒有 `Set ℕ → ℕ` 的單射。 |
 
 ---
 
