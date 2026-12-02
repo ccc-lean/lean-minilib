@@ -24,7 +24,7 @@
 | 11 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
 | 12 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 27 |
 | 13 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 64 |
-| 14 | [`Minilib.Det`](../Minilib/Det.lean) | 13 |
+| 14 | [`Minilib.Det`](../Minilib/Det.lean) | 16 |
 | 15 | [`Minilib.Order`](../Minilib/Order.lean) | 100 |
 | 16 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
 | 17 | [`Minilib.Limits`](../Minilib/Limits.lean) | 53 |
@@ -48,7 +48,7 @@
 | 35 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 36 |
 | 36 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
 
-統計：定理 971、定義 151、類別 8、結構 1、實例 23、公理 4。
+統計：定理 974、定義 151、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -827,6 +827,14 @@
 | 名稱 | 種類 | 說明 |
 |---|---|---|
 | `Matrix.det_two` | 定理 |  |
+
+### 第一行為零、上三角、列的縮放
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Matrix.det_first_col_zero`** | 定理 | **第一行（第 0 行）全為零 ⇒ 行列式為零**。 |
+| **`Matrix.det_upper_triangular`** | 定理 | **上三角矩陣的行列式是對角線的乘積**。 |
+| **`Matrix.det_scale_row`** | 定理 | **某一列乘上 `c`，行列式也乘上 `c`**。 |
 | `Matrix.det_three` | 定理 |  |
 
 ---

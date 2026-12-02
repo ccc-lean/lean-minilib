@@ -181,6 +181,11 @@ example {R : Type} [CommRing R] (n : Nat) (A : Matrix.Mat n R) (r : Fin n) (c : 
       = c * Matrix.det n (Matrix.updateRow A r u) + Matrix.det n (Matrix.updateRow A r v) :=
   Matrix.det_update_row n A r c u v
 
+/-- 上三角矩陣的行列式是對角線乘積。 -/
+example {R : Type} [CommRing R] (n : Nat) (A : Matrix.Mat n R)
+    (h : ∀ i j : Fin n, j.val < i.val → A i j = 0) :
+    Matrix.det n A = Matrix.prodFin n (fun i => A i i) := Matrix.det_upper_triangular n A h
+
 /-- **3×3 行列式乘法性**。 -/
 example {R : Type} [CommRing R] (A B : Matrix.Mat 3 R) :
     Matrix.det3 (A * B) = Matrix.det3 A * Matrix.det3 B := Matrix.det3_mul A B

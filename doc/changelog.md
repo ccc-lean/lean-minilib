@@ -103,3 +103,4 @@
 | v0.94 | **`FTC`** 新模組——**第二部分** `ftc2`（每段 MVT：`rsum_mvt`）、**第一部分** `ftc1`（`integral_near`、`deriv_of_little_o`）、**分部積分** `integral_by_parts`；範例 `∫ exp`、`∫ cos` |
 | v0.95 | **`FiniteGroup`** 新模組——`IsEnum`、`card`、`perm_mul_left`、`card_translate`、`coset`、`card_coset`、`card_split`、**Lagrange 定理** `lagrange`、`subgroup_of_prime` |
 | v0.96 | **`Det`** 新模組——`sumFin_succ`、`prodFin`、`skip`、`minor`、**`det`**（Laplace 展開）、`updateRow`、**每列線性** `det_update_row`、`det_zero_row`、**下三角** `det_lower_triangular`、`det_one`、`det_two`、`det_three` |
+| v0.97 | `Det`（二）——`det_first_col_zero`、**`det_upper_triangular`**、`det_scale_row`；交錯性與一般 `det(AB)` 依 roadmap 的風險對策移到 v1.1 |
