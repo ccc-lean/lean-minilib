@@ -133,4 +133,9 @@ example : Minilib.LinearOrderedField.SeqTendsTo Minilib.Log.eSeq (exp 1) := Mini
 example (ε : Minilib.Real) (hε : 0 < ε) : ∃ M, ∀ x, M ≤ x → Minilib.Log.log x ≤ ε * x :=
   Minilib.Log.log_le_eps_mul hε
 
+/-- **`(Σ aₖ)² ≤ n·Σ aₖ²`**（v1.55）。 -/
+example (a : Nat → Minilib.Real) (n : Nat) :
+    partialSum a n * partialSum a n ≤ Minilib.natCast n * partialSum (fun k => a k * a k) n :=
+  sq_sum_le a n
+
 end Examples.Series

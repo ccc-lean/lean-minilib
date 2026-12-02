@@ -35,6 +35,7 @@ import Minilib.Convex
 import Minilib.Sequence
 import Minilib.Series
 import Minilib.InvSquares
+import Minilib.QMAM
 import Minilib.JensenN
 import Minilib.Topology
 import Minilib.Contraction

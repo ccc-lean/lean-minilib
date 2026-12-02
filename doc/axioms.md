@@ -326,6 +326,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 
 **無新增公理**（用到完備性：單調收斂定理）。
 
+## 14.3.6 平方平均與算術平均（`Minilib/QMAM.lean`）
+
+**無新增公理。**
+
 ## 14.4 `e` 是無理數（`Minilib/EIrrational.lean`）
 
 **無新增公理**（用到完備性：`exp` 的和）。
