@@ -143,17 +143,18 @@
 | 130 | [`Minilib.LogTaylor`](../Minilib/LogTaylor.lean) | 4 |
 | 131 | [`Minilib.BinomLog`](../Minilib/BinomLog.lean) | 4 |
 | 132 | [`Minilib.LocalLimit`](../Minilib/LocalLimit.lean) | 11 |
-| 133 | [`Minilib.EBounds`](../Minilib/EBounds.lean) | 2 |
-| 134 | [`Minilib.FactUpper`](../Minilib/FactUpper.lean) | 3 |
-| 135 | [`Minilib.ExpLimit`](../Minilib/ExpLimit.lean) | 3 |
-| 136 | [`Minilib.Rpow`](../Minilib/Rpow.lean) | 12 |
-| 137 | [`Minilib.Young`](../Minilib/Young.lean) | 2 |
-| 138 | [`Minilib.Holder`](../Minilib/Holder.lean) | 3 |
-| 139 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
-| 140 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
-| 141 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
+| 133 | [`Minilib.CLTPrep`](../Minilib/CLTPrep.lean) | 10 |
+| 134 | [`Minilib.EBounds`](../Minilib/EBounds.lean) | 2 |
+| 135 | [`Minilib.FactUpper`](../Minilib/FactUpper.lean) | 3 |
+| 136 | [`Minilib.ExpLimit`](../Minilib/ExpLimit.lean) | 3 |
+| 137 | [`Minilib.Rpow`](../Minilib/Rpow.lean) | 12 |
+| 138 | [`Minilib.Young`](../Minilib/Young.lean) | 2 |
+| 139 | [`Minilib.Holder`](../Minilib/Holder.lean) | 3 |
+| 140 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
+| 141 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
+| 142 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
 
-統計：定理 1708、定義 272、類別 8、結構 5、實例 37、公理 4。
+統計：定理 1717、定義 273、類別 8、結構 5、實例 37、公理 4。
 
 ---
 
@@ -3840,7 +3841,24 @@
 
 ---
 
-## 133. Minilib.EBounds
+## 133. Minilib.CLTPrep
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Log.phi` | 定義 | 標準常態密度 `φ(x) = e^{−x²/2}/√(2π)`。 |
+| `Log.phi_pos` | 定理 |  |
+| `Log.log_sqrt` | 定理 |  |
+| `Log.two_inv_half` | 定理 |  |
+| **`Log.binom_eq_phi`** | 定理 | **`P = h·φ(x)·e^{η/2}`**：`η = 2 log P + log(2π) + log N + log p + log q + x²` 時的恆等式。 |
+| `Log.llt_xsq` | 定理 | `d(d/(Np) + d/(Nq)) = x²`（`x = d/√(Npq)`，`p + q = 1`）。 |
+| `Log.lin_mono` | 定理 |  |
+| **`Log.lattice_block`** | 定理 | **格點區塊**：`xₖ = c + kh` 中落在 `(a, b]` 的 `k` 恰為一段連續的 `k₀, …, k₀ + m`。 |
+| `Log.zero_sum` | 定理 |  |
+| `Log.indicator_sum` | 定理 | 指標和化為區塊和。 |
+
+---
+
+## 134. Minilib.EBounds
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3849,7 +3867,7 @@
 
 ---
 
-## 134. Minilib.FactUpper
+## 135. Minilib.FactUpper
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3859,7 +3877,7 @@
 
 ---
 
-## 135. Minilib.ExpLimit
+## 136. Minilib.ExpLimit
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3869,7 +3887,7 @@
 
 ---
 
-## 136. Minilib.Rpow
+## 137. Minilib.Rpow
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3888,7 +3906,7 @@
 
 ---
 
-## 137. Minilib.Young
+## 138. Minilib.Young
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3897,7 +3915,7 @@
 
 ---
 
-## 138. Minilib.Holder
+## 139. Minilib.Holder
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3907,7 +3925,7 @@
 
 ---
 
-## 139. Minilib.PolyEst
+## 140. Minilib.PolyEst
 
 ### 模長的補充
 
@@ -3944,7 +3962,7 @@
 
 ---
 
-## 140. Minilib.FTA
+## 141. Minilib.FTA
 
 ### 冪的補充
 
@@ -3982,7 +4000,7 @@
 
 ---
 
-## 141. Minilib.Eigen
+## 142. Minilib.Eigen
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

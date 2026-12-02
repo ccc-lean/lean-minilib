@@ -204,4 +204,7 @@ example (p : Minilib.Real) (hp : 0 < p) (hq : 0 < 1 - p) (B : Minilib.Real) (hB 
           + (Minilib.natCast k - Minilib.natCast n * p) * Minilib.Field.inv (Minilib.natCast n * (1 - p)))) ≤ ε :=
   Minilib.Log.local_limit hp hq hB hε
 
+/-- **`φ > 0`**（v1.113）。 -/
+example (x : Minilib.Real) : 0 < Minilib.Log.phi x := Minilib.Log.phi_pos x
+
 end Examples.ProbStat
