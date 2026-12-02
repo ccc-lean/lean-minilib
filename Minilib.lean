@@ -103,6 +103,7 @@ import Minilib.LatticeRiemann
 import Minilib.SinPowIntegral
 import Minilib.FourierOrtho
 import Minilib.FourierBessel
+import Minilib.RiemannLebesgue
 import Minilib.WallisPrep
 import Minilib.Wallis
 import Minilib.Fubini

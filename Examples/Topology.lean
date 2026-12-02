@@ -82,4 +82,11 @@ example (f : Minilib.FTC.CFun) (n : Nat) :
       ≤ Minilib.Integral.integral (fun x => f.1 x * f.1 x) 0 (Minilib.Trig.pi + Minilib.Trig.pi) :=
   Minilib.FTC.fourier_bessel f n
 
+/-- **Riemann–Lebesgue 引理**（v1.132）。 -/
+example {f f' : Minilib.Real → Minilib.Real} {a b : Minilib.Real} (hab : a ≤ b)
+    (hf : ∀ t, Minilib.LinearOrderedField.HasDerivAt f t (f' t)) (hf' : Minilib.LinearOrderedField.ContinuousOn f' a b) {ε : Minilib.Real} (hε : 0 < ε) :
+    ∃ L, 0 < L ∧ ∀ lam, L ≤ lam →
+      Minilib.LinearOrderedField.abs (Minilib.Integral.integral (fun x => f x * Minilib.Trig.sin (lam * x)) a b) ≤ ε :=
+  Minilib.FTC.riemann_lebesgue hab hf hf' hε
+
 end Examples.Topology

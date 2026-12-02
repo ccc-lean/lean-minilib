@@ -238,3 +238,4 @@
 | v1.129 | **泛函分析 (3)：絕對收斂的級數。** **`BanachSeries`** 新模組——`vsum`、`sub_add_right`、`norm_vsum_tail`、**`abs_convergent`**。行數 25,255 → 25,320 |
 | v1.130 | **Hilbert 空間 (2)：最佳逼近。** **`BestApprox`** 新模組——`inner_e_lsum`、`inner_lsum_lsum`、**`dist_sq_expand`**、**`best_approx`**、**`proj_orth`**。行數 25,320 → 25,415 |
 | v1.131 | **Fourier 分析 (2)：Bessel 不等式。** **`FourierBessel`** 新模組——`CFun`（連續函數的內積空間 `cfunInner`）、`integral_cos_sq_nat`、`trigShape`、`trigBasis`、`integral_shape`、**`trigBasis_orth`**（三角函數系標準正交）、**`fourier_bessel`**。行數 25,415 → 25,549 |
+| v1.132 | **Fourier 分析 (3)：Riemann–Lebesgue 引理。** **`RiemannLebesgue`** 新模組——`abs_mul_cos_le`、`deriv_v`、`rl_lin`、**`rl_bound`**（分部積分估計）、**`riemann_lebesgue`**。行數 25,549 → 25,664 |
