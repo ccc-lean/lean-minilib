@@ -200,6 +200,12 @@ example {R : Type} [CommRing R] (n : Nat) (A : Matrix.Mat n R) (p q : Fin n) (h 
 example {R : Type} [CommRing R] (n : Nat) (A B : Matrix.Mat n R) :
     Matrix.det n (A * B) = Matrix.det n A * Matrix.det n B := Matrix.det_mul n A B
 
+/-- **伴隨矩陣**（v1.12）：`A · adj A = det A · I`；域上 `A` 有反矩陣 ⇔ `det A ≠ 0`。 -/
+example {R : Type} [CommRing R] (n : Nat) (A : Matrix.Mat (n + 1) R) :
+    A * Matrix.adj A = Matrix.smul (Matrix.det (n + 1) A) Matrix.one := Matrix.mul_adj A
+example {F : Type} [Field F] (n : Nat) (A : Matrix.Mat (n + 1) F) :
+    (∃ B, A * B = Matrix.one) ↔ Matrix.det (n + 1) A ≠ 0 := Matrix.exists_right_inv_iff A
+
 /-- **3×3 行列式乘法性**。 -/
 example {R : Type} [CommRing R] (A B : Matrix.Mat 3 R) :
     Matrix.det3 (A * B) = Matrix.det3 A * Matrix.det3 B := Matrix.det3_mul A B

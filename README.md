@@ -33,6 +33,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Matrix` | 任意交換環上的 `n×n` 矩陣：有限和、乘法結合律、分配律、單位矩陣、`(AB)ᵀ = BᵀAᵀ`、跡 `tr(AB) = tr(BA)`；2×2 行列式乘法性、伴隨矩陣與反矩陣、**Cramer 法則**、Cayley–Hamilton；3×3 行列式的**乘法性** | 0 |
 | `Minilib.Det` | **一般 `n×n` 行列式**（沿第一列 Laplace 展開）：每列線性、零列 ⇒ 0、某列乘 `c` ⇒ 行列式乘 `c`、**三角矩陣 ⇒ 對角線乘積**、`det I = 1`、與 2×2／3×3 公式一致；**交錯性**（兩列相同 ⇒ 0、交換兩列變號、列運算不變，任意交換環） | 0 |
 | `Minilib.DetMul` | **行列式乘法性** `det(AB) = det A · det B`（一般 `n`，任意交換環）；多線性交錯函數由 `D(I)` 決定（`D A = det A · D(I)`） | 0 |
+| `Minilib.Adjugate` | **沿任意一列的 Laplace 展開**、**伴隨矩陣** `A · adj A = det A · I`、域上 **`A` 有反矩陣 ⇔ `det A ≠ 0`** | 0 |
 | `Minilib.Polynomial` | 係數串列多項式、求值同態、因式定理、`n` 次至多 `n` 根 | 0 |
 | `Minilib.Order` | 泛型線性有序域、序引理、`abs`／`min`／`max` | 類別欄位 |
 | `Minilib.Grind` | 把 `CommRing`、`LinearOrderedField` 橋接到 core `grind` 的類別：任意交換環上的環恆等式、任意有序域上的線性不等式都可一行 `grind` | 0 |
@@ -83,6 +84,7 @@ flowchart LR
   Grind --> Matrix
   Matrix --> Det
   Det --> DetMul
+  DetMul --> Adjugate
   Algebra --> Order
   Order --> Grind
   Grind --> Real

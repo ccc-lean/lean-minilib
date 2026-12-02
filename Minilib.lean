@@ -16,6 +16,7 @@ import Minilib.Binomial
 import Minilib.Matrix
 import Minilib.Det
 import Minilib.DetMul
+import Minilib.Adjugate
 import Minilib.Calculus
 import Minilib.Sqrt
 import Minilib.Convex

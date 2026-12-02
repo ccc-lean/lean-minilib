@@ -149,6 +149,11 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 **無新增公理。** 多線性交錯函數的唯一性對 `n` 歸納（展開第 0 列、清掉一行、遞迴到子式）；
 `det(AB) = det A · det B` 由 `A ↦ det(AB)` 的多線性與交錯性得到。不用排列與 Leibniz 公式。
 
+## 6.9 伴隨矩陣（`Minilib/Adjugate.lean`）
+
+**無新增公理。** 沿任意列展開由多線性（把第 `i` 列寫成標準基底的組合）與「把一列移到最上面」的符號 `(−1)ⁱ` 得到；
+`A · adj A = det A · I` 的非對角項是兩列相同的行列式。
+
 ## 7. 多項式（`Minilib/Polynomial.lean`）
 
 **無新增公理**，只依賴 `Algebra`。交換環 `R` 上的多項式為係數串列

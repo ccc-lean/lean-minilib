@@ -275,8 +275,8 @@ flowchart LR
   S1 --> D["v1.8–v1.9 一般行列式"]
   S1 --> N["v1.10 Euler 定理"]
   S1 --> C["v1.11 複數指數"]
-  D --> E["v1.12+ 特徵值、Cayley–Hamilton"]
-  S1 --> V["v1.13+ 線積分與 Green"]
+  D --> E["v1.12 伴隨矩陣、v1.13+ Cayley–Hamilton"]
+  S1 --> V["v1.14+ 線積分與 Green"]
 ```
 
 **基準（v1.0）**：函式庫 12,983 行；乾淨重建 19.9 秒（牆鐘，8 核）、CPU 68.5 秒；
@@ -322,8 +322,9 @@ flowchart LR
 | v1.9 ✅ | **`det(AB) = det A · det B`**：證明多線性交錯函數由 `D(I)` 決定（展開第 0 列、列運算清掉一行、歸納到子式；符號由 `j` 次交換得 `(−1)ʲ`），再套用到 `A ↦ det(AB)`。不需要排列與 Leibniz 公式 | 新模組 `DetMul` | v1.8 | 實測 325 行 |
 | v1.10 ✅ | **Euler 定理** `a^φ(n) ≡ 1 (mod n)`：`k ↦ a·k mod n` 是與 `n` 互質剩餘的排列（core 的 `List.Perm`；反函數用 Bézout 的模反元素），乘積比較後消去；`φ(p) = p − 1`，費馬小定理成為特例 | `NumberTheory` | — | 實測 +143 行 |
 | v1.11 ✅ | **複數指數**：`cexp z = e^{Re z}(cos Im z + i sin Im z)`、**加法公式**、`cexp ≠ 0`、在實軸上是 `exp`、**Euler 公式** `e^{iy} = cos y + i sin y`、`\|e^{iy}\| = 1`、`\|e^z\| = e^{Re z}`、**De Moivre**、`cis` 是 `z' = i·z`、`z(0) = 1` 的唯一解（能量法）。極座標（輻角）需要 `π` 與 `cos` 的零點，移到之後 | 新模組 `CExp` | v0.91 | 實測 138 行 |
-| v1.12+ | **特徵多項式與一般 Cayley–Hamilton**（多項式矩陣上的伴隨矩陣） | `DetMul`、`Polynomial` | v1.9 | 400–700，分 2 版 |
-| v1.13+ | **線積分、矩形上的二重積分、Green 定理**（矩形區域） | 新模組 `LineIntegral` | v0.94 FTC | 400–600，分 2 版 |
+| v1.12 ✅ | **伴隨矩陣**（Cayley–Hamilton 的前置）：沿任意列的 Laplace 展開、`adj A`、`A · adj A = det A · I`、域上可逆 ⇔ `det A ≠ 0`。原計畫的特徵多項式需要「多項式係數的矩陣」，而 `Poly` 沒有正規化、不是環，所以先做這一步 | 新模組 `Adjugate` | v1.9 | 實測 163 行 |
+| v1.13+ | **特徵多項式與一般 Cayley–Hamilton**：需要先給 `Poly R` 正規化（或改用「多項式係數 = 係數序列」的矩陣多項式 `Σ Aₖ tᵏ`）並證 `(tI − A)·adj(tI − A) = χ(t) I` 的係數比較 | `Polynomial`、`Adjugate` | v1.12 | 500–800，分 2 版 |
+| v1.14+ | **線積分、矩形上的二重積分、Green 定理**（矩形區域） | 新模組 `LineIntegral` | v0.94 FTC | 400–600，分 2 版 |
 | 之後 | **代數基本定理**（d'Alembert 最小模論證） | 新模組 | 拓撲、三角函數、複數指數 | 600–1,000 |
 
 #### 重新評估：有了 tactic 之後
