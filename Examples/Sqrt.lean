@@ -55,6 +55,11 @@ example (p a : Nat) (hp : NumberTheory.Prime p) : (p : Int) ∣ (a : Int) ^ p - 
   NumberTheory.fermat_little hp a
 example : (7 : Int) ∣ (3 : Int) ^ 7 - 3 := by decide
 
+/-- **Wilson 定理**：`(p − 1)! ≡ −1 (mod p)`；例：`6! + 1 = 721 = 7 · 103`。 -/
+example (p : Nat) (hp : NumberTheory.Prime p) : (NumberTheory.fact (p - 1) + 1) % p = 0 :=
+  NumberTheory.wilson hp
+example : (NumberTheory.fact 6 + 1) % 7 = 0 := by decide
+
 /-- **Bézout 恆等式**；**中國剩餘定理**。 -/
 example (a b : Nat) : ∃ x y : Int, x * a + y * b = (Nat.gcd a b : Int) := NumberTheory.bezout a b
 example (m n : Nat) (h : Nat.gcd m n = 1) (a b : Int) :

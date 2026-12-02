@@ -407,6 +407,7 @@ Mathlib 的版本通常更一般（拓撲、濾子、測度），本庫是特例
 | `NumberTheory.exists_prime_factorization` | `Nat.prod_primeFactorsList` | Mathlib 直接給出分解串列 |
 | `NumberTheory.prime_factorization_unique` | `Nat.primeFactorsList_unique` | |
 | `NumberTheory.fermat_little` | `Int.ModEq.pow_prime_eq_self` | Mathlib 寫成同餘 `n ^ p ≡ n [ZMOD p]` |
+| `NumberTheory.wilson` | `ZMod.wilsons_lemma` | Mathlib 在 `ZMod p` 中寫成 `(p − 1)! = −1` |
 | `NumberTheory.prime_dvd_choose` | `Nat.Prime.dvd_choose_self` | |
 | `NumberTheory.choose_absorb` | `Nat.add_one_mul_choose_eq` | 兩邊對調 |
 | `Real.sqrt_prime_irrational` | `Nat.Prime.irrational_sqrt` | |

@@ -68,6 +68,7 @@ import Minilib
 #print axioms Minilib.Point.circumcenter_exists
 #print axioms Minilib.Point.apollonius
 #print axioms Minilib.NumberTheory.fermat_little
+#print axioms Minilib.NumberTheory.wilson
 #print axioms Minilib.RealAnalysis.cauchy_iff
 #print axioms Minilib.Series.harmonic_diverges
 #print axioms Minilib.GroupHom.injective_iff_ker

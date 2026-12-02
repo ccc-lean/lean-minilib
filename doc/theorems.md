@@ -12,7 +12,7 @@
 | # | 模組 | 宣告數 |
 |---|---|---|
 | 1 | [`Minilib.Logic`](../Minilib/Logic.lean) | 23 |
-| 2 | [`Minilib.NumberTheory`](../Minilib/NumberTheory.lean) | 26 |
+| 2 | [`Minilib.NumberTheory`](../Minilib/NumberTheory.lean) | 37 |
 | 3 | [`Minilib.Set`](../Minilib/Set.lean) | 65 |
 | 4 | [`Minilib.Function`](../Minilib/Function.lean) | 17 |
 | 5 | [`Minilib.SetTheory`](../Minilib/SetTheory.lean) | 10 |
@@ -41,7 +41,7 @@
 | 28 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 36 |
 | 29 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
 
-統計：定理 842、定義 121、類別 8、結構 1、實例 23、公理 4。
+統計：定理 850、定義 124、類別 8、結構 1、實例 23、公理 4。
 
 ---
 
@@ -159,6 +159,22 @@
 |---|---|---|
 | **`NumberTheory.bezout`** | 定理 | **Bézout 恆等式**：存在整數 `x, y` 使 `x·a + y·b = gcd(a, b)`（輾轉相除法，對 `a` 強歸納）。 |
 | **`NumberTheory.crt`** | 定理 | **中國剩餘定理**（兩個模數）：`gcd(m, n) = 1` ⇒ 對任意整數 `a, b`， 存在 `x` 使 `m ∣ x − a` 且 `n ∣ x − b`。取 `x = a·v·n + b·u·m`（`u·m + v·n = 1`）。 |
+
+### Wilson 定理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.fermat_mod` | 定理 | 費馬小定理（模形式）：`p ∤ x` ⇒ `xᵖ⁻¹ ≡ 1 (mod p)`。 |
+| `NumberTheory.prodSel` | 定義 | 由布林謂詞選出的乘積：`∏_{k < n, s k} k`。 |
+| `NumberTheory.prodSel_congr` | 定理 | 兩個謂詞在 `[0, n)` 上一致 ⇒ 乘積相同。 |
+| `NumberTheory.eraseSel` | 定義 | 從謂詞拿掉 `a`。 |
+| `NumberTheory.prodSel_erase` | 定理 | `a` 被選中且 `a < n` ⇒ 乘積可以把 `a` 提出來。 |
+| **`NumberTheory.prodSel_pairing`** | 定理 | **兩兩配對**：`s ⊆ [0, N)` 在「模 `p` 反元素」`inv` 下封閉、沒有不動點 ⇒ `∏ s ≡ 1 (mod p)`。 對 `N` 歸納：若最大可能元素 `N − 1` 被選中，就連同它的反元素一起拿掉。 |
+| `NumberTheory.invMod` | 定義 | 模 `p` 反元素（由費馬小定理）：`x⁻¹ = xᵖ⁻² mod p`。 |
+| `NumberTheory.mul_invMod` | 定理 | `1 ≤ x < p` ⇒ `x · x⁻¹ ≡ 1 (mod p)`。 |
+| `NumberTheory.invMod_spec` | 定理 | `2 ≤ x ≤ p − 2` ⇒ 反元素也在 `[2, p − 2]`、不等於自己、且反元素的反元素是自己。 |
+| `NumberTheory.fact_eq_prodSel` | 定理 | `n! = ∏_{1 ≤ k ≤ n} k`。 |
+| **`NumberTheory.wilson`** | 定理 | **Wilson 定理**：`p` 質數 ⇒ `p ∣ (p − 1)! + 1`，即 `(p − 1)! ≡ −1 (mod p)`。 `(p − 1)! = 1 · (p − 1) · ∏_{2 ≤ x ≤ p−2} x`，後者的元素與其模反元素兩兩配對，乘積 `≡ 1`。 |
 
 ---
 
