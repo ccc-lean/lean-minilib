@@ -61,6 +61,7 @@ import Minilib.TrigIneq
 import Minilib.PiBounds
 import Minilib.ExpIneq
 import Minilib.AMGM
+import Minilib.ExpGrowth
 import Minilib.PolyEst
 import Minilib.FTA
 import Minilib.Eigen

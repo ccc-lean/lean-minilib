@@ -113,4 +113,8 @@ example (a : Nat → Minilib.Real) (h : ∀ k, 0 ≤ a k) (n : Nat) (hn : 0 < n)
     Minilib.Log.prodR a n ≤ Minilib.npow (partialSum a n * Minilib.Field.inv (Minilib.natCast n)) n :=
   Minilib.Log.am_gm_n h hn
 
+/-- **指數成長勝過多項式**（v1.41）。 -/
+example (n : Nat) (ε : Minilib.Real) (hε : 0 < ε) :
+    ∃ M, ∀ x, M ≤ x → Minilib.npow x n ≤ ε * exp x := Minilib.Log.npow_le_eps_exp n hε
+
 end Examples.Series

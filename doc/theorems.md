@@ -77,11 +77,12 @@
 | 64 | [`Minilib.PiBounds`](../Minilib/PiBounds.lean) | 9 |
 | 65 | [`Minilib.ExpIneq`](../Minilib/ExpIneq.lean) | 3 |
 | 66 | [`Minilib.AMGM`](../Minilib/AMGM.lean) | 6 |
-| 67 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
-| 68 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
-| 69 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
+| 67 | [`Minilib.ExpGrowth`](../Minilib/ExpGrowth.lean) | 4 |
+| 68 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
+| 69 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
+| 70 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
 
-統計：定理 1360、定義 203、類別 8、結構 1、實例 37、公理 4。
+統計：定理 1364、定義 203、類別 8、結構 1、實例 37、公理 4。
 
 ---
 
@@ -2910,7 +2911,18 @@
 
 ---
 
-## 67. Minilib.PolyEst
+## 67. Minilib.ExpGrowth
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Log.expTerm_eq` | 定理 |  |
+| `Log.expTerm_one_pos` | 定理 |  |
+| `Log.expTerm_le_exp` | 定理 |  |
+| **`Log.npow_le_eps_exp`** | 定理 | **指數成長勝過多項式**：`x` 夠大時 `xⁿ ≤ ε·exp x`。 |
+
+---
+
+## 68. Minilib.PolyEst
 
 ### 模長的補充
 
@@ -2947,7 +2959,7 @@
 
 ---
 
-## 68. Minilib.FTA
+## 69. Minilib.FTA
 
 ### 冪的補充
 
@@ -2985,7 +2997,7 @@
 
 ---
 
-## 69. Minilib.Eigen
+## 70. Minilib.Eigen
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
