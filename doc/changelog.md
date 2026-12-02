@@ -150,3 +150,4 @@
 | v1.41 | **指數成長勝過多項式。** **`ExpGrowth`** 新模組——`expTerm_eq`、`expTerm_one_pos`、`expTerm_le_exp`、**`npow_le_eps_exp`**（`x` 夠大時 `xⁿ ≤ ε·exp x`）。行數 16,758 → 16,819 |
 | v1.42 | **模質數的 `±1`。** **`SqrtOneMod`** 新模組——**`sq_eq_one_mod`**（`x² ≡ 1 (mod p)` ⇒ `x ≡ ±1`）、**`pow_half_mod`**（`a^((p−1)/2) ≡ ±1`）。行數 16,819 → 16,868 |
 | v1.43 | **Wilson 定理的逆。** **`WilsonIff`** 新模組——**`prime_of_wilson`**、**`wilson_iff`**（`n` 是質數 ⇔ `n ∣ (n − 1)! + 1`）。行數 16,868 → 16,904 |
+| v1.44 | **`Σ 1/k²` 收斂。** **`InvSquares`** 新模組——`invSq`、`invSq_nonneg`、`partialSum_invSq_le`（前 `m + 1` 項和 `≤ 2 − 1/(m + 1)`）、**`invSq_summable`**。行數 16,904 → 16,970 |

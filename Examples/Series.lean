@@ -117,4 +117,7 @@ example (a : Nat → Minilib.Real) (h : ∀ k, 0 ≤ a k) (n : Nat) (hn : 0 < n)
 example (n : Nat) (ε : Minilib.Real) (hε : 0 < ε) :
     ∃ M, ∀ x, M ≤ x → Minilib.npow x n ≤ ε * exp x := Minilib.Log.npow_le_eps_exp n hε
 
+/-- **`Σ 1/(k + 1)²` 收斂且和 `≤ 2`**（v1.44）。 -/
+example : ∃ L, HasSum invSq L ∧ L ≤ 2 := invSq_summable
+
 end Examples.Series
