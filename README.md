@@ -105,6 +105,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Green` | **矩形上的 Green 定理** `∬ (Qₓ − P_y) = ∮ P dx + Q dy`；一致連續模版本的微積分基本定理與積分線性；面積範例 | 0 |
 | `Minilib.Contraction` | **壓縮映射定理**（Banach，實數版）：不動點存在、唯一、迭代收斂 | 0 |
 | `Minilib.Sqrt` | 平方根（由 IVT）、Cauchy–Schwarz、Minkowski 三角不等式、二次方程求根公式 | 0 |
+| `Minilib.SqrtIrrational` | **`√n` 是無理數，除非 `n` 是完全平方**（`x² = n y²` ⇒ `n = r²`，約去 `gcd(x, y)`） | 0 |
 | `Minilib.VectorCalculus` | 平面曲線的導數、圓的切線垂直半徑、偏導數、梯度、散度、旋度、**Schwarz 定理** | 0 |
 | `Minilib.FDeriv` | 平面全微分：⇒ 偏導與連續、線性法則、**C¹ 判準**、**曲線上的鏈式法則** | 0 |
 | `Minilib.LineIntegral` | **線積分** `∫_γ F·dr`、線性、**梯度定理** `∫_γ ∇φ·dr = φ(γ(b)) − φ(γ(a))`、保守場環路積分為零、與路徑無關 | 0 |
@@ -136,6 +137,7 @@ flowchart LR
   Function --> SetTheory
   Function --> Finite
   NumberTheory --> Sqrt
+  Sqrt --> SqrtIrrational
   NumberTheory --> WilsonIff
   NumberTheory --> Fibonacci
   NumberTheory --> Nicomachus

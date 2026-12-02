@@ -315,6 +315,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 `Complex`、`Geometry` 其餘不涉及開方的定理仍只依賴 `Real` 與有序域（公理稽核可逐條確認）。
 `sqrt` 以 `Classical.choose` 取定，另用到 `Classical.choice`（Lean 標準公理）。
 
+## 9.1 `√n` 的無理性（`Minilib/SqrtIrrational.lean`）
+
+**無新增公理**（用到完備性：平方根）。
+
 ## 9.5 凸函數（`Minilib/Convex.lean`）
 
 **無新增公理。** 凸性由均值定理推出，因此依賴完備性。

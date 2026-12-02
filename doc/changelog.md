@@ -184,3 +184,4 @@
 | v1.75 | **`(1 + x/n)ⁿ → eˣ`。** **`ExpLimit`** 新模組——`compoundSeq`、`compoundSeq_bounds`（`(1 − x²/m)eˣ ≤ (1 + x/m)ᵐ ≤ eˣ`）、**`tendsTo_compound`**。行數 18,929 → 19,025 |
 | v1.76 | **一致收斂的極限是連續函數。** **`UniformLimit`** 新模組——`UnifConv`、**`continuousAt_of_unif`**、`continuousOn_of_unif`。行數 19,025 → 19,084 |
 | v1.77 | **中央二項式係數。** **`CentralBinom`** 新模組——**`sum_choose_sq`**（`Σ C(n, k)² = C(2n, n)`）、`le_sumN`、**`central_le_four_pow`**（`C(2n, n) ≤ 4ⁿ`）。行數 19,084 → 19,124 |
+| v1.78 | **`√n` 的無理性。** **`SqrtIrrational`** 新模組——**`sq_of_mul_self_eq`**（`x² = n y²`、`y ≠ 0` ⇒ `n = r²`）、**`sqrt_irrational`**。行數 19,124 → 19,186 |

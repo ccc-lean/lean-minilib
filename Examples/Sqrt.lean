@@ -139,4 +139,9 @@ example (a : Nat → Int) (n : Nat) (p q : Int) (hpq : Int.gcd p q = 1)
     (h : Minilib.NumberTheory.sumZ (fun i => a i * p ^ i * q ^ (n - i)) (n + 1) = 0) :
     p ∣ a 0 ∧ q ∣ a n := Minilib.NumberTheory.rational_root a n hpq h
 
+/-- **`x/y = √n` ⇒ `n` 是完全平方**（v1.78）。 -/
+example (n x y : Nat) (hy : y ≠ 0)
+    (h : Minilib.natCast x * Minilib.Field.inv (Minilib.natCast y) = sqrt (Minilib.natCast n)) :
+    ∃ r, n = r * r := sqrt_irrational hy h
+
 end Examples.Sqrt

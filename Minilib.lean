@@ -39,6 +39,7 @@ import Minilib.CayleyHamilton
 import Minilib.CharPoly
 import Minilib.Calculus
 import Minilib.Sqrt
+import Minilib.SqrtIrrational
 import Minilib.Convex
 import Minilib.Sequence
 import Minilib.UniformLimit
