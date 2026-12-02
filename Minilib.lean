@@ -27,6 +27,7 @@ import Minilib.Sequence
 import Minilib.Series
 import Minilib.Topology
 import Minilib.Contraction
+import Minilib.EIrrational
 import Minilib.Exp
 import Minilib.Log
 import Minilib.Trig

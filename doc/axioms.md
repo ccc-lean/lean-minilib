@@ -262,6 +262,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 **無新增公理。** 收斂判別都經由單調收斂定理，因此依賴完備性；
 `exp` 以 `Classical.choose` 從收斂性取出和（用到 Lean 標準的 `Classical.choice`）。
 
+## 14.4 `e` 是無理數（`Minilib/EIrrational.lean`）
+
+**無新增公理**（用到完備性：`exp` 的和）。
+
 ## 14.5 壓縮映射（`Minilib/Contraction.lean`）
 
 **無新增公理。** 經由 Cauchy 判準取極限，因此依賴完備性。

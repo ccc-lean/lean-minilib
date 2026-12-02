@@ -93,4 +93,7 @@ example (f : Minilib.Real → Minilib.Real) (k x0 : Minilib.Real) (hk0 : 0 ≤ k
     ∃ L, LinearOrderedField.SeqTendsTo (Contraction.iter f x0) L ∧ f L = L :=
   Contraction.contraction_fixed hk0 hk1 hlip x0
 
+/-- **`e` 是無理數**（v1.24）：`q·e ≠ p`。 -/
+example (p q : Nat) (hq : 0 < q) : natCast q * Series.e ≠ natCast p := Series.e_irrational p q hq
+
 end Examples.Series
