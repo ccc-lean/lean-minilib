@@ -36,15 +36,10 @@ theorem mul_self_le_mul_self {x y : F} (hx : 0 ≤ x) (h : x ≤ y) : x * x ≤ 
 
 /-- `0 ≤ y` 且 `x² ≤ y²` ⇒ `x ≤ y`。 -/
 theorem le_of_mul_self_le {x y : F} (hy : 0 ≤ y) (h : x * x ≤ y * y) : x ≤ y := by
-  refine by_contra fun hn => ?_
-  have hyx : y < x := by
-    cases le_total x y with
-    | inl hxy => exact absurd hxy hn
-    | inr hyx => exact ⟨hyx, fun heq => hn (by rw [heq]; exact le_refl x)⟩
-  have hx : 0 < x := lt_of_le_of_lt hy hyx
-  have hlt : y * y < x * x :=
-    lt_of_le_of_lt (mul_le_mul_left (le_of_lt hyx) y hy) (mul_lt_mul_right hyx hx)
-  exact lt_irrefl _ (lt_of_le_of_lt h hlt)
+  refine le_of_not_lt fun hyx => ?_
+  have := mul_le_mul_left (le_of_lt hyx) y hy
+  have := mul_lt_mul_right hyx (lt_of_le_of_lt hy hyx)
+  grind
 
 /-- 非負數平方相等則相等。 -/
 theorem eq_of_mul_self_eq {x y : F} (hx : 0 ≤ x) (hy : 0 ≤ y) (h : x * x = y * y) :
@@ -53,13 +48,13 @@ theorem eq_of_mul_self_eq {x y : F} (hx : 0 ≤ x) (hy : 0 ≤ y) (h : x * x = y
     (le_of_mul_self_le hx (by rw [h]; exact le_refl _))
 
 /-- `(xy)² = x²y²`。 -/
-theorem mul_mul_self (x y : F) : (x * y) * (x * y) = (x * x) * (y * y) := by ring_ac
+theorem mul_mul_self (x y : F) : (x * y) * (x * y) = (x * x) * (y * y) := by grind
 
 /-- **二維 Lagrange 恆等式**：`(a²+b²)(c²+d²) = (ac+bd)² + (ad−bc)²`。 -/
 theorem lagrange (a b c d : F) :
     (a * a + b * b) * (c * c + d * d)
       = (a * c + b * d) * (a * c + b * d) + (a * d - b * c) * (a * d - b * c) := by
-  ring_ac_cancel_left (a * b * c * d + a * b * c * d)
+  grind
 
 /-- `(ac+bd)² ≤ (a²+b²)(c²+d²)`（Cauchy–Schwarz 的平方形式）。 -/
 theorem cauchy_schwarz_sq (a b c d : F) :
@@ -79,15 +74,12 @@ attribute [local instance] Classical.propDecidable
 
 /-- **平方根存在**：`0 ≤ a ⇒ ∃ r ≥ 0, r² = a`（IVT 用在 `x ↦ x²`、`[0, a+1]`）。 -/
 theorem exists_sqrt {a : Real} (ha : 0 ≤ a) : ∃ r, 0 ≤ r ∧ r * r = a := by
-  have h1 : (1 : Real) ≤ a + 1 := le_add_of_nonneg_left ha
-  have hb : (0 : Real) ≤ a + 1 := le_trans _ _ _ zero_le_one h1
+  have hb : (0 : Real) ≤ a + 1 := by grind
   have hfb : a ≤ (a + 1) * (a + 1) := by
-    have h := mul_le_mul_left h1 (a + 1) hb
-    rw [mul_one] at h
-    exact le_trans _ _ _ (le_add_of_nonneg_right zero_le_one) h
+    have := mul_le_mul_left (show (1 : Real) ≤ a + 1 by grind) (a + 1) hb; grind
   obtain ⟨r, hr0, _, hr⟩ := IVT (f := fun x => x * x) hb
     (fun x _ _ => continuousAt_mul (continuousAt_id x) (continuousAt_id x))
-    (by show (0 : Real) * 0 ≤ a; rw [mul_zero]; exact ha) hfb
+    (show (0 : Real) * 0 ≤ a by grind) hfb
   exact ⟨r, hr0, hr⟩
 
 /-- 平方根（`a < 0` 時為 `0`）。 -/
@@ -163,18 +155,11 @@ theorem sqrt_add_le (a b c d : Real) :
   have hS : 0 ≤ (a + c) * (a + c) + (b + d) * (b + d) :=
     add_nonneg (sq_nonneg _) (sq_nonneg _)
   refine le_of_mul_self_le (add_nonneg (sqrt_nonneg _) (sqrt_nonneg _)) ?_
-  have e1 : (a + c) * (a + c) + (b + d) * (b + d)
-      = (a * a + b * b) + (c * c + d * d) + ((a * c + b * d) + (a * c + b * d)) := by
-    ring_ac
-  have e2 : (sqrt (a * a + b * b) + sqrt (c * c + d * d))
-        * (sqrt (a * a + b * b) + sqrt (c * c + d * d))
-      = sqrt (a * a + b * b) * sqrt (a * a + b * b)
-        + sqrt (c * c + d * d) * sqrt (c * c + d * d)
-        + (sqrt (a * a + b * b) * sqrt (c * c + d * d)
-          + sqrt (a * a + b * b) * sqrt (c * c + d * d)) := by
-    ring_ac
-  rw [mul_self_sqrt hS, e1, e2, mul_self_sqrt hA, mul_self_sqrt hC]
-  exact add_le_add_left (add_le_add (cauchy_schwarz a b c d) (cauchy_schwarz a b c d)) _
+  -- 展開兩邊，交叉項用 Cauchy–Schwarz
+  have := cauchy_schwarz a b c d
+  have := mul_self_sqrt hA
+  have := mul_self_sqrt hC
+  rw [mul_self_sqrt hS]; grind
 
 /-! ## 二次方程 -/
 
@@ -206,16 +191,7 @@ theorem sqrt_prime_irrational {p : Nat} (hp : NumberTheory.Prime p) (x y : Nat) 
   have hsq : natCast x * Field.inv (natCast y) * (natCast x * Field.inv (natCast y)) = natCast p := by
     rw [h]; exact mul_self_sqrt (natCast_nonneg p)
   -- 兩邊乘 `y²`：`x² = p·y²`
-  have hreal : natCast x * natCast x = natCast p * natCast y * natCast y := by
-    calc natCast x * natCast x
-        = natCast x * Field.inv (natCast y) * (natCast x * Field.inv (natCast y))
-          * (natCast y * natCast y) := by
-          have e : natCast x * Field.inv (natCast y) * (natCast x * Field.inv (natCast y))
-                * (natCast y * natCast y)
-              = natCast x * natCast x * ((Field.inv (natCast y) * natCast y)
-                * (Field.inv (natCast y) * natCast y)) := by ring_ac
-          rw [e, hw, mul_one, mul_one]
-      _ = natCast p * natCast y * natCast y := by rw [hsq, mul_assoc]
+  have hreal : natCast x * natCast x = natCast p * natCast y * natCast y := by grind
   have hnat : x * x = p * y * y := by
     apply natCast_inj
     rw [natCast_mul, natCast_mul, natCast_mul]
@@ -228,20 +204,14 @@ theorem sqrt_two_irrational (p q : Nat) (hq : q ≠ 0) :
   sqrt_prime_irrational NumberTheory.prime_two p q hq
 
 /-- `0 ≤ a − b` ⇒ `b ≤ a`。 -/
-theorem le_of_sub_nonneg {a b : Real} (h : 0 ≤ a - b) : b ≤ a := by
-  have h1 := add_le_add_right h b
-  rwa [zero_add, Ring.sub_add_cancel] at h1
+theorem le_of_sub_nonneg {a b : Real} (h : 0 ≤ a - b) : b ≤ a := by grind
 
 /-- **算幾不等式**：`a, b ≥ 0` ⇒ `2√(ab) ≤ a + b`（由 `(√a − √b)² ≥ 0`）。 -/
 theorem am_gm {a b : Real} (ha : 0 ≤ a) (hb : 0 ≤ b) : 2 * sqrt (a * b) ≤ a + b := by
-  have h := sq_nonneg (sqrt a - sqrt b)
-  have e : (sqrt a - sqrt b) * (sqrt a - sqrt b)
-      = sqrt a * sqrt a + sqrt b * sqrt b - (sqrt a * sqrt b + sqrt a * sqrt b) := by ring_ac
-  rw [e, mul_self_sqrt ha, mul_self_sqrt hb] at h
-  have h2 := le_of_sub_nonneg h
-  have e2 : 2 * sqrt (a * b) = sqrt a * sqrt b + sqrt a * sqrt b := by
-    rw [sqrt_mul ha hb, two_eq]; ring_ac
-  rw [e2]; exact h2
+  have := sq_nonneg (sqrt a - sqrt b)
+  have := mul_self_sqrt ha
+  have := mul_self_sqrt hb
+  rw [sqrt_mul ha hb]; grind
 
 end Real
 

@@ -42,25 +42,16 @@ theorem convex_of_deriv_mono {f f' : Real → Real} {a b : Real} (hcont : Contin
   intro x y t hax hxy hyb ht0 ht1
   have h1t : 0 < 1 - t := sub_pos ht1
   have hD : 0 < y - x := sub_pos hxy
-  have hzx : t * x + (1 - t) * y - x = (1 - t) * (y - x) := by ring_ac
-  have hyz : y - (t * x + (1 - t) * y) = t * (y - x) := by ring_ac_cancel y
-  have hxz : x < t * x + (1 - t) * y := lt_of_sub_pos (by rw [hzx]; exact mul_pos h1t hD)
-  have hzy : t * x + (1 - t) * y < y := lt_of_sub_pos (by rw [hyz]; exact mul_pos ht0 hD)
+  have hxz : x < t * x + (1 - t) * y := lt_of_sub_pos (by have := mul_pos h1t hD; grind)
+  have hzy : t * x + (1 - t) * y < y := lt_of_sub_pos (by have := mul_pos ht0 hD; grind)
   obtain ⟨c1, hxc1, hc1z, e1⟩ := mvt_between' hcont hdiff hax hxz (le_of_lt (lt_of_lt_of_le hzy hyb))
   obtain ⟨c2, hzc2, hc2y, e2⟩ :=
     mvt_between' hcont hdiff (le_trans _ _ _ hax (le_of_lt hxz)) hzy hyb
   have hc : f' c1 ≤ f' c2 :=
     hmono c1 c2 (lt_of_le_of_lt hax hxc1) (le_of_lt (lt_trans hc1z hzc2)) (lt_of_lt_of_le hc2y hyb)
   generalize hz : t * x + (1 - t) * y = z at *
-  -- `f x = f z − f'(c₁)(1 − t)(y − x)`、`f y = f z + f'(c₂)·t(y − x)`
-  rw [hzx] at e1
-  rw [hyz] at e2
-  have hdiff' : t * f x + (1 - t) * f y - f z
-      = t * (1 - t) * (y - x) * (f' c2 - f' c1) := by
-    have hx' : f x = f z - f' c1 * ((1 - t) * (y - x)) := by rw [← e1]; ring_ac_cancel_left (f z)
-    have hy' : f y = f z + f' c2 * (t * (y - x)) := by rw [← e2]; ring_ac_cancel_left (f z)
-    rw [hx', hy']
-    ring_ac_cancel (f z + t * f z)
+  have hdiff' : t * f x + (1 - t) * f y - f z = t * (1 - t) * (y - x) * (f' c2 - f' c1) := by
+    grind
   refine le_of_sub_nonneg' ?_
   rw [hdiff']
   exact mul_nonneg (mul_nonneg (mul_nonneg (le_of_lt ht0) (le_of_lt h1t)) (le_of_lt hD))
@@ -88,15 +79,9 @@ theorem jensen_midpoint {f : Real → Real} {a b x y : Real} (hc : ConvexOn f a 
     f ((x + y) * inv 2) ≤ (f x + f y) * inv 2 := by
   have hk : inv (2 : Real) + inv 2 = 1 := inv_natCast_pair
   have hpos : (0 : Real) < inv 2 := inv_pos two_pos
-  have hlt : inv (2 : Real) < 1 := by
-    rw [← hk]; exact lt_add_of_pos hpos
-  have h1 : 1 - inv (2 : Real) = inv 2 := by
-    rw [← hk]; ring_ac_cancel (inv (2 : Real))
-  have h := hc x y (inv 2) hax hxy hyb hpos hlt
-  rw [h1] at h
-  have e1 : (x + y) * inv (2 : Real) = inv 2 * x + inv 2 * y := by ring_ac
-  have e2 : (f x + f y) * inv (2 : Real) = inv 2 * f x + inv 2 * f y := by ring_ac
-  rw [e1, e2]; exact h
+  have h := hc x y (inv 2) hax hxy hyb hpos (by grind)
+  have e1 : inv (2 : Real) * x + (1 - inv 2) * y = (x + y) * inv 2 := by grind
+  rw [e1] at h; grind
 
 end RealAnalysis
 

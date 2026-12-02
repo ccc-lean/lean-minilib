@@ -82,7 +82,7 @@ flowchart LR
   Matrix --> Det
   Algebra --> Order
   Order --> Grind
-  Order --> Real
+  Grind --> Real
   Set --> Real
   Order --> Limits
   Real --> RealAnalysis

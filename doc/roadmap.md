@@ -292,7 +292,7 @@ flowchart LR
 | v1.1 ✅ | **`grind` 橋接**：`CommRing` → `Lean.Grind.CommRing`、`LinearOrderedField` → core 的線性序與有序環；範例、公理稽核、tactic 使用政策 | 新模組 `Grind` | 基礎建設 |
 | v1.2 ✅ | **矩陣與行列式**：2×2／3×3 恆等式、`det2_mul`、`det3_mul` 改成 `simp only [...]; grind`；`detRows` 的多線性／交錯性引理保留為 API，但每條只剩一行；`sumFin_ite` 用 `Fin.lastCases` 重寫；去掉所有 `generalize` | `Matrix`、`Det` | 實測 −121 行；`Matrix` 8.9 → 1.2 秒；全庫 20.6 → 14.0 秒 |
 | v1.3 ✅ | **複數與幾何**：`ring_ac_cancel` 的逐分量恆等式、`csqrt_mul_self`、逆畢氏定理、Apollonius、外心 | `Complex`、`Geometry` | 實測 −100 行；`Geometry` 4.2 → 0.6 秒；全庫 14.0 → 10.7 秒 |
-| v1.4 | **實數、平方根、凸函數**的不等式雜務 | `Real`、`Sqrt`、`Convex` | −100～−200 行 |
+| v1.4 ✅ | **實數、平方根、凸函數**的不等式雜務：`natCast` 引理、Archimedean、√2 存在性、Minkowski、算幾、凸性判準 | `Real`、`Sqrt`、`Convex` | 實測 −278 行（`Real` 492 → 259）；`Convex` 3.3 → 0.7 秒 |
 | v1.5 | **ε-δ 雜務**：極限與連續的四則、IVT／EVT／MVT 的不等式部分、數列、級數、壓縮映射 | `Limits`、`RealAnalysis`、`Sequence`、`Series`、`Contraction` | −300～−500 行 |
 | v1.6 | **`exp`／`log`／三角函數的 Taylor 估計** | `Exp`、`Log`、`Trig` | −150～−300 行 |
 | v1.7 | **Riemann 積分、FTC、`Topology.exists_max`** | `Integral`、`FTC`、`Topology` | −150～−300 行 |
