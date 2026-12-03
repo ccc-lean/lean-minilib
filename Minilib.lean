@@ -123,6 +123,7 @@ import Minilib.LineIntegral
 import Minilib.Green
 import Minilib.CauchyRect
 import Minilib.ProbStat
+import Minilib.Weierstrass
 import Minilib.Complex
 import Minilib.ComplexDeriv
 import Minilib.ComplexRules

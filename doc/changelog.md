@@ -251,3 +251,4 @@
 | v1.142 | **複變函數 (11)：最大模原理。** **`MaxModulus`** 新模組——**`integral_pos_of_pos`**、`normSq_sub`、`re_le_abs`、**`max_on_circle_open`**、**`max_modulus`**。複變階段（v1.133–v1.142）完成。行數 28,347 → 28,506 |
 | v1.143 | **Leibniz 級數。** **`Leibniz`** 新模組——`qpi`（`π/4`）、`sin_qpi`、`tanR`、**`deriv_tan`**、`atanD`、`atanD_tan`、**`integral_subst_local`**、**`integral_arctan_one`**（`∫₀¹ 1/(1+t²) = π/4`）、`integral_neg_sq_pow`、`integral_partialSum`、**`leibniz_error`**、**`leibniz`**。行數 28,506 → 28,765 |
 | v1.144 | **一致收斂的級數。** **`TermwiseSeries`** 新模組——`UnifOnI`、`tail_bound`、**`mtest`**（Weierstrass M 判別法）、`continuousAt_of_unifOn`、**`integral_unif`**（逐項積分）、`hasDerivAt_local`、**`deriv_of_unif`**（逐項微分）、**`power_series`**、**`power_deriv`**。行數 28,765 → 29,031 |
+| v1.145 | **Weierstrass 逼近定理。** **`Weierstrass`** 新模組——`bernstein`、`sumRange_le_on`、`abs_sumRange_le`、`bern_var`（`Σ (k/n − x)² pₖ = x(1 − x)/n`）、**`weierstrass`**。行數 29,031 → 29,165 |

@@ -227,4 +227,10 @@ example {α : Type} {M : Minilib.MeasureTheory.SigmaAlgebra α} {m : Minilib.Mea
     B.incr E n (fun k => (1 + 1) * ((1 + 1) * Minilib.natCast k - Minilib.natCast n)) = 0 :=
   B.sq_martingale hp n hE hd
 
+/-- **Weierstrass 逼近定理**（v1.145）。 -/
+example {f : Minilib.Real → Minilib.Real} (hf : Minilib.LinearOrderedField.ContinuousOn f 0 1) {ε : Minilib.Real}
+    (hε : 0 < ε) : ∃ n : Nat, ∀ x, 0 ≤ x → x ≤ 1 →
+      Minilib.LinearOrderedField.abs (Minilib.Stats.bernstein f n x - f x) < ε :=
+  Minilib.Stats.weierstrass hf hε
+
 end Examples.ProbStat

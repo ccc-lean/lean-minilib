@@ -169,6 +169,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Prob` | 機率空間公理、Bayes、獨立性、Boole 不等式 | 類別欄位 |
 | `Minilib.Stats` | 有限統計：總和、平均數、變異數、`Var = E[X²] − E[X]²` | 0 |
 | `Minilib.DiscreteProb` | 均勻模型、n-ary 全機率、期望值、Markov、Chebyshev、**二項分布**（期望值 `np`、變異數 `np(1 − p)`）、**弱大數法則** | 0 |
+| `Minilib.Weierstrass` | **Weierstrass 逼近定理**——Bernstein 多項式 `Bₙf(x) = Σ f(k/n)C(n,k)xᵏ(1 − x)ⁿ⁻ᵏ` 在 `[0, 1]` 上一致逼近連續函數（二項分布的變異數＋一致連續） | 0 |
 | `Minilib.Complex` | 複數域、共軛、模平方與模長（乘法性、三角不等式）、**複數平方根**、複係數二次方程有根、實係數多項式的根成對 | 0 |
 | `Minilib.ComplexDeriv` | **複變函數 (1)：複可微**——`z²` 的導數 `2z`、**Cauchy–Riemann 方程** `uₓ = v_y`、`u_y = −vₓ` | 0 |
 | `Minilib.ComplexRules` | **複變函數 (3)：複導數的運算法則**——和、積 `(fg)' = f'g + fg'`、合成 `(f ∘ g)' = f'(g z)·g'`、常數倍；**多項式全純**（導數是形式導數） | 0 |
@@ -379,6 +380,8 @@ flowchart LR
   Real --> Stats
   Prob --> DiscreteProb
   Stats --> DiscreteProb
+  DiscreteProb --> Weierstrass
+  IntegralAbs --> Weierstrass
   Binomial --> DiscreteProb
   Sequence --> DiscreteProb
   Sqrt --> Complex

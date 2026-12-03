@@ -194,6 +194,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 **具體模型**：`uniformProbSpace`——非空列表上的均勻分佈滿足全部公理，
 故公理至少相對一致。
 
+## 6.3.5 Weierstrass 逼近定理（`Minilib/Weierstrass.lean`）
+
+**無新增公理**（用到完備性：Heine–Cantor、有界性）。
+
 ## 6.4 群同態（`Minilib/GroupHom.lean`）
 
 **無新增公理**，只依賴 `Algebra` 與 `Set`。同態、子群、核、像都是定義；
