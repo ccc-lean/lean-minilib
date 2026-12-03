@@ -324,6 +324,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 
 **無新增公理**（用到完備性：實數 Cauchy 數列收斂）。
 
+## 8.5.9 例外點版 Goursat 與原函數（`Minilib/GoursatVertex.lean`、`Minilib/CPrimitive.lean`）
+
+**無新增公理**（用到完備性）。
+
 ## 8.6 圓周率（`Minilib/Pi.lean`）
 
 **用到完備性**（透過中間值定理、均值定理與上確界）：`π/2` 取為 `cos` 的第一個正零點（上確界），不新增公理。

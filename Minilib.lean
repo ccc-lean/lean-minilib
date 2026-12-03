@@ -129,6 +129,8 @@ import Minilib.PathIntegral
 import Minilib.SegIntAlg
 import Minilib.GoursatPrep
 import Minilib.Goursat
+import Minilib.GoursatVertex
+import Minilib.CPrimitive
 import Minilib.CExp
 import Minilib.Pi
 import Minilib.Polar

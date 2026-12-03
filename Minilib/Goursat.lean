@@ -127,14 +127,26 @@ theorem edge_bound {E : Complex → Complex} (hE : CCont E) {S : Tri} {z0 : Comp
     abs (segInt E u v) ≤ (1 + 1) * K * abs (v - u) :=
   segInt_ML hE u v (fun t h0 h1 => hK _ (seg_near hu huv h0 h1))
 
-/-- **Goursat 定理**：整函數沿三角形的積分為 0。 -/
-theorem goursat {f f' : Complex → Complex} (hd : ∀ z, HasCDerivAt f z (f' z)) (T : Tri) : triOf f T = 0 := by
-  have hf := ccont_of_deriv hd
+theorem ccont_add {f g : Complex → Complex} (hf : CCont f) (hg : CCont g) : CCont (fun z => f z + g z) :=
+  fun z ε hε => by
+    obtain ⟨η, hη, h2⟩ : ∃ η, 0 < η ∧ η + η = ε := ⟨ε * rhalf, mul_pos hε rhalf_pos, by have := rhalf_add; grind⟩
+    obtain ⟨δ1, h1, b1⟩ := hf z η hη
+    obtain ⟨δ2, h2', b2⟩ := hg z η hη
+    refine ⟨LinearOrderedField.min δ1 δ2, lt_min h1 h2', fun w hw => ?_⟩
+    have := b1 w (lt_of_lt_of_le hw (min_le_left _ _)); have := b2 w (lt_of_lt_of_le hw (min_le_right _ _))
+    have t := abs_add (f w - f z) (g w - g z)
+    rw [show f w - f z + (g w - g z) = f w + g w - (f z + g z) by grind] at t
+    grind
+
+/-- **Goursat 的核心**：`f` 連續，且在套疊三角形頂點的極限點可微 ⇒ 沿 `T` 的積分為 0。 -/
+theorem goursat_core {f f' : Complex → Complex} (hf : CCont f) (T : Tri)
+    (hd0 : ∀ z0, (∀ n, abs ((nest f T n).a - z0) ≤ (1 + 1 + 1 + 1) * perim (nest f T n)) → HasCDerivAt f z0 (f' z0)) :
+    triOf f T = 0 := by
   obtain ⟨z0, hz0⟩ := nest_limit hf T
   refine abs_eq_zero (eq_zero_of_le_eps (abs_nonneg _)
     (C := (1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1) * (perim T * perim T))
     (by have := perim_nonneg T; have := mul_nonneg this this; grind) fun ε hε => ?_)
-  obtain ⟨δ, hδ, hb⟩ := hd z0 ε hε
+  obtain ⟨δ, hδ, hb⟩ := hd0 z0 hz0 ε hε
   obtain ⟨n, hn⟩ := perim_small hf T (c := 1 + 1 + 1 + 1 + 1 + 1) (by grind) hδ
   -- 記號
   obtain ⟨S, hS⟩ : ∃ S, S = nest f T n := ⟨_, rfl⟩
@@ -145,9 +157,9 @@ theorem goursat {f f' : Complex → Complex} (hd : ∀ z, HasCDerivAt f z (f' z)
   rw [← hp] at hn hz h2
   have hp0 : 0 ≤ p := by rw [hp]; exact perim_nonneg S
   -- 誤差函數 `E` 與線性部分
-  have hE : ∀ z, HasCDerivAt (fun z => f z + (-(f z0 - f' z0 * z0) + -f' z0 * z)) z (f' z + (0 + -f' z0 * 1)) :=
-    fun z => hasCDerivAt_add (hd z) (hasCDerivAt_add (hasCDerivAt_const _ z) (hasCDerivAt_const_mul _ (hasCDerivAt_id z)))
-  have hEc := ccont_of_deriv hE
+  have hEc : CCont (fun z => f z + (-(f z0 - f' z0 * z0) + -f' z0 * z)) :=
+    ccont_add hf (ccont_of_deriv (f' := fun _ => 0 + -f' z0 * 1) (fun z =>
+      hasCDerivAt_add (hasCDerivAt_const _ z) (hasCDerivAt_const_mul _ (hasCDerivAt_id z))))
   have hL : ∀ z, HasCDerivAt (fun z => (f z0 - f' z0 * z0) + f' z0 * z) z (0 + f' z0 * 1) :=
     fun z => hasCDerivAt_add (hasCDerivAt_const _ z) (hasCDerivAt_const_mul _ (hasCDerivAt_id z))
   have hLc := ccont_of_deriv hL
@@ -188,6 +200,10 @@ theorem goursat {f f' : Complex → Complex} (hd : ∀ z, HasCDerivAt f z (f' z)
   have m := mul_le_mul_right hsum hpw
   have e : ε * (pw2 n * p * (pw2 n * p)) = ε * (perim T * perim T) := by rw [h2]
   grind
+
+/-- **Goursat 定理**：整函數沿三角形的積分為 0。 -/
+theorem goursat {f f' : Complex → Complex} (hd : ∀ z, HasCDerivAt f z (f' z)) (T : Tri) : triOf f T = 0 :=
+  goursat_core (ccont_of_deriv hd) T (fun z0 _ => hd z0)
 
 end Complex
 

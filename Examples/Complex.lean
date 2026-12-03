@@ -159,4 +159,10 @@ example {f f' : Minilib.Complex → Minilib.Complex} (hd : ∀ z, Minilib.Comple
     (T : Minilib.Complex.Tri) : Minilib.Complex.triOf f T = 0 :=
   Minilib.Complex.goursat hd T
 
+/-- **原函數**（v1.139）：`G(z) = ∫_{[e,z]} g` 的導數是 `g`。 -/
+example {g g' : Minilib.Complex → Minilib.Complex} {e : Minilib.Complex} (hc : Minilib.Complex.CCont g)
+    (hd : ∀ z, z ≠ e → Minilib.Complex.HasCDerivAt g z (g' z)) (z : Minilib.Complex) :
+    Minilib.Complex.HasCDerivAt (fun w => Minilib.Complex.segInt g e w) z (g z) :=
+  Minilib.Complex.hasCDerivAt_prim hc hd z
+
 end Examples.Complex
