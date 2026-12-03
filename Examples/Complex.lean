@@ -141,4 +141,9 @@ example (p : Minilib.Poly Minilib.Complex) (z : Minilib.Complex) :
 example (z : Minilib.Complex) : Minilib.Complex.HasCDerivAt Minilib.Complex.cexp z (Minilib.Complex.cexp z) :=
   Minilib.Complex.hasCDerivAt_cexp z
 
+/-- **有原函數 ⇒ 沿三角形的積分為 0**（v1.136）。 -/
+example {F f : Minilib.Complex → Minilib.Complex} (hF : ∀ z, Minilib.Complex.HasCDerivAt F z (f z))
+    (hf : Minilib.Complex.CCont f) (a b c : Minilib.Complex) : Minilib.Complex.polyInt f [a, b, c, a] = 0 :=
+  Minilib.Complex.triangle_zero hF hf a b c
+
 end Examples.Complex
