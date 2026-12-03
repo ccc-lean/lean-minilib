@@ -156,4 +156,10 @@ example : Minilib.Series.HasSum (fun k => Minilib.Field.inv (Minilib.natCast (k 
     (Minilib.Trig.pi * Minilib.Trig.pi * Minilib.Field.inv (1 + 1 + 1 + 1 + 1 + 1)) :=
   Minilib.FTC.basel
 
+/-- **Dirichlet 核的閉式**（v1.161）。 -/
+example (x : Minilib.Real) (n : Nat) :
+    (1 + 1) * Minilib.Trig.sin (Minilib.FTC.hf * x) * Minilib.FTC.dirichlet n x
+      = Minilib.Trig.sin ((Minilib.natCast n + Minilib.FTC.hf) * x) :=
+  Minilib.FTC.dirichlet_closed x n
+
 end Examples.Integral

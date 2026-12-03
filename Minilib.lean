@@ -124,6 +124,7 @@ import Minilib.FourierOrtho
 import Minilib.FourierBessel
 import Minilib.RiemannLebesgue
 import Minilib.Basel
+import Minilib.FejerKernel
 import Minilib.WallisPrep
 import Minilib.Wallis
 import Minilib.Fubini

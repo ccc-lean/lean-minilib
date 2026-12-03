@@ -267,3 +267,4 @@
 | v1.158 | **Hilbert 空間 (4)：正交投影與 Riesz 表示。** **`Riesz`** 新模組——`Subsp`、`inner_sub_smul`、**`proj_orth'`**、**`projection`**、**`riesz`**。行數 31,792 → 31,925 |
 | v1.159 | **Hilbert 空間 (5)：Parseval。** **`Parseval`** 新模組——`psumV`、`inner_psumV_right`、`kron_sum`、**`dist_sq_partial`**、`bessel_h`、**`parseval_iff`**。行數 31,925 → 32,054 |
 | v1.160 | **Basel 問題。** **`Basel`** 新模組——`deriv_cos_pow`、`II`、`JJ`、**`I_succ`**、`KK`、`I_K`、`K_J`、`II_pos`、`aa`、**`tele`**、`partial_eq`、`aa_zero`、`aa_bound`、**`basel`**（`Σ 1/n² = π²/6`）。行數 32,054 → 32,358 |
+| v1.161 | **Dirichlet 核與 Fejér 核。** **`FejerKernel`** 新模組——`dirichlet`、`sin_sub_sin`、`cos_sub_cos`、**`dirichlet_closed`**、**`fejer_closed`**、**`fejer_nonneg`**、**`integral_dirichlet`**。Fourier 階段完成（Fejér 定理、逐點收斂移至 v2.x）。行數 32,358 → 32,467 |
