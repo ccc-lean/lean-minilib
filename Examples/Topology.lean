@@ -148,4 +148,9 @@ example {α : Type} {T : Minilib.TopSp.TopSpace α} {K : Minilib.Set α} (hK : M
     Minilib.TopSp.IsConnected T K :=
   Minilib.TopSp.path_connected_connected hK
 
+/-- **序列緊緻 ⇒ 完全有界**（v1.164）。 -/
+example {X : Type} [Minilib.TopSp.MetricSp X] {K : Minilib.Set X} (hK : Minilib.TopSp.MetricSp.SeqCompact K) :
+    Minilib.TopSp.MetricSp.TotBdd K :=
+  Minilib.TopSp.MetricSp.seqCompact_totBdd hK
+
 end Examples.Topology
