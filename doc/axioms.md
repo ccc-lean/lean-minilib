@@ -486,6 +486,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 
 **無新增公理**（用到完備性）。
 
+## 11.7.13 Parseval 恆等式（`Minilib/Parseval.lean`）
+
+**無新增公理**（用到完備性）。
+
 ## 11.8 內積空間（`Minilib/InnerProduct.lean`）
 
 **無新增公理**（類別欄位是內積空間的定義）。

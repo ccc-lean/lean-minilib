@@ -135,4 +135,12 @@ example {V : Type} [Minilib.Functional.HilbertVS V] (hC : Minilib.Functional.Nor
     ∃ z, ∀ v, f v = Minilib.Functional.HilbertVS.inner v z :=
   Minilib.Functional.riesz hC hadd hsm hb
 
+/-- **Parseval**（v1.159）。 -/
+example {V : Type} [Minilib.Functional.HilbertVS V] (e : Nat → V)
+    (horth : ∀ i j, Minilib.Functional.HilbertVS.inner (e i) (e j) = if i = j then 1 else 0) (u : V) :
+    Minilib.Functional.NormedVS.Tendsto (Minilib.Functional.psumV (fun i => Minilib.Functional.HilbertVS.inner u (e i)) e) u ↔
+      Minilib.Series.HasSum (fun i => Minilib.Functional.HilbertVS.inner u (e i) * Minilib.Functional.HilbertVS.inner u (e i))
+        (Minilib.Functional.NormedVS.norm u * Minilib.Functional.NormedVS.norm u) :=
+  Minilib.Functional.parseval_iff e horth u
+
 end Examples.Topology

@@ -73,6 +73,7 @@ import Minilib.UniformBound
 import Minilib.OpenMapping
 import Minilib.Hilbert
 import Minilib.Riesz
+import Minilib.Parseval
 import Minilib.Contraction
 import Minilib.EIrrational
 import Minilib.VectorNorm
