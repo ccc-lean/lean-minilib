@@ -137,4 +137,8 @@ example (p : Minilib.Poly Minilib.Complex) (z : Minilib.Complex) :
     Minilib.Complex.HasCDerivAt (fun w => Minilib.Poly.eval p w) z (Minilib.Poly.eval (Minilib.Poly.derivPoly p) z) :=
   Minilib.Complex.hasCDerivAt_eval p z
 
+/-- **`(e^z)' = e^z`**（v1.134）。 -/
+example (z : Minilib.Complex) : Minilib.Complex.HasCDerivAt Minilib.Complex.cexp z (Minilib.Complex.cexp z) :=
+  Minilib.Complex.hasCDerivAt_cexp z
+
 end Examples.Complex

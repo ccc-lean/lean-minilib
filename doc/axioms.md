@@ -308,6 +308,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 **無新增公理。** `cexp z` 直接以 `exp`、`cos`、`sin` 定義（不用複數冪級數）；加法公式來自實指數與三角函數的加法公式，
 `cis` 的唯一性用能量法（`eq_of_deriv_zero`）。
 
+## 8.5.5 複指數全純（`Minilib/CExpDeriv.lean`）
+
+**無新增公理**（用到完備性）。
+
 ## 8.6 圓周率（`Minilib/Pi.lean`）
 
 **用到完備性**（透過中間值定理、均值定理與上確界）：`π/2` 取為 `cos` 的第一個正零點（上確界），不新增公理。
