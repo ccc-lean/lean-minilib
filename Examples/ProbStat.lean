@@ -271,4 +271,10 @@ example {α : Type} {M : Minilib.MeasureTheory.SigmaAlgebra α} (m : Minilib.Mea
       Minilib.MeasureTheory.HasLInt m f J ∧ Minilib.LinearOrderedField.SeqTendsTo I J :=
   Minilib.MeasureTheory.dct m hF hf hg h0 hdom hlim hG
 
+/-- **Lebesgue 積分 = Riemann 積分**（v1.152）。 -/
+example {f : Minilib.Real → Minilib.Real} (hf : Minilib.LinearOrderedField.ContinuousOn f 0 1)
+    (h0 : ∀ x, 0 ≤ x → x ≤ 1 → 0 ≤ f x) :
+    Minilib.MeasureTheory.HasLInt Minilib.MeasureTheory.lebesgue (Minilib.MeasureTheory.res f) (Minilib.Integral.integral f 0 1) :=
+  Minilib.MeasureTheory.lebesgue_eq_riemann hf h0
+
 end Examples.ProbStat

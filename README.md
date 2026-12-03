@@ -41,6 +41,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.LebesgueAdd` | **Lebesgue 積分 (3)：加法性**——`LayerCount`：分層計數恆等式 `Σ μ(Aₖ) = Σ μ{N > j}`；`LebesgueAdd`：上界 `Lₙf + Lₙg ≤ Lₙ₊₁(f + g)`、下界與尾項估計、**`∫(f + g) = ∫f + ∫g`** | 0 |
 | `Minilib.MeasClosure` | **可測函數的封閉性**——二進位格點 `k·2⁻ⁿ − n` 稠密；**和**、差、常數倍、**絕對值**、max、**可數上確界**都可測 | 0 |
 | `Minilib.DCT` | **Lebesgue 積分 (5)：控制收斂定理**——被可積函數控制 ⇒ 可積；**`0 ≤ Fₙ ≤ g`、`g` 可積、`Fₙ → f` ⇒ `∫ Fₙ → ∫ f`**（`sup_{k≥n} \|Fₖ − f\|` 與單調收斂定理） | 0 |
+| `Minilib.LebRiemann` | **Lebesgue 積分 (6)：與 Riemann 積分一致**——`LIntStep`：`∫ c·1_A = c·μ(A)`、階梯函數的積分；`LebRiemann`：`[0, 1]` 上連續 `f ≥ 0` 的 `f·1_{(0,1]}` 可測，且 **`∫ f dλ = ∫₀¹ f(x) dx`**（二進位階梯函數夾擠） | 0 |
 | `Minilib.BorelCantelli` | **測度論 (4)**：**Borel–Cantelli 第一引理** `Σ μ(Aₙ) < ∞` ⇒ `μ(limsup Aₙ) = 0`；尾部級數 | 0 |
 | `Minilib.MeasureExamples` | **測度論 (5)**：**Dirac 測度**、測度的和與非負倍數、**機率測度** `μ(univ) = 1`、`P(Aᶜ) = 1 − P(A)` | 0 |
 | `Minilib.OuterMeasure` | **測度論 (6)**：**外測度**（定義在所有集合上、單調、可數次可加）；非負、有限次可加 | 0 |
@@ -215,6 +216,9 @@ flowchart LR
   MCT --> LebesgueAdd
   LebesgueAdd --> MeasClosure
   MeasClosure --> DCT
+  DCT --> LIntStep
+  LIntStep --> LebRiemann
+  LebesgueMeasure --> LebRiemann
   MeasureCont --> BorelCantelli
   BorelCantelli --> MeasureExamples
   MeasureExamples --> OuterMeasure
