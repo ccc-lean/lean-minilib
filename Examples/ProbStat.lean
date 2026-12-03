@@ -239,4 +239,12 @@ example {α : Type} {M : Minilib.MeasureTheory.SigmaAlgebra α} (m : Minilib.Mea
     Minilib.MeasureTheory.L m n f ≤ Minilib.MeasureTheory.L m (n + 1) f :=
   Minilib.MeasureTheory.L_mono_n m n hf
 
+/-- **單調收斂定理**（v1.148）。 -/
+example {α : Type} {M : Minilib.MeasureTheory.SigmaAlgebra α} (m : Minilib.MeasureTheory.FiniteMeasure M)
+    {F : Nat → α → Minilib.Real} {f : α → Minilib.Real} (hF : ∀ j, Minilib.MeasureTheory.Measurable M (F j))
+    (hmono : ∀ j x, F j x ≤ F (j + 1) x) (hlim : ∀ x, Minilib.LinearOrderedField.SeqTendsTo (fun j => F j x) (f x))
+    {I : Nat → Minilib.Real} (hI : ∀ j, Minilib.MeasureTheory.HasLInt m (F j) (I j)) {C : Minilib.Real} (hC : ∀ j, I j ≤ C) :
+    Minilib.MeasureTheory.Measurable M f ∧ ∃ J, Minilib.MeasureTheory.HasLInt m f J ∧ Minilib.LinearOrderedField.SeqTendsTo I J :=
+  Minilib.MeasureTheory.mct m hF hmono hlim hI hC
+
 end Examples.ProbStat

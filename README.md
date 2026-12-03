@@ -37,6 +37,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Measure` | **測度論 (2)**：**有限測度**（可數可加）；有限可加、單調、`μ(B \ A) = μB − μA`、次可加 | 0 |
 | `Minilib.MeasureCont` | **測度論 (3)**：**測度的連續性**（遞增列由下、遞減列由上）、**可數次可加** `μ(⋃ Aₙ) ≤ Σ μ(Aₙ)` | 0 |
 | `Minilib.LebesgueInt` | **Lebesgue 積分 (1)：可測函數與分層和**——`Measurable`（`{f > c}` 可測）、分層和 `Lₙ f = Σ_{k<4ⁿ} 2⁻ⁿ μ{f > (k+1)2⁻ⁿ}` 對 `n` 遞增、對 `f` 遞增；非負可測函數的積分 `HasLInt`（`Lₙ f → I`） | 0 |
+| `Minilib.MCT` | **Lebesgue 積分 (2)：單調收斂定理**——積分唯一、單調；`Fⱼ ↑ f` ⇒ `{f > c} = ⋃ {Fⱼ > c}`；**`0 ≤ Fⱼ ↑ f`、`∫ Fⱼ` 有界 ⇒ `∫ Fⱼ → ∫ f`** | 0 |
 | `Minilib.BorelCantelli` | **測度論 (4)**：**Borel–Cantelli 第一引理** `Σ μ(Aₙ) < ∞` ⇒ `μ(limsup Aₙ) = 0`；尾部級數 | 0 |
 | `Minilib.MeasureExamples` | **測度論 (5)**：**Dirac 測度**、測度的和與非負倍數、**機率測度** `μ(univ) = 1`、`P(Aᶜ) = 1 − P(A)` | 0 |
 | `Minilib.OuterMeasure` | **測度論 (6)**：**外測度**（定義在所有集合上、單調、可數次可加）；非負、有限次可加 | 0 |
@@ -205,6 +206,7 @@ flowchart LR
   SigmaAlgebra --> Measure
   Measure --> MeasureCont
   MeasureCont --> LebesgueInt
+  LebesgueInt --> MCT
   MeasureCont --> BorelCantelli
   BorelCantelli --> MeasureExamples
   MeasureExamples --> OuterMeasure
