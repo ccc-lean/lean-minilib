@@ -69,6 +69,7 @@ import Minilib.BanachFixed
 import Minilib.BanachSeries
 import Minilib.BoundedOps
 import Minilib.Baire
+import Minilib.UniformBound
 import Minilib.Contraction
 import Minilib.EIrrational
 import Minilib.VectorNorm

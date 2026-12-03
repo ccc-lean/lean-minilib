@@ -470,6 +470,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 
 **無新增公理**（用到完備性）。
 
+## 11.7.9 一致有界原理（`Minilib/UniformBound.lean`）
+
+**無新增公理**（用到完備性）。
+
 ## 11.8 內積空間（`Minilib/InnerProduct.lean`）
 
 **無新增公理**（類別欄位是內積空間的定義）。

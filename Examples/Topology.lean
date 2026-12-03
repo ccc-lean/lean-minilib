@@ -103,4 +103,12 @@ example {V : Type} [Minilib.Functional.NormedVS V] (hC : Minilib.Functional.Norm
     ∃ n, Minilib.Functional.HasBall (F n) :=
   Minilib.Functional.baire hC hF hcov
 
+/-- **一致有界原理**（v1.155）。 -/
+example {V W : Type} [Minilib.Functional.NormedVS V] [Minilib.Functional.NormedVS W]
+    (hC : Minilib.Functional.NormedVS.Complete V) {ι : Type} {T : ι → V → W} {C : ι → Minilib.Real}
+    (hT : ∀ i, Minilib.Functional.NormedVS.BoundedLinear (T i) (C i))
+    (hpt : ∀ v, ∃ M, ∀ i, Minilib.Functional.NormedVS.norm (T i v) ≤ M) :
+    ∃ K, ∀ i v, Minilib.Functional.NormedVS.norm (T i v) ≤ K * Minilib.Functional.NormedVS.norm v :=
+  Minilib.Functional.uniform_boundedness hC hT hpt
+
 end Examples.Topology

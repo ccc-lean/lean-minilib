@@ -261,3 +261,4 @@
 | v1.152 | **Lebesgue 積分 (6)：與 Riemann 積分一致。** **`LIntStep`** 新模組——`indC`、`meas_indC`、**`hasLInt_indC`**（`∫ c·1_A = cμ(A)`）、`stepF`、`hasLInt_zero`、**`hasLInt_step`**。**`LebRiemann`** 新模組——`res`、`dI`、`dI_cover`、`dI_disj`、**`meas_res`**、`riemann_split`、`lebesgue_dI`、`Near`、`exists_near`、`lower_pt`、`upper_pt`、`riemann_bounds`、**`lebesgue_eq_riemann`**。Lebesgue 階段（v1.147–v1.152）完成。行數 30,565 → 30,869 |
 | v1.153 | **泛函分析 (4)：有界線性算子空間。** **`BoundedOps`** 新模組——`tendsto_add`、`tendsto_smul`、`norm_le_of_tendsto`、**`bl_complete`**、`IsBound`、**`opNorm`**、`opNorm_le`、`opNorm_nonneg`、**`bound_opNorm`**、**`opNorm_add`**。行數 30,869 → 31,049 |
 | v1.154 | **泛函分析 (5)：Baire 範疇定理。** **`Baire`** 新模組——`SeqClosed`、`HasBall`、`inv_succ_small`、`open_compl`、**`avoid_ball`**、`pow2R`、`baireSeq`、**`baire`**。行數 31,049 → 31,244 |
+| v1.155 | **泛函分析 (6)：一致有界原理。** **`UniformBound`** 新模組——`add_sub_cancel''`、`level_closed`、**`uniform_boundedness`**（Banach–Steinhaus）。行數 31,244 → 31,363 |
