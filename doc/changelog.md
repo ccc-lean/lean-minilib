@@ -262,3 +262,4 @@
 | v1.153 | **泛函分析 (4)：有界線性算子空間。** **`BoundedOps`** 新模組——`tendsto_add`、`tendsto_smul`、`norm_le_of_tendsto`、**`bl_complete`**、`IsBound`、**`opNorm`**、`opNorm_le`、`opNorm_nonneg`、**`bound_opNorm`**、**`opNorm_add`**。行數 30,869 → 31,049 |
 | v1.154 | **泛函分析 (5)：Baire 範疇定理。** **`Baire`** 新模組——`SeqClosed`、`HasBall`、`inv_succ_small`、`open_compl`、**`avoid_ball`**、`pow2R`、`baireSeq`、**`baire`**。行數 31,049 → 31,244 |
 | v1.155 | **泛函分析 (6)：一致有界原理。** **`UniformBound`** 新模組——`add_sub_cancel''`、`level_closed`、**`uniform_boundedness`**（Banach–Steinhaus）。行數 31,244 → 31,363 |
+| v1.156 | **泛函分析 (7)：開映射定理。** **`OpenMapping`** 新模組——`Approx`、`approx_closed`、`sub4`、`approx_center`、**`approx_all`**、`geom_inv2`、`norm_vsum_le`、**`open_mapping`**、**`bounded_inverse`**。泛函分析階段（v1.153–v1.156）完成；閉圖像定理移至 v2.x。行數 31,363 → 31,622 |

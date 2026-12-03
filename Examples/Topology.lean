@@ -111,4 +111,11 @@ example {V W : Type} [Minilib.Functional.NormedVS V] [Minilib.Functional.NormedV
     ∃ K, ∀ i v, Minilib.Functional.NormedVS.norm (T i v) ≤ K * Minilib.Functional.NormedVS.norm v :=
   Minilib.Functional.uniform_boundedness hC hT hpt
 
+/-- **開映射定理**（v1.156）。 -/
+example {V W : Type} [Minilib.Functional.NormedVS V] [Minilib.Functional.NormedVS W]
+    (hV : Minilib.Functional.NormedVS.Complete V) (hW : Minilib.Functional.NormedVS.Complete W) {T : V → W} {C : Minilib.Real}
+    (hT : Minilib.Functional.NormedVS.BoundedLinear T C) (hsurj : ∀ w, ∃ v, T v = w) :
+    ∃ K, ∀ w, ∃ v, T v = w ∧ Minilib.Functional.NormedVS.norm v ≤ K * Minilib.Functional.NormedVS.norm w :=
+  Minilib.Functional.open_mapping hV hW hT hsurj
+
 end Examples.Topology
