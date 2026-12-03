@@ -49,6 +49,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.BernoulliProc` | **機率 (1)**：**Bernoulli 過程**（`Aₙ` 與由前 `n` 個決定的事件獨立）、成功數 `Sₙ`，**`P(Sₙ = k) = C(n, k) pᵏ(1 − p)ⁿ⁻ᵏ`** | 0 |
 | `Minilib.BernoulliMoments` | **機率 (2)**：二項分布的離散期望、遞迴 `E g(Sₙ₊₁) = E((1−p)g(Sₙ) + p g(Sₙ+1))`；均值、變異數 `np(1 − p)`、**四階中心動差 `≤ 3n²`** | 0 |
 | `Minilib.RandomWalk` | **隨機過程 (1)：簡單隨機漫步**——**離散 Itô 公式** `2 Σ Sₖ Xₖ = Sₙ² − n`、**鞅性質**（增量在過去事件上平均為 0）、`E Sₙ² = n` | 0 |
+| `Minilib.WalkMartingale` | **隨機過程 (2)：鞅變換與 `Sₙ² − n`**——可預測的 `g(Sₙ)·Xₙ` 在過去事件上平均為 0（離散隨機積分是鞅）、**`Sₙ² − n` 是鞅** | 0 |
 | `Minilib.BernoulliMarkov` | **機率 (3)**：由成功數決定的事件可測且 `P(c(Sₙ)) = Σ [c k] P(Sₙ = k)`；**四階 Markov 不等式** `t⁴ P(\|Sₙ − np\| ≥ t) ≤ 3n²` | 0 |
 | `Minilib.StrongLLN` | **機率 (4)**：**強大數法則**（Bernoulli）——存在零測集 `N`，`x ∉ N` ⇒ `Sₙ(x)/n → p`（四階 Markov＋Borel–Cantelli） | 0 |
 | `Minilib.Function` | 單射、滿射、雙射、合成、反函數、與 `image`／`preimage` 的關係、**Cantor 定理** | 0 |
@@ -204,6 +205,7 @@ flowchart LR
   Binomial --> BernoulliProc
   BernoulliProc --> BernoulliMoments
   BernoulliMoments --> RandomWalk
+  RandomWalk --> WalkMartingale
   BernoulliMoments --> BernoulliMarkov
   BernoulliMarkov --> StrongLLN
   BorelCantelli --> StrongLLN

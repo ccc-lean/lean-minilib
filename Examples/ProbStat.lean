@@ -220,4 +220,11 @@ example {α : Type} {M : Minilib.MeasureTheory.SigmaAlgebra α} {m : Minilib.Mea
     (1 + 1) * Minilib.Series.partialSum (fun k => B.S k x * B.X k x) n = B.S n x * B.S n x - Minilib.natCast n :=
   B.discrete_ito x n
 
+/-- **`Sₙ² − n` 是鞅**（v1.135）。 -/
+example {α : Type} {M : Minilib.MeasureTheory.SigmaAlgebra α} {m : Minilib.MeasureTheory.FiniteMeasure M}
+    (B : Minilib.MeasureTheory.BernoulliProc m) (hp : B.p + B.p = 1) (n : Nat) {E : Minilib.Set α} (hE : M.meas E)
+    (hd : Minilib.MeasureTheory.Determined B.A n E) :
+    B.incr E n (fun k => (1 + 1) * ((1 + 1) * Minilib.natCast k - Minilib.natCast n)) = 0 :=
+  B.sq_martingale hp n hE hd
+
 end Examples.ProbStat

@@ -241,3 +241,4 @@
 | v1.132 | **Fourier 分析 (3)：Riemann–Lebesgue 引理。** **`RiemannLebesgue`** 新模組——`abs_mul_cos_le`、`deriv_v`、`rl_lin`、**`rl_bound`**（分部積分估計）、**`riemann_lebesgue`**。行數 25,549 → 25,664 |
 | v1.133 | **複變函數 (3)：複導數的運算法則。** **`ComplexRules`** 新模組——`of_bound`、`cderiv_lip`、`abs_add3`、**`hasCDerivAt_add`**、**`hasCDerivAt_mul`**、`hasCDerivAt_const_mul`、**`hasCDerivAt_comp`**、**`hasCDerivAt_eval`**（多項式全純）。行數 25,664 → 25,824 |
 | v1.134 | **複變函數 (4)：`exp` 全純。** **`CExpDeriv`** 新模組——`cexp_lin`、`cexp_small`（`\|e^h − 1 − h\| ≤ 6ε\|h\|`）、**`hasCDerivAt_cexp`**、`half`、`ccos`、`csin`、`hasCDerivAt_cexp_mul`、**`hasCDerivAt_ccos`**、**`hasCDerivAt_csin`**、**`csin_sq_add_ccos_sq`**。行數 25,824 → 26,006 |
+| v1.135 | **隨機過程 (2)：鞅變換。** **`WalkMartingale`** 新模組——`determined_inter`、`incr`（在事件上對 `g(cnt)·Xₙ` 的分格和）、**`transform_martingale`**、`S_of_cnt`、`M_step`（`Mₙ₊₁ − Mₙ = 2SₙXₙ`）、**`sq_martingale`**、`ito_sum_martingale`。行數 26,006 → 26,088 |
