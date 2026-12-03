@@ -254,6 +254,14 @@ theorem open_mapping (hV : Complete V) (hW : Complete W) {T : V → W} {C : Real
   rw [norm_sub_comm, norm_sub_zero'] at this
   grind
 
+/-- **有界逆定理**：有界線性雙射的逆有界。 -/
+theorem bounded_inverse (hV : Complete V) (hW : Complete W) {T : V → W} {C : Real} (hT : BoundedLinear T C)
+    (hsurj : ∀ w, ∃ v, T v = w) (hinj : ∀ u v, T u = T v → u = v) : ∃ K, ∀ v, norm v ≤ K * norm (T v) := by
+  obtain ⟨K, hK⟩ := open_mapping hV hW hT hsurj
+  refine ⟨K, fun v => ?_⟩
+  obtain ⟨v', hv', hb⟩ := hK (T v)
+  rw [← hinj v' v hv']; exact hb
+
 end Functional
 
 end Minilib

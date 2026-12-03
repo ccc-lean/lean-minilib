@@ -84,7 +84,7 @@
 | 71 | [`Minilib.BoundedOps`](../Minilib/BoundedOps.lean) | 14 |
 | 72 | [`Minilib.Baire`](../Minilib/Baire.lean) | 10 |
 | 73 | [`Minilib.UniformBound`](../Minilib/UniformBound.lean) | 3 |
-| 74 | [`Minilib.OpenMapping`](../Minilib/OpenMapping.lean) | 23 |
+| 74 | [`Minilib.OpenMapping`](../Minilib/OpenMapping.lean) | 24 |
 | 75 | [`Minilib.Contraction`](../Minilib/Contraction.lean) | 7 |
 | 76 | [`Minilib.EIrrational`](../Minilib/EIrrational.lean) | 11 |
 | 77 | [`Minilib.VectorNorm`](../Minilib/VectorNorm.lean) | 8 |
@@ -202,7 +202,7 @@
 | 189 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
 | 190 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
 
-統計：定理 2233、定義 380、類別 10、結構 8、實例 42、公理 4。
+統計：定理 2234、定義 380、類別 10、結構 8、實例 42、公理 4。
 
 ---
 
@@ -2541,6 +2541,7 @@
 | `Functional.add_sub_assoc'` | 定理 |  |
 | `Functional.sub_sub_self'` | 定理 |  |
 | **`Functional.open_mapping`** | 定理 | **開映射定理**（定量形式）。 |
+| **`Functional.bounded_inverse`** | 定理 | **有界逆定理**：有界線性雙射的逆有界。 |
 
 ---
 
