@@ -122,6 +122,7 @@ import Minilib.CauchyRect
 import Minilib.ProbStat
 import Minilib.Complex
 import Minilib.ComplexDeriv
+import Minilib.ComplexRules
 import Minilib.CExp
 import Minilib.Pi
 import Minilib.Polar

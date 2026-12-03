@@ -132,4 +132,9 @@ example (f : Complex → Complex) (z f' : Complex) (hf : Minilib.Complex.HasCDer
     Minilib.LinearOrderedField.HasDerivAt (fun s => (f ⟨z.re, s⟩).im) z.im f'.re :=
   Minilib.Complex.cauchy_riemann hf
 
+/-- **多項式全純**（v1.133）。 -/
+example (p : Minilib.Poly Minilib.Complex) (z : Minilib.Complex) :
+    Minilib.Complex.HasCDerivAt (fun w => Minilib.Poly.eval p w) z (Minilib.Poly.eval (Minilib.Poly.derivPoly p) z) :=
+  Minilib.Complex.hasCDerivAt_eval p z
+
 end Examples.Complex

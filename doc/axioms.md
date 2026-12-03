@@ -299,6 +299,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 
 **無新增公理**（用到完備性：平方根）。
 
+## 8.2 複導數的運算法則（`Minilib/ComplexRules.lean`）
+
+**無新增公理**（用到完備性：平方根）。
+
 ## 8.5 複數指數（`Minilib/CExp.lean`）
 
 **無新增公理。** `cexp z` 直接以 `exp`、`cos`、`sin` 定義（不用複數冪級數）；加法公式來自實指數與三角函數的加法公式，
