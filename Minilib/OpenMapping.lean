@@ -260,7 +260,7 @@ theorem bounded_inverse (hV : Complete V) (hW : Complete W) {T : V → W} {C : R
   obtain ⟨K, hK⟩ := open_mapping hV hW hT hsurj
   refine ⟨K, fun v => ?_⟩
   obtain ⟨v', hv', hb⟩ := hK (T v)
-  rw [← hinj v' v hv']; exact hb
+  have e := hinj v' v hv'; rw [e] at hb; exact hb
 
 end Functional
 
