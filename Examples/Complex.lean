@@ -154,4 +154,9 @@ example {f : Minilib.Complex → Minilib.Complex} (hf : Minilib.Complex.CCont f)
       + Minilib.Complex.tri f (Minilib.Complex.mid b c) (Minilib.Complex.mid c a) (Minilib.Complex.mid a b) :=
   Minilib.Complex.tri_subdiv hf a b c
 
+/-- **Goursat 定理**（v1.138）。 -/
+example {f f' : Minilib.Complex → Minilib.Complex} (hd : ∀ z, Minilib.Complex.HasCDerivAt f z (f' z))
+    (T : Minilib.Complex.Tri) : Minilib.Complex.triOf f T = 0 :=
+  Minilib.Complex.goursat hd T
+
 end Examples.Complex

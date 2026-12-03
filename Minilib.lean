@@ -127,6 +127,8 @@ import Minilib.ComplexRules
 import Minilib.CExpDeriv
 import Minilib.PathIntegral
 import Minilib.SegIntAlg
+import Minilib.GoursatPrep
+import Minilib.Goursat
 import Minilib.CExp
 import Minilib.Pi
 import Minilib.Polar
