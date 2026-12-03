@@ -172,4 +172,9 @@ example {f f' : Minilib.Complex → Minilib.Complex} (hd : ∀ z, Minilib.Comple
       = Minilib.Complex.ofReal (Minilib.Trig.pi + Minilib.Trig.pi) * Minilib.Complex.I * f a :=
   Minilib.Complex.circInt_cauchy_center hd a hr
 
+/-- **Liouville 定理**（v1.141）。 -/
+example {f f' : Minilib.Complex → Minilib.Complex} (hd : ∀ z, Minilib.Complex.HasCDerivAt f z (f' z))
+    {M : Minilib.Real} (hM : ∀ z, Minilib.Complex.abs (f z) ≤ M) (z w : Minilib.Complex) : f z = f w :=
+  Minilib.Complex.liouville hd hM z w
+
 end Examples.Complex

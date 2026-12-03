@@ -176,6 +176,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Goursat` | **複變函數 (7)：Goursat 定理**——整函數（處處複可微，不假設導數連續）沿任何三角形的積分為 0；四分、套疊三角形、頂點收斂（完備性）、ML 估計。準備在 `GoursatPrep`（線性函數積分為 0、周長減半、套疊序列） | 0 |
 | `Minilib.CPrimitive` | **複變函數 (8)：例外點版 Goursat 與原函數**——`GoursatVertex`：凸包、避開例外點的 Goursat、外積下界、共線情形、**例外頂點的三角形積分為 0**；`CPrimitive`：`G(z) = ∫_{[e,z]} g` 滿足 **`G' = g`**、閉折線上的 Cauchy 定理 | 0 |
 | `Minilib.CMeanValue` | **複變函數 (9)：圓周積分與均值性質**——`CircleInt`：曲線導數與鏈鎖律、圓周積分 `∮_{\|z−a\|=r}`、有原函數 ⇒ `∮ = 0`、`(1/z)' = −1/z²`、`∮ dz/(z − a) = 2πi`；`CMeanValue`：**均值性質** `∫₀^{2π} f(a + re^{it}) dt = 2πf(a)`、**圓心的 Cauchy 積分公式** | 0 |
+| `Minilib.Liouville` | **複變函數 (10)：Cauchy 積分公式與 Liouville 定理**——圓周積分的線性與 ML 估計、`∮ dz/(z − w) = 2πi`（`\|w − a\| < R`）、**Cauchy 積分公式** `∮ f(z)/(z − w) dz = 2πi f(w)`、**Liouville**（有界整函數是常數）、**代數基本定理的第二個證明** | 0 |
 | `Minilib.CExp` | 複數指數 `cexp`：**加法公式** `e^{z+w} = e^z e^w`、**Euler 公式** `e^{iy} = cos y + i sin y`、`\|e^{iy}\| = 1`、`\|e^z\| = e^{Re z}`、**De Moivre**、`cis` 是 `z' = iz`、`z(0) = 1` 的唯一解 | 0 |
 | `Minilib.Pi` | **圓周率 `π`**（`cos` 的第一個正零點的兩倍）、`sin (π/2) = 1`、`cos π = −1`、週期 `2π`、**Euler 恆等式** `e^{iπ} + 1 = 0` | 0 |
 | `Minilib.Polar` | `cos (−x) = cos x`、`[0, π]` 上 `sin ≥ 0`、**單位複數都是 `cis θ`**、**極座標** `z = \|z\| cis θ`（`0 ≤ θ < 2π`） | 0 |
@@ -392,6 +393,8 @@ flowchart LR
   GoursatVertex --> CPrimitive
   CPrimitive --> CircleInt
   CircleInt --> CMeanValue
+  CMeanValue --> Liouville
+  FTA --> Liouville
   Polynomial --> Complex
   Complex --> CExp
   Trig --> CExp
