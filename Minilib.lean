@@ -134,6 +134,7 @@ import Minilib.CPrimitive
 import Minilib.CircleInt
 import Minilib.CMeanValue
 import Minilib.Liouville
+import Minilib.MaxModulus
 import Minilib.CExp
 import Minilib.Pi
 import Minilib.Polar

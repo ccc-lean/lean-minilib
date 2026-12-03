@@ -177,4 +177,11 @@ example {f f' : Minilib.Complex → Minilib.Complex} (hd : ∀ z, Minilib.Comple
     {M : Minilib.Real} (hM : ∀ z, Minilib.Complex.abs (f z) ≤ M) (z w : Minilib.Complex) : f z = f w :=
   Minilib.Complex.liouville hd hM z w
 
+/-- **最大模原理**（v1.142）。 -/
+example {f f' : Minilib.Complex → Minilib.Complex} (hd : ∀ z, Minilib.Complex.HasCDerivAt f z (f' z))
+    (a : Minilib.Complex) {R : Minilib.Real}
+    (hmax : ∀ z, Minilib.Complex.abs (z - a) ≤ R → Minilib.Complex.abs (f z) ≤ Minilib.Complex.abs (f a)) :
+    ∀ z, Minilib.Complex.abs (z - a) ≤ R → f z = f a :=
+  Minilib.Complex.max_modulus hd a hmax
+
 end Examples.Complex
