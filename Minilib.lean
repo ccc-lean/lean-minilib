@@ -64,6 +64,7 @@ import Minilib.CompactInterval
 import Minilib.Connected
 import Minilib.ProdTop
 import Minilib.MetricCompact
+import Minilib.UrysohnMetric
 import Minilib.NormedSpace
 import Minilib.InnerProduct
 import Minilib.BestApprox

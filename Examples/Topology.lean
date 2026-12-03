@@ -153,4 +153,11 @@ example {X : Type} [Minilib.TopSp.MetricSp X] {K : Minilib.Set X} (hK : Minilib.
     Minilib.TopSp.MetricSp.TotBdd K :=
   Minilib.TopSp.MetricSp.seqCompact_totBdd hK
 
+/-- **Urysohn 引理**（v1.165）。 -/
+example {X : Type} [Minilib.TopSp.MetricSp X] {A B : Minilib.Set X} (hA : ∃ a, a ∈ A) (hB : ∃ b, b ∈ B)
+    (hAc : Minilib.TopSp.MetricSp.ClosedM A) (hBc : Minilib.TopSp.MetricSp.ClosedM B) (hdisj : ∀ x, x ∈ A → x ∈ B → False) :
+    ∃ f : X → Minilib.Real, Minilib.TopSp.MetricSp.ContM f ∧ (∀ x, 0 ≤ f x ∧ f x ≤ 1) ∧ (∀ x, x ∈ A → f x = 0) ∧
+      (∀ x, x ∈ B → f x = 1) :=
+  Minilib.TopSp.MetricSp.urysohn hA hB hAc hBc hdisj
+
 end Examples.Topology

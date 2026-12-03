@@ -270,3 +270,4 @@
 | v1.161 | **Dirichlet 核與 Fejér 核。** **`FejerKernel`** 新模組——`dirichlet`、`sin_sub_sin`、`cos_sub_cos`、**`dirichlet_closed`**、**`fejer_closed`**、**`fejer_nonneg`**、**`integral_dirichlet`**。Fourier 階段完成（Fejér 定理、逐點收斂移至 v2.x）。行數 32,358 → 32,467 |
 | v1.163 | **一般拓樸 (4)：乘積、商、道路連通。** **`ProdTop`** 新模組——**`prodTop`**、`continuous_fst`、`continuous_snd`、**`continuous_pair`**、**`quotTop`**、`continuous_quot`、**`quot_universal`**、`PathConnected`、**`path_connected_connected`**。行數 32,467 → 32,562 |
 | v1.164 | **一般拓樸 (5)：序列緊緻。** **`MetricCompact`** 新模組——**`MetricSp`**、`Conv`、`CauchyM`、`SeqCompact`、`TotBdd`、`phi_ge`、**`seqCompact_totBdd`**、**`seqCompact_complete`**。行數 32,562 → 32,688 |
+| v1.165 | **一般拓樸 (6)：Urysohn 引理。** **`UrysohnMetric`** 新模組——`ClosedM`、`ContM`、**`distSet`**、`distSet_lip`、`mem_of_distSet_zero`、`quot_bound`、**`urysohn`**。行數 32,688 → 32,880 |
