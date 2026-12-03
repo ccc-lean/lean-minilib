@@ -266,3 +266,4 @@
 | v1.157 | **Hilbert 空間 (3)：最近點。** **`Hilbert`** 新模組——**`HilbertVS`**、`inner_sub_left`、**`parallelogram`**、`add_sub_sub`、`norm_sub_sub_swap`、**`closest_point`**。行數 31,630 → 31,792 |
 | v1.158 | **Hilbert 空間 (4)：正交投影與 Riesz 表示。** **`Riesz`** 新模組——`Subsp`、`inner_sub_smul`、**`proj_orth'`**、**`projection`**、**`riesz`**。行數 31,792 → 31,925 |
 | v1.159 | **Hilbert 空間 (5)：Parseval。** **`Parseval`** 新模組——`psumV`、`inner_psumV_right`、`kron_sum`、**`dist_sq_partial`**、`bessel_h`、**`parseval_iff`**。行數 31,925 → 32,054 |
+| v1.160 | **Basel 問題。** **`Basel`** 新模組——`deriv_cos_pow`、`II`、`JJ`、**`I_succ`**、`KK`、`I_K`、`K_J`、`II_pos`、`aa`、**`tele`**、`partial_eq`、`aa_zero`、`aa_bound`、**`basel`**（`Σ 1/n² = π²/6`）。行數 32,054 → 32,358 |

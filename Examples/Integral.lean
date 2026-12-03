@@ -151,4 +151,9 @@ example {Fn : Nat → Minilib.Real → Minilib.Real} {f : Minilib.Real → Minil
     Minilib.LinearOrderedField.SeqTendsTo (fun n => Minilib.Integral.integral (Fn n) a b) (Minilib.Integral.integral f a b) :=
   Minilib.RealAnalysis.integral_unif hab hc hf hU
 
+/-- **Basel 問題**（v1.160）：`Σ 1/n² = π²/6`。 -/
+example : Minilib.Series.HasSum (fun k => Minilib.Field.inv (Minilib.natCast (k + 1) * Minilib.natCast (k + 1)))
+    (Minilib.Trig.pi * Minilib.Trig.pi * Minilib.Field.inv (1 + 1 + 1 + 1 + 1 + 1)) :=
+  Minilib.FTC.basel
+
 end Examples.Integral
