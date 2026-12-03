@@ -255,3 +255,4 @@
 | v1.146 | **實數的反函數定理。** **`InverseFun`** 新模組——**`inverse_function`**（存在、`f(g y) = y`、`g(f x) = x`、內點連續、`g'(f x) = 1/f'(x)`）。實分析階段（v1.143–v1.146）完成。行數 29,165 → 29,269 |
 | v1.147 | **Lebesgue 積分 (1)：分層和。** **`LebesgueInt`** 新模組——`Measurable`、`above`、`p2`、`dy`、**`L`**（分層和）、`partialSum_pairs`、**`L_mono_n`**、**`L_mono_f`**、**`HasLInt`**、`hasLInt_of_bdd`、`L_le_int`、`dy_tendsTo`。行數 29,269 → 29,482 |
 | v1.148 | **Lebesgue 積分 (2)：單調收斂定理。** **`MCT`** 新模組——`hasLInt_unique`、**`hasLInt_mono`**、`partialSum_tendsTo`、`above_iUnion`、**`mct`**。行數 29,482 → 29,567 |
+| v1.149 | **Lebesgue 積分 (3)：加法性。** **`LayerCount`** 新模組——`cnt`、`gtS`、`eqS`、`gtS_meas`、`partition_sum`、**`layer_count`**（分層計數恆等式）。**`LebesgueAdd`** 新模組——`lev`、`lev_spec`、`cnt_above`、`markov_L`、`pair_le`、`L_double`、**`L_tail`**、`famA`、**`add_upper`**、**`add_lower`**、`lim_le_lim`、**`hasLInt_add`**。行數 29,711 → 30,109 |

@@ -247,4 +247,12 @@ example {α : Type} {M : Minilib.MeasureTheory.SigmaAlgebra α} (m : Minilib.Mea
     Minilib.MeasureTheory.Measurable M f ∧ ∃ J, Minilib.MeasureTheory.HasLInt m f J ∧ Minilib.LinearOrderedField.SeqTendsTo I J :=
   Minilib.MeasureTheory.mct m hF hmono hlim hI hC
 
+/-- **Lebesgue 積分的加法性**（v1.149）。 -/
+example {α : Type} {M : Minilib.MeasureTheory.SigmaAlgebra α} (m : Minilib.MeasureTheory.FiniteMeasure M)
+    {f g : α → Minilib.Real} (hf : Minilib.MeasureTheory.Measurable M f) (hg : Minilib.MeasureTheory.Measurable M g)
+    (hfg : Minilib.MeasureTheory.Measurable M (fun x => f x + g x)) (h0f : ∀ x, 0 ≤ f x) (h0g : ∀ x, 0 ≤ g x)
+    {I J : Minilib.Real} (hI : Minilib.MeasureTheory.HasLInt m f I) (hJ : Minilib.MeasureTheory.HasLInt m g J) :
+    Minilib.MeasureTheory.HasLInt m (fun x => f x + g x) (I + J) :=
+  Minilib.MeasureTheory.hasLInt_add m hf hg hfg h0f h0g hI hJ
+
 end Examples.ProbStat
