@@ -165,4 +165,11 @@ example {g g' : Minilib.Complex → Minilib.Complex} {e : Minilib.Complex} (hc :
     Minilib.Complex.HasCDerivAt (fun w => Minilib.Complex.segInt g e w) z (g z) :=
   Minilib.Complex.hasCDerivAt_prim hc hd z
 
+/-- **圓心的 Cauchy 積分公式**（v1.140）。 -/
+example {f f' : Minilib.Complex → Minilib.Complex} (hd : ∀ z, Minilib.Complex.HasCDerivAt f z (f' z))
+    (a : Minilib.Complex) {r : Minilib.Real} (hr : r ≠ 0) :
+    Minilib.Complex.circInt (fun z => f z * Minilib.Field.inv (z - a)) a r
+      = Minilib.Complex.ofReal (Minilib.Trig.pi + Minilib.Trig.pi) * Minilib.Complex.I * f a :=
+  Minilib.Complex.circInt_cauchy_center hd a hr
+
 end Examples.Complex

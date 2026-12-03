@@ -147,42 +147,44 @@
 | 134 | [`Minilib.Goursat`](../Minilib/Goursat.lean) | 9 |
 | 135 | [`Minilib.GoursatVertex`](../Minilib/GoursatVertex.lean) | 27 |
 | 136 | [`Minilib.CPrimitive`](../Minilib/CPrimitive.lean) | 6 |
-| 137 | [`Minilib.CExp`](../Minilib/CExp.lean) | 22 |
-| 138 | [`Minilib.Pi`](../Minilib/Pi.lean) | 24 |
-| 139 | [`Minilib.Polar`](../Minilib/Polar.lean) | 4 |
-| 140 | [`Minilib.RootsOfUnity`](../Minilib/RootsOfUnity.lean) | 6 |
-| 141 | [`Minilib.RootsSum`](../Minilib/RootsSum.lean) | 3 |
-| 142 | [`Minilib.TrigIneq`](../Minilib/TrigIneq.lean) | 8 |
-| 143 | [`Minilib.PiBounds`](../Minilib/PiBounds.lean) | 9 |
-| 144 | [`Minilib.SinLimit`](../Minilib/SinLimit.lean) | 2 |
-| 145 | [`Minilib.Jordan`](../Minilib/Jordan.lean) | 2 |
-| 146 | [`Minilib.ExpIneq`](../Minilib/ExpIneq.lean) | 3 |
-| 147 | [`Minilib.AMGM`](../Minilib/AMGM.lean) | 6 |
-| 148 | [`Minilib.WeightedAMGM`](../Minilib/WeightedAMGM.lean) | 1 |
-| 149 | [`Minilib.ExpGrowth`](../Minilib/ExpGrowth.lean) | 4 |
-| 150 | [`Minilib.ExpPowBound`](../Minilib/ExpPowBound.lean) | 4 |
-| 151 | [`Minilib.ELimit`](../Minilib/ELimit.lean) | 3 |
-| 152 | [`Minilib.LogGrowth`](../Minilib/LogGrowth.lean) | 1 |
-| 153 | [`Minilib.EulerGamma`](../Minilib/EulerGamma.lean) | 5 |
-| 154 | [`Minilib.LogBounds`](../Minilib/LogBounds.lean) | 5 |
-| 155 | [`Minilib.StirlingSeq`](../Minilib/StirlingSeq.lean) | 5 |
-| 156 | [`Minilib.Stirling`](../Minilib/Stirling.lean) | 10 |
-| 157 | [`Minilib.LogTaylor`](../Minilib/LogTaylor.lean) | 4 |
-| 158 | [`Minilib.BinomLog`](../Minilib/BinomLog.lean) | 4 |
-| 159 | [`Minilib.LocalLimit`](../Minilib/LocalLimit.lean) | 11 |
-| 160 | [`Minilib.CLTPrep`](../Minilib/CLTPrep.lean) | 10 |
-| 161 | [`Minilib.CLT`](../Minilib/CLT.lean) | 12 |
-| 162 | [`Minilib.EBounds`](../Minilib/EBounds.lean) | 2 |
-| 163 | [`Minilib.FactUpper`](../Minilib/FactUpper.lean) | 3 |
-| 164 | [`Minilib.ExpLimit`](../Minilib/ExpLimit.lean) | 3 |
-| 165 | [`Minilib.Rpow`](../Minilib/Rpow.lean) | 12 |
-| 166 | [`Minilib.Young`](../Minilib/Young.lean) | 2 |
-| 167 | [`Minilib.Holder`](../Minilib/Holder.lean) | 3 |
-| 168 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
-| 169 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
-| 170 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
+| 137 | [`Minilib.CircleInt`](../Minilib/CircleInt.lean) | 24 |
+| 138 | [`Minilib.CMeanValue`](../Minilib/CMeanValue.lean) | 10 |
+| 139 | [`Minilib.CExp`](../Minilib/CExp.lean) | 22 |
+| 140 | [`Minilib.Pi`](../Minilib/Pi.lean) | 24 |
+| 141 | [`Minilib.Polar`](../Minilib/Polar.lean) | 4 |
+| 142 | [`Minilib.RootsOfUnity`](../Minilib/RootsOfUnity.lean) | 6 |
+| 143 | [`Minilib.RootsSum`](../Minilib/RootsSum.lean) | 3 |
+| 144 | [`Minilib.TrigIneq`](../Minilib/TrigIneq.lean) | 8 |
+| 145 | [`Minilib.PiBounds`](../Minilib/PiBounds.lean) | 9 |
+| 146 | [`Minilib.SinLimit`](../Minilib/SinLimit.lean) | 2 |
+| 147 | [`Minilib.Jordan`](../Minilib/Jordan.lean) | 2 |
+| 148 | [`Minilib.ExpIneq`](../Minilib/ExpIneq.lean) | 3 |
+| 149 | [`Minilib.AMGM`](../Minilib/AMGM.lean) | 6 |
+| 150 | [`Minilib.WeightedAMGM`](../Minilib/WeightedAMGM.lean) | 1 |
+| 151 | [`Minilib.ExpGrowth`](../Minilib/ExpGrowth.lean) | 4 |
+| 152 | [`Minilib.ExpPowBound`](../Minilib/ExpPowBound.lean) | 4 |
+| 153 | [`Minilib.ELimit`](../Minilib/ELimit.lean) | 3 |
+| 154 | [`Minilib.LogGrowth`](../Minilib/LogGrowth.lean) | 1 |
+| 155 | [`Minilib.EulerGamma`](../Minilib/EulerGamma.lean) | 5 |
+| 156 | [`Minilib.LogBounds`](../Minilib/LogBounds.lean) | 5 |
+| 157 | [`Minilib.StirlingSeq`](../Minilib/StirlingSeq.lean) | 5 |
+| 158 | [`Minilib.Stirling`](../Minilib/Stirling.lean) | 10 |
+| 159 | [`Minilib.LogTaylor`](../Minilib/LogTaylor.lean) | 4 |
+| 160 | [`Minilib.BinomLog`](../Minilib/BinomLog.lean) | 4 |
+| 161 | [`Minilib.LocalLimit`](../Minilib/LocalLimit.lean) | 11 |
+| 162 | [`Minilib.CLTPrep`](../Minilib/CLTPrep.lean) | 10 |
+| 163 | [`Minilib.CLT`](../Minilib/CLT.lean) | 12 |
+| 164 | [`Minilib.EBounds`](../Minilib/EBounds.lean) | 2 |
+| 165 | [`Minilib.FactUpper`](../Minilib/FactUpper.lean) | 3 |
+| 166 | [`Minilib.ExpLimit`](../Minilib/ExpLimit.lean) | 3 |
+| 167 | [`Minilib.Rpow`](../Minilib/Rpow.lean) | 12 |
+| 168 | [`Minilib.Young`](../Minilib/Young.lean) | 2 |
+| 169 | [`Minilib.Holder`](../Minilib/Holder.lean) | 3 |
+| 170 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
+| 171 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
+| 172 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
 
-統計：定理 1980、定義 339、類別 10、結構 8、實例 40、公理 4。
+統計：定理 2006、定義 347、類別 10、結構 8、實例 40、公理 4。
 
 ---
 
@@ -4093,7 +4095,65 @@
 
 ---
 
-## 137. Minilib.CExp
+## 137. Minilib.CircleInt
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Complex.PCont` | 定義 | 實參數複值函數在 `t` 連續。 |
+| `Complex.HasCurveDeriv` | 定義 | 實參數複值函數的導數。 |
+| `Complex.CContAt` | 定義 | 複函數在一點連續。 |
+| `Complex.ccontAt_of_deriv` | 定理 |  |
+| `Complex.curve_of_bound` | 定理 |  |
+| `Complex.curve_lip` | 定理 |  |
+| `Complex.pcont_of_curve` | 定理 |  |
+| `Complex.curve_comp` | 定理 | 曲線的鏈鎖律：`(F ∘ φ)' = F'(φ t)·φ'(t)`。 |
+| `Complex.curve_re` | 定理 | 曲線導數 ⇒ 實部、虛部的實導數。 |
+| `Complex.pcont_re` | 定理 |  |
+| `Complex.pcont_comp` | 定理 |  |
+| `Complex.pcont_const` | 定理 |  |
+| `Complex.pcont_mul` | 定理 | 乘積的連續性。 |
+
+### 圓周
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Complex.curve_cis` | 定理 |  |
+| `Complex.circ` | 定義 | 圓周 `a + r·cis t`。 |
+| `Complex.dcirc` | 定義 | 圓周的切向量 `r·i·cis t`。 |
+| `Complex.curve_circ` | 定理 |  |
+| `Complex.pcont_dcirc` | 定理 |  |
+| `Complex.circ_two_pi` | 定理 |  |
+| **`Complex.circInt`** | 定義 | **圓周積分** `∮_{\|z − a\| = r} f dz`。 |
+| **`Complex.circInt_primitive`** | 定理 | **在圓周上有原函數 ⇒ `∮ f = 0`**。 |
+
+### `1/z`
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Complex.abs_inv_mul` | 定理 |  |
+| **`Complex.hasCDerivAt_inv`** | 定理 | **`(1/z)' = −1/z²`**（`w ≠ 0`）。 |
+| **`Complex.circInt_inv_center`** | 定理 | **`∮_{\|z − a\| = r} dz/(z − a) = 2πi`**（`r ≠ 0`）。 |
+
+---
+
+## 138. Minilib.CMeanValue
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Complex.hasCDerivAt_local` | 定理 | 局部相等的函數有相同的導數。 |
+| `Complex.dq` | 定義 | 差商。 |
+| `Complex.dq'` | 定義 | 差商在 `z ≠ a` 的導數。 |
+| `Complex.dq_deriv` | 定理 |  |
+| `Complex.dq_cont` | 定理 | 差商處處連續（`d = f'(a)`）。 |
+| `Complex.circ_ne` | 定理 |  |
+| `Complex.re_I_mul` | 定理 |  |
+| `Complex.im_I_mul` | 定理 |  |
+| **`Complex.mean_value`** | 定理 | **均值性質**：`∫₀^{2π} f(a + r e^{it}) dt = 2π f(a)`。 |
+| **`Complex.circInt_cauchy_center`** | 定理 | **Cauchy 積分公式（圓心）**：`∮_{\|z−a\|=r} f(z)/(z − a) dz = 2πi·f(a)`。 |
+
+---
+
+## 139. Minilib.CExp
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4137,7 +4197,7 @@
 
 ---
 
-## 138. Minilib.Pi
+## 140. Minilib.Pi
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4168,7 +4228,7 @@
 
 ---
 
-## 139. Minilib.Polar
+## 141. Minilib.Polar
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4179,7 +4239,7 @@
 
 ---
 
-## 140. Minilib.RootsOfUnity
+## 142. Minilib.RootsOfUnity
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4192,7 +4252,7 @@
 
 ---
 
-## 141. Minilib.RootsSum
+## 143. Minilib.RootsSum
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4202,7 +4262,7 @@
 
 ---
 
-## 142. Minilib.TrigIneq
+## 144. Minilib.TrigIneq
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4217,7 +4277,7 @@
 
 ---
 
-## 143. Minilib.PiBounds
+## 145. Minilib.PiBounds
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4233,7 +4293,7 @@
 
 ---
 
-## 144. Minilib.SinLimit
+## 146. Minilib.SinLimit
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4242,7 +4302,7 @@
 
 ---
 
-## 145. Minilib.Jordan
+## 147. Minilib.Jordan
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4251,7 +4311,7 @@
 
 ---
 
-## 146. Minilib.ExpIneq
+## 148. Minilib.ExpIneq
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4261,7 +4321,7 @@
 
 ---
 
-## 147. Minilib.AMGM
+## 149. Minilib.AMGM
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4274,7 +4334,7 @@
 
 ---
 
-## 148. Minilib.WeightedAMGM
+## 150. Minilib.WeightedAMGM
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4282,7 +4342,7 @@
 
 ---
 
-## 149. Minilib.ExpGrowth
+## 151. Minilib.ExpGrowth
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4293,7 +4353,7 @@
 
 ---
 
-## 150. Minilib.ExpPowBound
+## 152. Minilib.ExpPowBound
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4304,7 +4364,7 @@
 
 ---
 
-## 151. Minilib.ELimit
+## 153. Minilib.ELimit
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4314,7 +4374,7 @@
 
 ---
 
-## 152. Minilib.LogGrowth
+## 154. Minilib.LogGrowth
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4322,7 +4382,7 @@
 
 ---
 
-## 153. Minilib.EulerGamma
+## 155. Minilib.EulerGamma
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4334,7 +4394,7 @@
 
 ---
 
-## 154. Minilib.LogBounds
+## 156. Minilib.LogBounds
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4346,7 +4406,7 @@
 
 ---
 
-## 155. Minilib.StirlingSeq
+## 157. Minilib.StirlingSeq
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4358,7 +4418,7 @@
 
 ---
 
-## 156. Minilib.Stirling
+## 158. Minilib.Stirling
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4375,7 +4435,7 @@
 
 ---
 
-## 157. Minilib.LogTaylor
+## 159. Minilib.LogTaylor
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4386,7 +4446,7 @@
 
 ---
 
-## 158. Minilib.BinomLog
+## 160. Minilib.BinomLog
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4397,7 +4457,7 @@
 
 ---
 
-## 159. Minilib.LocalLimit
+## 161. Minilib.LocalLimit
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4415,7 +4475,7 @@
 
 ---
 
-## 160. Minilib.CLTPrep
+## 162. Minilib.CLTPrep
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4432,7 +4492,7 @@
 
 ---
 
-## 161. Minilib.CLT
+## 163. Minilib.CLT
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4451,7 +4511,7 @@
 
 ---
 
-## 162. Minilib.EBounds
+## 164. Minilib.EBounds
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4460,7 +4520,7 @@
 
 ---
 
-## 163. Minilib.FactUpper
+## 165. Minilib.FactUpper
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4470,7 +4530,7 @@
 
 ---
 
-## 164. Minilib.ExpLimit
+## 166. Minilib.ExpLimit
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4480,7 +4540,7 @@
 
 ---
 
-## 165. Minilib.Rpow
+## 167. Minilib.Rpow
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4499,7 +4559,7 @@
 
 ---
 
-## 166. Minilib.Young
+## 168. Minilib.Young
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4508,7 +4568,7 @@
 
 ---
 
-## 167. Minilib.Holder
+## 169. Minilib.Holder
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4518,7 +4578,7 @@
 
 ---
 
-## 168. Minilib.PolyEst
+## 170. Minilib.PolyEst
 
 ### 模長的補充
 
@@ -4555,7 +4615,7 @@
 
 ---
 
-## 169. Minilib.FTA
+## 171. Minilib.FTA
 
 ### 冪的補充
 
@@ -4593,7 +4653,7 @@
 
 ---
 
-## 170. Minilib.Eigen
+## 172. Minilib.Eigen
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|

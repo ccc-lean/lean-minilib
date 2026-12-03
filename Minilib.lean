@@ -131,6 +131,8 @@ import Minilib.GoursatPrep
 import Minilib.Goursat
 import Minilib.GoursatVertex
 import Minilib.CPrimitive
+import Minilib.CircleInt
+import Minilib.CMeanValue
 import Minilib.CExp
 import Minilib.Pi
 import Minilib.Polar
