@@ -233,4 +233,10 @@ example {f : Minilib.Real → Minilib.Real} (hf : Minilib.LinearOrderedField.Con
       Minilib.LinearOrderedField.abs (Minilib.Stats.bernstein f n x - f x) < ε :=
   Minilib.Stats.weierstrass hf hε
 
+/-- **分層和對刻度遞增**（v1.147）。 -/
+example {α : Type} {M : Minilib.MeasureTheory.SigmaAlgebra α} (m : Minilib.MeasureTheory.FiniteMeasure M) (n : Nat)
+    {f : α → Minilib.Real} (hf : Minilib.MeasureTheory.Measurable M f) :
+    Minilib.MeasureTheory.L m n f ≤ Minilib.MeasureTheory.L m (n + 1) f :=
+  Minilib.MeasureTheory.L_mono_n m n hf
+
 end Examples.ProbStat

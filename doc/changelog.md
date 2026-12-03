@@ -253,3 +253,4 @@
 | v1.144 | **一致收斂的級數。** **`TermwiseSeries`** 新模組——`UnifOnI`、`tail_bound`、**`mtest`**（Weierstrass M 判別法）、`continuousAt_of_unifOn`、**`integral_unif`**（逐項積分）、`hasDerivAt_local`、**`deriv_of_unif`**（逐項微分）、**`power_series`**、**`power_deriv`**。行數 28,765 → 29,031 |
 | v1.145 | **Weierstrass 逼近定理。** **`Weierstrass`** 新模組——`bernstein`、`sumRange_le_on`、`abs_sumRange_le`、`bern_var`（`Σ (k/n − x)² pₖ = x(1 − x)/n`）、**`weierstrass`**。行數 29,031 → 29,165 |
 | v1.146 | **實數的反函數定理。** **`InverseFun`** 新模組——**`inverse_function`**（存在、`f(g y) = y`、`g(f x) = x`、內點連續、`g'(f x) = 1/f'(x)`）。實分析階段（v1.143–v1.146）完成。行數 29,165 → 29,269 |
+| v1.147 | **Lebesgue 積分 (1)：分層和。** **`LebesgueInt`** 新模組——`Measurable`、`above`、`p2`、`dy`、**`L`**（分層和）、`partialSum_pairs`、**`L_mono_n`**、**`L_mono_f`**、**`HasLInt`**、`hasLInt_of_bdd`、`L_le_int`、`dy_tendsTo`。行數 29,269 → 29,482 |

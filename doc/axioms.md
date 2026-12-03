@@ -744,6 +744,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 
 **無新增公理**（用到完備性：級數）。
 
+## 16.3.5 Lebesgue 積分：分層和（`Minilib/LebesgueInt.lean`）
+
+**無新增公理**（用到完備性：單調有界數列收斂）。
+
 ## 16.4 Borel–Cantelli（`Minilib/BorelCantelli.lean`）
 
 **無新增公理**（用到完備性：級數）。

@@ -77,6 +77,7 @@ import Minilib.Trig
 import Minilib.Integral
 import Minilib.Measure
 import Minilib.MeasureCont
+import Minilib.LebesgueInt
 import Minilib.BorelCantelli
 import Minilib.MeasureExamples
 import Minilib.OuterMeasure
