@@ -89,4 +89,12 @@ example {f f' : Minilib.Real → Minilib.Real} {a b : Minilib.Real} (hab : a ≤
       Minilib.LinearOrderedField.abs (Minilib.Integral.integral (fun x => f x * Minilib.Trig.sin (lam * x)) a b) ≤ ε :=
   Minilib.FTC.riemann_lebesgue hab hf hf' hε
 
+/-- **算子範數的三角不等式**（v1.153）。 -/
+example {V W : Type} [Minilib.Functional.NormedVS V] [Minilib.Functional.NormedVS W] {S T : V → W}
+    (hS : ∃ C, Minilib.Functional.IsBound S C) (hT : ∃ C, Minilib.Functional.IsBound T C)
+    (hST : ∃ C, Minilib.Functional.IsBound (fun u => Minilib.Functional.NormedVS.add (S u) (T u)) C) :
+    Minilib.Functional.opNorm (fun u => Minilib.Functional.NormedVS.add (S u) (T u)) hST
+      ≤ Minilib.Functional.opNorm S hS + Minilib.Functional.opNorm T hT :=
+  Minilib.Functional.opNorm_add hS hT hST
+
 end Examples.Topology

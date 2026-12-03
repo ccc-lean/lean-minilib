@@ -67,6 +67,7 @@ import Minilib.InnerProduct
 import Minilib.BestApprox
 import Minilib.BanachFixed
 import Minilib.BanachSeries
+import Minilib.BoundedOps
 import Minilib.Contraction
 import Minilib.EIrrational
 import Minilib.VectorNorm
