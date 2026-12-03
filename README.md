@@ -87,6 +87,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.PolyCalculus` | 多項式連續、形式導數與可微、無窮遠行為、**奇次實多項式必有實根** | 0 |
 | `Minilib.Sequence` | 數列極限、`1/(n+1) → 0`、**單調收斂定理**、**Bolzano–Weierstrass**、**Cauchy 判準**、連續的數列刻劃 | 0 |
 | `Minilib.UniformLimit` | **一致收斂的極限是連續函數**（ε/3 論證；任意有序域） | 0 |
+| `Minilib.TermwiseSeries` | **一致收斂的級數**——Weierstrass **M 判別法**、一致極限在內點連續、**逐項積分**、**逐項微分**、**冪級數**在 `[−R, R]` 上一致收斂且可逐項微分 | 0 |
 | `Minilib.Topology` | 度量拓撲：開集、閉集、開球、**連續 ⇔ 開集原像為開**、閉集含數列極限、**Heine–Borel**（數列版）、**緊集上的最大值定理** | 0 |
 | `Minilib.GenTopology` | **一般拓樸 (1)**：拓樸空間、連續、開覆蓋**緊緻**、**緊緻集的連續像緊緻**、閉子集緊緻、**Hausdorff 中緊緻集是閉集**、度量拓樸 | 0 |
 | `Minilib.CompactInterval` | **一般拓樸 (2)**：**`[a, b]` 是緊緻的**（任意開覆蓋，上確界論證）；**子空間拓樸**與包含映射連續 | 0 |
@@ -284,6 +285,8 @@ flowchart LR
   Real --> Sequence
   Limits --> Sequence
   Limits --> UniformLimit
+  UniformLimit --> TermwiseSeries
+  IntegralAbs --> TermwiseSeries
   Sequence --> Series
   Series --> InvSquares
   Series --> QMAM

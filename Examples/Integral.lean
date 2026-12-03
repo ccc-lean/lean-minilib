@@ -144,4 +144,11 @@ example : Minilib.LinearOrderedField.SeqTendsTo
       * Minilib.Field.inv (Minilib.natCast (k + k) + 1)) n) Minilib.Trig.qpi :=
   Minilib.Trig.leibniz
 
+/-- **逐項積分**（v1.144）。 -/
+example {Fn : Nat → Minilib.Real → Minilib.Real} {f : Minilib.Real → Minilib.Real} {a b : Minilib.Real} (hab : a ≤ b)
+    (hc : ∀ n, Minilib.LinearOrderedField.ContinuousOn (Fn n) a b) (hf : Minilib.LinearOrderedField.ContinuousOn f a b)
+    (hU : Minilib.RealAnalysis.UnifOnI Fn f a b) :
+    Minilib.LinearOrderedField.SeqTendsTo (fun n => Minilib.Integral.integral (Fn n) a b) (Minilib.Integral.integral f a b) :=
+  Minilib.RealAnalysis.integral_unif hab hc hf hU
+
 end Examples.Integral

@@ -421,6 +421,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 
 **無新增公理**（任意有序域）。
 
+## 11.2 一致收斂的級數（`Minilib/TermwiseSeries.lean`）
+
+**無新增公理**（用到完備性）。
+
 ## 11.5 度量拓撲（`Minilib/Topology.lean`）
 
 **無新增公理。** 開集對任意 `DistSpace` 定義；Heine–Borel 由 Bolzano–Weierstrass（完備性），
