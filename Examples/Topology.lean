@@ -118,4 +118,13 @@ example {V W : Type} [Minilib.Functional.NormedVS V] [Minilib.Functional.NormedV
     ∃ K, ∀ w, ∃ v, T v = w ∧ Minilib.Functional.NormedVS.norm v ≤ K * Minilib.Functional.NormedVS.norm w :=
   Minilib.Functional.open_mapping hV hW hT hsurj
 
+/-- **閉凸集的最近點**（v1.157）。 -/
+example {V : Type} [Minilib.Functional.HilbertVS V] (hC : Minilib.Functional.NormedVS.Complete V) {K : V → Prop}
+    (hne : ∃ y, K y)
+    (hmid : ∀ u v, K u → K v → ∃ m, K m ∧ Minilib.Functional.NormedVS.smul (1 + 1) m = Minilib.Functional.NormedVS.add u v)
+    (hcl : Minilib.Functional.SeqClosed K) (x : V) :
+    ∃ y, K y ∧ ∀ z, K z → Minilib.Functional.NormedVS.norm (Minilib.Functional.NormedVS.sub x y)
+      ≤ Minilib.Functional.NormedVS.norm (Minilib.Functional.NormedVS.sub x z) :=
+  Minilib.Functional.closest_point hC hne hmid hcl x
+
 end Examples.Topology

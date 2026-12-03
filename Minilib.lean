@@ -71,6 +71,7 @@ import Minilib.BoundedOps
 import Minilib.Baire
 import Minilib.UniformBound
 import Minilib.OpenMapping
+import Minilib.Hilbert
 import Minilib.Contraction
 import Minilib.EIrrational
 import Minilib.VectorNorm
