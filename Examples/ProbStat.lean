@@ -261,4 +261,14 @@ example {α : Type} {M : Minilib.MeasureTheory.SigmaAlgebra α} {f g : α → Mi
     Minilib.MeasureTheory.Measurable M (fun x => f x + g x) :=
   Minilib.MeasureTheory.meas_add hf hg
 
+/-- **控制收斂定理**（v1.151）。 -/
+example {α : Type} {M : Minilib.MeasureTheory.SigmaAlgebra α} (m : Minilib.MeasureTheory.FiniteMeasure M)
+    {F : Nat → α → Minilib.Real} {f g : α → Minilib.Real} (hF : ∀ n, Minilib.MeasureTheory.Measurable M (F n))
+    (hf : Minilib.MeasureTheory.Measurable M f) (hg : Minilib.MeasureTheory.Measurable M g) (h0 : ∀ n x, 0 ≤ F n x)
+    (hdom : ∀ n x, F n x ≤ g x) (hlim : ∀ x, Minilib.LinearOrderedField.SeqTendsTo (fun n => F n x) (f x))
+    {G : Minilib.Real} (hG : Minilib.MeasureTheory.HasLInt m g G) :
+    ∃ I : Nat → Minilib.Real, ∃ J, (∀ n, Minilib.MeasureTheory.HasLInt m (F n) (I n)) ∧
+      Minilib.MeasureTheory.HasLInt m f J ∧ Minilib.LinearOrderedField.SeqTendsTo I J :=
+  Minilib.MeasureTheory.dct m hF hf hg h0 hdom hlim hG
+
 end Examples.ProbStat
