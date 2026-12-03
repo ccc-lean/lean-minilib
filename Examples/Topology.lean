@@ -127,4 +127,12 @@ example {V : Type} [Minilib.Functional.HilbertVS V] (hC : Minilib.Functional.Nor
       ≤ Minilib.Functional.NormedVS.norm (Minilib.Functional.NormedVS.sub x z) :=
   Minilib.Functional.closest_point hC hne hmid hcl x
 
+/-- **Riesz 表示定理**（v1.158）。 -/
+example {V : Type} [Minilib.Functional.HilbertVS V] (hC : Minilib.Functional.NormedVS.Complete V) {f : V → Minilib.Real}
+    {C : Minilib.Real} (hadd : ∀ u v, f (Minilib.Functional.NormedVS.add u v) = f u + f v)
+    (hsm : ∀ (c : Minilib.Real) u, f (Minilib.Functional.NormedVS.smul c u) = c * f u)
+    (hb : ∀ u, Minilib.LinearOrderedField.abs (f u) ≤ C * Minilib.Functional.NormedVS.norm u) :
+    ∃ z, ∀ v, f v = Minilib.Functional.HilbertVS.inner v z :=
+  Minilib.Functional.riesz hC hadd hsm hb
+
 end Examples.Topology

@@ -264,3 +264,4 @@
 | v1.155 | **泛函分析 (6)：一致有界原理。** **`UniformBound`** 新模組——`add_sub_cancel''`、`level_closed`、**`uniform_boundedness`**（Banach–Steinhaus）。行數 31,244 → 31,363 |
 | v1.156 | **泛函分析 (7)：開映射定理。** **`OpenMapping`** 新模組——`Approx`、`approx_closed`、`sub4`、`approx_center`、**`approx_all`**、`geom_inv2`、`norm_vsum_le`、**`open_mapping`**、**`bounded_inverse`**。泛函分析階段（v1.153–v1.156）完成；閉圖像定理移至 v2.x。行數 31,363 → 31,622 |
 | v1.157 | **Hilbert 空間 (3)：最近點。** **`Hilbert`** 新模組——**`HilbertVS`**、`inner_sub_left`、**`parallelogram`**、`add_sub_sub`、`norm_sub_sub_swap`、**`closest_point`**。行數 31,630 → 31,792 |
+| v1.158 | **Hilbert 空間 (4)：正交投影與 Riesz 表示。** **`Riesz`** 新模組——`Subsp`、`inner_sub_smul`、**`proj_orth'`**、**`projection`**、**`riesz`**。行數 31,792 → 31,925 |
