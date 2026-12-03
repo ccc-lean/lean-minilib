@@ -81,6 +81,7 @@ import Minilib.LebesgueInt
 import Minilib.MCT
 import Minilib.LayerCount
 import Minilib.LebesgueAdd
+import Minilib.MeasClosure
 import Minilib.BorelCantelli
 import Minilib.MeasureExamples
 import Minilib.OuterMeasure

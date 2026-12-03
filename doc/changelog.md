@@ -256,3 +256,4 @@
 | v1.147 | **Lebesgue 積分 (1)：分層和。** **`LebesgueInt`** 新模組——`Measurable`、`above`、`p2`、`dy`、**`L`**（分層和）、`partialSum_pairs`、**`L_mono_n`**、**`L_mono_f`**、**`HasLInt`**、`hasLInt_of_bdd`、`L_le_int`、`dy_tendsTo`。行數 29,269 → 29,482 |
 | v1.148 | **Lebesgue 積分 (2)：單調收斂定理。** **`MCT`** 新模組——`hasLInt_unique`、**`hasLInt_mono`**、`partialSum_tendsTo`、`above_iUnion`、**`mct`**。行數 29,482 → 29,567 |
 | v1.149 | **Lebesgue 積分 (3)：加法性。** **`LayerCount`** 新模組——`cnt`、`gtS`、`eqS`、`gtS_meas`、`partition_sum`、**`layer_count`**（分層計數恆等式）。**`LebesgueAdd`** 新模組——`lev`、`lev_spec`、`cnt_above`、`markov_L`、`pair_le`、`L_double`、**`L_tail`**、`famA`、**`add_upper`**、**`add_lower`**、`lim_le_lim`、**`hasLInt_add`**。行數 29,711 → 30,109 |
+| v1.150 | **可測函數的封閉性。** **`MeasClosure`** 新模組——`least_nat`、`qd`、**`dense_q`**、**`meas_add`**、`meas_ge`、`meas_neg`、`meas_sub`、`meas_const`、`meas_smul`、`meas_max`、**`meas_abs`**、`supSeq`、`lt_supSeq`、**`meas_sup`**。行數 30,109 → 30,284 |

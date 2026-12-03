@@ -39,6 +39,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.LebesgueInt` | **Lebesgue 積分 (1)：可測函數與分層和**——`Measurable`（`{f > c}` 可測）、分層和 `Lₙ f = Σ_{k<4ⁿ} 2⁻ⁿ μ{f > (k+1)2⁻ⁿ}` 對 `n` 遞增、對 `f` 遞增；非負可測函數的積分 `HasLInt`（`Lₙ f → I`） | 0 |
 | `Minilib.MCT` | **Lebesgue 積分 (2)：單調收斂定理**——積分唯一、單調；`Fⱼ ↑ f` ⇒ `{f > c} = ⋃ {Fⱼ > c}`；**`0 ≤ Fⱼ ↑ f`、`∫ Fⱼ` 有界 ⇒ `∫ Fⱼ → ∫ f`** | 0 |
 | `Minilib.LebesgueAdd` | **Lebesgue 積分 (3)：加法性**——`LayerCount`：分層計數恆等式 `Σ μ(Aₖ) = Σ μ{N > j}`；`LebesgueAdd`：上界 `Lₙf + Lₙg ≤ Lₙ₊₁(f + g)`、下界與尾項估計、**`∫(f + g) = ∫f + ∫g`** | 0 |
+| `Minilib.MeasClosure` | **可測函數的封閉性**——二進位格點 `k·2⁻ⁿ − n` 稠密；**和**、差、常數倍、**絕對值**、max、**可數上確界**都可測 | 0 |
 | `Minilib.BorelCantelli` | **測度論 (4)**：**Borel–Cantelli 第一引理** `Σ μ(Aₙ) < ∞` ⇒ `μ(limsup Aₙ) = 0`；尾部級數 | 0 |
 | `Minilib.MeasureExamples` | **測度論 (5)**：**Dirac 測度**、測度的和與非負倍數、**機率測度** `μ(univ) = 1`、`P(Aᶜ) = 1 − P(A)` | 0 |
 | `Minilib.OuterMeasure` | **測度論 (6)**：**外測度**（定義在所有集合上、單調、可數次可加）；非負、有限次可加 | 0 |
@@ -211,6 +212,7 @@ flowchart LR
   LebesgueInt --> LayerCount
   LayerCount --> LebesgueAdd
   MCT --> LebesgueAdd
+  LebesgueAdd --> MeasClosure
   MeasureCont --> BorelCantelli
   BorelCantelli --> MeasureExamples
   MeasureExamples --> OuterMeasure

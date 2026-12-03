@@ -756,6 +756,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 
 **無新增公理**（用到完備性）。
 
+## 16.3.8 可測函數的封閉性（`Minilib/MeasClosure.lean`）
+
+**無新增公理**（用到完備性：上確界）。
+
 ## 16.4 Borel–Cantelli（`Minilib/BorelCantelli.lean`）
 
 **無新增公理**（用到完備性：級數）。

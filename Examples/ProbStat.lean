@@ -255,4 +255,10 @@ example {α : Type} {M : Minilib.MeasureTheory.SigmaAlgebra α} (m : Minilib.Mea
     Minilib.MeasureTheory.HasLInt m (fun x => f x + g x) (I + J) :=
   Minilib.MeasureTheory.hasLInt_add m hf hg hfg h0f h0g hI hJ
 
+/-- **兩個可測函數的和可測**（v1.150）。 -/
+example {α : Type} {M : Minilib.MeasureTheory.SigmaAlgebra α} {f g : α → Minilib.Real}
+    (hf : Minilib.MeasureTheory.Measurable M f) (hg : Minilib.MeasureTheory.Measurable M g) :
+    Minilib.MeasureTheory.Measurable M (fun x => f x + g x) :=
+  Minilib.MeasureTheory.meas_add hf hg
+
 end Examples.ProbStat
