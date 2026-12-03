@@ -94,6 +94,7 @@ import Minilib.StrongLLN
 import Minilib.FTC
 import Minilib.Substitution
 import Minilib.IntegralMVT
+import Minilib.Leibniz
 import Minilib.IntegralCS
 import Minilib.LogIntegral
 import Minilib.ExpLogIntegral

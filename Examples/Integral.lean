@@ -138,4 +138,10 @@ example (m n : Nat) (h : m ≠ n) :
 example (a b c d : Minilib.Real) : integral (fun _ => integral (fun _ => (0 : Minilib.Real)) c d) a b = 0 :=
   double_zero a b c d
 
+/-- **Leibniz 級數**（v1.143）：`Σ (−1)ᵏ/(2k + 1) → π/4`。 -/
+example : Minilib.LinearOrderedField.SeqTendsTo
+    (fun n => Minilib.Series.partialSum (fun k => Minilib.npow (-1 : Minilib.Real) k
+      * Minilib.Field.inv (Minilib.natCast (k + k) + 1)) n) Minilib.Trig.qpi :=
+  Minilib.Trig.leibniz
+
 end Examples.Integral

@@ -136,6 +136,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.FTC` | **微積分基本定理**（兩部分）、**分部積分** | 0 |
 | `Minilib.Substitution` | **變數變換** `∫ₐᵇ f(g x) g'(x) dx = ∫_{g a}^{g b} f`、`∫₀^π sin = 2`、`∫₀^{π/2} cos = 1`、`∫₀^{2π} sin = 0`、`∫₀ˣ 2t e^{t²} = e^{x²} − 1` | 0 |
 | `Minilib.IntegralMVT` | **積分均值定理** `∫ₐᵇ f = f(c)(b − a)`、`∫ₐᵇ xⁿ = (bⁿ⁺¹ − aⁿ⁺¹)/(n + 1)` | 0 |
+| `Minilib.Leibniz` | **Leibniz 級數** `π/4 = 1 − 1/3 + 1/5 − ⋯`——`sin(π/4) = cos(π/4)`、`(tan x)' = 1/cos² x`、局部變數變換、`∫₀¹ dt/(1 + t²) = π/4`、誤差 `≤ 1/(2n + 1)` | 0 |
 | `Minilib.IntegralCS` | **積分的 Cauchy–Schwarz** `(∫ fg)² ≤ ∫ f² · ∫ g²`（二次式 `∫ (s f + t g)² ≥ 0`，不用除法） | 0 |
 | `Minilib.IntegralAbs` | **積分的三角不等式** `\|∫ₐᵇ f\| ≤ ∫ₐᵇ \|f\|`、`\|f\|` 連續 | 0 |
 | `Minilib.IntegralTest` | **積分判別法**：`f` 非增 ⇒ `Σ_{k<n} f(k+1) ≤ ∫₀ⁿ f ≤ Σ_{k<n} f(k)`；積分有界 ⇒ 級數收斂 | 0 |
@@ -412,6 +413,9 @@ flowchart LR
   Convex --> Jordan
   FTC --> Substitution
   FTC --> IntegralMVT
+  IntegralMVT --> Leibniz
+  Polar --> Leibniz
+  Green --> Leibniz
   Integral --> IntegralCS
   IntegralCS --> IntegralAbs
   Integral --> IntegralTest

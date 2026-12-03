@@ -634,6 +634,10 @@ Cauchy 數列（`IsCauchy`）、收斂 ⇒ Cauchy、Cauchy ⇒ 有界對任意�
 
 **無新增公理**（用到完備性：極值定理、中間值定理）。
 
+## 14.10.6.5 Leibniz 級數（`Minilib/Leibniz.lean`）
+
+**無新增公理**（用到完備性）。
+
 ## 14.10.7 積分的 Cauchy–Schwarz（`Minilib/IntegralCS.lean`）
 
 **無新增公理**（用到完備性：積分存在）。
