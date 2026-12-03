@@ -97,4 +97,10 @@ example {V W : Type} [Minilib.Functional.NormedVS V] [Minilib.Functional.NormedV
       ≤ Minilib.Functional.opNorm S hS + Minilib.Functional.opNorm T hT :=
   Minilib.Functional.opNorm_add hS hT hST
 
+/-- **Baire 範疇定理**（v1.154）。 -/
+example {V : Type} [Minilib.Functional.NormedVS V] (hC : Minilib.Functional.NormedVS.Complete V) {F : Nat → V → Prop}
+    (hF : ∀ n, Minilib.Functional.SeqClosed (F n)) (hcov : ∀ v, ∃ n, F n v) :
+    ∃ n, Minilib.Functional.HasBall (F n) :=
+  Minilib.Functional.baire hC hF hcov
+
 end Examples.Topology
