@@ -44,6 +44,7 @@ import Minilib.Transpose
 import Minilib.CayleyHamilton
 import Minilib.CharPoly
 import Minilib.Calculus
+import Minilib.InverseFun
 import Minilib.Sqrt
 import Minilib.SqrtIrrational
 import Minilib.Convex

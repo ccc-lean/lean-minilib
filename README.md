@@ -84,6 +84,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Real` | 公理化實數、自然數嵌入、Archimedean、√2 | 3 |
 | `Minilib.Limits` | ε-δ 極限與連續（任意帶距離的空間 `X → F`）、導數（和、積、商、鏈式法則、反函數，一維） | 0 |
 | `Minilib.RealAnalysis` | 區間歸納原理、連續 ⇒ 有界、EVT、IVT、Rolle、MVT 與其推論（單調、常數）、Cauchy 均值定理、L'Hôpital、二階 Taylor 定理、冪函數導數、Heine–Cantor、一維不動點定理、Darboux 定理（用到完備性） | 0 |
+| `Minilib.InverseFun` | **實數的反函數定理**——`[a, b]` 上連續嚴格遞增的 `f` 有反函數 `g`（IVT＋單調），`g` 在內點連續，且 **`g'(f x) = 1/f'(x)`** | 0 |
 | `Minilib.PolyCalculus` | 多項式連續、形式導數與可微、無窮遠行為、**奇次實多項式必有實根** | 0 |
 | `Minilib.Sequence` | 數列極限、`1/(n+1) → 0`、**單調收斂定理**、**Bolzano–Weierstrass**、**Cauchy 判準**、連續的數列刻劃 | 0 |
 | `Minilib.UniformLimit` | **一致收斂的極限是連續函數**（ε/3 論證；任意有序域） | 0 |
@@ -279,6 +280,7 @@ flowchart LR
   Order --> Limits
   Real --> RealAnalysis
   Limits --> RealAnalysis
+  RealAnalysis --> InverseFun
   RealAnalysis --> Sqrt
   RealAnalysis --> Convex
   Convex --> JensenN

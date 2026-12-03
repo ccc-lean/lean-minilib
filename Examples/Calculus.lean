@@ -247,4 +247,13 @@ example (Fn : Nat → Minilib.Real → Minilib.Real) (f : Minilib.Real → Minil
 example (p q : Minilib.Real) (a b : Nat → Minilib.Real) (h : ∀ x, p ≤ x → x ≤ q → ∃ n, a n < x ∧ x < b n) :
     ∃ N, ∀ x, p ≤ x → x ≤ q → ∃ n, n < N ∧ a n < x ∧ x < b n := Minilib.RealAnalysis.finite_subcover h
 
+/-- **實數的反函數定理**（v1.146）。 -/
+example {f : Minilib.Real → Minilib.Real} {a b : Minilib.Real} (hab : a < b)
+    (hc : Minilib.LinearOrderedField.ContinuousOn f a b) (hmono : ∀ x y, a ≤ x → x < y → y ≤ b → f x < f y) :
+    ∃ g : Minilib.Real → Minilib.Real, (∀ y, f a ≤ y → y ≤ f b → a ≤ g y ∧ g y ≤ b ∧ f (g y) = y) ∧
+      (∀ x, a ≤ x → x ≤ b → g (f x) = x) ∧ (∀ x, a < x → x < b → Minilib.LinearOrderedField.ContinuousAt g (f x)) ∧
+      (∀ x d, a < x → x < b → Minilib.LinearOrderedField.HasDerivAt f x d → d ≠ 0 →
+        Minilib.LinearOrderedField.HasDerivAt g (f x) (Minilib.Field.inv d)) :=
+  Minilib.RealAnalysis.inverse_function hab hc hmono
+
 end Examples.Calculus

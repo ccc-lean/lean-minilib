@@ -140,6 +140,10 @@ Schröder–Bernstein 用排中律分情況、`Classical.choose` 取原像。
 `natCast_add/mul`、`natCast_nonneg/pos`、`natCast_le/lt_natCast`、
 `natCast_inj`）等。
 
+## 4.5 實數的反函數定理（`Minilib/InverseFun.lean`）
+
+**無新增公理**（用到完備性：IVT）。
+
 ## 5. 幾何（`Minilib/Geometry.lean`）
 
 **無新增公理。** 點定義為 `Point := Real × Real`，全部依賴微積分層的
