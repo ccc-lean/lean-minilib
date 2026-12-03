@@ -172,6 +172,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.ComplexRules` | **複變函數 (3)：複導數的運算法則**——和、積 `(fg)' = f'g + fg'`、合成 `(f ∘ g)' = f'(g z)·g'`、常數倍；**多項式全純**（導數是形式導數） | 0 |
 | `Minilib.CExpDeriv` | **複變函數 (4)：`exp` 全純**——`(e^z)' = e^z`；複三角函數 `ccos`、`csin` 的導數 `ccos' = −csin`、`csin' = ccos`，與 `sin² z + cos² z = 1` | 0 |
 | `Minilib.PathIntegral` | **複變函數 (5)：路徑積分**——沿線段 `∫_{[a,b]} f dz`、**路徑積分的基本定理**（`F' = f` ⇒ `F(b) − F(a)`）、折線積分；**有原函數 ⇒ 閉折線積分為 0** | 0 |
+| `Minilib.SegIntAlg` | **複變函數 (6)：線段積分的代數**——仿射代換、反向 `∫_{[b,a]} = −∫_{[a,b]}`、中點分割、**ML 估計** `\|∫ f\| ≤ 2M\|b − a\|`、三角形積分的**四分** | 0 |
 | `Minilib.CExp` | 複數指數 `cexp`：**加法公式** `e^{z+w} = e^z e^w`、**Euler 公式** `e^{iy} = cos y + i sin y`、`\|e^{iy}\| = 1`、`\|e^z\| = e^{Re z}`、**De Moivre**、`cis` 是 `z' = iz`、`z(0) = 1` 的唯一解 | 0 |
 | `Minilib.Pi` | **圓周率 `π`**（`cos` 的第一個正零點的兩倍）、`sin (π/2) = 1`、`cos π = −1`、週期 `2π`、**Euler 恆等式** `e^{iπ} + 1 = 0` | 0 |
 | `Minilib.Polar` | `cos (−x) = cos x`、`[0, π]` 上 `sin ≥ 0`、**單位複數都是 `cis θ`**、**極座標** `z = \|z\| cis θ`（`0 ≤ θ < 2π`） | 0 |
@@ -379,6 +380,8 @@ flowchart LR
   CExp --> CExpDeriv
   ComplexRules --> PathIntegral
   FTC --> PathIntegral
+  PathIntegral --> SegIntAlg
+  IntegralAbs --> SegIntAlg
   Polynomial --> Complex
   Complex --> CExp
   Trig --> CExp

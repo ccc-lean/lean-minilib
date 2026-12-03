@@ -146,4 +146,12 @@ example {F f : Minilib.Complex → Minilib.Complex} (hF : ∀ z, Minilib.Complex
     (hf : Minilib.Complex.CCont f) (a b c : Minilib.Complex) : Minilib.Complex.polyInt f [a, b, c, a] = 0 :=
   Minilib.Complex.triangle_zero hF hf a b c
 
+/-- **三角形的四分**（v1.137）。 -/
+example {f : Minilib.Complex → Minilib.Complex} (hf : Minilib.Complex.CCont f) (a b c : Minilib.Complex) :
+    Minilib.Complex.tri f a b c = Minilib.Complex.tri f a (Minilib.Complex.mid a b) (Minilib.Complex.mid c a)
+      + Minilib.Complex.tri f (Minilib.Complex.mid a b) b (Minilib.Complex.mid b c)
+      + Minilib.Complex.tri f (Minilib.Complex.mid c a) (Minilib.Complex.mid b c) c
+      + Minilib.Complex.tri f (Minilib.Complex.mid b c) (Minilib.Complex.mid c a) (Minilib.Complex.mid a b) :=
+  Minilib.Complex.tri_subdiv hf a b c
+
 end Examples.Complex
