@@ -99,6 +99,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.GenTopology` | **一般拓樸 (1)**：拓樸空間、連續、開覆蓋**緊緻**、**緊緻集的連續像緊緻**、閉子集緊緻、**Hausdorff 中緊緻集是閉集**、度量拓樸 | 0 |
 | `Minilib.CompactInterval` | **一般拓樸 (2)**：**`[a, b]` 是緊緻的**（任意開覆蓋，上確界論證）；**子空間拓樸**與包含映射連續 | 0 |
 | `Minilib.Connected` | **一般拓樸 (3)：連通**——連通集的連續像連通、**`[a, b]` 是連通的** | 0 |
+| `Minilib.ProdTop` | **一般拓樸 (4)：乘積、商、道路連通**——乘積拓樸（投影連續、`(f, g)` 連續的泛性質）、商拓樸（泛性質）、**道路連通 ⇒ 連通** | 0 |
 | `Minilib.NormedSpace` | **泛函分析 (1)：賦範向量空間**——範數公理、反三角不等式、極限唯一、Cauchy、**Banach（完備）**、**有界線性算子**（Lipschitz、合成）、`ℝ` 是 Banach 空間 | 0 |
 | `Minilib.BanachFixed` | **泛函分析 (2)：Banach 空間的壓縮映射定理**——唯一不動點、迭代收斂（`‖xₙ₊ⱼ − xₙ‖ ≤ kⁿ d/(1 − k)`） | 0 |
 | `Minilib.BanachSeries` | **泛函分析 (3)**：Banach 空間中**絕對收斂的級數收斂**（`‖Σ uᵢ‖ ≤ Σ ‖uᵢ‖`） | 0 |
@@ -325,6 +326,7 @@ flowchart LR
   Topology --> GenTopology
   GenTopology --> CompactInterval
   CompactInterval --> Connected
+  Connected --> ProdTop
   Sequence --> NormedSpace
   NormedSpace --> BanachFixed
   BanachFixed --> BanachSeries

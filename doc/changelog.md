@@ -268,3 +268,4 @@
 | v1.159 | **Hilbert 空間 (5)：Parseval。** **`Parseval`** 新模組——`psumV`、`inner_psumV_right`、`kron_sum`、**`dist_sq_partial`**、`bessel_h`、**`parseval_iff`**。行數 31,925 → 32,054 |
 | v1.160 | **Basel 問題。** **`Basel`** 新模組——`deriv_cos_pow`、`II`、`JJ`、**`I_succ`**、`KK`、`I_K`、`K_J`、`II_pos`、`aa`、**`tele`**、`partial_eq`、`aa_zero`、`aa_bound`、**`basel`**（`Σ 1/n² = π²/6`）。行數 32,054 → 32,358 |
 | v1.161 | **Dirichlet 核與 Fejér 核。** **`FejerKernel`** 新模組——`dirichlet`、`sin_sub_sin`、`cos_sub_cos`、**`dirichlet_closed`**、**`fejer_closed`**、**`fejer_nonneg`**、**`integral_dirichlet`**。Fourier 階段完成（Fejér 定理、逐點收斂移至 v2.x）。行數 32,358 → 32,467 |
+| v1.163 | **一般拓樸 (4)：乘積、商、道路連通。** **`ProdTop`** 新模組——**`prodTop`**、`continuous_fst`、`continuous_snd`、**`continuous_pair`**、**`quotTop`**、`continuous_quot`、**`quot_universal`**、`PathConnected`、**`path_connected_connected`**。行數 32,467 → 32,562 |

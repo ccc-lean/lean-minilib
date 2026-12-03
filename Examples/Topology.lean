@@ -143,4 +143,9 @@ example {V : Type} [Minilib.Functional.HilbertVS V] (e : Nat → V)
         (Minilib.Functional.NormedVS.norm u * Minilib.Functional.NormedVS.norm u) :=
   Minilib.Functional.parseval_iff e horth u
 
+/-- **道路連通 ⇒ 連通**（v1.163）。 -/
+example {α : Type} {T : Minilib.TopSp.TopSpace α} {K : Minilib.Set α} (hK : Minilib.TopSp.PathConnected T K) :
+    Minilib.TopSp.IsConnected T K :=
+  Minilib.TopSp.path_connected_connected hK
+
 end Examples.Topology
