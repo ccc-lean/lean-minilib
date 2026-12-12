@@ -271,3 +271,36 @@
 | v1.163 | **一般拓樸 (4)：乘積、商、道路連通。** **`ProdTop`** 新模組——**`prodTop`**、`continuous_fst`、`continuous_snd`、**`continuous_pair`**、**`quotTop`**、`continuous_quot`、**`quot_universal`**、`PathConnected`、**`path_connected_connected`**。行數 32,467 → 32,562 |
 | v1.164 | **一般拓樸 (5)：序列緊緻。** **`MetricCompact`** 新模組——**`MetricSp`**、`Conv`、`CauchyM`、`SeqCompact`、`TotBdd`、`phi_ge`、**`seqCompact_totBdd`**、**`seqCompact_complete`**。行數 32,562 → 32,688 |
 | v1.165 | **一般拓樸 (6)：Urysohn 引理。** **`UrysohnMetric`** 新模組——`ClosedM`、`ContM`、**`distSet`**、`distSet_lip`、`mem_of_distSet_zero`、`quot_bound`、**`urysohn`**。行數 32,688 → 32,880 |
+| v1.166 | **群論：商群。** **`QuotGroup`** 新模組——正規子群、商群、投影滿同態、核正規、**第一同構定理**。行數 32,880 → 33,068 |
+| v1.167 | **群論：群作用。** **`GroupAction`** 新模組——軌道、穩定子、**軌道–穩定子定理**、**Burnside 引理**。行數 33,068 → 33,478 |
+| v1.168 | **群論：Cauchy 定理。** **`Cauchy`** 新模組——McKay 證明（循環移位作用）。行數 33,478 → 34,187 |
+| v1.169 | **群論：Sylow 第一定理。** **`SylowPrep`**、**`Sylow`** 新模組——Wielandt 證明、極大 Sylow 子群存在。行數 34,187 → 34,867 |
+| v1.170 | **群論：對稱群。** **`SymGroup`** 新模組——置換成群、對換生成、**符號 = 置換矩陣行列式**、交錯群正規。行數 34,867 → 35,531 |
+| v1.171 | **環論：商環與 Gauss 整數。** **`QuotRing`** 新模組——商環、環的第一同構定理、CRT；**`GaussInt`** 新模組——`ℤ[i]` Euclid 除法、**PID**。行數 35,531 → 36,295 |
+| v1.172 | **體擴張。** **`FieldExt`** 新模組——Steinitz 引理、**維度不變性**、**次數乘法公式（塔律）**。行數 36,295 → 36,869 |
+| v1.173 | **尺規作圖不可能。** **`ConstructiblePrep`**、**`Constructible`** 新模組——可作圖體次數是 2 的冪、**倍立方與三等分角不可能**（代數側）。行數 36,869 → 38,579 |
+| v1.174 | **數論：Möbius 反演。** **`MobiusInversion`** 新模組——**`φ` 乘法性**、**`Σ_{d∣n} φ(d) = n`**、**反演公式**。行數 38,579 → 39,564 |
+| v1.175 | **數論：原根。** **`PrimitiveRoot`** 新模組——**模質數原根存在**（`ψ(d) ≤ φ(d)` 計數）。行數 39,564 → 40,074 |
+| v1.176 | **數論：二次互反律。** **`QuadReciprocityPrep`**、**`QuadReciprocity`** 新模組——Euler 判準、Legendre 符號、Gauss 引理、**二次互反律**與兩個補充定律。行數 40,074 → 41,286 |
+| v1.177 | **數論：四平方和。** **`FourSquares`** 新模組——**Lagrange 四平方和定理**（Euler 恆等式＋下降法）。行數 41,286 → 41,945 |
+| v1.178 | **數論：Bertrand 假設。** **`BertrandPrep`**、**`Bertrand`** 新模組——`Π_{p≤n} p < 4ⁿ`、`p` 進賦值、**Bertrand 假設**（Erdős 證明）。行數 41,945 → 43,260 |
+| v1.179 | **數論：`π` 無理。** **`PiIrrational`** 新模組——**`π` 是無理數**（Niven 證明）。行數 43,260 → 44,170 |
+| v1.180 | **數論：調和數與畢氏三元數。** **`HarmonicPythag`** 新模組——**`Hₙ` 非整數**（2-adic）、**畢氏三元數分類**。行數 44,170 → 44,984 |
+| v1.181 | **線性代數：Gauss 消去。** **`GaussElim`** 新模組——階梯形存在、**秩–零化度**、有解判準。行數 44,984 → 45,835 |
+| v1.182 | **線性代數：Cramer 與 Vandermonde。** **`CramerVandermonde`** 新模組——**Cramer 法則**、**Vandermonde 行列式**。行數 45,835 → 46,127 |
+| v1.183 | **線性代數：Gram–Schmidt。** **`GramSchmidt`** 新模組——正交化、span 保持、標準基展開與 Parseval。行數 46,127 → 46,731 |
+| v1.184 | **線性代數：譜定理。** **`SpectralPrep`**、**`Spectral`** 新模組——**實對稱矩陣有標準正交特徵基**（Rayleigh 商變分法）。行數 46,731 → 47,495 |
+| v1.185 | **微分幾何：平面曲線基本定理。** **`CurveFundamental`** 新模組——曲率決定曲線（存在＋唯一至剛體運動）。行數 47,495 → 47,817 |
+| v1.186 | **非歐幾何：雙曲距離與角和。** **`HyperbolicDist`**、**`HyperbolicTriangle`** 新模組——距離公式、Möbius 等距、**三角不等式**、**三角形角和 `< π`**。行數 47,817 → 49,395 |
+| v1.187 | **機率：條件期望與鞅。** **`CondExp`** 新模組——有限模型條件期望、全期望、塔性質、鞅期望恆定。行數 49,395 → 49,981 |
+| v1.188 | **機率：選擇停止。** **`OptStop`** 新模組——**選擇停止定理**（有界停時）、**賭徒破產機率**。行數 49,981 → 50,362 |
+| v1.189 | **機率：Doob 與 Markov 鏈。** **`DoobMarkov`** 新模組——**Doob 極大不等式**、`2×2` Markov 鏈穩態與收斂。行數 50,362 → 50,918 |
+| v1.190 | **圖論基礎。** **`Graph`** 新模組——**握手定理**、**樹邊數 `n − 1`**、**Euler 迴路判準**。行數 50,918 → 51,916 |
+| v1.191 | **組合：Hall 與 Ramsey。** **`HallRamsey`** 新模組——**Hall 婚配定理**（雙向）、**`R(3,3) = 6`**。行數 51,916 → 52,597 |
+| v1.192 | **集合論：Zorn 與良序。** **`Zorn`** 新模組——Bourbaki–Witt、**Zorn 引理**、**良序定理**、超限歸納。行數 52,597 → 53,147 |
+| v1.193 | **ODE：Picard–Lindelöf。** **`PicardLindelof`** 新模組——迭代一致收斂（階乘衰減）、存在唯一（v1.193＋v1.194＋唯一性一次交付）。行數 53,147 → 53,894 |
+| v1.195 | **ODE：Grönwall。** **`Gronwall`** 新模組——**Grönwall 不等式**、唯一性、對初值的連續依賴。行數 53,894 → 54,175 |
+| v1.196 | **ODE：線性方程。** **`LinearODE`** 新模組——二階常係數齊次方程三種通解形式、解空間二維。行數 54,175 → 54,657 |
+| v1.197 | **實分析：Arzelà–Ascoli。** **`ArzelaAscoli`** 新模組——等度連續＋逐點有界 ⇒ 一致收斂子列。行數 54,657 → 55,134 |
+| v1.198 | **拓樸：基本群。** **`FundamentalGroupPrep`**、**`FundamentalGroup`** 新模組——Moore 道路、**基本群是群**、可縮空間 `π₁` 平凡、誘導同態。行數 55,134 → 56,225 |
+| v1.199 | **整合盤點。** v1.166–v1.198 全數接線（`Minilib.lean` 主題分組、`Examples.lean` 51 檔、新範例統一 `import Minilib`）；修 `sumTo` 同名（改 `sumToN`）、拆兩條超長證明（Bertrand、HyperbolicTriangle）至 120 行內；README 模組表補 34 列、`coverage.md` 改寫、`roadmap-v2.md` 標記完成與 §6 盤點、定理索引再生。**240 模組、56,225 行**；四項檢查全過（build 833 jobs、稽核 3,654 定理＋1,547 其他、951 用完備性）。版本 bump v1.199.0；v2.0 里程碑未宣告（§2 尚有缺口，見 coverage） |

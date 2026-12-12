@@ -5,7 +5,7 @@
 精簡的 Lean 4 數學框架（「small mathlib」）：涵蓋邏輯與集合論、數論、群環域、線性代數、
 多項式、實分析（極限、導數、級數、`exp`／`log`／三角函數、Riemann 積分與微積分基本定理）、
 度量拓撲、幾何、多變數微積分、複數、機率統計等領域的**骨幹定理**。**不依賴 Mathlib**，只用 Lean core；
-函式庫約 13,000 行、約 1,200 個宣告，適合教學、展示與離線驗證。
+函式庫 240 個模組、56,225 行、5,201 個宣告（3,654 條定理＋1,547 個定義／實例／結構），適合教學、展示與離線驗證。
 
 **v1.0**：每個主要領域都有骨幹定理（見下方「招牌定理」）。
 **v1.x 引入 tactic**：v1.1 起透過 `Minilib.Grind` 的橋接使用 core 的 `grind`（環恆等式與線性不等式），
@@ -58,24 +58,46 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.WalkMartingale` | **隨機過程 (2)：鞅變換與 `Sₙ² − n`**——可預測的 `g(Sₙ)·Xₙ` 在過去事件上平均為 0（離散隨機積分是鞅）、**`Sₙ² − n` 是鞅** | 0 |
 | `Minilib.BernoulliMarkov` | **機率 (3)**：由成功數決定的事件可測且 `P(c(Sₙ)) = Σ [c k] P(Sₙ = k)`；**四階 Markov 不等式** `t⁴ P(\|Sₙ − np\| ≥ t) ≤ 3n²` | 0 |
 | `Minilib.StrongLLN` | **機率 (4)**：**強大數法則**（Bernoulli）——存在零測集 `N`，`x ∉ N` ⇒ `Sₙ(x)/n → p`（四階 Markov＋Borel–Cantelli） | 0 |
+| `Minilib.CondExp` | **條件期望（有限模型）與鞅**：全期望公式、線性、提出已知因子、塔性質；鞅的期望恆定、Doob 鞅 | 0 |
+| `Minilib.OptStop` | **選擇停止定理**（有界停時 `E[X_τ] = E[X₀]`）、停止鞅、**賭徒破產機率** `a/(a+b)` | 0 |
+| `Minilib.DoobMarkov` | **Doob 極大不等式** `λ·P(max ≥ λ) ≤ E[(X_N)⁺]`；`2×2` **Markov 鏈**穩態 `π = (b/(a+b), a/(a+b))`、顯式 `pₙ` 與收斂 | 0 |
 | `Minilib.Function` | 單射、滿射、雙射、合成、反函數、與 `image`／`preimage` 的關係、**Cantor 定理** | 0 |
 | `Minilib.SetTheory` | **Knaster–Tarski 不動點定理**（集合版）、**Schröder–Bernstein 定理**、**可數性**（`ℕ × ℕ ≅ ℕ`、`ℤ ≅ ℕ`、可數個可數集的併可數、`Set ℕ` 不可數） | 0 |
+| `Minilib.Zorn` | **Zorn 引理、良序定理、超限歸納**——Bourbaki–Witt 不動點（塔論證）⇒ 每鏈有上界的偏序有極大元素；Hausdorff 極大鏈；每個型別都有良序；良基關係的歸納原理 | 0 |
 | `Minilib.Finite` | **鴿籠原理**：`Fin n → Fin m` 單射 ⇒ `n ≤ m`、碰撞形式 | 0 |
 | `Minilib.TwoSquares` | **Fermat 二平方和定理**：質數 `p ≡ 1 (mod 4)` 是兩平方數之和（Wilson 定理給 `x² ≡ −1`，Thue 引理用鴿籠原理） | 0 |
 | `Minilib.QuadResidue` | **`−1` 是模 `p` 的平方 ⇔ `p ≡ 1 (mod 4)`**、**`4k + 1` 型質數有無限多個** | 0 |
 | `Minilib.SqrtOneMod` | **`x² ≡ 1 (mod p)` ⇒ `x ≡ ±1`**、`a^((p−1)/2) ≡ ±1 (mod p)`（Euler 判別法的一半） | 0 |
 | `Minilib.PrimeThree` | **`4k + 3` 型質數有無限多個**（`4·n! − 1` 的質因數） | 0 |
+| `Minilib.MobiusInversion` | **`φ` 乘法性**（CRT 雙射）、**`Σ_{d∣n} φ(d) = n`**、Möbius 函數與**反演公式**（雙向）、`φ(n) = Σ μ(d)·(n/d)` | 0 |
+| `Minilib.PrimitiveRoot` | **原根存在**：模質數 `p` 有階為 `p − 1` 的元素（`ψ(d) ≤ φ(d)` 計數；模 `p` 多項式根數上界） | 0 |
+| `Minilib.QuadReciprocity` | **二次互反律**——`QuadReciprocityPrep`：Euler 判準、Legendre 符號與乘法性、**Gauss 引理**；Eisenstein 引理與格點計數 ⇒ **`(p/q)(q/p) = (−1)^{((p−1)/2)((q−1)/2)}`**、兩個補充定律（`(−1/p)`、`(2/p)`） | 0 |
+| `Minilib.FourSquares` | **Lagrange 四平方和定理**：每個自然數都是四個平方數之和（Euler 恆等式＋鴿籠找質數小倍數＋下降法） | 0 |
+| `Minilib.Bertrand` | **Bertrand 假設**：`n ≥ 1` ⇒ `(n, 2n]` 中有質數（Erdős 證明——`BertrandPrep`：`Π_{p≤n} p < 4ⁿ`、`p` 進賦值與 Legendre 公式；中央二項係數的質因數分組界） | 0 |
+| `Minilib.PiIrrational` | **`π` 是無理數**（Niven 證明：`∫₀^π f·sin` 同時是整數又落在 `(0, 1)`） | 0 |
+| `Minilib.HarmonicPythag` | **`Hₙ`（`n ≥ 2`）不是整數**（2-adic 論證）；**畢氏三元數分類**——本原解參數化 `(m²−n², 2mn, m²+n²)` 雙向、一般解是本原解的倍數 | 0 |
 | `Minilib.Algebra` | 群、環、交換環、域；`ring_ac` 迷你正規化 tactic | 類別欄位 |
 | `Minilib.GroupHom` | 群同態（保單位元、反元素）、子群、核與像是子群、**單射 ⇔ 核平凡** | 0 |
 | `Minilib.FiniteGroup` | 有限群（列舉串列）、陪集與 `H` 一樣大、**Lagrange 定理**、質數階群的子群 | 0 |
 | `Minilib.GroupOrder` | 元素的階（鴿籠原理＋最小元）、`{aᵏ}` 是子群、**`a^|G| = 1`**、**質數階群是循環群** | 0 |
+| `Minilib.QuotGroup` | **正規子群、商群、第一同構定理**——商群投影是滿同態、核是正規子群；單射同態的像與原群同構 | 0 |
+| `Minilib.GroupAction` | **群作用**：軌道、穩定子、**軌道–穩定子定理**、**Burnside 引理**（乘法形式） | 0 |
+| `Minilib.Cauchy` | **Cauchy 定理**：`p ∣ \|G\|` ⇒ `G` 有階為 `p` 的元素（McKay 證明：循環移位作用在 `p` 元組上） | 0 |
+| `Minilib.Sylow` | **Sylow 第一定理**（Wielandt 證明，任意 `p^a ∣ \|G\|` 都有 `p^a` 階子群）與極大 Sylow 子群存在；準備在 `SylowPrep` | 0 |
+| `Minilib.SymGroup` | **對稱群**：置換成群、對換生成、**符號 = 置換矩陣的行列式**（故是同態）、`k` 循環符號 `(−1)^{k−1}`、交錯群正規 | 0 |
 | `Minilib.RingHom` | 環同態（保 `0`、負元、減法）、理想、**核是理想**、**單射 ⇔ 核平凡**、主理想、**域只有平凡理想**、域出發的同態必單射 | 0 |
+| `Minilib.QuotRing` | **商環、環的第一同構定理、中國剩餘定理（環版與整數版）** | 0 |
+| `Minilib.GaussInt` | **Gauss 整數 `ℤ[i]`**：範數乘法性、Euclid 除法、**每個理想都是主理想（PID）**、gcd 存在 | 0 |
+| `Minilib.FieldExt` | **體擴張的次數**——Steinitz 引理（獨立族 ≤ 張成族）⇒ **維度不變性**、次數良定義、乘積基底與**次數乘法公式（塔律）** `[L:F] = [L:K][K:F]`；`[ℂ:ℝ] = 2` | 0 |
+| `Minilib.Constructible` | **尺規作圖不可能**——可作圖體（二次擴張塔）的次數是 2 的冪；`[ℚ(∛2):ℚ] = 3` ⇒ **倍立方不可能**，`cos(π/9)` 不可作圖 ⇒ **三等分 60° 角不可能**（代數側；準備在 `ConstructiblePrep`） | 0 |
 | `Minilib.Binomial` | 二項式係數（Pascal、對稱性、吸收恆等式、`Σ C(n,k) = 2ⁿ`）、自然數倍、有限和、等比數列求和、**二項式定理**（任意交換環） | 0 |
 | `Minilib.ChooseIdent` | 二項式係數恆等式（自然數）：**曲棍球棒** `Σ_{i≤n} C(i, k) = C(n+1, k+1)`、`Σ C(n, k) = 2ⁿ`、`Σ k·C(n+1, k) = (n+1)·2ⁿ` | 0 |
 | `Minilib.Vandermonde` | **Vandermonde 恆等式** `Σ_{k≤r} C(m, k)·C(n, r − k) = C(m + n, r)` | 0 |
 | `Minilib.CentralBinom` | **中央二項式係數**：`Σ C(n, k)² = C(2n, n)`、`C(2n, n) ≤ 4ⁿ` | 0 |
 | `Minilib.BinomUnimodal` | **二項式係數的單峰性**（`C(2n, k) ≤ C(2n, n)`）與 **`4ⁿ ≤ (2n + 1)·C(2n, n)`** | 0 |
 | `Minilib.Catalan` | **Catalan 數是整數**：`(n + 1)·(C(2n, n) − C(2n, n + 1)) = C(2n, n)`，即 `(n + 1) ∣ C(2n, n)` | 0 |
+| `Minilib.Graph` | **圖論基礎**：**握手定理** `Σ deg = 2\|E\|`、連通無環圖有葉、**樹的邊數 `n − 1`**、**Euler 迴路判準**（連通＋全偶度 ⇒ 存在，Hierholzer 拼接；逆方向亦證） | 0 |
+| `Minilib.HallRamsey` | **Hall 婚配定理**（雙向；緊子族／鬆弛分案歸納）、**Ramsey `R(3,3) = 6`**（`K₆` 必有單色三角形、`K₅` 五循環著色無） | 0 |
 | `Minilib.Matrix` | 任意交換環上的 `n×n` 矩陣：有限和、乘法結合律、分配律、單位矩陣、`(AB)ᵀ = BᵀAᵀ`、跡 `tr(AB) = tr(BA)`；2×2 行列式乘法性、伴隨矩陣與反矩陣、**Cramer 法則**、Cayley–Hamilton；3×3 行列式的**乘法性** | 0 |
 | `Minilib.Det` | **一般 `n×n` 行列式**（沿第一列 Laplace 展開）：每列線性、零列 ⇒ 0、某列乘 `c` ⇒ 行列式乘 `c`、**三角矩陣 ⇒ 對角線乘積**、`det I = 1`、與 2×2／3×3 公式一致；**交錯性**（兩列相同 ⇒ 0、交換兩列變號、列運算不變，任意交換環） | 0 |
 | `Minilib.DetMul` | **行列式乘法性** `det(AB) = det A · det B`（一般 `n`，任意交換環）；多線性交錯函數由 `D(I)` 決定（`D A = det A · D(I)`） | 0 |
@@ -83,6 +105,10 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Transpose` | **`det Aᵀ = det A`**、行的多線性與交錯性、**沿任意一行展開**、`adj A · A = det A · I`、域上右反矩陣也是左反矩陣 | 0 |
 | `Minilib.CayleyHamilton` | 特徵多項式 `χ_A = det(tI − A)`（係數在冪級數環）、次數上界、**一般 Cayley–Hamilton 定理** `χ_A(A) = 0`（任意交換環） | 0 |
 | `Minilib.CharPoly` | 冪級數的截斷求值（低次時是環同態、與行列式交換）、**`χ_A(λ) = det(λI − A)`**、**特徵多項式是首一的** | 0 |
+| `Minilib.GaussElim` | **Gauss 消去**：列運算保持解集合、階梯形存在、**秩–零化度**（自由變數參數化 `k + rank = n`、通解 = 特解＋齊次解像）、有解判準、秩 `= n` ⇒ 解唯一 | 0 |
+| `Minilib.CramerVandermonde` | **Cramer 法則**（一般 `n`，存在唯一＋公式 `xⱼ = det Aⱼ/det A`）、**Vandermonde 行列式** `det(xᵢʲ) = Π_{i<j}(xⱼ − xᵢ)` | 0 |
+| `Minilib.GramSchmidt` | **Gram–Schmidt 正交化**：輸出兩兩正交、單位化、張成空間保持；標準基標準正交、展開與 Parseval、座標 = 內積 | 0 |
+| `Minilib.Spectral` | **實對稱矩陣的譜定理**：存在標準正交特徵基（Rayleigh 商最大值點逐個挑特徵向量；準備在 `SpectralPrep`：`ℝⁿ` 序列緊緻） | 0 |
 | `Minilib.Polynomial` | 係數串列多項式、求值同態、因式定理、`n` 次至多 `n` 根 | 0 |
 | `Minilib.PowerSeries` | **形式冪級數環** `ℕ → R`（卷積乘法，任意交換環）、單項式與平移、`C` 是環同態、次數上界 `deg(fg) ≤ deg f + deg g` | 0 |
 | `Minilib.Order` | 泛型線性有序域、序引理、`abs`／`min`／`max` | 類別欄位 |
@@ -94,6 +120,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.PolyCalculus` | 多項式連續、形式導數與可微、無窮遠行為、**奇次實多項式必有實根** | 0 |
 | `Minilib.Sequence` | 數列極限、`1/(n+1) → 0`、**單調收斂定理**、**Bolzano–Weierstrass**、**Cauchy 判準**、連續的數列刻劃 | 0 |
 | `Minilib.UniformLimit` | **一致收斂的極限是連續函數**（ε/3 論證；任意有序域） | 0 |
+| `Minilib.ArzelaAscoli` | **Arzelà–Ascoli**：`[a, b]` 上等度連續＋逐點有界的函數列有**一致收斂子列**（有限網對角線論證） | 0 |
 | `Minilib.TermwiseSeries` | **一致收斂的級數**——Weierstrass **M 判別法**、一致極限在內點連續、**逐項積分**、**逐項微分**、**冪級數**在 `[−R, R]` 上一致收斂且可逐項微分 | 0 |
 | `Minilib.Topology` | 度量拓撲：開集、閉集、開球、**連續 ⇔ 開集原像為開**、閉集含數列極限、**Heine–Borel**（數列版）、**緊集上的最大值定理** | 0 |
 | `Minilib.GenTopology` | **一般拓樸 (1)**：拓樸空間、連續、開覆蓋**緊緻**、**緊緻集的連續像緊緻**、閉子集緊緻、**Hausdorff 中緊緻集是閉集**、度量拓樸 | 0 |
@@ -102,6 +129,7 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.ProdTop` | **一般拓樸 (4)：乘積、商、道路連通**——乘積拓樸（投影連續、`(f, g)` 連續的泛性質）、商拓樸（泛性質）、**道路連通 ⇒ 連通** | 0 |
 | `Minilib.MetricCompact` | **一般拓樸 (5)：度量空間的序列緊緻**——`MetricSp`（度量公理）、**序列緊緻 ⇒ 完全有界**（貪婪取點）、**序列緊緻 ⇒ 完備** | 0 |
 | `Minilib.UrysohnMetric` | **一般拓樸 (6)：Urysohn 引理（度量空間）**——到集合的距離 `d(x, A)` 是 1-Lipschitz、閉集上 `d(x, A) = 0 ⇔ x ∈ A`；**不交閉集可被連續函數 `f : X → [0, 1]` 分開** | 0 |
+| `Minilib.FundamentalGroup` | **基本群**——Moore 道路（串接結合律逐點成立）、固定端點同倫、**迴路同倫類構成群**、可縮空間與 `π₁(ℝ)` 平凡、誘導同態；貼合引理在 `FundamentalGroupPrep` | 0 |
 | `Minilib.NormedSpace` | **泛函分析 (1)：賦範向量空間**——範數公理、反三角不等式、極限唯一、Cauchy、**Banach（完備）**、**有界線性算子**（Lipschitz、合成）、`ℝ` 是 Banach 空間 | 0 |
 | `Minilib.BanachFixed` | **泛函分析 (2)：Banach 空間的壓縮映射定理**——唯一不動點、迭代收斂（`‖xₙ₊ⱼ − xₙ‖ ≤ kⁿ d/(1 − k)`） | 0 |
 | `Minilib.BanachSeries` | **泛函分析 (3)**：Banach 空間中**絕對收斂的級數收斂**（`‖Σ uᵢ‖ ≤ Σ ‖uᵢ‖`） | 0 |
@@ -175,6 +203,9 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Green` | **矩形上的 Green 定理** `∬ (Qₓ − P_y) = ∮ P dx + Q dy`；一致連續模版本的微積分基本定理與積分線性；面積範例 | 0 |
 | `Minilib.CauchyRect` | **複變函數 (2)：矩形上的 Cauchy 定理**——滿足 Cauchy–Riemann 方程（偏導數一致連續）時 `∮ f dz = 0`（由 Green 定理） | 0 |
 | `Minilib.Contraction` | **壓縮映射定理**（Banach，實數版）：不動點存在、唯一、迭代收斂 | 0 |
+| `Minilib.PicardLindelof` | **Picard–Lindelöf**：全域 Lipschitz 右端 ⇒ ODE 解**存在唯一**、Picard 迭代一致收斂（階乘衰減估計） | 0 |
+| `Minilib.Gronwall` | **Grönwall 不等式**（積分型與微分型）、ODE 唯一性與**對初值的連續依賴**（定量與 ε–δ 版） | 0 |
+| `Minilib.LinearODE` | **二階常係數齊次線性 ODE**：三種判別式通解形式（相異實根／重根／共軛複根）、初值唯一性（能量法＋Grönwall）、解空間二維 | 0 |
 | `Minilib.Sqrt` | 平方根（由 IVT）、Cauchy–Schwarz、Minkowski 三角不等式、二次方程求根公式 | 0 |
 | `Minilib.SqrtIrrational` | **`√n` 是無理數，除非 `n` 是完全平方**（`x² = n y²` ⇒ `n = r²`，約去 `gcd(x, y)`） | 0 |
 | `Minilib.VectorCalculus` | 平面曲線的導數、圓的切線垂直半徑、偏導數、梯度、散度、旋度、**Schwarz 定理** | 0 |
@@ -183,8 +214,11 @@ CI 會對**每一個**定理、定義與實例做公理稽核，出現 `sorry` �
 | `Minilib.Geometry` | 座標點、距離（平方）、內外積、共線、畢氏定理、平行四邊形定律、三角不等式、**外心存在** | 0 |
 | `Minilib.PlaneCurve` | **微分幾何 (1)：平面曲線**——速率、弧長、曲率 `κ = (x'y'' − y'x'')/|γ'|³`；**圓的曲率 `1/r`**、圓弧長 `rθ`、直線曲率 0 | 0 |
 | `Minilib.CurveRigid` | **微分幾何 (2)**：**曲率在剛體運動下不變**（旋轉保持 `x'y'' − y'x''` 與 `\|γ'\|`）；函數圖形的曲率 `f''/(1 + f'²)^{3/2}` | 0 |
+| `Minilib.CurveFundamental` | **平面曲線基本定理**：連續曲率 `κ(s)` 決定單位速率曲線（存在性：積分 `θ = ∫κ`；唯一性至旋轉＋平移） | 0 |
 | `Minilib.Hyperbolic` | **非歐幾何 (1)：Poincaré 上半平面**——不變量 `\|z − w\|²/(Im z · Im w)` 在平移、伸縮、**反演 `z ↦ −1/z`** 下不變（生成 Möbius 群） | 0 |
 | `Minilib.Mobius` | **非歐幾何 (2)**：**一般 Möbius 變換** `(az + b)/(cz + d)`（`ad − bc = 1`）保持上半平面與雙曲不變量；`Im M(z) = Im z/\|cz + d\|²` | 0 |
+| `Minilib.HyperbolicDist` | **非歐幾何 (3)：雙曲距離**——`cosh`/`sinh`/`arcosh`、距離公式 `arcosh(1 + \|z−w\|²/(2 Im z·Im w))`、Möbius 變換是等距、**三角不等式**（hyperboloid lift＋反 Cauchy–Schwarz） | 0 |
+| `Minilib.HyperbolicTriangle` | **非歐幾何 (4)：雙曲三角形角和 `< π`**——測地線切方向、雙曲餘弦定律、虧格 `π − (A+B+C) > 0` | 0 |
 | `Minilib.Prob` | 機率空間公理、Bayes、獨立性、Boole 不等式 | 類別欄位 |
 | `Minilib.Stats` | 有限統計：總和、平均數、變異數、`Var = E[X²] − E[X]²` | 0 |
 | `Minilib.DiscreteProb` | 均勻模型、n-ary 全機率、期望值、Markov、Chebyshev、**二項分布**（期望值 `np`、變異數 `np(1 − p)`）、**弱大數法則** | 0 |

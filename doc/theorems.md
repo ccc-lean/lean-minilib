@@ -28,189 +28,229 @@
 | 15 | [`Minilib.SigmaAlgebra`](../Minilib/SigmaAlgebra.lean) | 13 |
 | 16 | [`Minilib.Function`](../Minilib/Function.lean) | 17 |
 | 17 | [`Minilib.SetTheory`](../Minilib/SetTheory.lean) | 26 |
-| 18 | [`Minilib.Finite`](../Minilib/Finite.lean) | 4 |
-| 19 | [`Minilib.TwoSquares`](../Minilib/TwoSquares.lean) | 11 |
-| 20 | [`Minilib.QuadResidue`](../Minilib/QuadResidue.lean) | 5 |
-| 21 | [`Minilib.SqrtOneMod`](../Minilib/SqrtOneMod.lean) | 2 |
-| 22 | [`Minilib.PrimeThree`](../Minilib/PrimeThree.lean) | 2 |
-| 23 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 87 |
-| 24 | [`Minilib.Grind`](../Minilib/Grind.lean) | 13 |
-| 25 | [`Minilib.GroupHom`](../Minilib/GroupHom.lean) | 11 |
-| 26 | [`Minilib.RingHom`](../Minilib/RingHom.lean) | 16 |
-| 27 | [`Minilib.FiniteGroup`](../Minilib/FiniteGroup.lean) | 11 |
-| 28 | [`Minilib.GroupOrder`](../Minilib/GroupOrder.lean) | 12 |
-| 29 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
-| 30 | [`Minilib.PowerSeries`](../Minilib/PowerSeries.lean) | 48 |
-| 31 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 29 |
-| 32 | [`Minilib.ChooseIdent`](../Minilib/ChooseIdent.lean) | 7 |
-| 33 | [`Minilib.Vandermonde`](../Minilib/Vandermonde.lean) | 4 |
-| 34 | [`Minilib.CentralBinom`](../Minilib/CentralBinom.lean) | 3 |
-| 35 | [`Minilib.BinomUnimodal`](../Minilib/BinomUnimodal.lean) | 5 |
-| 36 | [`Minilib.Catalan`](../Minilib/Catalan.lean) | 4 |
-| 37 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 64 |
-| 38 | [`Minilib.Det`](../Minilib/Det.lean) | 43 |
-| 39 | [`Minilib.DetMul`](../Minilib/DetMul.lean) | 24 |
-| 40 | [`Minilib.Adjugate`](../Minilib/Adjugate.lean) | 14 |
-| 41 | [`Minilib.Transpose`](../Minilib/Transpose.lean) | 20 |
-| 42 | [`Minilib.CayleyHamilton`](../Minilib/CayleyHamilton.lean) | 20 |
-| 43 | [`Minilib.CharPoly`](../Minilib/CharPoly.lean) | 16 |
-| 44 | [`Minilib.Order`](../Minilib/Order.lean) | 100 |
-| 45 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
-| 46 | [`Minilib.Limits`](../Minilib/Limits.lean) | 53 |
-| 47 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 26 |
-| 48 | [`Minilib.InverseFun`](../Minilib/InverseFun.lean) | 1 |
-| 49 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 27 |
-| 50 | [`Minilib.SqrtIrrational`](../Minilib/SqrtIrrational.lean) | 2 |
-| 51 | [`Minilib.Convex`](../Minilib/Convex.lean) | 5 |
-| 52 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 26 |
-| 53 | [`Minilib.UniformLimit`](../Minilib/UniformLimit.lean) | 3 |
-| 54 | [`Minilib.TermwiseSeries`](../Minilib/TermwiseSeries.lean) | 15 |
-| 55 | [`Minilib.Series`](../Minilib/Series.lean) | 52 |
-| 56 | [`Minilib.InvSquares`](../Minilib/InvSquares.lean) | 4 |
-| 57 | [`Minilib.QMAM`](../Minilib/QMAM.lean) | 2 |
-| 58 | [`Minilib.AMHM`](../Minilib/AMHM.lean) | 3 |
-| 59 | [`Minilib.ChebyshevSum`](../Minilib/ChebyshevSum.lean) | 2 |
-| 60 | [`Minilib.Cesaro`](../Minilib/Cesaro.lean) | 3 |
-| 61 | [`Minilib.JensenN`](../Minilib/JensenN.lean) | 5 |
-| 62 | [`Minilib.Topology`](../Minilib/Topology.lean) | 13 |
-| 63 | [`Minilib.GenTopology`](../Minilib/GenTopology.lean) | 19 |
-| 64 | [`Minilib.CompactInterval`](../Minilib/CompactInterval.lean) | 3 |
-| 65 | [`Minilib.Connected`](../Minilib/Connected.lean) | 4 |
-| 66 | [`Minilib.ProdTop`](../Minilib/ProdTop.lean) | 9 |
-| 67 | [`Minilib.MetricCompact`](../Minilib/MetricCompact.lean) | 9 |
-| 68 | [`Minilib.UrysohnMetric`](../Minilib/UrysohnMetric.lean) | 12 |
-| 69 | [`Minilib.NormedSpace`](../Minilib/NormedSpace.lean) | 23 |
-| 70 | [`Minilib.InnerProduct`](../Minilib/InnerProduct.lean) | 13 |
-| 71 | [`Minilib.BestApprox`](../Minilib/BestApprox.lean) | 5 |
-| 72 | [`Minilib.BanachFixed`](../Minilib/BanachFixed.lean) | 5 |
-| 73 | [`Minilib.BanachSeries`](../Minilib/BanachSeries.lean) | 4 |
-| 74 | [`Minilib.BoundedOps`](../Minilib/BoundedOps.lean) | 14 |
-| 75 | [`Minilib.Baire`](../Minilib/Baire.lean) | 10 |
-| 76 | [`Minilib.UniformBound`](../Minilib/UniformBound.lean) | 3 |
-| 77 | [`Minilib.OpenMapping`](../Minilib/OpenMapping.lean) | 24 |
-| 78 | [`Minilib.Hilbert`](../Minilib/Hilbert.lean) | 15 |
-| 79 | [`Minilib.Riesz`](../Minilib/Riesz.lean) | 7 |
-| 80 | [`Minilib.Parseval`](../Minilib/Parseval.lean) | 7 |
-| 81 | [`Minilib.Contraction`](../Minilib/Contraction.lean) | 7 |
-| 82 | [`Minilib.EIrrational`](../Minilib/EIrrational.lean) | 11 |
-| 83 | [`Minilib.VectorNorm`](../Minilib/VectorNorm.lean) | 8 |
-| 84 | [`Minilib.Exp`](../Minilib/Exp.lean) | 20 |
-| 85 | [`Minilib.TaylorN`](../Minilib/TaylorN.lean) | 8 |
-| 86 | [`Minilib.Log`](../Minilib/Log.lean) | 13 |
-| 87 | [`Minilib.Trig`](../Minilib/Trig.lean) | 20 |
-| 88 | [`Minilib.Integral`](../Minilib/Integral.lean) | 47 |
-| 89 | [`Minilib.Measure`](../Minilib/Measure.lean) | 10 |
-| 90 | [`Minilib.MeasureCont`](../Minilib/MeasureCont.lean) | 13 |
-| 91 | [`Minilib.LebesgueInt`](../Minilib/LebesgueInt.lean) | 30 |
-| 92 | [`Minilib.MCT`](../Minilib/MCT.lean) | 5 |
-| 93 | [`Minilib.LayerCount`](../Minilib/LayerCount.lean) | 8 |
-| 94 | [`Minilib.LebesgueAdd`](../Minilib/LebesgueAdd.lean) | 30 |
-| 95 | [`Minilib.MeasClosure`](../Minilib/MeasClosure.lean) | 15 |
-| 96 | [`Minilib.DCT`](../Minilib/DCT.lean) | 3 |
-| 97 | [`Minilib.LIntStep`](../Minilib/LIntStep.lean) | 11 |
-| 98 | [`Minilib.LebRiemann`](../Minilib/LebRiemann.lean) | 30 |
-| 99 | [`Minilib.BorelCantelli`](../Minilib/BorelCantelli.lean) | 4 |
-| 100 | [`Minilib.MeasureExamples`](../Minilib/MeasureExamples.lean) | 7 |
-| 101 | [`Minilib.OuterMeasure`](../Minilib/OuterMeasure.lean) | 4 |
-| 102 | [`Minilib.Caratheodory`](../Minilib/Caratheodory.lean) | 10 |
-| 103 | [`Minilib.CaraTheorem`](../Minilib/CaraTheorem.lean) | 13 |
-| 104 | [`Minilib.DoubleSeries`](../Minilib/DoubleSeries.lean) | 13 |
-| 105 | [`Minilib.LebesgueOuter`](../Minilib/LebesgueOuter.lean) | 17 |
-| 106 | [`Minilib.HeineBorelCover`](../Minilib/HeineBorelCover.lean) | 1 |
-| 107 | [`Minilib.IntervalLength`](../Minilib/IntervalLength.lean) | 7 |
-| 108 | [`Minilib.LebesgueMeasure`](../Minilib/LebesgueMeasure.lean) | 10 |
-| 109 | [`Minilib.BernoulliProc`](../Minilib/BernoulliProc.lean) | 13 |
-| 110 | [`Minilib.BernoulliMoments`](../Minilib/BernoulliMoments.lean) | 19 |
-| 111 | [`Minilib.RandomWalk`](../Minilib/RandomWalk.lean) | 7 |
-| 112 | [`Minilib.WalkMartingale`](../Minilib/WalkMartingale.lean) | 7 |
-| 113 | [`Minilib.BernoulliMarkov`](../Minilib/BernoulliMarkov.lean) | 11 |
-| 114 | [`Minilib.StrongLLN`](../Minilib/StrongLLN.lean) | 4 |
-| 115 | [`Minilib.FTC`](../Minilib/FTC.lean) | 7 |
-| 116 | [`Minilib.Substitution`](../Minilib/Substitution.lean) | 7 |
-| 117 | [`Minilib.IntegralMVT`](../Minilib/IntegralMVT.lean) | 2 |
-| 118 | [`Minilib.Leibniz`](../Minilib/Leibniz.lean) | 32 |
-| 119 | [`Minilib.IntegralCS`](../Minilib/IntegralCS.lean) | 6 |
-| 120 | [`Minilib.LogIntegral`](../Minilib/LogIntegral.lean) | 2 |
-| 121 | [`Minilib.ExpLogIntegral`](../Minilib/ExpLogIntegral.lean) | 3 |
-| 122 | [`Minilib.SinSqIntegral`](../Minilib/SinSqIntegral.lean) | 4 |
-| 123 | [`Minilib.IntegralAbs`](../Minilib/IntegralAbs.lean) | 2 |
-| 124 | [`Minilib.IntegralTest`](../Minilib/IntegralTest.lean) | 3 |
-| 125 | [`Minilib.LatticeRiemann`](../Minilib/LatticeRiemann.lean) | 13 |
-| 126 | [`Minilib.SinPowIntegral`](../Minilib/SinPowIntegral.lean) | 6 |
-| 127 | [`Minilib.FourierOrtho`](../Minilib/FourierOrtho.lean) | 22 |
-| 128 | [`Minilib.FourierBessel`](../Minilib/FourierBessel.lean) | 12 |
-| 129 | [`Minilib.RiemannLebesgue`](../Minilib/RiemannLebesgue.lean) | 5 |
-| 130 | [`Minilib.Basel`](../Minilib/Basel.lean) | 24 |
-| 131 | [`Minilib.FejerKernel`](../Minilib/FejerKernel.lean) | 9 |
-| 132 | [`Minilib.WallisPrep`](../Minilib/WallisPrep.lean) | 11 |
-| 133 | [`Minilib.Wallis`](../Minilib/Wallis.lean) | 6 |
-| 134 | [`Minilib.Fubini`](../Minilib/Fubini.lean) | 20 |
-| 135 | [`Minilib.EVT2`](../Minilib/EVT2.lean) | 7 |
-| 136 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
-| 137 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
-| 138 | [`Minilib.PlaneCurve`](../Minilib/PlaneCurve.lean) | 13 |
-| 139 | [`Minilib.CurveRigid`](../Minilib/CurveRigid.lean) | 7 |
-| 140 | [`Minilib.Hyperbolic`](../Minilib/Hyperbolic.lean) | 10 |
-| 141 | [`Minilib.Mobius`](../Minilib/Mobius.lean) | 14 |
-| 142 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
-| 143 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
-| 144 | [`Minilib.LineIntegral`](../Minilib/LineIntegral.lean) | 7 |
-| 145 | [`Minilib.Green`](../Minilib/Green.lean) | 8 |
-| 146 | [`Minilib.CauchyRect`](../Minilib/CauchyRect.lean) | 3 |
-| 147 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
-| 148 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
-| 149 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 45 |
-| 150 | [`Minilib.Weierstrass`](../Minilib/Weierstrass.lean) | 5 |
-| 151 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
-| 152 | [`Minilib.ComplexDeriv`](../Minilib/ComplexDeriv.lean) | 7 |
-| 153 | [`Minilib.ComplexRules`](../Minilib/ComplexRules.lean) | 11 |
-| 154 | [`Minilib.CExpDeriv`](../Minilib/CExpDeriv.lean) | 16 |
-| 155 | [`Minilib.PathIntegral`](../Minilib/PathIntegral.lean) | 18 |
-| 156 | [`Minilib.SegIntAlg`](../Minilib/SegIntAlg.lean) | 21 |
-| 157 | [`Minilib.GoursatPrep`](../Minilib/GoursatPrep.lean) | 34 |
-| 158 | [`Minilib.Goursat`](../Minilib/Goursat.lean) | 9 |
-| 159 | [`Minilib.GoursatVertex`](../Minilib/GoursatVertex.lean) | 27 |
-| 160 | [`Minilib.CPrimitive`](../Minilib/CPrimitive.lean) | 6 |
-| 161 | [`Minilib.CircleInt`](../Minilib/CircleInt.lean) | 24 |
-| 162 | [`Minilib.CMeanValue`](../Minilib/CMeanValue.lean) | 10 |
-| 163 | [`Minilib.Liouville`](../Minilib/Liouville.lean) | 22 |
-| 164 | [`Minilib.MaxModulus`](../Minilib/MaxModulus.lean) | 5 |
-| 165 | [`Minilib.CExp`](../Minilib/CExp.lean) | 22 |
-| 166 | [`Minilib.Pi`](../Minilib/Pi.lean) | 24 |
-| 167 | [`Minilib.Polar`](../Minilib/Polar.lean) | 4 |
-| 168 | [`Minilib.RootsOfUnity`](../Minilib/RootsOfUnity.lean) | 6 |
-| 169 | [`Minilib.RootsSum`](../Minilib/RootsSum.lean) | 3 |
-| 170 | [`Minilib.TrigIneq`](../Minilib/TrigIneq.lean) | 8 |
-| 171 | [`Minilib.PiBounds`](../Minilib/PiBounds.lean) | 9 |
-| 172 | [`Minilib.SinLimit`](../Minilib/SinLimit.lean) | 2 |
-| 173 | [`Minilib.Jordan`](../Minilib/Jordan.lean) | 2 |
-| 174 | [`Minilib.ExpIneq`](../Minilib/ExpIneq.lean) | 3 |
-| 175 | [`Minilib.AMGM`](../Minilib/AMGM.lean) | 6 |
-| 176 | [`Minilib.WeightedAMGM`](../Minilib/WeightedAMGM.lean) | 1 |
-| 177 | [`Minilib.ExpGrowth`](../Minilib/ExpGrowth.lean) | 4 |
-| 178 | [`Minilib.ExpPowBound`](../Minilib/ExpPowBound.lean) | 4 |
-| 179 | [`Minilib.ELimit`](../Minilib/ELimit.lean) | 3 |
-| 180 | [`Minilib.LogGrowth`](../Minilib/LogGrowth.lean) | 1 |
-| 181 | [`Minilib.EulerGamma`](../Minilib/EulerGamma.lean) | 5 |
-| 182 | [`Minilib.LogBounds`](../Minilib/LogBounds.lean) | 5 |
-| 183 | [`Minilib.StirlingSeq`](../Minilib/StirlingSeq.lean) | 5 |
-| 184 | [`Minilib.Stirling`](../Minilib/Stirling.lean) | 10 |
-| 185 | [`Minilib.LogTaylor`](../Minilib/LogTaylor.lean) | 4 |
-| 186 | [`Minilib.BinomLog`](../Minilib/BinomLog.lean) | 4 |
-| 187 | [`Minilib.LocalLimit`](../Minilib/LocalLimit.lean) | 11 |
-| 188 | [`Minilib.CLTPrep`](../Minilib/CLTPrep.lean) | 10 |
-| 189 | [`Minilib.CLT`](../Minilib/CLT.lean) | 12 |
-| 190 | [`Minilib.EBounds`](../Minilib/EBounds.lean) | 2 |
-| 191 | [`Minilib.FactUpper`](../Minilib/FactUpper.lean) | 3 |
-| 192 | [`Minilib.ExpLimit`](../Minilib/ExpLimit.lean) | 3 |
-| 193 | [`Minilib.Rpow`](../Minilib/Rpow.lean) | 12 |
-| 194 | [`Minilib.Young`](../Minilib/Young.lean) | 2 |
-| 195 | [`Minilib.Holder`](../Minilib/Holder.lean) | 3 |
-| 196 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
-| 197 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
-| 198 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
+| 18 | [`Minilib.Zorn`](../Minilib/Zorn.lean) | 19 |
+| 19 | [`Minilib.Finite`](../Minilib/Finite.lean) | 4 |
+| 20 | [`Minilib.TwoSquares`](../Minilib/TwoSquares.lean) | 11 |
+| 21 | [`Minilib.QuadResidue`](../Minilib/QuadResidue.lean) | 5 |
+| 22 | [`Minilib.SqrtOneMod`](../Minilib/SqrtOneMod.lean) | 2 |
+| 23 | [`Minilib.PrimeThree`](../Minilib/PrimeThree.lean) | 2 |
+| 24 | [`Minilib.MobiusInversion`](../Minilib/MobiusInversion.lean) | 48 |
+| 25 | [`Minilib.PrimitiveRoot`](../Minilib/PrimitiveRoot.lean) | 28 |
+| 26 | [`Minilib.QuadReciprocityPrep`](../Minilib/QuadReciprocityPrep.lean) | 56 |
+| 27 | [`Minilib.QuadReciprocity`](../Minilib/QuadReciprocity.lean) | 15 |
+| 28 | [`Minilib.FourSquares`](../Minilib/FourSquares.lean) | 24 |
+| 29 | [`Minilib.BertrandPrep`](../Minilib/BertrandPrep.lean) | 46 |
+| 30 | [`Minilib.Bertrand`](../Minilib/Bertrand.lean) | 11 |
+| 31 | [`Minilib.PiIrrational`](../Minilib/PiIrrational.lean) | 74 |
+| 32 | [`Minilib.HarmonicPythag`](../Minilib/HarmonicPythag.lean) | 28 |
+| 33 | [`Minilib.Algebra`](../Minilib/Algebra.lean) | 87 |
+| 34 | [`Minilib.Grind`](../Minilib/Grind.lean) | 13 |
+| 35 | [`Minilib.GroupHom`](../Minilib/GroupHom.lean) | 11 |
+| 36 | [`Minilib.RingHom`](../Minilib/RingHom.lean) | 16 |
+| 37 | [`Minilib.QuotRing`](../Minilib/QuotRing.lean) | 50 |
+| 38 | [`Minilib.GaussInt`](../Minilib/GaussInt.lean) | 46 |
+| 39 | [`Minilib.FieldExt`](../Minilib/FieldExt.lean) | 38 |
+| 40 | [`Minilib.ConstructiblePrep`](../Minilib/ConstructiblePrep.lean) | 28 |
+| 41 | [`Minilib.Constructible`](../Minilib/Constructible.lean) | 42 |
+| 42 | [`Minilib.FiniteGroup`](../Minilib/FiniteGroup.lean) | 11 |
+| 43 | [`Minilib.GroupOrder`](../Minilib/GroupOrder.lean) | 12 |
+| 44 | [`Minilib.QuotGroup`](../Minilib/QuotGroup.lean) | 16 |
+| 45 | [`Minilib.GroupAction`](../Minilib/GroupAction.lean) | 35 |
+| 46 | [`Minilib.Cauchy`](../Minilib/Cauchy.lean) | 48 |
+| 47 | [`Minilib.SylowPrep`](../Minilib/SylowPrep.lean) | 11 |
+| 48 | [`Minilib.Sylow`](../Minilib/Sylow.lean) | 19 |
+| 49 | [`Minilib.SymGroup`](../Minilib/SymGroup.lean) | 76 |
+| 50 | [`Minilib.Polynomial`](../Minilib/Polynomial.lean) | 21 |
+| 51 | [`Minilib.PowerSeries`](../Minilib/PowerSeries.lean) | 48 |
+| 52 | [`Minilib.Binomial`](../Minilib/Binomial.lean) | 29 |
+| 53 | [`Minilib.ChooseIdent`](../Minilib/ChooseIdent.lean) | 7 |
+| 54 | [`Minilib.Vandermonde`](../Minilib/Vandermonde.lean) | 4 |
+| 55 | [`Minilib.CentralBinom`](../Minilib/CentralBinom.lean) | 3 |
+| 56 | [`Minilib.BinomUnimodal`](../Minilib/BinomUnimodal.lean) | 5 |
+| 57 | [`Minilib.Catalan`](../Minilib/Catalan.lean) | 4 |
+| 58 | [`Minilib.Graph`](../Minilib/Graph.lean) | 29 |
+| 59 | [`Minilib.HallRamsey`](../Minilib/HallRamsey.lean) | 32 |
+| 60 | [`Minilib.Matrix`](../Minilib/Matrix.lean) | 64 |
+| 61 | [`Minilib.Det`](../Minilib/Det.lean) | 43 |
+| 62 | [`Minilib.DetMul`](../Minilib/DetMul.lean) | 24 |
+| 63 | [`Minilib.Adjugate`](../Minilib/Adjugate.lean) | 14 |
+| 64 | [`Minilib.Transpose`](../Minilib/Transpose.lean) | 20 |
+| 65 | [`Minilib.CayleyHamilton`](../Minilib/CayleyHamilton.lean) | 20 |
+| 66 | [`Minilib.CharPoly`](../Minilib/CharPoly.lean) | 16 |
+| 67 | [`Minilib.GaussElim`](../Minilib/GaussElim.lean) | 67 |
+| 68 | [`Minilib.CramerVandermonde`](../Minilib/CramerVandermonde.lean) | 18 |
+| 69 | [`Minilib.GramSchmidt`](../Minilib/GramSchmidt.lean) | 59 |
+| 70 | [`Minilib.SpectralPrep`](../Minilib/SpectralPrep.lean) | 24 |
+| 71 | [`Minilib.Spectral`](../Minilib/Spectral.lean) | 7 |
+| 72 | [`Minilib.Order`](../Minilib/Order.lean) | 100 |
+| 73 | [`Minilib.Real`](../Minilib/Real.lean) | 27 |
+| 74 | [`Minilib.Limits`](../Minilib/Limits.lean) | 53 |
+| 75 | [`Minilib.RealAnalysis`](../Minilib/RealAnalysis.lean) | 26 |
+| 76 | [`Minilib.InverseFun`](../Minilib/InverseFun.lean) | 1 |
+| 77 | [`Minilib.Sqrt`](../Minilib/Sqrt.lean) | 27 |
+| 78 | [`Minilib.SqrtIrrational`](../Minilib/SqrtIrrational.lean) | 2 |
+| 79 | [`Minilib.Convex`](../Minilib/Convex.lean) | 5 |
+| 80 | [`Minilib.Sequence`](../Minilib/Sequence.lean) | 26 |
+| 81 | [`Minilib.UniformLimit`](../Minilib/UniformLimit.lean) | 3 |
+| 82 | [`Minilib.ArzelaAscoli`](../Minilib/ArzelaAscoli.lean) | 27 |
+| 83 | [`Minilib.TermwiseSeries`](../Minilib/TermwiseSeries.lean) | 15 |
+| 84 | [`Minilib.Series`](../Minilib/Series.lean) | 52 |
+| 85 | [`Minilib.InvSquares`](../Minilib/InvSquares.lean) | 4 |
+| 86 | [`Minilib.QMAM`](../Minilib/QMAM.lean) | 2 |
+| 87 | [`Minilib.AMHM`](../Minilib/AMHM.lean) | 3 |
+| 88 | [`Minilib.ChebyshevSum`](../Minilib/ChebyshevSum.lean) | 2 |
+| 89 | [`Minilib.Cesaro`](../Minilib/Cesaro.lean) | 3 |
+| 90 | [`Minilib.JensenN`](../Minilib/JensenN.lean) | 5 |
+| 91 | [`Minilib.Topology`](../Minilib/Topology.lean) | 13 |
+| 92 | [`Minilib.GenTopology`](../Minilib/GenTopology.lean) | 19 |
+| 93 | [`Minilib.CompactInterval`](../Minilib/CompactInterval.lean) | 3 |
+| 94 | [`Minilib.Connected`](../Minilib/Connected.lean) | 4 |
+| 95 | [`Minilib.ProdTop`](../Minilib/ProdTop.lean) | 9 |
+| 96 | [`Minilib.MetricCompact`](../Minilib/MetricCompact.lean) | 9 |
+| 97 | [`Minilib.UrysohnMetric`](../Minilib/UrysohnMetric.lean) | 12 |
+| 98 | [`Minilib.FundamentalGroupPrep`](../Minilib/FundamentalGroupPrep.lean) | 18 |
+| 99 | [`Minilib.FundamentalGroup`](../Minilib/FundamentalGroup.lean) | 54 |
+| 100 | [`Minilib.NormedSpace`](../Minilib/NormedSpace.lean) | 23 |
+| 101 | [`Minilib.InnerProduct`](../Minilib/InnerProduct.lean) | 13 |
+| 102 | [`Minilib.BestApprox`](../Minilib/BestApprox.lean) | 5 |
+| 103 | [`Minilib.BanachFixed`](../Minilib/BanachFixed.lean) | 5 |
+| 104 | [`Minilib.BanachSeries`](../Minilib/BanachSeries.lean) | 4 |
+| 105 | [`Minilib.BoundedOps`](../Minilib/BoundedOps.lean) | 14 |
+| 106 | [`Minilib.Baire`](../Minilib/Baire.lean) | 10 |
+| 107 | [`Minilib.UniformBound`](../Minilib/UniformBound.lean) | 3 |
+| 108 | [`Minilib.OpenMapping`](../Minilib/OpenMapping.lean) | 24 |
+| 109 | [`Minilib.Hilbert`](../Minilib/Hilbert.lean) | 15 |
+| 110 | [`Minilib.Riesz`](../Minilib/Riesz.lean) | 7 |
+| 111 | [`Minilib.Parseval`](../Minilib/Parseval.lean) | 7 |
+| 112 | [`Minilib.Contraction`](../Minilib/Contraction.lean) | 7 |
+| 113 | [`Minilib.PicardLindelof`](../Minilib/PicardLindelof.lean) | 28 |
+| 114 | [`Minilib.Gronwall`](../Minilib/Gronwall.lean) | 11 |
+| 115 | [`Minilib.LinearODE`](../Minilib/LinearODE.lean) | 28 |
+| 116 | [`Minilib.EIrrational`](../Minilib/EIrrational.lean) | 11 |
+| 117 | [`Minilib.VectorNorm`](../Minilib/VectorNorm.lean) | 8 |
+| 118 | [`Minilib.Exp`](../Minilib/Exp.lean) | 20 |
+| 119 | [`Minilib.TaylorN`](../Minilib/TaylorN.lean) | 8 |
+| 120 | [`Minilib.Log`](../Minilib/Log.lean) | 13 |
+| 121 | [`Minilib.Trig`](../Minilib/Trig.lean) | 20 |
+| 122 | [`Minilib.Integral`](../Minilib/Integral.lean) | 47 |
+| 123 | [`Minilib.Measure`](../Minilib/Measure.lean) | 10 |
+| 124 | [`Minilib.MeasureCont`](../Minilib/MeasureCont.lean) | 13 |
+| 125 | [`Minilib.LebesgueInt`](../Minilib/LebesgueInt.lean) | 30 |
+| 126 | [`Minilib.MCT`](../Minilib/MCT.lean) | 5 |
+| 127 | [`Minilib.LayerCount`](../Minilib/LayerCount.lean) | 8 |
+| 128 | [`Minilib.LebesgueAdd`](../Minilib/LebesgueAdd.lean) | 30 |
+| 129 | [`Minilib.MeasClosure`](../Minilib/MeasClosure.lean) | 15 |
+| 130 | [`Minilib.DCT`](../Minilib/DCT.lean) | 3 |
+| 131 | [`Minilib.LIntStep`](../Minilib/LIntStep.lean) | 11 |
+| 132 | [`Minilib.LebRiemann`](../Minilib/LebRiemann.lean) | 30 |
+| 133 | [`Minilib.BorelCantelli`](../Minilib/BorelCantelli.lean) | 4 |
+| 134 | [`Minilib.MeasureExamples`](../Minilib/MeasureExamples.lean) | 7 |
+| 135 | [`Minilib.OuterMeasure`](../Minilib/OuterMeasure.lean) | 4 |
+| 136 | [`Minilib.Caratheodory`](../Minilib/Caratheodory.lean) | 10 |
+| 137 | [`Minilib.CaraTheorem`](../Minilib/CaraTheorem.lean) | 13 |
+| 138 | [`Minilib.DoubleSeries`](../Minilib/DoubleSeries.lean) | 13 |
+| 139 | [`Minilib.LebesgueOuter`](../Minilib/LebesgueOuter.lean) | 17 |
+| 140 | [`Minilib.HeineBorelCover`](../Minilib/HeineBorelCover.lean) | 1 |
+| 141 | [`Minilib.IntervalLength`](../Minilib/IntervalLength.lean) | 7 |
+| 142 | [`Minilib.LebesgueMeasure`](../Minilib/LebesgueMeasure.lean) | 10 |
+| 143 | [`Minilib.BernoulliProc`](../Minilib/BernoulliProc.lean) | 13 |
+| 144 | [`Minilib.BernoulliMoments`](../Minilib/BernoulliMoments.lean) | 19 |
+| 145 | [`Minilib.RandomWalk`](../Minilib/RandomWalk.lean) | 7 |
+| 146 | [`Minilib.WalkMartingale`](../Minilib/WalkMartingale.lean) | 7 |
+| 147 | [`Minilib.BernoulliMarkov`](../Minilib/BernoulliMarkov.lean) | 11 |
+| 148 | [`Minilib.StrongLLN`](../Minilib/StrongLLN.lean) | 4 |
+| 149 | [`Minilib.CondExp`](../Minilib/CondExp.lean) | 36 |
+| 150 | [`Minilib.OptStop`](../Minilib/OptStop.lean) | 19 |
+| 151 | [`Minilib.DoobMarkov`](../Minilib/DoobMarkov.lean) | 31 |
+| 152 | [`Minilib.FTC`](../Minilib/FTC.lean) | 7 |
+| 153 | [`Minilib.Substitution`](../Minilib/Substitution.lean) | 7 |
+| 154 | [`Minilib.IntegralMVT`](../Minilib/IntegralMVT.lean) | 2 |
+| 155 | [`Minilib.Leibniz`](../Minilib/Leibniz.lean) | 32 |
+| 156 | [`Minilib.IntegralCS`](../Minilib/IntegralCS.lean) | 6 |
+| 157 | [`Minilib.LogIntegral`](../Minilib/LogIntegral.lean) | 2 |
+| 158 | [`Minilib.ExpLogIntegral`](../Minilib/ExpLogIntegral.lean) | 3 |
+| 159 | [`Minilib.SinSqIntegral`](../Minilib/SinSqIntegral.lean) | 4 |
+| 160 | [`Minilib.IntegralAbs`](../Minilib/IntegralAbs.lean) | 2 |
+| 161 | [`Minilib.IntegralTest`](../Minilib/IntegralTest.lean) | 3 |
+| 162 | [`Minilib.LatticeRiemann`](../Minilib/LatticeRiemann.lean) | 13 |
+| 163 | [`Minilib.SinPowIntegral`](../Minilib/SinPowIntegral.lean) | 6 |
+| 164 | [`Minilib.FourierOrtho`](../Minilib/FourierOrtho.lean) | 22 |
+| 165 | [`Minilib.FourierBessel`](../Minilib/FourierBessel.lean) | 12 |
+| 166 | [`Minilib.RiemannLebesgue`](../Minilib/RiemannLebesgue.lean) | 5 |
+| 167 | [`Minilib.Basel`](../Minilib/Basel.lean) | 24 |
+| 168 | [`Minilib.FejerKernel`](../Minilib/FejerKernel.lean) | 9 |
+| 169 | [`Minilib.WallisPrep`](../Minilib/WallisPrep.lean) | 11 |
+| 170 | [`Minilib.Wallis`](../Minilib/Wallis.lean) | 6 |
+| 171 | [`Minilib.Fubini`](../Minilib/Fubini.lean) | 20 |
+| 172 | [`Minilib.EVT2`](../Minilib/EVT2.lean) | 7 |
+| 173 | [`Minilib.PolyCalculus`](../Minilib/PolyCalculus.lean) | 19 |
+| 174 | [`Minilib.Geometry`](../Minilib/Geometry.lean) | 65 |
+| 175 | [`Minilib.PlaneCurve`](../Minilib/PlaneCurve.lean) | 13 |
+| 176 | [`Minilib.CurveRigid`](../Minilib/CurveRigid.lean) | 7 |
+| 177 | [`Minilib.CurveFundamental`](../Minilib/CurveFundamental.lean) | 18 |
+| 178 | [`Minilib.Hyperbolic`](../Minilib/Hyperbolic.lean) | 10 |
+| 179 | [`Minilib.Mobius`](../Minilib/Mobius.lean) | 14 |
+| 180 | [`Minilib.HyperbolicDist`](../Minilib/HyperbolicDist.lean) | 50 |
+| 181 | [`Minilib.HyperbolicTriangle`](../Minilib/HyperbolicTriangle.lean) | 30 |
+| 182 | [`Minilib.VectorCalculus`](../Minilib/VectorCalculus.lean) | 31 |
+| 183 | [`Minilib.FDeriv`](../Minilib/FDeriv.lean) | 29 |
+| 184 | [`Minilib.LineIntegral`](../Minilib/LineIntegral.lean) | 7 |
+| 185 | [`Minilib.Green`](../Minilib/Green.lean) | 8 |
+| 186 | [`Minilib.CauchyRect`](../Minilib/CauchyRect.lean) | 3 |
+| 187 | [`Minilib.Prob`](../Minilib/Prob.lean) | 24 |
+| 188 | [`Minilib.Stats`](../Minilib/Stats.lean) | 23 |
+| 189 | [`Minilib.DiscreteProb`](../Minilib/DiscreteProb.lean) | 45 |
+| 190 | [`Minilib.Weierstrass`](../Minilib/Weierstrass.lean) | 5 |
+| 191 | [`Minilib.Complex`](../Minilib/Complex.lean) | 79 |
+| 192 | [`Minilib.ComplexDeriv`](../Minilib/ComplexDeriv.lean) | 7 |
+| 193 | [`Minilib.ComplexRules`](../Minilib/ComplexRules.lean) | 11 |
+| 194 | [`Minilib.CExpDeriv`](../Minilib/CExpDeriv.lean) | 16 |
+| 195 | [`Minilib.PathIntegral`](../Minilib/PathIntegral.lean) | 18 |
+| 196 | [`Minilib.SegIntAlg`](../Minilib/SegIntAlg.lean) | 21 |
+| 197 | [`Minilib.GoursatPrep`](../Minilib/GoursatPrep.lean) | 34 |
+| 198 | [`Minilib.Goursat`](../Minilib/Goursat.lean) | 9 |
+| 199 | [`Minilib.GoursatVertex`](../Minilib/GoursatVertex.lean) | 27 |
+| 200 | [`Minilib.CPrimitive`](../Minilib/CPrimitive.lean) | 6 |
+| 201 | [`Minilib.CircleInt`](../Minilib/CircleInt.lean) | 24 |
+| 202 | [`Minilib.CMeanValue`](../Minilib/CMeanValue.lean) | 10 |
+| 203 | [`Minilib.Liouville`](../Minilib/Liouville.lean) | 22 |
+| 204 | [`Minilib.MaxModulus`](../Minilib/MaxModulus.lean) | 5 |
+| 205 | [`Minilib.CExp`](../Minilib/CExp.lean) | 22 |
+| 206 | [`Minilib.Pi`](../Minilib/Pi.lean) | 24 |
+| 207 | [`Minilib.Polar`](../Minilib/Polar.lean) | 4 |
+| 208 | [`Minilib.RootsOfUnity`](../Minilib/RootsOfUnity.lean) | 6 |
+| 209 | [`Minilib.RootsSum`](../Minilib/RootsSum.lean) | 3 |
+| 210 | [`Minilib.TrigIneq`](../Minilib/TrigIneq.lean) | 8 |
+| 211 | [`Minilib.PiBounds`](../Minilib/PiBounds.lean) | 9 |
+| 212 | [`Minilib.SinLimit`](../Minilib/SinLimit.lean) | 2 |
+| 213 | [`Minilib.Jordan`](../Minilib/Jordan.lean) | 2 |
+| 214 | [`Minilib.ExpIneq`](../Minilib/ExpIneq.lean) | 3 |
+| 215 | [`Minilib.AMGM`](../Minilib/AMGM.lean) | 6 |
+| 216 | [`Minilib.WeightedAMGM`](../Minilib/WeightedAMGM.lean) | 1 |
+| 217 | [`Minilib.ExpGrowth`](../Minilib/ExpGrowth.lean) | 4 |
+| 218 | [`Minilib.ExpPowBound`](../Minilib/ExpPowBound.lean) | 4 |
+| 219 | [`Minilib.ELimit`](../Minilib/ELimit.lean) | 3 |
+| 220 | [`Minilib.LogGrowth`](../Minilib/LogGrowth.lean) | 1 |
+| 221 | [`Minilib.EulerGamma`](../Minilib/EulerGamma.lean) | 5 |
+| 222 | [`Minilib.LogBounds`](../Minilib/LogBounds.lean) | 5 |
+| 223 | [`Minilib.StirlingSeq`](../Minilib/StirlingSeq.lean) | 5 |
+| 224 | [`Minilib.Stirling`](../Minilib/Stirling.lean) | 10 |
+| 225 | [`Minilib.LogTaylor`](../Minilib/LogTaylor.lean) | 4 |
+| 226 | [`Minilib.BinomLog`](../Minilib/BinomLog.lean) | 4 |
+| 227 | [`Minilib.LocalLimit`](../Minilib/LocalLimit.lean) | 11 |
+| 228 | [`Minilib.CLTPrep`](../Minilib/CLTPrep.lean) | 10 |
+| 229 | [`Minilib.CLT`](../Minilib/CLT.lean) | 12 |
+| 230 | [`Minilib.EBounds`](../Minilib/EBounds.lean) | 2 |
+| 231 | [`Minilib.FactUpper`](../Minilib/FactUpper.lean) | 3 |
+| 232 | [`Minilib.ExpLimit`](../Minilib/ExpLimit.lean) | 3 |
+| 233 | [`Minilib.Rpow`](../Minilib/Rpow.lean) | 12 |
+| 234 | [`Minilib.Young`](../Minilib/Young.lean) | 2 |
+| 235 | [`Minilib.Holder`](../Minilib/Holder.lean) | 3 |
+| 236 | [`Minilib.PolyEst`](../Minilib/PolyEst.lean) | 18 |
+| 237 | [`Minilib.FTA`](../Minilib/FTA.lean) | 14 |
+| 238 | [`Minilib.Eigen`](../Minilib/Eigen.lean) | 6 |
 
-統計：定理 2304、定義 397、類別 12、結構 9、實例 44、公理 4。
+統計：定理 3361、定義 640、類別 13、結構 16、實例 80、公理 4。
 
 ---
 
@@ -721,7 +761,60 @@
 
 ---
 
-## 18. Minilib.Finite
+## 18. Minilib.Zorn
+
+### 鏈、上界、上確界、極大元素
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `IsChain` | 定義 | 鏈：兩兩可比的集合。 |
+| `IsUB` | 定義 | `u` 是 `C` 的上界。 |
+| `IsSup` | 定義 | `s` 是 `C` 的上確界（最小上界）。 |
+| `IsMaximal` | 定義 | `m` 是極大元素：沒有比它嚴格更大的元素。 |
+| `isChain_empty` | 定理 | 空集是鏈。 |
+
+### Bourbaki–Witt 不動點定理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`bourbaki_witt`** | 定理 | **Bourbaki–Witt 不動點定理**：偏序上每條鏈都有上確界時， 膨脹映射 `f`（處處 `x ≤ f x`）必有不動點。 |
+
+### 鏈的集合：聯集是上確界
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `ChainSet` | 定義 | `α` 的所有鏈（子型別）。 |
+| `chainLe` | 定義 | 鏈之間的序：包含。 |
+| `chainUnion_isSup` | 定理 | 鏈的族的聯集仍是鏈，且是該族在包含序下的上確界。 |
+
+### Zorn 引理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`zorn`** | 定理 | **Zorn 引理**：偏序中每條鏈都有上界，則存在極大元素。 |
+| **`hausdorff_maximal_chain`** | 定理 | **Hausdorff 極大鏈原理**：每個偏序都有極大鏈（不需任何上界假設）。 |
+| **`zorn_above`** | 定理 | **Zorn 引理（加強版）**：每條鏈都有上界時， 任一元素 `a` 之上都有極大元素。 |
+
+### 良序定理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `IsWellOrder` | 定義 | 良序：全序，且每個非空子集都有最小元素。 |
+| `PartialWO` | 結構 | 部分良序：某個子集上的良序（關係只在該子集內成立）。 |
+| `PartialWO.le` | 定義 | 部分良序之間的序：尾端擴張（舊集合是新集合的初始段，關係不變）。 |
+| `partialWO_chain_ub` | 定理 | 部分良序的鏈有上界：承載集合取聯集，關係取聯集。 |
+| **`well_ordering`** | 定理 | **良序定理**：每個型別都有一個良序。 |
+
+### 超限歸納
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`transfinite_induction`** | 定理 | **超限歸納**：良基關係 `r` 上的歸納原理—— 若每個 `x` 的性質可由所有 `y < x` 的性質推出，則性質處處成立。 |
+| `IsWellOrder.minimal` | 定理 | 良序的最小元素原理：良序下每個非空集合有最小元素 （`IsWellOrder` 的第四分量，單獨列出方便引用）。 |
+
+---
+
+## 19. Minilib.Finite
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -732,7 +825,7 @@
 
 ---
 
-## 19. Minilib.TwoSquares
+## 20. Minilib.TwoSquares
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -755,7 +848,7 @@
 
 ---
 
-## 20. Minilib.QuadResidue
+## 21. Minilib.QuadResidue
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -767,7 +860,7 @@
 
 ---
 
-## 21. Minilib.SqrtOneMod
+## 22. Minilib.SqrtOneMod
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -776,7 +869,7 @@
 
 ---
 
-## 22. Minilib.PrimeThree
+## 23. Minilib.PrimeThree
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -785,7 +878,579 @@
 
 ---
 
-## 23. Minilib.Algebra
+## 24. Minilib.MobiusInversion
+
+### 串列小引理（排列、重索引、分割）
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.perm_sum` | 定理 | 排列不改變串列的和（交換律與結合律的加法）。 |
+| `NumberTheory.nodup_map_injOn` | 定理 | 在串列上單射的映射保持無重複。 |
+| `NumberTheory.perm_map_of_bijection` | 定理 | 雙射重索引：`g` 把無重複串列 `l` 雙射到無重複串列 `l'`，則 `map g l` 是 `l'` 的排列。 |
+| `NumberTheory.sum_map_filter_partition` | 定理 | 和的分割：依布林謂詞把串列分成兩半，整數和是兩半之和。 |
+| `NumberTheory.mul_sum_map` | 定理 | 常數倍分配進串列和。 |
+| `NumberTheory.sum_map_bind` | 定理 | `bind` 的和：先展開再求和，等於逐項求和再總和。 |
+| `NumberTheory.sum_map_eq_single` | 定理 | 無重複串列的和若只有一項可能非零，和就是該項。 |
+
+### 除數和
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`NumberTheory.divSum`** | 定義 | **除數和** `Σ_{d∣n} f(d)`（整數值）。 |
+| `NumberTheory.divSum_congr` | 定理 | 除數和的逐項同餘。 |
+
+### 最小質因數與 Möbius 函數
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.leastFacAux` | 定義 | 試除法輔助：由 `d` 起往上找 `n` 的因數（`fuel` 步內）。 |
+| **`NumberTheory.leastFac`** | 定義 | **最小質因數**（`n ≥ 2` 時是質數且整除 `n`，見 `leastFac_spec`）。 |
+| `NumberTheory.prime_of_minimal` | 定理 | 最小因數是質數：`d ∣ n` 且 `n` 沒有比 `d` 小的 ≥2 因數，則 `d` 是質數。 |
+| `NumberTheory.leastFacAux_spec` | 定理 | 試除法的正確性：回傳值是質數、整除 `n`，且不大於 `n` 的任何 ≥2 因數。 |
+| **`NumberTheory.leastFac_spec`** | 定理 | **`leastFac n` 是質數、整除 `n`，且是最小的 ≥2 因數**（`n ≥ 2`）。 |
+| `NumberTheory.mobiusAux` | 定義 | Möbius 函數的燃料遞迴：剝掉最小質因數，重複出現則為 0，否則變號。 |
+| **`NumberTheory.mobius`** | 定義 | **Möbius 函數** `μ`：`μ(1) = 1`；`n` 有平方質因數時 `μ(n) = 0`； 否則 `μ(n) = (-1)^(相異質因數個數)`（由遞迴 `mobius_eq` 刻劃）。 |
+| `NumberTheory.mobiusAux_indep` | 定理 | 燃料夠多時 `mobiusAux` 與燃料無關。 |
+| **`NumberTheory.mobius_eq`** | 定理 | **`μ` 的遞迴刻劃**（`n ≥ 2`，`p = leastFac n`）： `p² ∣ n` ⇒ `μ(n) = 0`，否則 `μ(n) = -μ(n/p)`。 |
+| `NumberTheory.mobius_zero` | 定理 | `μ(0) = 0`。 |
+| **`NumberTheory.mobius_one`** | 定理 | **`μ(1) = 1`**。 |
+| **`NumberTheory.mobius_prime`** | 定理 | **`μ(p) = -1`**（`p` 質數）。 |
+| **`NumberTheory.mobius_mul_prime`** | 定理 | **`μ(pe)` 的遞迴**（`p` 質數）：`p ∣ e` ⇒ `μ(pe) = 0`，否則 `μ(pe) = -μ(e)`。 對 `e` 強歸納：`pe` 的最小質因數 `q` 若不是 `p`，就先剝 `q` 再用歸納假設。 |
+| `NumberTheory.sum_map_natCast` | 定理 | 自然數串列和的 cast。 |
+| `NumberTheory.sum_map_zero` | 定理 | 全零項的和為零。 |
+| `NumberTheory.sum_map_neg` | 定理 | 逐項取負的和是和的負。 |
+| `NumberTheory.sum_map_reindex` | 定理 | 重索引求和：`g` 把 `l` 排列到 `l'`，且 `f x = h (g x)`，則兩邊的和相等。 |
+| **`NumberTheory.divSum_mobius`** | 定理 | **`Σ_{d∣n} μ(d) = [n = 1]`**。`n ≥ 2` 時取質因數 `p ∣ n`， 依 `p ∣ d` 與否分割除數和，兩半互為負數。 |
+
+### 除數對與 Möbius 反演
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.nodup_flatMap` | 定理 | `flatMap` 保持無重複（各纖維無重複且兩兩不交）。 |
+| `NumberTheory.divPairs` | 定義 | 除數對 `(d, e)`：`d ∣ n` 且 `e ∣ n/d`。 |
+| `NumberTheory.mem_divPairs` | 定理 | 除數對的成員刻劃。 |
+| `NumberTheory.nodup_divPairs` | 定理 | 除數對串列無重複。 |
+| `NumberTheory.pairSum` | 定義 | 除數對上的和 `Σ_{d∣n} Σ_{e∣n/d} F(d, e)`。 |
+| `NumberTheory.pairSum_eq` | 定理 | 除數對和等於逐層除數和。 |
+| `NumberTheory.mem_divPairs_swap` | 定理 | 除數對交換：`(d, e) ∈ divPairs n ⇒ (e, d) ∈ divPairs n`。 |
+| `NumberTheory.pairSum_swap` | 定理 | 除數對和的交換律：`Σ_{d∣n} Σ_{e∣n/d} F(d,e) = Σ_{e∣n} Σ_{d∣n/e} F(d,e)`。 |
+| `NumberTheory.pairSum_mobius` | 定理 | 關鍵計算：`Σ_{d∣n} Σ_{e∣n/d} μ(d)·f(e) = f(n)`（交換後用 `divSum_mobius`）。 |
+| **`NumberTheory.mobius_inversion`** | 定理 | **Möbius 反演**：`Σ_{d∣n} μ(d)·(Σ_{e∣n/d} f(e)) = f(n)`。 |
+| **`NumberTheory.mobius_inversion'`** | 定理 | **Möbius 反演（反方向）**：`g(n) = Σ_{d∣n} μ(d)·f(n/d)` ⇒ `Σ_{d∣n} g(d) = f(n)`。 |
+
+### φ 的乘法性
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.prodList` | 定義 | 串列的笛卡兒積。 |
+| `NumberTheory.mem_prodList` | 定理 | 笛卡兒積的成員刻劃。 |
+| `NumberTheory.length_prodList` | 定理 | 笛卡兒積的長度是長度的乘積。 |
+| `NumberTheory.nodup_prodList` | 定理 | 笛卡兒積保持無重複。 |
+| `NumberTheory.nodup_coprimeList` | 定理 | `coprimeList n` 無重複。 |
+| **`NumberTheory.totient_mul`** | 定理 | **`φ` 的乘法性**：`gcd(m, n) = 1` ⇒ `φ(mn) = φ(m)·φ(n)`。 `k ↦ (k mod m, k mod n)` 是中國剩餘定理給出的雙射。 |
+
+### `Σ_{d∣n} φ(d) = n`
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.length_filter_partition` | 定理 | 長度的分割：依布林謂詞分成兩半。 |
+| `NumberTheory.length_eq_sum_filter` | 定理 | 纖維計數：依 `f` 的值分類，串列長度是各纖維長度之和。 |
+| **`NumberTheory.sum_totient_divisors`** | 定理 | **`Σ_{d∣n} φ(d) = n`**（`n ≥ 1`）：把 `[0, n)` 依 `gcd(k, n)` 分類， `gcd(k, n) = g` 的 `k` 有 `φ(n/g)` 個。 |
+| **`NumberTheory.totient_eq_divSum_mobius`** | 定理 | **`φ(n) = Σ_{d∣n} μ(d)·(n/d)`**（由 `sum_totient_divisors` 與 Möbius 反演）。 |
+
+---
+
+## 25. Minilib.PrimitiveRoot
+
+### 乘法階
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.exists_least_nat` | 定理 | 自然數上的最小元：有 `P n` ⇒ 有最小的 `d` 使 `P d`。 |
+| `NumberTheory.exists_ordMod` | 定理 | 階的存在性（最小元形式）：若有正指數使 `a^d ≡ 1`，則有最小的這種 `d`。 |
+| `NumberTheory.ordMod` | 定義 | `a` 模 `p` 的乘法階：最小的 `d > 0` 使 `a^d % p = 1`（不存在時任意）。 |
+| `NumberTheory.ordMod_exists` | 定理 | `p ∤ a` 時階存在（費馬小定理給 `a^(p-1) ≡ 1`）。 |
+| `NumberTheory.ordMod_spec` | 定理 |  |
+| `NumberTheory.ordMod_pos` | 定理 | 階為正。 |
+| **`NumberTheory.pow_ordMod`** | 定理 | **`a^(ordMod p a) ≡ 1 (mod p)`**。 |
+| `NumberTheory.ordMod_min` | 定理 | 階是最小的：更小的正指數都不給 `1`。 |
+| `NumberTheory.pow_mod_of_pow_eq_one` | 定理 | 若 `a^d ≡ 1 (mod p)`，則 `a^(dq + r) ≡ a^r (mod p)`。 |
+| **`NumberTheory.ordMod_dvd_of_pow_eq_one`** | 定理 | **階整除任何使 `a^n ≡ 1` 的指數**。 |
+| **`NumberTheory.ordMod_dvd_pred`** | 定理 | **階整除 `p - 1`**。 |
+| `NumberTheory.mul_mod_cancel_left` | 定理 | 模 `p` 乘法消去律（`a` 與 `p` 互質時）。 |
+| `NumberTheory.prime_dvd_pow` | 定理 | 質數整除冪 ⇒ 整除底數。 |
+| `NumberTheory.gcd_prime_eq_one` | 定理 | 與質數互質：`p ∤ a` ⇒ `gcd(a, p) = 1`。 |
+
+### `x^d - 1` 模 `p` 的根數
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.prime_dvd_mul_int` | 定理 | 質數整除整數乘積 ⇒ 整除某一因子（Euclid 引理的整數版）。 |
+| **`NumberTheory.card_roots_mod_le`** | 定理 | **整係數多項式模質數的根數上界**：首項係數不被 `p` 整除的 `n` 次 多項式在 `[0, p)` 中至多 `n` 個根（因式定理逐一除去 `x - r`）。 |
+| `NumberTheory.eval_replicate_zero_append_one` | 定理 | `eval (0…0 1) r = r^n`（係數串列 `replicate n 0 ++ [1]`）。 |
+| `NumberTheory.eval_x_pow_sub_one` | 定理 | 多項式 `x^d - 1` 的係數串列求值。 |
+| **`NumberTheory.card_roots_pow_eq_one_le`** | 定理 | **`x^d ≡ 1 (mod p)` 在 `[0, p)` 中至多 `d` 個解**（`d ≥ 1`）。 |
+
+### 計數：`ψ(d) ≤ φ(d)`
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.units` | 定義 | 模 `p` 的非零剩餘 `[1, p)`。 |
+| `NumberTheory.mem_units` | 定理 |  |
+| `NumberTheory.psi` | 定義 | `ψ(d)`：模 `p` 階恰為 `d` 的剩餘個數。 |
+| `NumberTheory.exists_pow_mod_of_pow_eq_one` | 定理 | 若 `g` 的階為 `d`，則 `x^d ≡ 1 (mod p)` 的每個非零剩餘解都是 `g` 的冪： `g^0, …, g^(d-1)` 已是 `d` 個相異的根，而根至多 `d` 個。 |
+| **`NumberTheory.psi_le_totient`** | 定理 | **`ψ(d) ≤ φ(d)`**：階為 `d` 的元素若存在，恰是某個 `g` 的冪 `g^i`（`i < d`、`gcd(i, d) = 1`）——因為 `x^d ≡ 1` 至多 `d` 個根， 而 `g^0, …, g^(d-1)` 已是 `d` 個相異的根。 |
+
+### 原根存在
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.totient_pos` | 定理 | `φ(n) ≥ 1`（`n ≥ 1`）。 |
+| `NumberTheory.sum_map_le` | 定理 | 逐項 `≤` ⇒ 和 `≤`。 |
+| `NumberTheory.sum_map_lt` | 定理 | 逐項 `≤` 且一項 `<` ⇒ 和 `<`。 |
+| **`NumberTheory.primitive_root_exists`** | 定理 | **原根存在**：質數 `p` ⇒ 存在 `g < p` 使 `g` 模 `p` 的階恰為 `p - 1` （模 `p` 乘法群是循環群）。計數論證：`Σ_{d∣p-1} ψ(d) = p - 1 = Σ_{d∣p-1} φ(d)` 且每項 `ψ(d) ≤ φ(d)`、`φ(p - 1) ≥ 1`， 故 `ψ(p - 1) > 0`。 |
+
+---
+
+## 26. Minilib.QuadReciprocityPrep
+
+### 有限和/積（`sumTo`/`prodTo`）與排列不變性
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.sumTo` | 定義 | `sumTo f n = f 0 + f 1 + ⋯ + f (n − 1)`。 |
+| `NumberTheory.prodTo` | 定義 | `prodTo f n = f 0 · f 1 · ⋯ · f (n − 1)`。 |
+| `NumberTheory.prodToZ` | 定義 | 整數版乘積 `prodToZ f n = f 0 · ⋯ · f (n − 1)`。 |
+| `NumberTheory.sumTo_congr` | 定理 |  |
+| `NumberTheory.prodTo_congr` | 定理 |  |
+| `NumberTheory.prodToZ_congr` | 定理 |  |
+| `NumberTheory.sumTo_add` | 定理 |  |
+| `NumberTheory.sumTo_const` | 定理 |  |
+| `NumberTheory.mul_sumTo` | 定理 |  |
+| `NumberTheory.prodTo_mul` | 定理 |  |
+| `NumberTheory.prodTo_const` | 定理 |  |
+| `NumberTheory.sumTo_sumTo_comm` | 定理 | 雙重和交換次序。 |
+| `NumberTheory.sumTo_eq_list_sum` | 定理 |  |
+| `NumberTheory.prodTo_eq_list_prod` | 定理 |  |
+| `NumberTheory.prodToZ_eq_list_prod` | 定理 |  |
+| `NumberTheory.perm_sum_eq` | 定理 |  |
+| `NumberTheory.perm_prod_eq` | 定理 |  |
+| `NumberTheory.perm_prodZ_eq` | 定理 |  |
+| `NumberTheory.nodup_map_inj_on` | 定理 | 單射映射保持 `Nodup`。 |
+| `NumberTheory.perm_of_nodup_subset_length` | 定理 | 無重複、等長、包含 ⇒ 排列。 |
+| **`NumberTheory.perm_map_range`** | 定理 | **單射自映射的和/積不變**：`f` 把 `[0, n)` 單射地映入自身 ⇒ `Σ f = Σ id`、`Π f = Π id`（整數版乘積亦然）。 |
+| `NumberTheory.sumTo_perm` | 定理 |  |
+| `NumberTheory.prodTo_perm` | 定理 |  |
+| `NumberTheory.sumTo_indicator_lt` | 定理 | 指示函數和：`Σ_{k<n} [k < t] = min t n`。 |
+| `NumberTheory.sumTo_indicator_ge` | 定理 | 指示函數和：`Σ_{k<n} [t ≤ k] = n − t`。 |
+
+### Euler 判準與 Legendre 符號
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`NumberTheory.euler_criterion`** | 定理 | **Euler 判準**：奇質數 `p` 時 `a^{(p−1)/2} mod p ∈ {0, 1, p−1}`， 且為 `0` 若且唯若 `p ∣ a`。 |
+| **`NumberTheory.legendre`** | 定義 | **Legendre 符號** `(a/p)`（Euler 判準形式）：`p ∣ a` 時 `0`， `a^{(p−1)/2} ≡ 1 (mod p)` 時 `1`，否則 `−1`。 |
+| `NumberTheory.legendre_eq_zero` | 定理 |  |
+| `NumberTheory.legendre_of_dvd` | 定理 |  |
+| `NumberTheory.legendre_eq_one` | 定理 |  |
+| `NumberTheory.legendre_eq_neg_one` | 定理 |  |
+| `NumberTheory.legendre_mod` | 定理 | Legendre 符號只依賴 `a mod p`。 |
+| `NumberTheory.legendre_one` | 定理 | `(1/p) = 1`（`p ≥ 2`）。 |
+| `NumberTheory.dvd_mul_right_int` | 定理 | `m ∣ a` ⇒ `m ∣ a * b`（整數）。 |
+| `NumberTheory.eq_zero_of_dvd_small` | 定理 | 小整數被大質數整除 ⇒ 為零。 |
+| `NumberTheory.legendre_congr` | 定理 | Euler 判準的同餘形式：`a^{(p−1)/2} ≡ (a/p) (mod p)`。 |
+| **`NumberTheory.legendre_mul`** | 定理 | **Legendre 符號的乘法性**：`(ab/p) = (a/p)(b/p)`（奇質數 `p`）。 |
+| `NumberTheory.legendre_sq` | 定理 | `p ∤ a ⇒ (a²/p) = 1`。 |
+
+### Gauss 引理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.foldRes` | 定義 | 摺疊剩餘：`k·a mod p` 摺到 `[0, (p−1)/2]`（大於一半時取 `p − r`）。 |
+| `NumberTheory.signZ` | 定義 | 摺疊的符號：剩餘 ≤ `(p−1)/2` 時 `1`，否則 `−1`。 |
+| `NumberTheory.gaussMu` | 定義 | Gauss 引理的 `μ`：`a, 2a, …, ma`（`m = (p−1)/2`）的最小正剩餘中 大於 `m` 的個數。 |
+| `NumberTheory.prodToZ_mul` | 定理 |  |
+| `NumberTheory.prodToZ_const` | 定理 |  |
+| `NumberTheory.prodToZ_natCast` | 定理 |  |
+| `NumberTheory.prodToZ_congr_mod` | 定理 | 逐項同餘 ⇒ 乘積同餘（整數）。 |
+| `NumberTheory.prodToZ_neg_one_pow` | 定理 | `∏ (−1)^{eₖ} = (−1)^{Σ eₖ}`。 |
+| `NumberTheory.neg_one_pow_cases` | 定理 |  |
+| `NumberTheory.prodTo_not_dvd` | 定理 | 質數不整除乘積（每因子都不被整除時）。 |
+| `NumberTheory.mul_mod_ne_zero` | 定理 | `1 ≤ k ≤ (p−1)/2`、`p ∤ a` ⇒ `(k·a) mod p ≠ 0`。 |
+| `NumberTheory.foldRes_bounds` | 定理 | 摺疊剩餘落在 `[1, (p−1)/2]`。 |
+| `NumberTheory.foldRes_congr` | 定理 | `k·a ≡ sign · foldRes (mod p)`。 |
+| `NumberTheory.foldRes_inj` | 定理 | 摺疊剩餘在 `k = 1, …, m` 上單射。 |
+| **`NumberTheory.foldRes_perm`** | 定理 | **摺疊剩餘是 `1, …, m` 的排列**。 |
+| `NumberTheory.foldRes_prod` | 定理 | 摺疊剩餘的乘積 = `1 · 2 · ⋯ · m`。 |
+| `NumberTheory.foldRes_sum` | 定理 | 摺疊剩餘的和 = `1 + 2 + ⋯ + m`。 |
+| **`NumberTheory.gauss_lemma`** | 定理 | **Gauss 引理**：奇質數 `p`、`p ∤ a` ⇒ `(a/p) = (−1)^μ`， `μ = gaussMu p a` 為 `a, 2a, …, ma` 剩餘大於 `m = (p−1)/2` 的個數。 |
+
+---
+
+## 27. Minilib.QuadReciprocity
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.neg_one_pow_eq_of_mod` | 定理 | `(−1)^a = (−1)^b` 若 `a ≡ b (mod 2)`。 |
+| `NumberTheory.neg_one_pow_of_even` | 定理 |  |
+| `NumberTheory.neg_one_pow_of_odd` | 定理 |  |
+
+### Eisenstein 引理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`NumberTheory.gaussMu_parity`** | 定理 | **Eisenstein 引理**：奇質數 `p`、`a` 奇數、`p ∤ a` 時 `μ ≡ Σ_{k=1}^{m} ⌊ka/p⌋ (mod 2)`，`m = (p−1)/2`，`μ = gaussMu p a`。 |
+
+### 格點計數與二次互反律
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.eisensteinSum` | 定義 | Eisenstein 和 `Σ_{k=1}^{m} ⌊kq/p⌋`，`m = (p−1)/2`。 |
+| `NumberTheory.not_dvd_of_prime_ne` | 定理 | 相異質數互不整除。 |
+| `NumberTheory.div_eq_count` | 定理 | `⌊kq/p⌋` 是矩形中滿足 `pj < kq` 的 `j` 的個數（`1 ≤ k ≤ m`）。 |
+| **`NumberTheory.lattice_count`** | 定理 | **格點計數**：`Σ_{k=1}^{m} ⌊kq/p⌋ + Σ_{j=1}^{n} ⌊jp/q⌋ = m·n`。 |
+| **`NumberTheory.quadratic_reciprocity`** | 定理 | **二次互反律**：相異奇質數 `p, q`， `(p/q)·(q/p) = (−1)^{((p−1)/2)·((q−1)/2)}`。 |
+
+### 補充定律
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`NumberTheory.legendre_neg_one`** | 定理 | **第一補充定律**：`(−1/p) = (−1)^{(p−1)/2}`（以 `legendre p (p−1)` 表述）。 |
+| `NumberTheory.legendre_neg_one_eq_one_iff` | 定理 | `(−1/p) = 1 ⇔ p ≡ 1 (mod 4)`。 |
+| `NumberTheory.gaussMu_two` | 定理 | Gauss 引理中 `a = 2` 的 `μ = m − ⌊m/2⌋`，`m = (p−1)/2`。 |
+| `NumberTheory.parity_mu_two` | 定理 | 奇偶性：`(m − ⌊m/2⌋) ≡ m(m+1)/2 (mod 2)`（依 `m mod 4` 分案）。 |
+| **`NumberTheory.legendre_two`** | 定理 | **第二補充定律**：`(2/p) = (−1)^{(p²−1)/8}`（奇質數 `p`）。 |
+| `NumberTheory.legendre_two_eq_one_iff` | 定理 | `(2/p) = 1 ⇔ p ≡ ±1 (mod 8)`。 |
+
+---
+
+## 28. Minilib.FourSquares
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.IsSumFourSquares` | 定義 | `n` 是四個自然數平方的和。 |
+| `NumberTheory.IsSumFourSquaresInt` | 定義 | `n` 是四個整數平方的和（下降法的內部形式）。 |
+| `NumberTheory.sq_nonneg_int` | 定理 | 整數平方非負。 |
+| `NumberTheory.dvd_add_int` | 定理 | 整除對加法封閉（整數）。 |
+| `NumberTheory.dvd_sub_int` | 定理 | 整除對減法封閉（整數）。 |
+| `NumberTheory.dvd_mul_left_int` | 定理 | `m ∣ a` ⇒ `m ∣ b * a`（整數）。 |
+| **`NumberTheory.euler_four_sq`** | 定理 | **Euler 四平方恆等式**：兩個四平方和的乘積是四平方和。 |
+| `NumberTheory.IsSumFourSquaresInt.mul` | 定理 | 四平方和對乘法封閉（整數版）。 |
+| `NumberTheory.IsSumFourSquaresInt.toNat` | 定理 | 整數版轉自然數版（取絕對值）。 |
+| `NumberTheory.exists_residue` | 定理 | 最小殘差：模 `m` 的每個整數都有代表元 `y` 使 `\|2y\| ≤ m`。 |
+| `NumberTheory.four_mul_sq_le` | 定理 | `\|2y\| ≤ m` ⇒ `4y² ≤ m²`。 |
+
+### 質數的倍數：鴿籠原理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.eq_of_sq_mod_eq` | 定理 | `0 ≤ x, y`、`x + y < p`、`x² ≡ y² (mod p)`（`p` 質數）⇒ `x = y`： `p ∣ (y − x)(y + x)`，兩個因數都小於 `p`。 |
+| `NumberTheory.multiple_of_cross` | 定理 | 碰撞的交叉情形：`x² ≡ −1 − y² (mod p)`、`x, y ≤ (p−1)/2` ⇒ 某個 `0 < m < p` 使 `m·p` 是四平方和。 |
+| **`NumberTheory.exists_multiple_prime`** | 定理 | **質數有小倍數是四平方和**：`p` 質數 ⇒ 存在 `0 < m < p` 使 `m·p` 是四平方和。奇質數用鴿籠原理：`x²` 與 `−1 − y²`（`x, y ≤ (p−1)/2`） 共 `p + 1` 個值放進 `p` 個餘數必碰撞，同側碰撞被平方餘數相異排除。 |
+
+### 下降法
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.exists_odd_mul` | 定理 | `2y = ±m` 且 `x ≡ y (mod m)` ⇒ `2x = m·(奇數)`。 |
+| `NumberTheory.four_sq_of_r_eq_m` | 定理 | 下降的 `r = m` 情形：殘差平方和恰為 `m²` 時每個 `\|2yᵢ\| = m`， 於是 `2xᵢ = m·uᵢ`（`uᵢ` 奇數）、`m·Σuᵢ² = 4p`，故 `m ∣ 4`； `m = 4` 時 `Σuᵢ² = p`，`m = 2` 時把奇數兩兩配對取半和與半差。 |
+| `NumberTheory.dvd_neg_int` | 定理 | `m ∣ a` ⇒ `m ∣ −a`（整數）。 |
+| `NumberTheory.dvd_euler_components` | 定理 | Euler 恆等式的四個分量都被 `m` 整除：`yᵢ ≡ xᵢ (mod m)` 且 `m ∣ Σxᵢ²` 時，每個分量模 `m` 都化成 0。 |
+| `NumberTheory.dvd_prime_of_residues_zero` | 定理 | 下降的 `r = 0` 情形不可能（除非 `m ∣ p`）：殘差全為 0 時每個 `m ∣ xᵢ`， 於是 `p = m·Σkᵢ²`。 |
+| **`NumberTheory.descent_step`** | 定理 | **下降一步**：`1 < m < p`、`m·p` 是四平方和 ⇒ `p` 是四平方和， 或某個更小的 `0 < r < m` 使 `r·p` 是四平方和。 |
+| **`NumberTheory.prime_of_multiple`** | 定理 | **下降法**：`0 < m < p`、`m·p` 是四平方和 ⇒ `p` 是四平方和 （對 `m` 強歸納，每步用 `descent_step` 把倍數變小）。 |
+| **`NumberTheory.prime_four_squares_int`** | 定理 | **質數是四平方和**（整數版）。 |
+| **`NumberTheory.prime_four_squares`** | 定理 | **質數是四平方和**：質數 `p` 可寫成四個自然數平方的和。 |
+| **`NumberTheory.four_squares`** | 定理 | **Lagrange 四平方和定理**：每個自然數都是四個平方數的和。 |
+
+---
+
+## 29. Minilib.BertrandPrep
+
+### 質數的可計算判定
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.primeB` | 定義 | 質數的可計算判定：檢查 `[0, p)` 中每個因數只能是 `1` 或 `p`。 |
+| **`NumberTheory.primeB_iff`** | 定理 | **`primeB` 與 `Prime` 等價**。 |
+| `NumberTheory.prime_of_primeB` | 定理 | 質數判定為真 ⇒ 質數。 |
+| `NumberTheory.primeB_of_prime` | 定理 | 質數 ⇒ 質數判定為真。 |
+| `NumberTheory.primeB_even_ge_four` | 定理 | 偶數 `≥ 4` 不是質數。 |
+
+### 有限乘積 `genProd`
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.genProd` | 定義 | 有限乘積 `f 0 · f 1 · ⋯ · f (n-1)`。 |
+| `NumberTheory.genProd_congr` | 定理 |  |
+| `NumberTheory.genProd_pos` | 定理 |  |
+| `NumberTheory.genProd_le` | 定理 |  |
+| `NumberTheory.genProd_split` | 定理 | 乘積在 `a` 處拆開：`∏_{k<a+b} = ∏_{k<a} · ∏_{k<b} f (a+k)`。 |
+| `NumberTheory.genProd_le_of_le` | 定理 | 因子皆 `≥ 1` 時，乘積隨範圍擴大而單調。 |
+| `NumberTheory.genProd_eq_one` | 定理 |  |
+
+### 質數乘積 `primorial`
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.primeFactor` | 定義 | 質數因子：`k` 是質數時取 `k`，否則取 `1`。 |
+| `NumberTheory.primeFactor_pos` | 定理 |  |
+| `NumberTheory.primeFactor_of_prime` | 定理 |  |
+| **`NumberTheory.primorial`** | 定義 | **`primorial n = ∏_{p ≤ n} p`**。 |
+| `NumberTheory.primorial_pos` | 定理 |  |
+| `NumberTheory.fact_succ` | 定理 |  |
+| `NumberTheory.prime_le_of_dvd_fact` | 定理 | 質數整除階乘 ⇒ 質數不超過階乘的參數。 |
+| `NumberTheory.choose_mul_fact` | 定理 | 階乘與二項式係數：`C(m,k) · k! · (m-k)! = m!`。 |
+| `NumberTheory.choose_pos` | 定理 | `k ≤ m` 時 `C(m,k) > 0`。 |
+
+### `primorial n < 4ⁿ`
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.prime_dvd_choose_odd` | 定理 | 區間 `(t+1, 2t+1]` 的質數整除 `C(2t+1, t)`。 |
+| `NumberTheory.prime_dvd_genProd` | 定理 | 質數整除有限乘積 ⇒ 整除某個因子。 |
+| `NumberTheory.genProd_interval_prime_dvd` | 定理 | 區間 `(a, N)` 內相異質數的乘積整除 `M`（若每個這種質數都整除 `M`）。 |
+| `NumberTheory.sumN_pair_le` | 定理 | 兩個相異項之和不超過總和。 |
+| **`NumberTheory.choose_odd_le`** | 定理 | **`C(2t+1, t) ≤ 4ᵗ`**（與對稱項一起不超過 `2²ᵗ⁺¹`）。 |
+| **`NumberTheory.primorial_lt_four_pow`** | 定理 | **`∏_{p ≤ n} p < 4ⁿ`**（`n ≥ 1`，Erdős）。 |
+
+### `p` 進賦值 `vp`
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.exists_vp_spec` | 定理 | 最大指數存在：`pᵃ ∣ k` 且 `pᵃ⁺¹ ∤ k`。 |
+| **`NumberTheory.vp`** | 定義 | **`vp p k`**：`p` 在 `k` 中的指數（`k = 0` 或 `p < 2` 時為 `0`）。 |
+| `NumberTheory.vp_spec` | 定理 | `vp` 的規格：`p ^ vp p k ∣ k` 且 `p ^ (vp p k + 1) ∤ k`。 |
+| `NumberTheory.le_vp_of_pow_dvd` | 定理 | `pᵃ ∣ k` ⇒ `a ≤ vp p k`。 |
+| `NumberTheory.vp_one` | 定理 | `vp p 1 = 0`。 |
+| **`NumberTheory.vp_mul`** | 定理 | **`vp` 對乘法可加**（`p` 質數）。 |
+
+### Legendre 公式
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.sumN_mono` | 定理 |  |
+| `NumberTheory.sumN_comm` | 定理 |  |
+| `NumberTheory.sumN_indicator_lt` | 定理 |  |
+| `NumberTheory.vp_eq_sum_indicator` | 定理 | `vp p k` 是滿足 `pⁱ⁺¹ ∣ k` 的 `i` 的個數（範圍夠大時）。 |
+| `NumberTheory.div_succ_indicator` | 定理 | 除法遞增：`(m+1)/q = m/q + [q ∣ m+1]`。 |
+| `NumberTheory.sumN_dvd_indicator` | 定理 | 倍數計數：`#{k < m : q ∣ k+1} = m / q`。 |
+| **`NumberTheory.vp_fact_sum`** | 定理 | **Legendre 公式**：`vp p (m!) = Σ_{i<M} ⌊m / pⁱ⁺¹⌋`（`m ≤ M`）。 |
+
+### 中央二項式係數的賦值界
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.vp_choose_eq` | 定理 | `vp p C(2n,n) + 2·Σ⌊n/pⁱ⁺¹⌋ = Σ⌊2n/pⁱ⁺¹⌋`。 |
+| `NumberTheory.div_two_mul_le` | 定理 | `⌊2n/q⌋ ≤ 2⌊n/q⌋ + 1`。 |
+| **`NumberTheory.vp_choose_pow_le`** | 定理 | **`p ^ vp p C(2n,n) ≤ 2n`**。 |
+| `NumberTheory.sumN_split_first` | 定理 |  |
+| `NumberTheory.vp_choose_le_one` | 定理 | `p² > 2n` ⇒ `vp p C(2n,n) ≤ 1`。 |
+| `NumberTheory.vp_choose_eq_zero` | 定理 | `2n/3 < p ≤ n`（`n ≥ 5`）⇒ `vp p C(2n,n) = 0`。 |
+
+---
+
+## 30. Minilib.Bertrand
+
+### 質因數分解依質數分組
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.prodL_eq_pow_count_mul_filter` | 定理 | 把串列中所有 `p` 提出：`prodL L = p^{count} · prodL (L \ {p})`。 |
+| `NumberTheory.count_filter_of_ne` | 定理 |  |
+| **`NumberTheory.prodL_count_genProd`** | 定理 | **分組**：元素皆 `< N` 的串列乘積 `= ∏_{p<N} p^{count p L}`。 |
+| `NumberTheory.prodL_dvd_of_mem` | 定理 | 串列元素整除串列乘積。 |
+
+### 小質數個數的配對界
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`NumberTheory.genProd_primeB_le_pow`** | 定理 | **`∏_{k≤s} [k 質數 ? c : 1] ≤ c^{s/2+1}`**（`c ≥ 1`）： 相鄰兩數中至少一個是偶數 `≥ 4`（`s ≥ 4` 時），故不是質數。 |
+
+### 解析界（`n ≥ 200`）
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.succ_le_two_pow_div_four` | 定理 | `s ≥ 20` ⇒ `s + 1 ≤ 2^{s/4}`（四步歸納）。 |
+| **`NumberTheory.analytic_bound`** | 定理 | **解析界**：`n ≥ 200` ⇒ `(2n+1)(2n)^{√(2n)/2+1} < 4^{n-2n/3}`。 |
+
+### 組裝：無質數假設下的中央係數上界
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.shifted_interval_le_primorial` | 定理 | 平移後的區間質數乘積不超過 `primorial m`（`s ≤ m`）。 |
+| `NumberTheory.factor_le` | 定理 | 逐質因數界：`C(2n,n)` 的質因數分解中，小質數（`≤ √(2n)`）的冪 `≤ 2n`、中質數（`≤ 2n/3`）至多一次方、大質數不出現。 |
+| **`NumberTheory.choose_le_of_no_prime`** | 定理 | **上界**：`n ≥ 200` 且 `(n, 2n]` 無質數 ⇒ `C(2n,n) ≤ (2n)^{√(2n)/2+1} · primorial (2n/3)`。 |
+
+### Bertrand 假設
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`NumberTheory.bertrand`** | 定理 | **`n ≥ 1` ⇒ 存在質數 `n < p ≤ 2n`**（Bertrand 假設，Erdős 證明）。 |
+
+---
+
+## 31. Minilib.PiIrrational
+
+### 整數值
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `PiIrrational.IsInt` | 定義 | 實數是整數值：等於某個自然數或其負數。 |
+| `PiIrrational.isInt_natCast` | 定理 |  |
+| `PiIrrational.isInt_zero` | 定理 |  |
+| `PiIrrational.isInt_neg` | 定理 |  |
+| `PiIrrational.natCast_sub` | 定理 | `natCast (m − n) = natCast m − natCast n`（`n ≤ m`）。 |
+| `PiIrrational.isInt_add` | 定理 |  |
+| `PiIrrational.isInt_mul` | 定理 |  |
+| `PiIrrational.isInt_not_mem` | 定理 | 整數值落在 `(0, 1)` 之外：`0 < x < 1` 且整數值 ⇒ 矛盾。 |
+
+### 多項式係數與形式導數
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `PiIrrational.coeff` | 定義 | 第 `k` 個係數（超出長度為 `0`）。 |
+| `PiIrrational.coeff_nil` | 定理 |  |
+| `PiIrrational.coeff_cons_zero` | 定理 |  |
+| `PiIrrational.coeff_cons_succ` | 定理 |  |
+| `PiIrrational.coeff_add` | 定理 |  |
+| `PiIrrational.coeff_smul` | 定理 |  |
+| `PiIrrational.coeff_derivPoly` | 定理 | 形式導數的係數：`[xʲ]p′ = (j+1)·[xʲ⁺¹]p`。 |
+| `PiIrrational.dpow` | 定義 | 迭代形式導數 `p⁽ᵏ⁾`。 |
+| `PiIrrational.eval_zero_eq_coeff_zero` | 定理 |  |
+| **`PiIrrational.eval_dpow_zero`** | 定理 | **`p⁽ᵏ⁾(0) = k!·[xᵏ]p`**。 |
+| `PiIrrational.ppow` | 定義 | 多項式的冪（`ppow p n = pⁿ`）。 |
+| `PiIrrational.eval_ppow` | 定理 |  |
+| `PiIrrational.IntCoeff` | 定義 | 係數皆為整數值的多項式。 |
+| `PiIrrational.intCoeff_add` | 定理 |  |
+| `PiIrrational.intCoeff_smul_int` | 定理 |  |
+| `PiIrrational.intCoeff_cons` | 定理 |  |
+| `PiIrrational.intCoeff_mul` | 定理 |  |
+| `PiIrrational.intCoeff_ppow` | 定理 |  |
+
+### 迭代導數的線性與交錯和
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `PiIrrational.deriv_unique'` | 定理 |  |
+| `PiIrrational.eval_derivPoly_eq_of_eval_eq` | 定理 | 函數相等的多項式，形式導數的函數也相等。 |
+| `PiIrrational.eval_dpow_eq_of_eval_eq` | 定理 |  |
+| `PiIrrational.eval_derivPoly_add` | 定理 |  |
+| **`PiIrrational.eval_dpow_add`** | 定理 | **`dpow` 對多項式加法線性**（函數意義）。 |
+| `PiIrrational.eval_derivPoly_smul` | 定理 |  |
+| **`PiIrrational.eval_dpow_smul`** | 定理 | **`dpow` 對純量乘線性**（函數意義）。 |
+| `PiIrrational.dpow_succ_derivPoly` | 定理 |  |
+| `PiIrrational.dpow_add` | 定理 | `dpow (a + b) = dpow a ∘ dpow b`。 |
+| `PiIrrational.altDeriv` | 定義 | 交錯和 `F = f − f″ + f⁽⁴⁾ − … + (−1)ᵐf⁽²ᵐ⁾`（遞迴：`Fₘ₊₁ = f − Fₘ″`）。 |
+| **`PiIrrational.eval_altDeriv_add`** | 定理 | **`F + F″ = f + (−1)ᵐf⁽²ᵐ⁺²⁾`**；`f` 次數 `≤ 2m` 時右端第二項為零。 |
+| `PiIrrational.isInt_eval_dpow_altDeriv` | 定理 | `f` 的各階導數在 `t` 整數值 ⇒ `F` 的各階導數在 `t` 整數值。 |
+
+### 高階導數消失
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `PiIrrational.coeff_eq_zero_of_length_le` | 定理 |  |
+| `PiIrrational.eval_eq_zero_of_coeff` | 定理 |  |
+| `PiIrrational.coeff_dpow_eq_zero` | 定理 |  |
+| `PiIrrational.eval_dpow_eq_zero_of_coeff` | 定理 | 係數在 `N` 之後全為零 ⇒ `N` 階以上導數恆為零。 |
+| `PiIrrational.length_add_le` | 定理 |  |
+| `PiIrrational.length_smul` | 定理 |  |
+| `PiIrrational.length_mul_le` | 定理 | `length (p·q) ≤ length p + length q − 1`（`q` 非空）。 |
+| `PiIrrational.length_ppow_linear` | 定理 |  |
+
+### Niven 多項式
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `PiIrrational.nivenPoly` | 定義 | `f(x) = xⁿ(a − bx)ⁿ / n!`（係數串列形式：前 `n` 個係數為 `0`）。 |
+| `PiIrrational.eval_replicate_append` | 定理 |  |
+| **`PiIrrational.eval_nivenPoly`** | 定理 | **`f(x) = (1/n!)·xⁿ(a − bx)ⁿ`**。 |
+| `PiIrrational.coeff_replicate_append_lt` | 定理 |  |
+| `PiIrrational.coeff_replicate_append_add` | 定理 |  |
+| `PiIrrational.intCoeff_linear` | 定理 |  |
+| `PiIrrational.intCoeff_nivenBase` | 定理 |  |
+| `PiIrrational.fact_dvd_fact_of_le` | 定理 |  |
+| **`PiIrrational.isInt_eval_dpow_niven_zero`** | 定理 | **`f` 的各階導數在 `0` 是整數值**。 |
+| `PiIrrational.length_nivenPoly` | 定理 |  |
+| `PiIrrational.npow_mul` | 定理 |  |
+| `PiIrrational.eval_nivenPoly_symm` | 定理 | 對稱性：`bπ = a` 時 `f(π − x) = f(x)`。 |
+| `PiIrrational.eval_dpow_niven_reflect` | 定理 | 反射公式：`f⁽ᵏ⁾(π − x) = (−1)ᵏf⁽ᵏ⁾(x)`。 |
+| `PiIrrational.isInt_npow_neg_one` | 定理 |  |
+| **`PiIrrational.isInt_eval_dpow_niven_pi`** | 定理 | **`f` 的各階導數在 `π` 是整數值**（由反射公式與 `0` 處的整數值）。 |
+
+### 積分是整數
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`PiIrrational.integral_niven_isInt`** | 定理 | **Niven 積分是整數值**：`∫₀^π f·sin = F(π) + F(0)`。 |
+
+### 積分的上下界
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `PiIrrational.npow_le_npow'` | 定理 |  |
+| `PiIrrational.npow_pos'` | 定理 |  |
+| `PiIrrational.niven_integrand_nonneg` | 定理 | 被積函數在 `[0, π]` 非負。 |
+| `PiIrrational.continuousOn_niven_integrand` | 定理 |  |
+| **`PiIrrational.integral_niven_pos`** | 定理 | **積分為正**：被積函數非負且在 `π/2` 為正。 |
+| `PiIrrational.inv_mul'` | 定理 |  |
+| `PiIrrational.expTerm_eq` | 定理 |  |
+| **`PiIrrational.integral_niven_le`** | 定理 | **積分上界**：`∫₀^π f·sin ≤ π·(πa)ⁿ/n!`。 |
+| `PiIrrational.one_le_npow_two` | 定理 |  |
+| `PiIrrational.natCast_le_npow_two` | 定理 |  |
+| `PiIrrational.exists_pi_mul_expTerm_lt_one` | 定理 | `n` 夠大時 `π·(πa)ⁿ/n! < 1`（且 `n ≥ 1`）。 |
+
+### 主定理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`PiIrrational.pi_irrational`** | 定理 | **`π` 是無理數**：對任何自然數 `p` 與 `q ≥ 1`，`q·π ≠ p`。 |
+
+---
+
+## 32. Minilib.HarmonicPythag
+
+### 調和數不是整數
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`NumberTheory.harmonic`** | 定義 | **調和數** `Hₙ = 1 + 1/2 + ⋯ + 1/n`（有理數）。 |
+| `NumberTheory.sumToN` | 定義 | 有限和 `Σ_{k < n} f k`。 |
+| `NumberTheory.sumTo_mod_two` | 定理 |  |
+| `NumberTheory.sumTo_eq_zero` | 定理 |  |
+| `NumberTheory.sumTo_indicator` | 定理 | 指標函數的和：`a < n` 時 `Σ_{k < n} [k = a] = 1`。 |
+| `NumberTheory.oddProd` | 定義 | `≤ n` 的奇數之積。 |
+| `NumberTheory.oddProd_odd` | 定理 | 奇數之積是奇數。 |
+| `NumberTheory.dvd_oddProd` | 定理 | 奇數 `u ≤ n` 整除 `oddProd n`。 |
+| `NumberTheory.exists_odd_factor` | 定理 | 每個正整數都是 2 的冪乘上一個奇數。 |
+| `NumberTheory.harmDenom` | 定義 | 調和數的公分母 `Dₙ = 2^(log₂ n) · oddProd n`。 |
+| `NumberTheory.pow_log2_le` | 定理 |  |
+| `NumberTheory.lt_pow_succ_log2` | 定理 |  |
+| `NumberTheory.dvd_harmDenom` | 定理 | `1 ≤ k ≤ n` ⇒ `k ∣ Dₙ`（`Dₙ` 是 `1, …, n` 的公倍數）。 |
+| `NumberTheory.harmDenom_div_mod_two` | 定理 | `Dₙ / k` 的奇偶性：只有 `k = 2^(log₂ n)` 那一項是奇數。 |
+| `NumberTheory.harmDenom_mul_harmonic` | 定理 | `Dₙ · Hₙ = Σ_{k=1}^n Dₙ/k`（整數和）。 |
+| **`NumberTheory.harmonic_not_integer`** | 定理 | **`Hₙ`（`n ≥ 2`）不是整數**。 |
+
+### 畢氏三元數分類
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `NumberTheory.sq_mod_two` | 定理 | 平方模 2 等於自身模 2。 |
+| `NumberTheory.sq_mod_four` | 定理 | 平方模 4 只能是 0 或 1（寫成存在形式）。 |
+| `NumberTheory.gcd_eq_one_of_prime_not_dvd` | 定理 | 若沒有質數同時整除 `x` 與 `y`，則 `gcd(x, y) = 1`。 |
+| `NumberTheory.dvd_mul_of_dvd_left'` | 定理 |  |
+| `NumberTheory.prime_dvd_of_dvd_sq` | 定理 | 質數整除平方 ⇒ 整除底數。 |
+| **`NumberTheory.isSquare_of_coprime_mul`** | 定理 | **互質兩數之積為平方 ⇒ 第一個是平方**（對 `u` 強歸納： 質因數 `p ∣ u` 必出現偶數次）。 |
+| **`NumberTheory.IsPrimitivePythag`** | 定義 | **本原畢氏三元數**（`a` 奇股、`b` 偶股、`gcd(a, b) = 1`）。 |
+| **`NumberTheory.exists_params_of_primitive`** | 定理 | **本原畢氏三元數必有參數表示**：`a = m² − n²`、`b = 2mn`、 `c = m² + n²`，其中 `m > n ≥ 1`、`gcd(m, n) = 1`、`m` 與 `n` 奇偶相異。 證明：`((c+a)/2)·((c−a)/2) = (b/2)²`，兩因子互質故皆為平方。 |
+| **`NumberTheory.primitive_of_params`** | 定理 | **參數表示給出本原畢氏三元數**（直接驗證）。 |
+| **`NumberTheory.primitive_pythag_iff`** | 定理 | **本原畢氏三元數分類**（兩方向合併）。 |
+| `NumberTheory.dvd_of_sq_dvd_sq` | 定理 | `d² ∣ c²` ⇒ `d ∣ c`（對 `d` 強歸納，質因數下降）。 |
+| **`NumberTheory.pythag_classification`** | 定理 | **一般畢氏三元數分類**：每個正整數解 `a² + b² = c²` 都是本原解的 `d` 倍（兩股至多交換），即 `{a, b} = {d(m² − n²), d(2mn)}`、`c = d(m² + n²)`， 其中 `m > n ≥ 1`、`gcd(m, n) = 1`、`m` 與 `n` 奇偶相異。 |
+
+---
+
+## 33. Minilib.Algebra
 
 ### 自然數冪
 
@@ -911,7 +1576,7 @@
 
 ---
 
-## 24. Minilib.Grind
+## 34. Minilib.Grind
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -936,7 +1601,7 @@
 
 ---
 
-## 25. Minilib.GroupHom
+## 35. Minilib.GroupHom
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -959,7 +1624,7 @@
 
 ---
 
-## 26. Minilib.RingHom
+## 36. Minilib.RingHom
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -992,7 +1657,337 @@
 
 ---
 
-## 27. Minilib.FiniteGroup
+## 37. Minilib.QuotRing
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `RingHom.ideal_sub` | 定理 | 理想對減法封閉。 |
+| `RingHom.IsProper` | 類別 | 真理想假設（`1 ∉ I`），做成類別以便商環的 `CommRing` 實例自動找到。 |
+
+### 陪集等價關係與商環
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `RingHom.cosetRel` | 定義 | 陪集等價關係 `a ~ b ⇔ a − b ∈ I`。 |
+| **`RingHom.QR`** | 定義 | **商環** `A/I`：陪集的集合（`Quotient`），環結構見 `qrCommRing`。 |
+| `RingHom.add_wd` | 定理 | 加法良定義：`a ~ a'`、`b ~ b'` ⇒ `a + b ~ a' + b'`。 |
+| `RingHom.mul_wd` | 定理 | 乘法良定義：`a ~ a'`、`b ~ b'` ⇒ `ab ~ a'b'` （`ab − a'b' = a(b − b') + (a − a')b'`，兩項都被理想吸收）。 |
+| `RingHom.neg_wd` | 定理 | 負元良定義：`a ~ a'` ⇒ `−a ~ −a'`。 |
+| `RingHom.qrAdd` | 實例 |  |
+| `RingHom.qrMul` | 實例 |  |
+| `RingHom.qrZero` | 實例 |  |
+| `RingHom.qrOne` | 實例 |  |
+| `RingHom.qrNeg` | 實例 |  |
+| **`RingHom.qrCommRing`** | 實例 | **商環的交換環結構**（需要真理想 `1 ∉ I`，否則 `0 = 1`， 與本庫 `Ring` 的 `zero_ne_one` 衝突）。用法： `haveI : IsProper I := ⟨hproper⟩` 之後實例自動生效。 |
+
+### 投影 `A → A/I`
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `RingHom.proj` | 定義 | 投影 `π : A → A/I`，`π a = [a]`。 |
+| `RingHom.proj_add` | 定理 |  |
+| `RingHom.proj_mul` | 定理 |  |
+| `RingHom.proj_one` | 定理 |  |
+| `RingHom.proj_zero` | 定理 |  |
+| `RingHom.proj_neg` | 定理 |  |
+| **`RingHom.proj_isRingHom`** | 定理 | **投影是環同態**（真理想時商環有 `CommRing` 實例）。 |
+| **`RingHom.proj_surjective`** | 定理 | **投影是滿射**：每個陪集都有代表元。 |
+| `RingHom.proj_eq_iff` | 定理 | 兩元素投影相同 ⇔ `a − b ∈ I`（陪集等價關係的刻劃）。 |
+| **`RingHom.ker_proj`** | 定理 | **`ker π = I`**：`π a = 0 ⇔ a ∈ I`。 |
+
+### 第一同構定理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `RingHom.ker_one_not_mem` | 定理 | 環同態的核是真理想：`f 1 = 1 ≠ 0`，所以 `1 ∉ ker f`。 |
+| `RingHom.range` | 定義 | 像：`range f = {f a}`。 |
+| `RingHom.induced` | 定義 | 誘導映射 `A/ker f → B`，`[a] ↦ f a`；良定義是因為 `a − b ∈ ker f ⇒ f a = f b`。 |
+| `RingHom.induced_proj` | 定理 | 誘導映射與投影的合成是原同態：`induced hf (π a) = f a`。 |
+| **`RingHom.first_iso`** | 定理 | **第一同構定理**：誘導映射 `A/ker f → B` 是單射環同態， 其像恰為 `range f`（即 `A/ker f ≅ range f`）。 真理想假設由 `ker_one_not_mem hf` 以 `IsProper` 形式提供。 |
+
+### 中國剩餘定理（環版）
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `RingHom.prodAdd` | 實例 |  |
+| `RingHom.prodMul` | 實例 |  |
+| `RingHom.prodZero` | 實例 |  |
+| `RingHom.prodOne` | 實例 |  |
+| `RingHom.prodNeg` | 實例 |  |
+| `RingHom.prod_add_fst` | 定理 |  |
+| `RingHom.prod_add_snd` | 定理 |  |
+| `RingHom.prod_mul_fst` | 定理 |  |
+| `RingHom.prod_mul_snd` | 定理 |  |
+| `RingHom.prod_zero_fst` | 定理 |  |
+| `RingHom.prod_zero_snd` | 定理 |  |
+| `RingHom.prod_one_fst` | 定理 |  |
+| `RingHom.prod_one_snd` | 定理 |  |
+| `RingHom.prod_neg_fst` | 定理 |  |
+| `RingHom.prod_neg_snd` | 定理 |  |
+| `RingHom.prodCommRing` | 實例 | 乘積環的交換環結構（逐分量運算）。 |
+| **`RingHom.Comaximal`** | 定義 | 兩個理想**互素**（comaximal）：存在 `e ∈ I`、`f ∈ J` 使 `e + f = 1` （即 `1 ∈ I + J`）。 |
+| `RingHom.crtMap` | 定義 | 對角映射 `A/(I ∩ J) → A/I × A/J`，`[a] ↦ ([a], [a])`。 |
+| `RingHom.crtMap_proj` | 定理 | 對角映射在投影上的值。 |
+| **`RingHom.crt_ring`** | 定理 | **中國剩餘定理（環版）**：`I`、`J` 互素 ⇒ 對角映射 `A/(I ∩ J) → A/I × A/J` 是雙射環同態（即 `A/(I ∩ J) ≅ A/I × A/J`）。 滿射的關鍵：`e ∈ I`、`f ∈ J`、`e + f = 1` 時 `x = af + be` 滿足 `x ≡ a (mod I)`、`x ≡ b (mod J)`。 |
+| **`RingHom.crt_int`** | 定理 | **中國剩餘定理（整數版）**：`gcd(m, n) = 1` ⇒ `ℤ/((m) ∩ (n)) ≅ ℤ/(m) × ℤ/(n)`，其中 `(m)` 是主理想 `span (m : ℤ)`。 互素性由 Bézout 恆等式 `u·m + v·n = 1` 給出。 |
+| **`RingHom.crt_ring_isRingHom`** | 定理 | **中國剩餘定理（環同態版）**：真理想時對角映射是環同態， 且雙射（`crt_ring` 的同態等式包裝成 `IsRingHom`）。 |
+
+---
+
+## 38. Minilib.GaussInt
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`GaussInt`** | 結構 | **Gaussian 整數** `re + im·i`。 |
+| `—` | 實例 |  |
+| `—` | 實例 |  |
+| `—` | 實例 |  |
+| `—` | 實例 |  |
+| `—` | 實例 |  |
+| `GaussInt.add_re` | 定理 |  |
+| `GaussInt.add_im` | 定理 |  |
+| `GaussInt.mul_re` | 定理 |  |
+| `GaussInt.mul_im` | 定理 |  |
+| `GaussInt.neg_re` | 定理 |  |
+| `GaussInt.neg_im` | 定理 |  |
+| `GaussInt.zero_re` | 定理 |  |
+| `GaussInt.zero_im` | 定理 |  |
+| `GaussInt.one_re` | 定理 |  |
+| `GaussInt.one_im` | 定理 |  |
+| `GaussInt.ext'` | 定理 | 兩 Gaussian 整數相等 ⇔ 實部、虛部分別相等。 |
+| `GaussInt.i` | 定義 | 虛數單位 `i`。 |
+| `GaussInt.i_re` | 定理 |  |
+| `GaussInt.i_im` | 定理 |  |
+| `GaussInt.i_mul_i` | 定理 | `i² = −1`。 |
+| **`—`** | 實例 | **Gaussian 整數是交換環**。 |
+| `GaussInt.sub_re` | 定理 |  |
+| `GaussInt.sub_im` | 定理 |  |
+| `GaussInt.sq_nonneg_int` | 定理 | 整數平方非負。 |
+| `GaussInt.sq_pos_int` | 定理 | 非零整數平方為正。 |
+| `GaussInt.conj` | 定義 | 共軛：`conj (a + bi) = a − bi`。 |
+| `GaussInt.conj_re` | 定理 |  |
+| `GaussInt.conj_im` | 定理 |  |
+| `GaussInt.normSq` | 定義 | 範數平方（整數版）：`re² + im²`。 |
+| **`GaussInt.norm`** | 定義 | **範數** `N(z) = re² + im²`（自然數）。 |
+| `GaussInt.normSq_nonneg` | 定理 |  |
+| `GaussInt.normSq_eq_zero` | 定理 | `normSq z = 0 ⇔ z = 0`。 |
+| `GaussInt.norm_eq_zero` | 定理 | `norm z = 0 ⇔ z = 0`。 |
+| `GaussInt.norm_pos` | 定理 | 非零元範數為正。 |
+| `GaussInt.mul_conj` | 定理 | `z · conj z = N(z)`（看成 Gaussian 整數 `⟨normSq z, 0⟩`）。 |
+| **`GaussInt.norm_mul`** | 定理 | **範數乘法性**：`N(z·w) = N(z)·N(w)`。 |
+| `GaussInt.norm_conj` | 定理 |  |
+| `GaussInt.norm_one` | 定理 |  |
+| `GaussInt.norm_i` | 定理 |  |
+
+### 歐幾里得除法
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `GaussInt.exists_min_norm` | 定理 | 非空集合有範數最小的元素（對範數強歸納，即自然數良序）。 |
+| `GaussInt.normSq_le_of_norm_le` | 定理 | 範數比較的整數版：`norm a ≤ norm b ⇒ normSq a ≤ normSq b`。 |
+| **`GaussInt.euclidean_div`** | 定理 | **歐幾里得除法**：`w ≠ 0` ⇒ 存在 `q, r` 使 `z = q·w + r` 且 `r = 0` 或 `norm r < norm w`。 |
+
+### 每個理想都是主理想、最大公因數
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`GaussInt.ideal_principal`** | 定理 | **每個理想都是主理想**（`ℤ[i]` 是 PID）： 取理想中範數最小的非零元 `d`，歐幾里得除法顯示每個元素都是 `d` 的倍數。 |
+| `—` | 實例 |  |
+| **`GaussInt.exists_gcd`** | 定理 | **最大公因數存在**：存在 `d` 整除 `a`、`b`， 且任何公因數都整除 `d`（`a, b` 生成的理想的主生成元）。 |
+
+---
+
+## 39. Minilib.FieldExt
+
+### 子域
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`FieldExt.Subfield`** | 結構 | **子域**：域 `L` 的子集，含 `0`、`1`，對加、負、乘與非零元取逆封閉。 |
+| `—` | 實例 |  |
+| `FieldExt.Subfield.sub_mem` | 定理 | 子域對減法封閉。 |
+| **`FieldExt.Subfield.top`** | 定義 | **全體 `L` 是自己的子域**（塔的頂端）。 |
+| `FieldExt.Subfield.Elem` | 定義 | 子域的元素型別 `{x // x ∈ F}`。 |
+| **`—`** | 實例 | **子域的元素型別是域**（運算逐點繼承自 `L`）。 這讓 `GaussElim` 的方程組理論可以直接用在子域係數上。 |
+
+### 線性組合、獨立、張成、基底
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `FieldExt.combo` | 定義 | 線性組合 `Σᵢ cᵢeᵢ`。 |
+| **`FieldExt.LinIndep`** | 定義 | **線性獨立**：子域係數的組合為零 ⇒ 係數全為零。 |
+| **`FieldExt.Spans`** | 定義 | **張成**：`S` 中每個元素都是子域係數的組合。 |
+| **`FieldExt.Basis`** | 結構 | **`S` 在 `F` 上的基底**：`n` 個元素、獨立、張成 `S`。 |
+| **`FieldExt.HasDegree`** | 定義 | **`[S : F] = n`**：存在 `n` 元基底（有限擴張的次數敘述）。 |
+| `FieldExt.spans_univ_pos` | 定理 | 張成全集的族非空（`1 ≠ 0` 必須被張成）。 |
+| `FieldExt.combo_one` | 定理 | 單元族的組合就是那一項。 |
+| **`FieldExt.basis_one`** | 定義 | **子域在自己之上的基底是 `{1}`**，次數為 1 （取 `F = Subfield.top` 即 `[L : L] = 1`）。 |
+
+### 維度不變性（計數論證）
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `FieldExt.sumFin_val` | 定理 | 子域元素型別上的有限和，取 `val` 後是 `L` 上的有限和。 |
+| `FieldExt.echelon_le_length` | 定理 | 階梯形的主元數不超過列數。 |
+| `FieldExt.rowOp_length` | 定理 | 列運算保持列數。 |
+| `FieldExt.rowEquiv_length` | 定理 | 列運算的傳遞閉包保持列數。 |
+| **`FieldExt.rank_le_length`** | 定理 | **秩不超過方程個數**（`GaussElim.rank_le` 只給不超過未知數個數）。 |
+| **`FieldExt.indep_le_of_spans`** | 定理 | **維度不變性的核心（Steinitz 計數形式）**： 獨立族的元素個數不超過張成族的元素個數。 若獨立族較大，把它逐個用張成族展開，係數矩陣給出方程數少於 未知數的齊次方程組（係數在子域上），由秩–零化度有非零解， 即獨立族的非平凡線性關係，矛盾。 |
+| **`FieldExt.basis_card_unique`** | 定理 | **基底元素個數唯一**。 |
+| **`FieldExt.degree_unique`** | 定理 | **次數唯一**：`HasDegree F S n` 與 `HasDegree F S m` ⇒ `n = m`。 |
+| **`FieldExt.degree`** | 定義 | **次數** `[S : F]`：有有限基底時取其元素個數（由唯一性良定義）， 否則為 0。 |
+| `FieldExt.degree_spec` | 定理 | 有 `n` 元基底時 `degree F S = n`。 |
+
+### 塔律：乘積基底
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `FieldExt.sumFin_mem` | 定理 | 子域元素之和仍在子域中。 |
+| **`FieldExt.spans_product`** | 定理 | **乘積族張成**：`e` 張成 `K`（在 `F` 上）、`f` 張成 `L`（在 `K` 上） ⇒ `{eᵢfⱼ}` 張成 `L`（在 `F` 上）。組合以二重和呈現。 |
+| **`FieldExt.indep_product`** | 定理 | **乘積族獨立**：`e` 在 `F` 上獨立（且 `eᵢ ∈ K`）、`f` 在 `K` 上獨立、 `F ⊆ K` ⇒ `{eᵢfⱼ}` 在 `F` 上獨立。 先按 `j` 分組，`fⱼ` 的係數 `Σᵢ cᵢⱼeᵢ ∈ K`，由 `f` 獨立得其為零， 再由 `e` 獨立得每個 `cᵢⱼ = 0`。 |
+
+### 指標重排：`Fin (n * m)` 與二重和
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `FieldExt.sumFin_add_split` | 定理 | 有限和的切分（以自然數指標呈現，避開 `Fin` 強制轉換）。 |
+| **`FieldExt.sumFin_mul_split`** | 定理 | **二重和 = `Fin (n * m)` 上的和**（列優先：指標 `i * m + j`）。 |
+| `FieldExt.mul_add_lt` | 定理 | 指標界限：`i * m + j < n * m`（`i < n`、`j < m`）。 |
+| `FieldExt.div_mul_add_mod_lt` | 定理 | 指標界限：`(k / m) * m + k % m < n * m`（等於 `k`）。 |
+| `FieldExt.prodVec` | 定義 | 乘積族以 `Fin (n * m)` 指標呈現：`k ↦ e_{k/m} * f_{k%m}`。 |
+| `FieldExt.mul_add_div_eq` | 定理 | `(i * m + j) / m = i`（`j < m`）。 |
+| `FieldExt.mul_add_mod_eq` | 定理 | `(i * m + j) % m = j`（`j < m`）。 |
+| `FieldExt.combo_prodVec` | 定理 | 乘積族的組合 = 二重和（係數同樣以 `k ↦ (k/m, k%m)` 重排）。 |
+| **`FieldExt.basis_product`** | 定義 | **乘積基底**：`e` 是 `K/F` 的基底、`f` 是 `L/K` 的基底 ⇒ `prodVec e f` 是 `L/F` 的基底（`n * m` 個元素）。 |
+| **`FieldExt.tower_law`** | 定理 | **塔律**：`F ⊆ K`，`[K : F] = n`、`[L : K] = m` ⇒ `[L : F] = n * m`。 |
+| **`FieldExt.degree_tower`** | 定理 | **塔律（次數形式）**：`[L : F] = [K : F] * [L : K]`。 |
+
+---
+
+## 40. Minilib.ConstructiblePrep
+
+### 有理數子域 `ℚ ⊆ ℝ`
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Constructible.natCast_ne_zero` | 定理 | `natCast n ≠ 0`（`n ≠ 0`）。 |
+| **`Constructible.ratCarrier`** | 定義 | **有理數的載體**：`x·b = a` 或 `x·b = -a`（`a b : Nat`、`b ≠ 0`）。 |
+| `Constructible.ratCarrier_add` | 定理 | `x·b = ±a` 形式的加法封閉（符號分案，混合符號時比較分子大小）。 |
+| **`Constructible.ratSubfield`** | 定義 | **有理數子域 `ℚ ⊆ ℝ`**。 |
+| `Constructible.natCast_mem_rat` | 定理 | 自然數嵌入在 `ℚ` 中。 |
+| `Constructible.two_mem_rat` | 定理 | 整數字面值在 `ℚ` 中（`0, 1, 2, 3` 等由 `natCast` 呈現者）。 |
+| `Constructible.three_mem_rat` | 定理 | `3 ∈ ℚ`。 |
+| **`Constructible.exists_lowest`** | 定理 | **最低項表示**：有理數可寫成互質的 `p/q`（`x·q = ±\|p\|`，符號由 `p` 決定）。 供有理根定理（`NumberTheory.rational_root`）使用。 |
+
+### 廣義塔律：三個子域 `F ⊆ K ⊆ G`
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Constructible.spans_product_gen`** | 定理 | **乘積族張成（廣義）**：`e` 張成 `K`（在 `F` 上）、`f` 張成 `G`（在 `K` 上） ⇒ `{eᵢfⱼ}` 張成 `G`（在 `F` 上）。 |
+| `Constructible.spans_carrier_pos` | 定理 | 張成子域載體的族非空（`1` 必須被張成）。 |
+| **`Constructible.basis_product_gen`** | 定義 | **乘積基底（廣義）**：`e` 是 `K/F` 的基底、`f` 是 `G/K` 的基底 ⇒ `prodVec e f` 是 `G/F` 的基底（`n * m` 個元素）。 |
+| **`Constructible.tower_law_gen`** | 定理 | **廣義塔律**：`F ⊆ K ⊆ G`，`[K:F] = n`、`[G:K] = m` ⇒ `[G:F] = n * m`。 |
+
+### 二次擴張 `F(√x)`
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Constructible.quadExt`** | 定義 | **二次擴張** `F(√x)`（`x ∈ F`、`0 ≤ x`）：載體 `{a + b√x \| a b ∈ F}`。 |
+| `Constructible.subset_quadExt` | 定理 | `F ⊆ F(√x)`。 |
+| `Constructible.sqrt_mem_quadExt` | 定理 | `√x ∈ F(√x)`。 |
+| **`Constructible.quadExt_mono`** | 定理 | **二次擴張單調性**：`F ⊆ G` ⇒ `F(√x) ⊆ G(√x)`（載體層面）。 |
+| **`Constructible.quadExt_degree`** | 定理 | **二次擴張的次數為 1 或 2**：`√x ∈ F` 時次數 1，否則 `{1, √x}` 為基底。 |
+
+### 基底抽取：張成族中抽出基底
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Constructible.snoc` | 定義 | 在族尾端附加一個元素。 |
+| `Constructible.snoc_castSucc` | 定理 | `snoc` 在前 `m` 個指標上就是 `f`。 |
+| `Constructible.snoc_last` | 定理 | `snoc` 在最後一個指標上是 `z`。 |
+| `Constructible.combo_snoc` | 定理 | `snoc` 族的組合分解。 |
+| `Constructible.combo_add` | 定理 | 組合對係數加法線性。 |
+| `Constructible.combo_mul_left` | 定理 | 組合對係數純量乘法線性。 |
+| `Constructible.combo_last_split` | 定理 | 組合按最後一項拆分。 |
+| `Constructible.combo_pad_zero` | 定理 | 係數補零嵌入：前 `n` 個係數給定、最後一個為 0。 |
+| `Constructible.pad_zero_mem` | 定理 | 補零係數仍在子域中。 |
+| **`Constructible.snoc_indep`** | 定理 | **附加獨立性**：`z` 不在 `f` 的張成中且 `f` 獨立 ⇒ `snoc f z` 獨立。 |
+| **`Constructible.exists_basis_of_spans`** | 定理 | **基底抽取**：任意族 `e` 的張成空間有基底 `f`， 且 `f` 的元素都在 `e` 的張成空間中。 對 `e` 的元素個數歸納：新元素已在舊基底張成中則不加， 否則附加之（附加後仍獨立）。 |
+
+---
+
+## 41. Minilib.Constructible
+
+### 可作圖體與可作圖數
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Constructible.Constructible`** | 定義 | **可作圖數**：屬於某個可作圖體的實數。 |
+| `Constructible.rat_subset_constructibleField` | 定理 | 可作圖體包含 `ℚ`。 |
+| **`Constructible.constructibleField_degree`** | 定理 | **可作圖體在 `ℚ` 上的次數是 2 的冪**。 |
+| **`Constructible.exists_common_constructibleField`** | 定理 | **共同擴張**：兩個可作圖體都含在某個可作圖體中 （把第二個塔的 adjoining 步驟在第一個體上重做）。 |
+| `Constructible.constructible_rat` | 定理 | 有理數可作圖。 |
+| **`Constructible.constructible_sqrt`** | 定理 | **可作圖數的平方根可作圖**（非負時）。 |
+| `Constructible.constructible_add` | 定理 | 可作圖數對加法封閉。 |
+| `Constructible.constructible_mul` | 定理 | 可作圖數對乘法封閉。 |
+| `Constructible.constructible_neg` | 定理 | 可作圖數對取負封閉。 |
+| `Constructible.constructible_inv` | 定理 | 可作圖數對取逆封閉（非零時）。 |
+| **`Constructible.constructible_degree_pow_two`** | 定理 | **可作圖數落在某個次數為 2 的冪的體中**。 |
+
+### 三次擴張：`{1, α, α²}` 獨立與 `ℚ(α)`
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Constructible.cubicVec` | 定義 | 三次族 `{1, α, α²}`。 |
+| `Constructible.combo_cubicVec` | 定理 | 三次族的組合展開。 |
+| **`Constructible.cubic_indep`** | 定理 | **三次獨立性**：`α³ = sα + t`（`s t ∈ ℚ`）且 `x³ - sx - t` 無有理根 ⇒ `{1, α, α²}` 在 `ℚ` 上線性獨立。 若 `a + bα + cα² = 0`、`c ≠ 0`，則 `α² = pα + q`（`p q ∈ ℚ`）， 代入 `α³` 得 `(p² + q - s)α + (pq - t) = 0`，故 `α ∈ ℚ` 或 `-p` 是有理根，皆矛盾。 |
+| `Constructible.cubicCarrier` | 定義 | `ℚ(α)` 的載體：`{a + bα + cα² \| a b c ∈ ℚ}`。 |
+| `Constructible.cubicVec_spans` | 定理 | `{1, α, α²}` 張成 `ℚ(α)` 載體（定義上）。 |
+| `Constructible.combo_four` | 定理 | 四元族組合展開（逆元論證用）。 |
+| `Constructible.cubicFour` | 定義 | 四元族 `{1, y, yα, yα²}`（逆元論證用）。 |
+| `Constructible.cubicFour_apply` | 定理 | 四元族的取值。 |
+| `Constructible.fin_four_cases` | 定理 | `Fin 4` 指標分案。 |
+| **`Constructible.cubicFour_indep`** | 定理 | **四元族獨立性**：`y ≠ 0` 且 `1 ∉ span_ℚ{y, yα, yα²}` ⇒ `{1, y, yα, yα²}` 在 `ℚ` 上獨立。 |
+| **`Constructible.cubicCarrier_inv_mem`** | 定理 | **`ℚ(α)` 對取逆封閉**：`y = a + bα + cα² ≠ 0` 時 `y⁻¹` 仍在載體中。 論證：若 `1 ∉ span_ℚ{y, yα, yα²}`，則 `{1, y, yα, yα²}` 在 `ℚ` 上 獨立（`cubicFour_indep`），但四者都在被 `{1, α, α²}` 張成的載體中， 與維度不變性（`indep_le_of_spans`：4 ≤ 3）矛盾。 故 `1 = uy + vyα + wyα²`，`y⁻¹ = u + vα + wα²`。 |
+| **`Constructible.cubicExt`** | 定義 | **`ℚ(α)` 子域**（`α³ = sα + t`、`s t ∈ ℚ`、無有理根時）。 |
+| `Constructible.rat_subset_cubicExt` | 定理 | `ℚ ⊆ ℚ(α)`。 |
+| `Constructible.alpha_mem_cubicExt` | 定理 | `α ∈ ℚ(α)`。 |
+| **`Constructible.cubicExt_degree_three`** | 定理 | **`[ℚ(α) : ℚ] = 3`**，基底 `{1, α, α²}`。 |
+| `Constructible.pow_two_mod_three` | 定理 | `2^m ≡ 1` 或 `2 (mod 3)`，特別地 3 不整除 `2^m`。 |
+| **`Constructible.not_constructible_of_cubic`** | 定理 | **三次判準：滿足無有理根三次方程的數不可作圖**。 若 `α` 可作圖，落在次數 `2^m` 的體 `F` 中；`ℚ(α) ⊆ F` 且 `[ℚ(α):ℚ] = 3`，由基底抽取 `[F:ℚ(α)]` 有限，塔律給 `2^m = 3k`， 但 3 不整除 2 的冪，矛盾。 |
+
+### 有理根排除：`x³ - 2` 與 `x³ - 3x - 1` 無有理根
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Constructible.exists_lowest_sign` | 定理 | 最低項表示的符號形式。 |
+| **`Constructible.no_rat_cube_two`** | 定理 | **`x³ = 2` 無有理根**（有理根定理：分子整除 2、分母整除 1）。 |
+| **`Constructible.no_rat_trisect`** | 定理 | **`x³ = 3x + 1` 無有理根**（有理根定理：分子整除 1、分母整除 1）。 |
+
+### 倍立方不可能
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Constructible.exists_cbrt2` | 定理 | `∛2` 存在（IVT 用在 `x ↦ x³`、`[0, 2]`）。 |
+| **`Constructible.cbrt2`** | 定義 | **2 的立方根**。 |
+| `Constructible.cbrt2_nonneg` | 定理 | `∛2 ≥ 0`。 |
+| **`Constructible.cbrt2_cube`** | 定理 | **`(∛2)³ = 2`**。 |
+| `Constructible.cbrt2_pos` | 定理 | `∛2 > 0`。 |
+| **`Constructible.not_constructible_cbrt2`** | 定理 | **倍立方不可能：`∛2` 不可作圖**。 |
+
+### 三等分角不可能
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Constructible.cos_triple`** | 定理 | **三倍角公式**：`cos 3x = 4cos³x - 3cos x`。 |
+| **`Constructible.two_mul_cos_pi_div_three`** | 定理 | **`cos(π/3) = 1/2`**（以 `2cos(π/3) = 1` 呈現）： `φ = π/3` 滿足 `cos 3φ = cos π = -1`，即 `(cos φ + 1)(2cos φ - 1)² = 0`； `φ < π/2` 故 `cos φ > 0`，只能 `2cos φ = 1`。 |
+| **`Constructible.constructible_cos_pi_div_three`** | 定理 | **`cos(π/3)` 可作圖**（它等於 `1/2`）。 |
+| `Constructible.two_mul_cos_pi_div_nine_cube` | 定理 | `2cos(π/9)` 滿足 `u³ = 3u + 1`（三倍角 + `cos(π/3) = 1/2`）。 |
+| **`Constructible.not_constructible_cos_pi_div_nine`** | 定理 | **三等分角不可能：`cos(π/9)`（20°）不可作圖**， 雖然 `cos(π/3)`（60°）可作圖。 |
+
+---
+
+## 42. Minilib.FiniteGroup
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1010,7 +2005,7 @@
 
 ---
 
-## 28. Minilib.GroupOrder
+## 43. Minilib.GroupOrder
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1029,7 +2024,356 @@
 
 ---
 
-## 29. Minilib.Polynomial
+## 44. Minilib.QuotGroup
+
+### 正規子群與陪集等價關係
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `GroupHom.inv_mul_rev` | 定理 | 反元素的乘法公式：`(ab)⁻¹ = b⁻¹a⁻¹`。 |
+| **`GroupHom.IsNormal`** | 定義 | **正規子群**：子群，且對共軛封閉（`n ∈ N ⇒ g n g⁻¹ ∈ N`）。 |
+| `GroupHom.cosetRel` | 定義 | 陪集等價關係 `a ~ b ⇔ a⁻¹b ∈ N`（左陪集相同）。正規性在此只用到 子群性質；乘法的良定義才需要共軛封閉。 |
+| **`GroupHom.QG`** | 定義 | **商群** `G/N`：陪集的集合（`Quotient`），群結構見 `qgGroup`。 |
+| `GroupHom.mul_wd` | 定理 | 乘法良定義：`a ~ a'`、`b ~ b'` ⇒ `ab ~ a'b'`。 關鍵一步是共軛封閉：`b⁻¹(a⁻¹a')b ∈ N`。 |
+| `GroupHom.inv_wd` | 定理 | 反元素良定義：`a ~ a'` ⇒ `a⁻¹ ~ a'⁻¹`（同樣用到共軛封閉）。 |
+| **`GroupHom.qgGroup`** | 實例 | **商群的群結構**：陪集乘法 `[a][b] = [ab]`、單位元 `[1]`、 反元素 `[a]⁻¹ = [a⁻¹]`；良定義由 `mul_wd`、`inv_wd` 保證。 |
+
+### 投影 `G → G/N`
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `GroupHom.proj` | 定義 | 投影 `π : G → G/N`，`π a = [a]`。 |
+| **`GroupHom.proj_hom`** | 定理 | **投影是同態**：`π(ab) = π(a)π(b)`。 |
+| **`GroupHom.proj_surjective`** | 定理 | **投影是滿射**：每個陪集都有代表元。 |
+| `GroupHom.proj_eq_iff` | 定理 | 兩元素投影相同 ⇔ `a⁻¹b ∈ N`（陪集等價關係的刻劃）。 |
+| **`GroupHom.ker_proj`** | 定理 | **`ker π = N`**：`π a = 1 ⇔ a ∈ N`。 |
+
+### 核的正規性與第一同構定理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`GroupHom.ker_normal`** | 定理 | **核是正規子群**：`f n = 1 ⇒ f(g n g⁻¹) = 1`。 |
+| `GroupHom.induced` | 定義 | 誘導映射 `G/ker f → H`，`[a] ↦ f a`；良定義是因為 `a⁻¹b ∈ ker f ⇒ f a = f b`。 |
+| `GroupHom.induced_proj` | 定理 | 誘導映射與投影的合成是原同態：`induced hf (π a) = f a`。 |
+| **`GroupHom.first_iso`** | 定理 | **第一同構定理**：誘導映射 `G/ker f → H` 是單射同態， 其像恰為 `range f`（即 `G/ker f ≅ range f`）。 |
+
+---
+
+## 45. Minilib.GroupAction
+
+### 群作用、軌道、穩定子、不動點
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `GroupAction.IsAction` | 定義 | 群作用：單位元不動、乘法對應合成。 |
+| `GroupAction.orbit` | 定義 | `x` 的軌道：`{act g x \| g ∈ G}`。 |
+| `GroupAction.stabilizer` | 定義 | `x` 的穩定子：`{g \| act g x = x}`。 |
+| `GroupAction.fixed` | 定義 | `g` 的不動點集：`{x \| act g x = x}`。 |
+| `GroupAction.act_inv_apply` | 定理 | `act g⁻¹` 是 `act g` 的左逆。 |
+| `GroupAction.act_apply_inv` | 定理 | `act g⁻¹` 是 `act g` 的右逆。 |
+| `GroupAction.mem_orbit_self` | 定理 | 每點都在自己的軌道中。 |
+| **`GroupAction.orbit_eq_of_mem`** | 定理 | **軌道相同或不交**：`y` 在 `x` 的軌道中 ⇒ 兩條軌道相等。 |
+| **`GroupAction.stabilizer_isSubgroup`** | 定理 | **穩定子是子群**。 |
+| `GroupAction.mem_fixed_one` | 定理 | 單位元的不動點是全部的點。 |
+
+### 計數：`count` 與 `sumOver`
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `GroupAction.count` | 定義 | 串列中滿足謂詞 `P` 的元素個數（在群上即 `FiniteGroup.card`）。 |
+| `GroupAction.sumOver` | 定義 | 沿串列求和。 |
+| `GroupAction.IsEnumOf` | 定義 | 串列列舉了整個型別：不重複、含所有元素（`FiniteGroup.IsEnum` 的一般版）。 |
+| `GroupAction.count_eq_card` | 定理 | `count` 在群上就是 `FiniteGroup.card`。 |
+| `GroupAction.count_congr` | 定理 |  |
+| `GroupAction.count_eq_zero` | 定理 |  |
+| `GroupAction.count_pos_of_mem` | 定理 |  |
+| `GroupAction.count_singleton` | 定理 | 列舉串列中單元集的計數是 1。 |
+| `GroupAction.sumOver_cons` | 定理 |  |
+| `GroupAction.sumOver_congr` | 定理 |  |
+| `GroupAction.sumOver_add` | 定理 |  |
+| `GroupAction.sumOver_eq_zero` | 定理 |  |
+| **`GroupAction.sumOver_swap`** | 定理 | **雙重求和交換**。 |
+| `GroupAction.sumOver_const` | 定理 |  |
+| `GroupAction.count_eq_sumOver` | 定理 | 計數是示性函數的和。 |
+| `GroupAction.sumOver_indicator_const` | 定理 | 在 `P` 上取常數 `c`、其餘為 0 的和是 `\|P\| · c`。 |
+| **`GroupAction.double_count`** | 定理 | **雙重計數**：數滿足 `Q a b` 的 `(a, b)` 對，兩種數法相同。 |
+| `GroupAction.sumOver_unique_indicator` | 定理 | 示性函數在唯一滿足的代表元處取值：和就是該常數。 |
+
+### 軌道–穩定子定理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `GroupAction.fiber_eq_stabilizer` | 定理 | 纖維 `{g \| act g x = y}`（`y` 在軌道中）是穩定子的陪集， 所以大小等於穩定子。 |
+| **`GroupAction.orbit_stabilizer`** | 定理 | **軌道–穩定子定理**：`\|軌道 x\| · \|穩定子 x\| = \|G\|`。 |
+| `GroupAction.stabilizer_count_eq_of_mem_orbit` | 定理 | 同一軌道中各點的穩定子一樣大（由軌道–穩定子定理消去軌道大小）。 |
+
+### Burnside 引理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `GroupAction.IsReps` | 定義 | 代表元串列：不重複，且每點恰在一個代表元的軌道中。 其長度就是軌道數。 |
+| **`GroupAction.exists_reps`** | 定理 | **代表元串列存在**（對列舉串列歸納：新點不在已有軌道中就加入）。 |
+| **`GroupAction.burnside`** | 定理 | **Burnside 引理**：`\|G\| · 軌道數 = Σ_g \|Fix(g)\|` （乘法形式，避免除法；軌道數是代表元串列的長度）。 |
+| **`GroupAction.burnside_exists`** | 定理 | **Burnside 引理（存在形式）**：有自然數 `k`（軌道數）使 `\|G\| · k = Σ_g \|Fix(g)\|`。 |
+
+---
+
+## 46. Minilib.Cauchy
+
+### 循環群 `Cₚ` 與迭代
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Cauchy.Cyc` | 定義 | 循環群 `Cₚ` 的元素（`Fin p` 的同義詞，運算是模 `p` 加法）。 |
+| `—` | 實例 |  |
+| `—` | 實例 |  |
+| `—` | 實例 |  |
+| `Cauchy.isEnum_cyc` | 定理 | `Cₚ` 的列舉：`0, 1, …, p − 1`。 |
+| `Cauchy.iter` | 定義 | 函數迭代：`iter f n x = f (f (… (f x)))`（`n` 次）。 |
+| `Cauchy.iter_zero` | 定理 |  |
+| `Cauchy.iter_succ` | 定理 |  |
+| `Cauchy.iter_add` | 定理 |  |
+| `Cauchy.iter_mod` | 定理 | `iter f p = id` ⇒ `iter f (k % p) = iter f k`。 |
+
+### 元組的列舉與乘積計數
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Cauchy.prodList` | 定義 | 串列的乘積（左到右）。 |
+| `Cauchy.prodList_nil` | 定理 |  |
+| `Cauchy.prodList_cons` | 定理 |  |
+| `Cauchy.prodList_append` | 定理 | 乘積的串接公式：`prod (l₁ ++ l₂) = prod l₁ · prod l₂`。 |
+| `Cauchy.npow_comm` | 定理 | 同底冪交換：`a · aⁿ = aⁿ · a`。 |
+| `Cauchy.prodList_replicate` | 定理 | `prod (replicate n a) = aⁿ`。 |
+| `Cauchy.tuples` | 定義 | 長度為 `n` 的元組（分量取自 `elems`）的列舉。 |
+| `Cauchy.mem_tuples` | 定理 |  |
+| `Cauchy.length_of_mem_tuples` | 定理 |  |
+| `Cauchy.nodup_tuples` | 定理 |  |
+| **`Cauchy.count_tuples_prod`** | 定理 | **乘積計數**：長度 `n + 1`、乘積為 `g` 的元組恰有 `\|G\|ⁿ` 個 （前 `n` 個分量任意、最後一個被決定）。 |
+
+### 循環移位與元組集合 `X`
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Cauchy.rot` | 定義 | 循環移位：首元素移到最後。 |
+| `Cauchy.rot_cons` | 定理 |  |
+| `Cauchy.rot_length` | 定理 |  |
+| `Cauchy.prodList_rot` | 定理 | 乘積為 `1` 的元組，移位後乘積仍為 `1`。 |
+| `Cauchy.iter_rot_length` | 定理 | 移位 `l.length` 次回到原元組。 |
+| `Cauchy.eq_replicate_of_append_singleton` | 定理 | `t ++ [a] = a :: t` ⇒ `t` 全是 `a`。 |
+| **`Cauchy.eq_replicate_of_rot_eq`** | 定理 | **移位不動的非空元組是常數元組**。 |
+| `Cauchy.replicate_append_singleton` | 定理 |  |
+| `Cauchy.rot_replicate` | 定理 | 常數元組移位不動。 |
+| `Cauchy.Tuples` | 定義 | 乘積為 `1` 的 `p` 元組的型別。 |
+| `Cauchy.rotT` | 定義 | 元組上的循環移位。 |
+| `Cauchy.actT` | 定義 | `Cₚ` 以循環移位作用在元組上。 |
+| `Cauchy.iter_rotT_val` | 定理 |  |
+| `Cauchy.iter_rotT_p` | 定理 |  |
+| **`Cauchy.isAction_actT`** | 定理 | **移位作用是群作用**。 |
+| `Cauchy.elemsT` | 定義 | 元組型別的列舉（由 `tuples` 篩選乘積為 `1` 者）。 |
+| `Cauchy.nodup_pmap` | 定理 | `pmap` 保持不重複（若函數在串列上單射）。 |
+| `Cauchy.isEnum_elemsT` | 定理 |  |
+| **`Cauchy.length_elemsT`** | 定理 | **`\|X\| = \|G\|^(p−1)`**。 |
+
+### 軌道計數
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Cauchy.count_cons` | 定理 | 計數的 cons 公式。 |
+| `Cauchy.count_le_one` | 定理 | 計數至多 1：滿足 `P` 的元素全等於 `a`（串列不重複）。 |
+| `Cauchy.eq_of_count_eq_one` | 定理 | 計數恰 1 且兩元素都滿足 ⇒ 兩元素相等。 |
+| `Cauchy.count_eq_one_of_unique` | 定理 | 唯一滿足者的計數是 1。 |
+| **`Cauchy.length_eq_sum_orbit`** | 定理 | **軌道分割計數**：`\|X\| = Σ_{代表元} \|軌道\|`。 |
+| `Cauchy.sumOver_one_or` | 定理 | 和的拆分：每項是 `1` 或 `p` ⇒ 和 `= #{項 = 1} + p·(總數 − #{項 = 1})`。 |
+| **`Cauchy.order_dvd_of_pow_eq_one`** | 定理 | **階整除**：`aᵏ = 1` ⇒ `a` 的階整除 `k`。 |
+| **`FiniteGroup.cauchy`** | 定理 | **Cauchy 定理**：有限群的階被質數 `p` 整除 ⇒ 有階恰為 `p` 的元素 （McKay 證明：乘積為 `1` 的 `p` 元組上循環移位的軌道計數）。 |
+
+---
+
+## 47. Minilib.SylowPrep
+
+### 子串列的列舉與計數
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Sylow.sublists` | 定義 | `l` 的全部子串列（子序列），遞迴定義。 |
+| `Sylow.mem_sublists_iff` | 定理 | `s` 是子串列 ⇔ `s` 是 `l` 的子序列。 |
+| `Sylow.length_filter_map_cons` | 定理 | 映射後再過濾長度：`a :: s` 長度為 `m + 1` ⇔ `s` 長度為 `m`。 |
+| **`Sylow.length_filter_sublists`** | 定理 | **長度為 `m` 的子串列恰有 `C(\|l\|, m)` 個**（Pascal 遞迴）。 |
+| **`Sylow.filter_mem_eq_of_sublist`** | 定理 | **子串列由其元素集合決定**：`e` 不重複、`s <+ e` ⇒ `e.filter (· ∈ s) = s`。 |
+
+### 二項式係數與質數冪
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Sylow.pow_dvd_of_not_dvd_mul`** | 定理 | `p` 質數、`p ∤ u`、`p^k ∣ u·v` ⇒ **`p^k ∣ v`**（逐次用 Euclid 引理）。 |
+| **`Sylow.prime_dvd_choose_pow`** | 定理 | **`p` 質數、`0 < j < p^a` ⇒ `p ∣ C(p^a, j)`**。 |
+| `Sylow.dvd_sumN` | 定理 | 和的每一項被 `p` 整除 ⇒ 和被 `p` 整除。 |
+| **`Sylow.not_dvd_choose_pred`** | 定理 | **`p ∤ C(p^a·t − 1, p^a − 1)`**（`t ≥ 1`）：對 `t` 歸納， Vandermonde 展開的中間項都被 `p` 整除。 |
+| **`Sylow.choose_pow_mul_eq`** | 定理 | **`C(p^a·t, p^a) = t · C(p^a·t − 1, p^a − 1)`**（`t ≥ 1`，吸收恆等式）。 |
+| `Sylow.exists_pow_mul_not_dvd` | 定理 | 每個正整數可寫成 `p^v · t` 且 `p ∤ t`（抽出 `p` 的最高冪）。 |
+
+---
+
+## 48. Minilib.Sylow
+
+### 計數小工具
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Sylow.nodup_map_on` | 定理 | 在串列上單射的映射保持不重複。 |
+| `Sylow.count_le_of_inj` | 定理 | 單射計數：`f` 把 `P` 單射地送進 `Q` ⇒ `\|P\| ≤ \|Q\|`。 |
+| `Sylow.dvd_sumOver` | 定理 | 和的每一項被 `p` 整除 ⇒ 和被 `p` 整除（串列版）。 |
+
+### 大小為 `m` 的子集
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Sylow.subsetsOf` | 定義 | 大小為 `m` 的子集的列舉：長度 `m` 的子串列的元素謂詞。 |
+| `Sylow.nodup_sublists` | 定理 | 不重複串列的子串列列舉不重複。 |
+| `Sylow.nodup_subsetsOf` | 定理 | `subsetsOf` 不重複：子串列由其元素謂詞決定。 |
+| **`Sylow.length_subsetsOf`** | 定理 | **大小為 `m` 的子集恰有 `C(\|G\|, m)` 個**。 |
+| `Sylow.mem_subsetsOf` | 定理 | `S` 在列舉中 ⇔ `\|S\| = m`。 |
+
+### 左乘作用在子集上
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Sylow.actSub` | 定義 | 左乘作用：`g·S = {g·x \| x ∈ S}`。 |
+| `Sylow.isAction_actSub` | 定理 | 左乘是群作用。 |
+| `Sylow.card_actSub` | 定理 | 左乘不改變子集大小。 |
+| `Sylow.Subsets` | 定義 | 大小為 `m` 的子集（子型別）。 |
+| `Sylow.actSub'` | 定義 | 左乘作用在子型別上（大小不變，故留在子型別中）。 |
+| `Sylow.isAction_actSub'` | 定理 | 子型別上的作用是群作用。 |
+| `Sylow.isEnumOf_subsets` | 定理 | 子型別的列舉：`subsetsOf` 的 `attach`。 |
+| **`Sylow.sum_orbit_count`** | 定理 | **軌道大小之和 = 點的總數**（代表元分割）。 |
+| **`Sylow.stabilizer_card_le`** | 定理 | **穩定子不比子集大**：`h ↦ h·s₀`（`s₀ ∈ S`）是單射。 |
+
+### Sylow 第一定理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Sylow.sylow_first`** | 定理 | **Sylow 第一定理**（Wielandt）：`p` 質數、`p^a ∣ \|G\|` ⇒ 存在大小恰為 `p^a` 的子群。 |
+| **`Sylow.sylow_maximal`** | 定理 | **Sylow `p`-子群存在**：有 `b` 與子群 `H`，`\|H\| = p^b` 且 `p^(b+1) ∤ \|G\|`。 |
+
+---
+
+## 49. Minilib.SymGroup
+
+### 整數的交換環結構（供置換矩陣的行列式使用）
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `—` | 實例 | `Int` 是交換環（欄位皆由核心的整數算術直接證明）。 |
+
+### 置換與對稱群
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `SymGroup.Perm` | 結構 | `Fin n` 的置換：雙射，連同反函數一起打包。 |
+| `—` | 實例 |  |
+| `SymGroup.Perm.ext` | 定理 | 置換由其作用決定。 |
+| `SymGroup.Perm.injective` | 定理 | 置換是單射。 |
+| `SymGroup.Perm.surjective` | 定理 | 置換是滿射。 |
+| `SymGroup.mulPerm` | 定義 | 合成：`(σ * τ) i = σ (τ i)`（先 `τ` 後 `σ`）。 |
+| `—` | 實例 |  |
+| `SymGroup.mul_apply` | 定理 |  |
+| `SymGroup.onePerm` | 定義 | 恆等置換。 |
+| `SymGroup.onePerm_apply` | 定理 |  |
+| `SymGroup.invPerm` | 定義 | 反置換。 |
+| `SymGroup.invPerm_apply` | 定理 |  |
+| **`—`** | 實例 | **對稱群** `Sₙ` 的群結構：乘法是合成，單位元是恆等置換， 反元素是反置換。 |
+| `—` | 實例 |  |
+| `SymGroup.one_apply` | 定理 |  |
+| `SymGroup.inv_apply` | 定理 |  |
+| `SymGroup.apply_inv_apply` | 定理 | `σ (σ⁻¹ i) = i`。 |
+| `SymGroup.inv_apply_apply` | 定理 | `σ⁻¹ (σ i) = i`。 |
+
+### 對換
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `SymGroup.swapFun` | 定義 | 交換 `a`、`b` 的函數，其餘不動。 |
+| `SymGroup.swapFun_apply_left` | 定理 |  |
+| `SymGroup.swapFun_apply_right` | 定理 |  |
+| `SymGroup.swapFun_apply_of_ne` | 定理 |  |
+| `SymGroup.swapFun_apply_right'` | 定理 | `swapFun a b b = a`（無條件版：`a = b` 時也成立）。 |
+| `SymGroup.swapFun_involutive` | 定理 | 交換兩次回到原點。 |
+| **`SymGroup.swap`** | 定義 | **對換** `(a b)`：交換 `a`、`b` 的置換。 |
+| `SymGroup.swap_apply_left` | 定理 |  |
+| `SymGroup.swap_apply_right` | 定理 |  |
+| `SymGroup.swap_apply_of_ne` | 定理 |  |
+| `SymGroup.swap_apply_right'` | 定理 | `swap a b b = a`（無條件版）。 |
+| `SymGroup.swap_self` | 定理 | `(a a)` 是恆等置換。 |
+| `SymGroup.swap_comm` | 定理 | `(a b) = (b a)`。 |
+| `SymGroup.swap_mul_self` | 定理 | 對換的平方是單位元。 |
+| `SymGroup.inv_swap` | 定理 | 對換的反元素是自己。 |
+| `SymGroup.IsTransposition` | 定義 | 是對換：等於某個 `(a b)`，`a ≠ b`。 |
+
+### 每個置換都是對換的乘積
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `SymGroup.prodList` | 定義 | 串列中置換的乘積（左邊的因子最後作用）。 |
+| `SymGroup.prodList_nil` | 定理 |  |
+| `SymGroup.prodList_cons` | 定理 |  |
+| `SymGroup.prodList_append` | 定理 | 乘積與串接相容。 |
+| `SymGroup.support` | 定義 | 被 `σ` 移動的點數。 |
+| `SymGroup.countP_le_of_subset` | 定理 | 子集計數的單調性。 |
+| `SymGroup.countP_lt_of_subset` | 定理 | 真子集計數嚴格變小：`b` 被 `q` 數到但不被 `p` 數到， 且 `p` 數到的 `q` 都數到，則 `countP p < countP q`。 |
+| **`SymGroup.exists_prod_transpositions`** | 定理 | **每個置換都是對換的乘積**。 對被移動的點數做強歸納：若 `σ a = b ≠ a`，則 `τ = σ ∘ (a b)` 固定 `b`，且 `τ` 移動的點都是 `σ` 移動的點（`x = a` 時 `σ` 本來 就移動 `a`；`x = b` 時 `τ` 不移動；其餘 `τ x = σ x`）， 所以 `τ` 移動的點嚴格更少；由歸納假設 `τ` 是對換的乘積， 而 `σ = τ ∘ (a b)`。 |
+
+### 符號：置換矩陣的行列式
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `SymGroup.permMatrix` | 定義 | 置換矩陣：`(permMatrix σ) i j = [i = σ j]`（第 `j` 行在第 `σ j` 列是 `1`）。 |
+| **`SymGroup.permMatrix_mul`** | 定理 | **置換矩陣把合成送到矩陣乘法**： `permMatrix (σ τ) = permMatrix σ · permMatrix τ`。 |
+| `SymGroup.permMatrix_one` | 定理 | 恆等置換的置換矩陣是單位矩陣。 |
+| `SymGroup.permMatrix_inv` | 定理 | 反置換的置換矩陣是轉置：`permMatrix σ⁻¹ = (permMatrix σ)ᵀ`。 |
+| **`SymGroup.sign`** | 定義 | **符號**：置換矩陣的行列式。 |
+| **`SymGroup.sign_one`** | 定理 | **`sign 1 = 1`**。 |
+| **`SymGroup.sign_mul`** | 定理 | **符號是乘法性的**：`sign (σ τ) = sign σ · sign τ` （置換矩陣的乘法性 + 行列式乘法性 `det_mul`）。 |
+| **`SymGroup.sign_inv`** | 定理 | **`sign σ⁻¹ = sign σ`**（轉置不改變行列式）。 |
+| `SymGroup.sign_mul_self` | 定理 | `sign σ · sign σ = 1`。 |
+| **`SymGroup.sign_eq_one_or_neg_one`** | 定理 | **符號是 `±1`**：`sign σ = 1 ∨ sign σ = -1`。 |
+| `SymGroup.permMatrix_swap` | 定理 | 對換的置換矩陣是單位矩陣交換第 `a`、`b` 列。 |
+| **`SymGroup.sign_swap`** | 定理 | **對換的符號是 `-1`**（`a ≠ b`）：置換矩陣是單位矩陣交換兩列， 行列式變號（`det_swapRows`）。 |
+| `SymGroup.sign_prodList_transpositions` | 定理 | 對換乘積的符號是 `(-1)^(對換個數)`。 |
+
+### 輪換
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `SymGroup.cycleFrom` | 定義 | 從 `a` 出發的輪換尾巴：`cycleFrom a [b, c, d] = (a b)(b c)(c d)`， 把 `a ↦ b ↦ c ↦ d ↦ a`。 |
+| **`SymGroup.cycleOf`** | 定義 | **輪換** `cycleOf [a₀, a₁, …, aₖ₋₁]`：`a₀ ↦ a₁ ↦ ⋯ ↦ aₖ₋₁ ↦ a₀`， 是 `k − 1` 個對換的乘積 `(a₀ a₁)(a₁ a₂)⋯(aₖ₋₂ aₖ₋₁)`。 |
+| `SymGroup.cycleFrom_apply_of_not_mem` | 定理 | 輪換尾巴固定不在串列中的點。 |
+| `SymGroup.cycleOf_apply_head` | 定理 | 輪換把第一個元素送到第二個（元素互異時）。 |
+| `SymGroup.sign_cycleFrom` | 定理 | 輪換尾巴的符號：`sign (cycleFrom a l) = (-1)^\|l\|`（元素互異時）。 |
+| **`SymGroup.sign_cycleOf`** | 定理 | **長度 `k` 的輪換符號是 `(-1)^(k-1)`**（元素互異、`k ≥ 1`）。 |
+
+### 符號同態與交錯群
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `SymGroup.Sign1` | 定義 | 二元群 `{±1}`（乘法）。 |
+| `—` | 實例 |  |
+| `—` | 實例 |  |
+| `—` | 實例 |  |
+| **`SymGroup.signHom`** | 定義 | **符號同態** `signHom : Sₙ → {±1}`。 |
+| **`SymGroup.signHom_hom`** | 定理 | **符號是群同態**：`signHom (σ τ) = signHom σ · signHom τ`。 |
+| **`SymGroup.altGroup`** | 定義 | **交錯群** `Aₙ`：符號同態的核（偶置換）。 |
+| **`SymGroup.altGroup_normal`** | 定理 | **交錯群是正規子群**（核的正規性 `ker_normal`）。 |
+| `SymGroup.mem_altGroup_iff` | 定理 | 交錯群的元素恰是符號為 `1` 的置換。 |
+| `SymGroup.IsEven` | 定義 | 偶置換：符號為 `1`。 |
+| `SymGroup.IsOdd` | 定義 | 奇置換：符號為 `-1`。 |
+| `SymGroup.even_or_odd` | 定理 | 每個置換不是偶就是奇。 |
+| `SymGroup.swap_isOdd` | 定理 | 對換是奇置換。 |
+| `SymGroup.signHom_surjective` | 定理 | `n ≥ 2` 時符號同態是滿射（對換送到 `-1`）。 |
+
+---
+
+## 50. Minilib.Polynomial
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1072,7 +2416,7 @@
 
 ---
 
-## 30. Minilib.PowerSeries
+## 51. Minilib.PowerSeries
 
 ### 有限和的補充
 
@@ -1139,7 +2483,7 @@
 
 ---
 
-## 31. Minilib.Binomial
+## 52. Minilib.Binomial
 
 ### 二項式係數
 
@@ -1197,7 +2541,7 @@
 
 ---
 
-## 32. Minilib.ChooseIdent
+## 53. Minilib.ChooseIdent
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1211,7 +2555,7 @@
 
 ---
 
-## 33. Minilib.Vandermonde
+## 54. Minilib.Vandermonde
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1222,7 +2566,7 @@
 
 ---
 
-## 34. Minilib.CentralBinom
+## 55. Minilib.CentralBinom
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1232,7 +2576,7 @@
 
 ---
 
-## 35. Minilib.BinomUnimodal
+## 56. Minilib.BinomUnimodal
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1244,7 +2588,7 @@
 
 ---
 
-## 36. Minilib.Catalan
+## 57. Minilib.Catalan
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1255,7 +2599,82 @@
 
 ---
 
-## 37. Minilib.Matrix
+## 58. Minilib.Graph
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Graph` | 結構 | 有限簡單圖：頂點串列與邊串列，邊以 `u < v` 正規形儲存、不重複、無自環。 |
+| `Graph.canon` | 定義 | 邊的正規形：較小的端點在前。 |
+| `Graph.Adj` | 定義 | 正規形的首端點不超過次端點。 -/ theorem canon_fst_le (e : Nat × Nat) : (canon e).1 ≤ (canon e).2 := by unfold canon; omega /-- 已是正規形的邊，正規化不變。 -/ theorem canon_eq_of_lt {e : Nat × Nat} (h : e.1 < e.2) : canon e = e := by unfold canon; rw [Nat.min_eq_left (Nat.le_of_lt h), Nat.max_eq_right (Nat.le_of_lt h)] /-- 正規化與端點順序無關。 -/ theorem canon_swap (a b : Nat) : canon (b, a) = canon (a, b) := by unfold canon; rw [Nat.min_comm, Nat.max_comm] /-- 相異端點的正規形首小於次。 -/ theorem canon_ne_of_ne {e : Nat × Nat} (h : e.1 ≠ e.2) : (canon e).1 < (canon e).2 := by unfold canon; omega /-- 相鄰：`{u, v}` 是圖的一條邊。 |
+| `Graph.countInc` | 定義 | 相鄰是對稱的。 -/ theorem adj_symm {G : Graph} {u v : Nat} (h : G.Adj u v) : G.Adj v u := h.symm theorem adj_ne {G : Graph} {u v : Nat} (h : G.Adj u v) : u ≠ v := by cases h with \| inl h => have := G.edge_lt _ h; omega \| inr h => have := G.edge_lt _ h; omega /-- 相鄰頂點都在頂點串列中。 -/ theorem adj_mem {G : Graph} {u v : Nat} (h : G.Adj u v) : u ∈ G.verts ∧ v ∈ G.verts := by cases h with \| inl h => exact G.edge_mem _ h \| inr h => exact ⟨(G.edge_mem _ h).2, (G.edge_mem _ h).1⟩ /-- 相鄰頂點的正規形邊在邊串列中。 -/ theorem canon_mem_of_adj {G : Graph} {u v : Nat} (h : G.Adj u v) : canon (u, v) ∈ G.edges := by cases h with \| inl h => rwa [canon_eq_of_lt (G.edge_lt _ h)] \| inr h => have hlt := G.edge_lt _ h; rw [canon_swap, canon_eq_of_lt hlt]; exact h /-- 正規形邊在邊串列中 ⇒ 相鄰。 -/ theorem adj_of_canon_mem {G : Graph} {u v : Nat} (h : canon (u, v) ∈ G.edges) : G.Adj u v := by have hlt := G.edge_lt _ h; unfold canon at h hlt by_cases huv : u ≤ v · rw [Nat.min_eq_left huv, Nat.max_eq_right huv] at h; exact Or.inl h · rw [Nat.min_eq_right (by omega), Nat.max_eq_left (by omega)] at h exact Or.inr h /-- 邊串列中與 `v` 相關聯的邊數。 |
+| `Graph.deg` | 定義 | 頂點的度數。 |
+| **`Graph.handshake`** | 定理 | 空邊串列的關聯數為零。 -/ theorem countInc_nil (v : Nat) : countInc [] v = 0 := rfl theorem countInc_cons (e : Nat × Nat) (L : List (Nat × Nat)) (v : Nat) : countInc (e :: L) v = countInc L v + (if e.1 = v ∨ e.2 = v then 1 else 0) := by unfold countInc by_cases h : e.1 = v ∨ e.2 = v <;> simp [h] /-- 正規化不改變關聯數。 -/ theorem countInc_map_canon (L : List (Nat × Nat)) (v : Nat) : countInc (L.map canon) v = countInc L v := by induction L with \| nil => rfl \| cons e L ih => rw [List.map_cons, countInc_cons, countInc_cons, ih] congr 1 by_cases h : e.1 = v ∨ e.2 = v · have : (canon e).1 = v ∨ (canon e).2 = v := by unfold canon cases h with \| inl h => omega \| inr h => omega simp [h, this] · have : ¬ ((canon e).1 = v ∨ (canon e).2 = v) := by unfold canon; omega simp [h, this] /-- 串列和對逐點加法的分配。 -/ private theorem sum_map_add (verts : List Nat) (f g : Nat → Nat) : (verts.map fun v => f v + g v).sum = (verts.map f).sum + (verts.map g).sum := by induction verts with \| nil => rfl \| cons v verts ih => simp [ih]; omega /-- 逐點為零則和為零。 -/ private theorem sum_map_zero {l : List Nat} {f : Nat → Nat} (h : ∀ x ∈ l, f x = 0) : (l.map f).sum = 0 := by induction l with \| nil => rfl \| cons y ys ih => simp only [List.map_cons, List.sum_cons]; rw [h y List.mem_cons_self, ih (fun x hx => h x (List.mem_cons_of_mem _ hx))] /-- nodup 串列上單點指示函數的和為一。 -/ private theorem sum_ind_single (verts : List Nat) (hnd : verts.Nodup) {a : Nat} (ha : a ∈ verts) : (verts.map fun v => if a = v then 1 else 0).sum = 1 := by induction verts with \| nil => cases ha \| cons v verts ih => rw [List.nodup_cons] at hnd; simp only [List.map_cons, List.sum_cons] by_cases hv : v = a · subst hv; have h0 : (verts.map fun x => if v = x then 1 else 0).sum = 0 := by exact sum_map_zero (fun x hx => ite_eq_right (fun h : v = x => hnd.1 (h.symm.subst hx))) simp [h0] · have ha' : a ∈ verts := by cases List.mem_cons.mp ha with \| inl h => exact absurd h.symm hv \| inr h => exact h have hne : ¬ a = v := fun h => hv h.symm; simp [hne, ih hnd.2 ha'] /-- 兩相異點指示函數的和為二。 -/ private theorem sum_indicator (verts : List Nat) (hnd : verts.Nodup) {a b : Nat} (ha : a ∈ verts) (hb : b ∈ verts) (hab : a ≠ b) : (verts.map fun v => if a = v ∨ b = v then 1 else 0).sum = 2 := by have hmap : verts.map (fun v => if a = v ∨ b = v then 1 else 0) = verts.map fun v => (if a = v then 1 else 0) + (if b = v then 1 else 0) := by apply List.map_congr_left; intro v _ by_cases h1 : a = v · have h2 : ¬ b = v := fun h => hab (h1.trans h.symm); simp [h1, h2] · by_cases h2 : b = v <;> simp [h1, h2] rw [hmap, sum_map_add, sum_ind_single verts hnd ha, sum_ind_single verts hnd hb] /-- 握手定理的歸納核心。 -/ private theorem handshake_aux (verts : List Nat) (hnd : verts.Nodup) : ∀ edges : List (Nat × Nat), (∀ e ∈ edges, e.1 ∈ verts ∧ e.2 ∈ verts ∧ e.1 ≠ e.2) → (verts.map (countInc edges)).sum = 2 * edges.length := by intro edges induction edges with \| nil => intro _; simp [sum_map_zero (l := verts) (f := countInc ([] : List (Nat × Nat))) (fun v _ => rfl)] \| cons e edges ih => intro h; have he := h e List.mem_cons_self have hrest : ∀ e' ∈ edges, e'.1 ∈ verts ∧ e'.2 ∈ verts ∧ e'.1 ≠ e'.2 := fun e' he' => h e' (List.mem_cons_of_mem _ he') have hmap : verts.map (countInc (e :: edges)) = verts.map fun v => countInc edges v + (if e.1 = v ∨ e.2 = v then 1 else 0) := by apply List.map_congr_left; intro v _; rw [countInc_cons] rw [hmap, sum_map_add, ih hrest, sum_indicator verts hnd he.1 he.2.1 he.2.2]; simp [List.length_cons]; omega /-- **握手定理**：所有頂點的度數和等於邊數的兩倍。 |
+| `Graph.AdjOf` | 定義 | 邊串列上的相鄰關係（不要求是某圖的邊集）。 |
+| `Graph.Connected` | 定義 | 邊串列擴大時可達性保持。 -/ theorem reach_mono {edges edges' : List (Nat × Nat)} (hsub : edges ⊆ edges') {u v : Nat} (h : Reach edges u v) : Reach edges' u v := by induction h with \| refl => exact Reach.refl _ \| step _ hadj ih => refine Reach.step ih ?_ cases hadj with \| inl h => exact Or.inl (hsub h) \| inr h => exact Or.inr (hsub h) /-- 可達性是傳遞的。 -/ theorem reach_trans {edges : List (Nat × Nat)} {u v w : Nat} (h1 : Reach edges u v) (h2 : Reach edges v w) : Reach edges u w := by induction h2 with \| refl => exact h1 \| step _ hadj ih => exact Reach.step ih hadj /-- 可達性是對稱的。 -/ theorem reach_symm {edges : List (Nat × Nat)} {u v : Nat} (h : Reach edges u v) : Reach edges v u := by induction h with \| refl => exact Reach.refl _ \| step _ hadj ih => exact reach_trans (Reach.step (Reach.refl _) hadj.symm) ih /-- 相鄰 ⇒ 可達。 -/ theorem reach_adj {edges : List (Nat × Nat)} {u v : Nat} (h : AdjOf edges u v) : Reach edges u v := Reach.step (Reach.refl u) h /-- 連通：非空，且任意兩頂點可達。 |
+| `Graph.Acyclic` | 定義 | 無環：每條邊的兩端在拿掉該邊後不可達（即沒有包含該邊的環）。 |
+| `Graph.Chain` | 定義 | 跡的相鄰條件：相鄰兩邊首尾相接。 |
+| `Graph.IsTrail` | 定義 | 鏈的尾巴仍是鏈。 -/ theorem chain_cons {e : Nat × Nat} {L : List (Nat × Nat)} (h : Chain (e :: L)) : Chain L := by cases L with \| nil => trivial \| cons f rest => exact h.2 /-- 鏈的前兩邊首尾相接。 -/ theorem chain_head {e f : Nat × Nat} {L : List (Nat × Nat)} (h : Chain (e :: f :: L)) : e.2 = f.1 := h.1 /-- 跡：首尾相接的定向邊串列，每條邊的正規形都在圖中，起點為 `s`。 |
+| `Graph.trailVerts` | 定義 | 跡經過的頂點（起點加上每條邊的終點）。 |
+| `Graph.endOf` | 定義 | 跡的終點。 |
+| `Graph.reach_to_mem_trail` | 定理 | 空跡的終點是起點。 -/ theorem endOf_nil (s : Nat) : endOf s [] = s := rfl theorem endOf_cons (s : Nat) (e : Nat × Nat) (L : List (Nat × Nat)) : endOf s (e :: L) = endOf e.2 L := by cases L with \| nil => rfl \| cons f rest => unfold endOf; rw [List.getLast?_cons_cons] cases h : (f :: rest).getLast? with \| none => simp at h \| some a => rfl /-- 正規形邊在串列中 ⇒ 相對於該串列相鄰。 -/ theorem adjOf_of_canon_mem {l : List (Nat × Nat)} {a b : Nat} (h : canon (a, b) ∈ l) : AdjOf l a b := by unfold canon at h by_cases hab : a ≤ b · rw [Nat.min_eq_left hab, Nat.max_eq_right hab] at h; exact Or.inl h · rw [Nat.min_eq_right (by omega), Nat.max_eq_left (by omega)] at h exact Or.inr h /-- 正規形邊在圖中 ⇒ 兩端都是頂點。 -/ theorem mem_verts_of_canon_mem {G : Graph} {e : Nat × Nat} (h : canon e ∈ G.edges) : e.1 ∈ G.verts ∧ e.2 ∈ G.verts := by have hm := G.edge_mem _ h; unfold canon at hm by_cases hle : e.1 ≤ e.2 · rw [Nat.min_eq_left hle, Nat.max_eq_right hle] at hm; exact hm · rw [Nat.min_eq_right (by omega), Nat.max_eq_left (by omega)] at hm exact ⟨hm.2, hm.1⟩ /-- 跡的起點可達終點。 -/ theorem reach_of_trail {G : Graph} {s : Nat} {L : List (Nat × Nat)} (h : IsTrail G s L) : Reach G.edges s (endOf s L) := by induction L generalizing s with \| nil => exact Reach.refl _ \| cons e rest ih => have he : canon e ∈ G.edges := h.2.1 e List.mem_cons_self; have hs : e.1 = s := h.2.2 e rfl have htrail : IsTrail G e.2 rest := ⟨chain_cons h.1, fun f hf => h.2.1 f (List.mem_cons_of_mem _ hf), fun f hf => by cases rest with \| nil => cases hf \| cons g rest' => simp only [List.head?_cons, Option.some.injEq] at hf; subst hf; exact (chain_head h.1).symm⟩ rw [endOf_cons]; exact reach_trans (reach_adj (hs ▸ adjOf_of_canon_mem he)) (ih htrail) /-- 沿跡可達經過的每個頂點（避開一條不在跡中的邊）。 |
+| `Graph.exists_max_le` | 定理 | 有界的自然數集合有最大元（古典邏輯）。 |
+| `Graph.exists_maximal` | 定理 | 長度有界的非空述詞有最長的見證。 |
+| `Graph.neighbor_unique_of_deg_one` | 定理 | 鏈中非首邊的首端點是前一邊的次端點。 -/ private theorem tail_fst_mem_map_snd : ∀ {L : List (Nat × Nat)}, Chain L → ∀ {f : Nat × Nat}, f ∈ L.tail → f.1 ∈ L.map Prod.snd := by intro L induction L with \| nil => intro _ f hf; cases hf \| cons e rest ih => intro hchain f hf cases rest with \| nil => cases hf \| cons g rest' => simp only [List.tail_cons, List.mem_cons] at hf cases hf with \| inl hf => subst hf; simp only [List.map_cons, List.mem_cons]; exact Or.inl (chain_head hchain).symm \| inr hf => have := ih (chain_cons hchain) hf; simp only [List.map_cons, List.mem_cons] at this ⊢; exact Or.inr this /-- 度數為 1 的頂點鄰居唯一。 |
+| `Graph.exists_leaf` | 定理 | 連通無環、至少兩頂點的圖有葉子（度數 1 的頂點）： 取最長的無重複頂點跡，其起點的鄰居只能是跡的第二個頂點。 |
+| `Graph.reach_erase_leaf` | 定理 | 可達相異頂點 ⇒ 有相關聯的邊。 -/ private theorem exists_incident_of_reach {l : List (Nat × Nat)} {u w : Nat} (h : Reach l u w) (hne : u ≠ w) : ∃ e ∈ l, e.1 = w ∨ e.2 = w := by cases h with \| refl => exact absurd rfl hne \| step _ hadj => cases hadj with \| inl h => exact ⟨_, h, Or.inr rfl⟩ \| inr h => exact ⟨_, h, Or.inl rfl⟩ /-- 拿掉葉子的唯一邊後，其餘頂點間的可達性不變。 |
+| **`Graph.tree_edges`** | 定理 | **樹的邊數**：連通且無環的圖滿足 `\|E\| + 1 = \|V\|`。 |
+| `Graph.countInc_trail_parity` | 定理 | 跡的尾巴仍是跡。 -/ theorem isTrail_cons_inv {G : Graph} {s : Nat} {e : Nat × Nat} {L : List (Nat × Nat)} (h : IsTrail G s (e :: L)) : e.1 = s ∧ IsTrail G e.2 L := ⟨h.2.2 e rfl, chain_cons h.1, fun f hf => h.2.1 f (List.mem_cons_of_mem _ hf), fun f hf => by cases L with \| nil => cases hf \| cons g rest => simp only [List.head?_cons, Option.some.injEq] at hf; subst hf; exact (chain_head h.1).symm⟩ /-- 兩鏈拼接（接縫相接）仍是鏈。 -/ theorem chain_append {L M : List (Nat × Nat)} (hL : Chain L) (hM : Chain M) (hj : ∀ e f, L.getLast? = some e → M.head? = some f → e.2 = f.1) : Chain (L ++ M) := by induction L with \| nil => simpa using hM \| cons e rest ih => cases rest with \| nil => cases M with \| nil => trivial \| cons f M' => exact ⟨hj e f rfl rfl, hM⟩ \| cons g rest' => refine ⟨chain_head hL, ih (chain_cons hL) (fun a b ha hb => hj a b ?_ hb)⟩; rw [List.getLast?_cons_cons]; exact ha /-- 兩跡拼接仍是跡。 -/ theorem isTrail_append {G : Graph} {s : Nat} {L M : List (Nat × Nat)} (hL : IsTrail G s L) (hM : IsTrail G (endOf s L) M) : IsTrail G s (L ++ M) := by refine ⟨chain_append hL.1 hM.1 (fun e f he hf => ?_), fun g hg => by cases List.mem_append.mp hg with \| inl hg => exact hL.2.1 g hg \| inr hg => exact hM.2.1 g hg, fun g hg => by cases L with \| nil => simp only [List.nil_append] at hg ⊢; have := hM.2.2 g hg; rwa [endOf_nil] at this \| cons e rest => simp only [List.cons_append, List.head?_cons, Option.some.injEq] at hg; subst hg; exact hL.2.2 e rfl⟩ have hhead : f.1 = endOf s L := hM.2.2 f hf; rw [hhead]; unfold endOf; rw [he] rfl /-- 拼接跡的終點由後段決定。 -/ theorem endOf_append {s t : Nat} {L M : List (Nat × Nat)} (hM : M ≠ []) : endOf s (L ++ M) = endOf t M := by unfold endOf; rw [List.getLast?_append] cases h : M.getLast? with \| none => rw [List.getLast?_eq_none_iff] at h; exact absurd h hM \| some e => rfl /-- 跡中與 `v` 相關聯的邊數奇偶性：內部頂點貢獻偶數，端點各貢獻 1。 |
+| `Graph.exists_closed_trail` | 定理 | nodup 子串列的關聯數不超過原串列。 -/ theorem countInc_le_of_nodup_subset {l₁ l₂ : List (Nat × Nat)} (hnd : l₁.Nodup) (hsub : l₁ ⊆ l₂) (v : Nat) : countInc l₁ v ≤ countInc l₂ v := (List.filter_sublist.nodup hnd).length_le_of_subset (fun e he => by rw [List.mem_filter] at he ⊢; exact ⟨hsub he.1, he.2⟩) /-- 排列不改變關聯數。 -/ theorem countInc_eq_of_perm {l₁ l₂ : List (Nat × Nat)} (h : l₁.Perm l₂) (v : Nat) : countInc l₁ v = countInc l₂ v := List.Perm.length_eq (List.Perm.filter _ h) /-- 相關聯的邊使關聯數為正。 -/ theorem countInc_pos_of_mem {l : List (Nat × Nat)} {e : Nat × Nat} (he : e ∈ l) {v : Nat} (hinc : e.1 = v ∨ e.2 = v) : 0 < countInc l v := List.length_pos_of_mem (by rw [List.mem_filter]; exact ⟨he, by simp [hinc]⟩) /-- 跡的終點在跡頂點串列中。 -/ theorem endOf_mem_trailVerts (s : Nat) : ∀ L : List (Nat × Nat), endOf s L ∈ trailVerts s L := by intro L induction L generalizing s with \| nil => simp [endOf, trailVerts] \| cons e rest ih => rw [endOf_cons]; have h := ih (s := e.2); simp only [trailVerts, List.map_cons, List.mem_cons] at h ⊢; exact Or.inr h /-- 跡頂點都是圖的頂點。 -/ theorem trailVerts_subset_verts {G : Graph} {s : Nat} {L : List (Nat × Nat)} (h : IsTrail G s L) (hs : s ∈ G.verts) : trailVerts s L ⊆ G.verts := by intro z hz; simp only [trailVerts, List.mem_cons] at hz cases hz with \| inl hz => rwa [hz] \| inr hz => rw [List.mem_map] at hz; obtain ⟨f, hf, rfl⟩ := hz; exact (mem_verts_of_canon_mem (h.2.1 f hf)).2 /-- 單邊跡。 -/ theorem isTrail_single {G : Graph} {s w : Nat} (h : G.Adj s w) : IsTrail G s [(s, w)] := ⟨trivial, fun f hf => by simp only [List.mem_cons, List.not_mem_nil, or_false] at hf; subst hf; exact G.canon_mem_of_adj h, fun f hf => by simp at hf; subst hf; rfl⟩ /-- 相關聯的邊給出相鄰頂點。 -/ theorem adj_of_incident {G : Graph} {e : Nat × Nat} (he : e ∈ G.edges) {s : Nat} (hinc : e.1 = s ∨ e.2 = s) : G.Adj s (if e.1 = s then e.2 else e.1) := by cases hinc with \| inl h1 => simp only [h1, ite_true]; have he' : (e.1, e.2) ∈ G.edges := he; rw [h1] at he'; exact Or.inl he' \| inr h2 => have hne : e.1 ≠ s := by have := G.edge_lt _ he; omega simp only [hne, ite_false]; have he' : (e.1, e.2) ∈ G.edges := he; rw [h2] at he'; exact Or.inr he' /-- 全偶度圖中，從 `s` 出發的最長跡必是閉跡（Hierholzer 的關鍵一步）。 |
+| `Graph.IsEulerCircuit` | 定義 | Euler 迴路：閉跡，且每條邊恰好用一次。 |
+| **`Graph.euler_even`** | 定理 | **Euler 迴路 ⇒ 度數全偶**（逆方向）。 |
+| **`Graph.euler_connected`** | 定理 | **Euler 迴路 ⇒ 有邊的頂點彼此可達**（逆方向的連通性）。 |
+| `Graph.exists_unused_incident` | 定理 | nodup 子串列同長 ⇒ 排列。 -/ private theorem perm_of_nodup_subset_length {l₁ l₂ : List (Nat × Nat)} (hnd : l₁.Nodup) (hsub : l₁ ⊆ l₂) (hlen : l₁.length = l₂.length) : l₁.Perm l₂ := by induction l₁ generalizing l₂ with \| nil => cases l₂ with \| nil => exact List.Perm.nil \| cons a rest => simp at hlen \| cons a rest ih => rw [List.nodup_cons] at hnd; have ha : a ∈ l₂ := hsub List.mem_cons_self; have hperm := List.perm_cons_erase ha have hsub' : rest ⊆ l₂.erase a := fun x hx => (List.mem_erase_of_ne (a := x) (b := a) (fun h => hnd.1 (h ▸ hx))).mpr (hsub (List.mem_cons_of_mem _ hx)) have hlen' : rest.length = (l₂.erase a).length := by rw [List.length_erase_of_mem ha]; simp only [List.length_cons] at hlen; have := List.length_pos_of_mem ha; omega exact (List.Perm.cons a (ih hnd.2 hsub' hlen')).trans hperm.symm /-- 關聯數對 filter 分割的加法性。 -/ private theorem countInc_filter_partition (l : List (Nat × Nat)) (q : Nat × Nat → Bool) (v : Nat) : countInc l v = countInc (l.filter q) v + countInc (l.filter fun e => !q e) v := by induction l with \| nil => rfl \| cons e rest ih => rw [countInc_cons, ih] by_cases hq : q e = true <;> simp [hq, countInc_cons] <;> omega /-- 鏈的兩段與接縫。 -/ private theorem chain_append_inv {L M : List (Nat × Nat)} (h : Chain (L ++ M)) : Chain L ∧ Chain M ∧ ∀ e f, L.getLast? = some e → M.head? = some f → e.2 = f.1 := by induction L with \| nil => exact ⟨trivial, by simpa using h, fun e f he => by cases he⟩ \| cons e rest ih => cases rest with \| nil => cases M with \| nil => exact ⟨trivial, trivial, fun a b ha hb => by cases hb⟩ \| cons f M' => exact ⟨trivial, h.2, fun a b ha hb => by simp at ha hb; subst ha; subst hb; exact h.1⟩ \| cons g rest' => obtain ⟨h1, h2, h3⟩ := ih (chain_cons h); refine ⟨⟨chain_head h, h1⟩, h2, fun a b ha hb => h3 a b ?_ hb⟩; rwa [List.getLast?_cons_cons] at ha /-- 未用邊的相關聯頂點可取在閉跡上（沿可達路徑走，首次離開跡的邊即是）。 |
+| `Graph.countInc_filter_even` | 定理 | 拿掉閉跡用過的邊後，剩餘邊串列的關聯數仍全偶。 |
+| `Graph.exists_maximal_closed_trail` | 定理 | 全偶度且有邊的圖存在最長的閉跡。 |
+| **`Graph.euler_of_even_connected`** | 定理 | **Euler 迴路判準（充分性）**：連通且度數全偶 ⇒ 存在 Euler 迴路。 取最長的閉跡；若有未用邊，剩餘圖仍全偶度，其閉跡拼接進去得到更長的閉跡，矛盾。 |
+
+---
+
+## 59. Minilib.HallRamsey
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`length_eq_of_nodup_mem`** | 定理 | **無重複且元素相同 ⇒ 長度相同**（有限集合基數良定義）。 |
+| **`length_lt_of_nodup_subset`** | 定理 | **真子集基數嚴格較小**：無重複的 `l ⊆ m` 且 `m` 有元素不在 `l` 中 ⇒ `\|l\| < \|m\|`。 |
+| **`nodup_append_of_disjoint`** | 定理 | **不交的無重複串列接起來仍無重複**。 |
+| **`nodup_map_on`** | 定理 | **在串列上單射的函數保持無重複性**。 |
+| **`length_filter_add`** | 定理 | **filter 兩半長度相加**：`(filter p l).length + (filter (¬p) l).length = l.length`。 |
+| `insertNew` | 定義 | 把 `x` 插入串列（已存在則不變）：去重聯集的基本步驟。 |
+| `mem_insertNew` | 定理 | `insertNew` 的成員刻畫。 |
+| `nodup_insertNew` | 定理 | `insertNew` 保持無重複性。 |
+| `mem_foldr_insertNew` | 定理 | 逐一 `insertNew` 的成員刻畫。 |
+| `nodup_foldr_insertNew` | 定理 | 逐一 `insertNew` 保持無重複性。 |
+| **`unionOf`** | 定義 | **集合族的聯集**（去重後以 `List Nat` 表示）。 |
+| `mem_unionOf` | 定理 | 聯集的成員刻畫：`x ∈ ⋃_{i∈I} A i ↔ ∃ i ∈ I, x ∈ A i`。 |
+| `nodup_unionOf` | 定理 | 聯集無重複。 |
+| **`cardUnion`** | 定義 | **聯集的基數**。 |
+| **`cardUnion_filter_not_mem`** | 定理 | **刪去一個子族的聯集**：把 `⋃_{J} A` 從每個 `A i` 中刪去後， `L` 的聯集基數加上 `\|⋃_{J} A\|` 等於 `\|⋃_{J∪L} A\|`。 |
+| **`cardUnion_le_filter_ne_add_one`** | 定理 | **從每個集合刪去一個元素，聯集基數至多減一**。 |
+| `HallCond` | 定義 | Hall 條件：每個子族的聯集基數不小於子族大小。 |
+| **`hall_tight_case`** | 定理 | **Hall 證明的緊子族情形**：存在非空真緊子族 `J` （`\|⋃_J A\| = \|J\|`）時，`J` 與其餘索引分別用歸納假設， 其餘集合先刪去 `⋃_J A` 以保證代表相異。 |
+| **`hall_slack_case`** | 定理 | **Hall 證明的無緊子族情形**：每個非空真子族都有餘裕時， 取 `x ∈ A a`，從其餘集合刪去 `x` 後用歸納假設。 |
+| **`hall_aux`** | 定理 | **Hall 婚配定理**（對 `\|I\|` 歸納的輔助形式）： Hall 條件成立 ⇒ 存在相異代表系。 |
+| **`hall`** | 定理 | **Hall 婚配定理**：有限集合族 `A`（索引串列 `I`）滿足 Hall 條件 （每個子族 `J` 有 `\|J\| ≤ \|⋃_{i∈J} A i\|`）⇒ 存在相異代表系： 單射選擇函數 `f` 使每個 `f i ∈ A i`。 |
+| **`hall_necessary`** | 定理 | **Hall 條件的必要性**：相異代表系存在 ⇒ Hall 條件成立。 |
+| **`hall_fin`** | 定理 | **Hall 定理（`Fin n` 版）**：`n` 個有限集合滿足 Hall 條件 ⇒ 存在單射選擇函數 `f : Fin n → Nat`，`f i ∈ A i`。 |
+| `MonoTriangle` | 定義 | 單色三角形：三個相異頂點，兩兩邊同色（`true` 紅、`false` 藍）。 |
+| `decidableMonoTriangle` | 實例 | 單色三角形是可判定的（供 `K₅` 有限檢查）。 |
+| `exists_three_of_length_ge` | 定理 | 無重複串列長度 ≥ 3 ⇒ 有三個相異元素。 |
+| **`exists_mono_of_same_color`** | 定理 | **鴿籠步驟**：若 `x y z` 與 0 號頂點的邊同色，則 `{0, x, y, z}` 中必有單色三角形。 |
+| **`ramsey33_upper`** | 定理 | **Ramsey 上界 `R(3,3) ≤ 6`**：`K₆` 的任一紅藍邊著色 （甚至不要求對稱）都含單色三角形。 |
+| **`cycleColor`** | 定義 | **`K₅` 的 5-循環著色**：循環相鄰（差 `±1 mod 5`）為紅， 其餘（差 `±2 mod 5`，亦成 5-循環）為藍。 |
+| `cycleColor_symm` | 定理 | 5-循環著色在 `K₅` 上對稱。 |
+| **`cycleColor_no_mono`** | 定理 | **`K₅` 5-循環著色無單色三角形**（有限檢查）。 |
+| **`ramsey33`** | 定理 | **Ramsey 數 `R(3,3) = 6`**：`K₆` 任一紅藍著色含單色三角形， 而 `K₅` 有對稱著色不含單色三角形。 |
+
+---
+
+## 60. Minilib.Matrix
 
 ### 對 `Fin n` 的有限和
 
@@ -1353,7 +2772,7 @@
 
 ---
 
-## 38. Minilib.Det
+## 61. Minilib.Det
 
 ### 由第一項拆開的和與積
 
@@ -1450,7 +2869,7 @@
 
 ---
 
-## 39. Minilib.DetMul
+## 62. Minilib.DetMul
 
 ### 多線性、交錯的函數
 
@@ -1498,7 +2917,7 @@
 
 ---
 
-## 40. Minilib.Adjugate
+## 63. Minilib.Adjugate
 
 ### 把一列移到最上面
 
@@ -1536,7 +2955,7 @@
 
 ---
 
-## 41. Minilib.Transpose
+## 64. Minilib.Transpose
 
 ### 行的運算
 
@@ -1575,7 +2994,7 @@
 
 ---
 
-## 42. Minilib.CayleyHamilton
+## 65. Minilib.CayleyHamilton
 
 ### 矩陣環（非交換）與冪
 
@@ -1619,7 +3038,7 @@
 
 ---
 
-## 43. Minilib.CharPoly
+## 66. Minilib.CharPoly
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1647,7 +3066,316 @@
 
 ---
 
-## 44. Minilib.Order
+## 67. Minilib.GaussElim
+
+### 向量、列、方程組
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `GaussElim.vadd` | 定義 | 逐點加法。 |
+| `GaussElim.vsmul` | 定義 | 逐點純量倍。 |
+| `GaussElim.vzero` | 定義 | 零向量。 |
+| `GaussElim.dot` | 定義 | 內積 `Σⱼ aⱼ xⱼ`（用 `Matrix.sumFin`）。 |
+| `GaussElim.Row` | 定義 | 一列方程：係數向量與右端項。 |
+| `GaussElim.Sys` | 定義 | 矩形方程組：列的串列（列數任意，未知數 `n` 個）。 |
+| `GaussElim.Sol` | 定義 | `x` 是方程組的解：每列 `dot a x = b`。 |
+| `GaussElim.HomSol` | 定義 | `x` 是齊次解：每列 `dot a x = 0`。 |
+
+### `sumFin` 的首項分解與 `dot` 的線性
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`GaussElim.sumFin_head`** | 定理 | **首項分解**：`Σ_{i : Fin (n+1)} f i = f 0 + Σ_{i : Fin n} f (i+1)`。 |
+| `GaussElim.vtail` | 定義 | 向量尾部：去掉第 0 個分量。 |
+| `GaussElim.consVec` | 定義 | 向量頭部接尾部（core 沒有 `Fin.cons`，自行定義）。 |
+| `GaussElim.consVec_zero` | 定理 |  |
+| `GaussElim.consVec_succ` | 定理 |  |
+| `GaussElim.consVec_ext` | 定理 | 向量由頭部與尾部決定。 |
+| `GaussElim.consVec_self` | 定理 | `x = consVec (x 0) (vtail x)`。 |
+| **`GaussElim.dot_cons`** | 定理 | **`dot` 的首項分解**：`dot a x = a₀x₀ + dot (tail a) (tail x)`。 |
+| `GaussElim.dot_vadd` | 定理 | `dot` 對右邊參數可加。 |
+| `GaussElim.dot_vsmul` | 定理 | `dot` 對右邊參數齊次。 |
+| `GaussElim.dot_vzero` | 定理 |  |
+
+### 列的運算
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `GaussElim.rowScale` | 定義 | 列乘純量（係數與右端同乘）。 |
+| `GaussElim.rowAddMul` | 定義 | 列 `s` 加上列 `r` 的 `c` 倍。 |
+| `GaussElim.dot_rowScale` | 定理 |  |
+| `GaussElim.dot_rowAddMul` | 定理 |  |
+
+### 列運算與解集合的保持
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `GaussElim.RowEquiv.trans` | 定理 |  |
+| `GaussElim.RowEquiv.of_op` | 定理 |  |
+| `GaussElim.RowOp.preserves` | 定理 | 列運算保持「每列 `dot a x = g row`」型方程的成立 （`g` 對列運算線性時；`g = Prod.snd` 給出 `Sol`，`g = 0` 給出 `HomSol`）。 |
+| **`GaussElim.RowOp.sol_iff`** | 定理 | **列運算保持解集合**。 |
+| **`GaussElim.RowOp.homSol_iff`** | 定理 | **列運算保持齊次解集合**。 |
+| **`GaussElim.RowEquiv.sol_iff`** | 定理 | **列運算序列保持解集合**。 |
+| **`GaussElim.RowEquiv.homSol_iff`** | 定理 | **列運算序列保持齊次解集合**。 |
+| `GaussElim.RowOp.cons` | 定理 | 列運算在前面多加一列仍是列運算序列。 |
+| `GaussElim.RowEquiv.cons` | 定理 | 列運算序列在前面多加一列仍成立。 |
+
+### 尾部與提升：欄的遞迴
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `GaussElim.tailRow` | 定義 | 列的尾部：去掉第 0 欄係數。 |
+| `GaussElim.liftRow` | 定義 | 列的提升：第 0 欄補 0。 |
+| `GaussElim.tailSys` | 定義 | 方程組的尾部。 |
+| `GaussElim.liftSys` | 定義 | 方程組的提升（每列第 0 欄補 0）。 |
+| `GaussElim.tailRow_liftRow` | 定理 |  |
+| `GaussElim.liftRow_tailRow` | 定理 |  |
+| `GaussElim.tailSys_liftSys` | 定理 |  |
+| `GaussElim.liftSys_tailSys` | 定理 |  |
+| `GaussElim.liftRow_rowScale` | 定理 |  |
+| `GaussElim.liftRow_rowAddMul` | 定理 |  |
+| `GaussElim.RowEquiv.lift` | 定理 | 列運算序列可提升到多一欄（第 0 欄全為 0）。 |
+
+### 階梯形與其存在
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`GaussElim.echelon_exists`** | 定理 | **階梯形存在（Gauss 消去）**：任何方程組都可經列運算化為階梯形， 主元數不超過未知數個數。對欄數歸納：找主元、歸一化、消去其餘列的 該欄、對尾部遞迴；無主元則該欄是自由變數，直接遞迴。 |
+
+### 自由變數參數化
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `GaussElim.vtail_consVec` | 定理 |  |
+| `GaussElim.vadd_consVec` | 定理 |  |
+| `GaussElim.vsmul_consVec` | 定理 |  |
+| `GaussElim.vsub` | 定義 | 逐點減法。 |
+| `GaussElim.dot_vsub` | 定理 |  |
+| `GaussElim.homSol_tail` | 定理 | 齊次解限制到尾部（第 0 欄全為 0 時）。 |
+| `GaussElim.homSol_of_tail` | 定理 | 尾部齊次解提升回來（第 0 欄全為 0 時，頭部任意）。 |
+| `GaussElim.sol_tail` | 定理 | 解限制到尾部（第 0 欄全為 0 時）。 |
+| `GaussElim.sol_of_tail` | 定理 | 尾部的解提升回來（第 0 欄全為 0 時，頭部任意）。 |
+| `GaussElim.sol_iff_of_param` | 定理 | 有特解時，通解 = 特解 + 齊次解參數化。 |
+| `GaussElim.Param` | 定義 | 自由變數參數化打包：`k` 個自由變數、`k + r = n`、 單射線性參數化 `φ` 的像恰為齊次解；無矛盾列時另有特解與通解。 |
+| `GaussElim.param_zero` | 定理 | 參數化基底：無未知數時自由變數個數為 0。 |
+| `GaussElim.param_skip` | 定理 | 參數化跳欄步：第 0 欄全為 0 時，它是自由變數。 |
+| `GaussElim.param_pivot` | 定理 | 參數化主元步：主元欄由其餘變數決定，自由變數個數不變。 |
+| **`GaussElim.echelon_param`** | 定理 | **階梯形的自由變數參數化**：主元數 `r` 的階梯形有 `k` 個自由變數， `k + r = n`，齊次解恰為單射線性參數化 `φ` 的像； 無矛盾列時另有特解，通解 = 特解 + `φ` 的像。 對階梯形推導歸納：跳過的欄是自由變數，主元欄由其餘變數決定。 |
+
+### 主定理：消去、秩、秩–零化度
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`GaussElim.gauss_elimination`** | 定理 | **Gauss 消去主定理**：任何方程組都可經列運算化為階梯形 `sys'` （主元數 `r`）；齊次解是 `k = n - r` 個自由變數的單射線性參數化； 有解 ⇔ 階梯形無矛盾列；有解時通解 = 特解 + 齊次解參數化。 |
+| **`GaussElim.rank`** | 定義 | **秩**：取定一個階梯形的主元數。 注意：本模組不證明秩與階梯形的選法無關（見檔頭說明）。 |
+| `GaussElim.rank_spec` | 定理 | 秩的階梯形：存在主元數恰為 `rank sys` 的階梯形，且 `rank sys ≤ n`。 |
+| **`GaussElim.rank_le`** | 定理 | **秩不超過未知數個數**。 |
+| **`GaussElim.rank_nullity`** | 定理 | **秩–零化度定理（自由變數參數化形式）**： 存在 `k` 與單射線性參數化 `φ : (Fin k → F) → (Fin n → F)`， 使 **`k + rank sys = n`**，且齊次解恰為 `φ` 的像。 即自由變數個數（零化度）加秩等於未知數個數。 |
+| `GaussElim.phi_zero` | 定理 | 線性參數化把零送到零。 |
+| **`GaussElim.homSol_eq_zero_of_rank_eq`** | 定理 | **秩等於未知數個數 ⇒ 齊次解只有零**。 |
+| **`GaussElim.sol_unique_of_rank_eq`** | 定理 | **秩等於未知數個數 ⇒ 解若存在必唯一**。 |
+
+---
+
+## 68. Minilib.CramerVandermonde
+
+### 矩陣乘向量
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Matrix.matVec` | 定義 | 矩陣乘向量：`(A x)ᵢ = Σⱼ Aᵢⱼ xⱼ`。 |
+| **`Matrix.matVec_mul`** | 定理 | **`A (B x) = (A B) x`**（交換求和順序）。 |
+| `Matrix.matVec_one` | 定理 | `I x = x`。 |
+
+### Cramer 法則
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Matrix.replaceCol` | 定義 | 把 `A` 的第 `j` 行換成 `b`（Cramer 法則的 `Aⱼ`）。 |
+| **`Matrix.det_replaceCol_adj`** | 定理 | **`det(Aⱼ) = Σᵢ (adj A)ⱼᵢ bᵢ`**：沿第 `j` 行的 Laplace 展開， 餘因子正是伴隨矩陣的第 `j` 列。 |
+| `Matrix.matVec_inv_adj` | 定理 | Cramer 解的第 `j` 個分量就是 `det(Aⱼ)/det A`： `((det A)⁻¹ adj A · b)ⱼ = det(Aⱼ) · (det A)⁻¹`。 |
+| `Matrix.cramer_solution` | 定理 | `(det A)⁻¹ adj A · b` 是 `A x = b` 的解。 |
+| **`Matrix.cramer`** | 定理 | **Cramer 法則**：域上 `det A ≠ 0` ⇒ `A x = b` 有唯一解， 且解的第 `j` 個分量是 `det(Aⱼ) / det A`。 |
+| **`Matrix.cramer_formula`** | 定理 | **Cramer 公式**：任何解 `x` 都滿足 `xⱼ = det(Aⱼ) / det A`。 |
+| `Matrix.det_mul_solution` | 定理 | 解的乘法形式：`det A · xⱼ = det(Aⱼ)`（任意交換環上也成立的敘述方式）。 |
+
+### Vandermonde 行列式
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Matrix.vandermonde` | 定義 | Vandermonde 矩陣：第 `i` 列是 `1, xᵢ, xᵢ², …, xᵢ^{n−1}`。 |
+| `Matrix.vandProd` | 定義 | `Π_{i<j} (xⱼ − xᵢ)`，依較小的指標分組遞迴： 先提出 `Π_{j>0} (xⱼ − x₀)`，再對 `x₁, …, xₙ` 遞迴。 |
+| `Matrix.vandTransform` | 定義 | 變換矩陣 `T`：上三角、對角線全 1、`T_{j−1,j} = −x₀`（其餘為 0）。 右乘它相當於每行減去 `x₀` 倍的前一行。 |
+| `Matrix.det_vandTransform` | 定理 | `det T = 1`：上三角且對角線全 1。 |
+| `Matrix.vandermonde_mul_transform` | 定理 | `V·T` 的元素：第 0 行全 1；第 `j + 1` 行是 `xᵢʲ (xᵢ − x₀)`。 |
+| `Matrix.diagMat` | 定義 | 對角矩陣 `diag(d)`。 |
+| `Matrix.det_diagMat` | 定理 | `det (diag d) = Πᵢ dᵢ`。 |
+| **`Matrix.det_vandermonde`** | 定理 | **Vandermonde 行列式**：`det (xᵢʲ) = Π_{i<j} (xⱼ − xᵢ)`。 |
+
+---
+
+## 69. Minilib.GramSchmidt
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `GramSchmidt.Vec` | 定義 | `ℝⁿ` 的向量。 |
+
+### 內積的基本性質（`GaussElim.dot` 在實數上的補充）
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `GramSchmidt.dot_comm` | 定理 | 內積對稱。 |
+| `GramSchmidt.dot_add_left` | 定理 | 內積對左邊參數可加。 |
+| `GramSchmidt.dot_smul_left` | 定理 | 內積對左邊參數齊次。 |
+| `GramSchmidt.dot_sub_left` | 定理 | 內積對左邊參數可減。 |
+| `GramSchmidt.dot_zero_left` | 定理 | 與零向量的內積為零（左）。 |
+| `GramSchmidt.sumFin_nonneg` | 定理 | `sumFin` 的非負性：每項非負 ⇒ 和非負。 |
+| **`GramSchmidt.dot_self_nonneg`** | 定理 | **範數平方非負**：`⟨v, v⟩ ≥ 0`。 |
+| `GramSchmidt.sumFin_eq_zero` | 定理 | `sumFin` 為零且每項非負 ⇒ 每項為零。 |
+| **`GramSchmidt.eq_zero_of_dot_self_eq_zero`** | 定理 | **內積正定**：`⟨v, v⟩ = 0 ⇒ v = 0`。 |
+
+### 範數與單位化
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `GramSchmidt.normSq` | 定義 | 範數平方 `‖v‖² = ⟨v, v⟩`。 |
+| `GramSchmidt.norm` | 定義 | 範數 `‖v‖ = √⟨v, v⟩`。 |
+| `GramSchmidt.norm_nonneg` | 定理 | 範數非負。 |
+| **`GramSchmidt.norm_mul_self`** | 定理 | **`‖v‖² = ⟨v, v⟩`**。 |
+| `GramSchmidt.norm_pos` | 定理 | 非零向量的範數為正。 |
+| `GramSchmidt.normalize` | 定義 | 單位化：`v / ‖v‖`（`v = 0` 時為零向量，見 `normalize_zero`）。 |
+| `GramSchmidt.normalize_zero` | 定理 | 零向量的單位化是零向量。 |
+| **`GramSchmidt.smul_normalize`** | 定理 | **`v = ‖v‖ • normalize v`**（`v ≠ 0`）。 |
+| **`GramSchmidt.dot_normalize_self`** | 定理 | **非零向量的單位化是單位向量**：`⟨v̂, v̂⟩ = 1`。 |
+
+### 標準基與展開
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `GramSchmidt.stdBasis` | 定義 | 標準基向量 `eᵢ`（第 `i` 個分量為 1，其餘為 0）。 |
+| **`GramSchmidt.dot_stdBasis`** | 定理 | **標準基是標準正交的**：`⟨eᵢ, eⱼ⟩ = δᵢⱼ`。 |
+| **`GramSchmidt.dot_stdBasis_right`** | 定理 | **座標就是內積**：`⟨x, eᵢ⟩ = xᵢ`。 |
+| `GramSchmidt.sumVec` | 定義 | 向量族的有限和 `Σ_{i : Fin n} f i`（逐分量）。 |
+| **`GramSchmidt.expand_stdBasis`** | 定理 | **每個向量都是標準基的展開**：`x = Σᵢ ⟨x, eᵢ⟩ eᵢ`。 |
+| **`GramSchmidt.dot_self_eq_sum_sq`** | 定理 | **Parseval（標準基）**：`⟨x, x⟩ = Σᵢ xᵢ²`。 |
+
+### 有限線性組合與張成空間
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `GramSchmidt.comb` | 定義 | 有限線性組合 `Σ_{i<k} cᵢ eᵢ`。 |
+| `GramSchmidt.InSpan` | 定義 | `x` 在 `e₀, …, e_{k-1}` 張成的空間中。 |
+| `GramSchmidt.dot_comb_left` | 定理 | `⟨Σ cᵢeᵢ, w⟩ = Σ cᵢ⟨eᵢ, w⟩`。 |
+| `GramSchmidt.comb_add_coeff` | 定理 | 係數相加的線性組合是線性組合的和。 |
+| `GramSchmidt.comb_smul_coeff` | 定理 | 係數同乘純量的線性組合。 |
+| `GramSchmidt.comb_ext_coeff` | 定理 | 係數在 `k` 以內相同 ⇒ 線性組合相同。 |
+| `GramSchmidt.comb_congr` | 定理 | 係數與向量在 `k` 以內都相同 ⇒ 線性組合相同。 |
+| `GramSchmidt.comb_zero_coeff` | 定理 | 係數全為零的線性組合是零向量。 |
+| `GramSchmidt.mem_span_zero` | 定理 | 零向量在任何張成空間中。 |
+| `GramSchmidt.mem_span_add` | 定理 | 張成空間對加法封閉。 |
+| `GramSchmidt.mem_span_smul` | 定理 | 張成空間對純量倍封閉。 |
+| `GramSchmidt.mem_span_sub` | 定理 | 張成空間對減法封閉。 |
+| `GramSchmidt.mem_span_mono` | 定理 | 張成空間單調：`k ≤ m` 時 `span{e₀,…,e_{k-1}} ⊆ span{e₀,…,e_{m-1}}`。 |
+| `GramSchmidt.mem_span_self` | 定理 | 每個 `eᵢ`（`i < k`）都在 `span{e₀,…,e_{k-1}}` 中。 |
+| `GramSchmidt.comb_mem_span` | 定理 | 線性組合的每一項（`j < k`）都在某張成空間中 ⇒ 組合也在其中。 |
+
+### 標準正交族的座標
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `GramSchmidt.Orthonormal` | 定義 | 標準正交族：`⟨eᵢ, eⱼ⟩ = δᵢⱼ`。 |
+| **`GramSchmidt.coord_eq_dot`** | 定理 | **座標就是內積**：標準正交族的線性組合 `x = Σ_{i<k} cᵢeᵢ`（`i < k`） 滿足 `cᵢ = ⟨x, eᵢ⟩`。 |
+| **`GramSchmidt.expand_of_mem_span`** | 定理 | **張成空間中的展開**：標準正交族張成空間中的向量 `x = Σ_{i<k} ⟨x, eᵢ⟩ eᵢ`。 |
+
+### Gram–Schmidt 過程
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `GramSchmidt.gsAux` | 定義 | Gram–Schmidt 的輔助遞迴：`gsAux v k i` 是處理完前 `k` 個向量後 第 `i` 個輸出（`i ≥ k` 時尚未定義，值為零或舊值）。 |
+| **`GramSchmidt.gs`** | 定義 | **Gram–Schmidt 輸出** `gs v k`：`v k` 減去在先前輸出上的投影後單位化。 |
+| `GramSchmidt.gsResidual` | 定義 | Gram–Schmidt 殘差：`v k` 減去在先前輸出上的投影（未單位化）。 |
+| `GramSchmidt.gsAux_apply_of_lt` | 定理 | 處理完前 `k` 個後，第 `i < k` 個輸出就是 `gs v i`（之後不再改變）。 |
+| **`GramSchmidt.gs_eq_normalize_residual`** | 定理 | **`gs v k` 是殘差的單位化**。 |
+| `GramSchmidt.gs_eq_zero_of_residual_eq_zero` | 定理 | 殘差為零時輸出為零向量（線性相依處）。 |
+| **`GramSchmidt.gs_unit`** | 定理 | **殘差非零時輸出是單位向量**。 |
+| `GramSchmidt.gs_invariant` | 定理 | Gram–Schmidt 不變量：前 `k` 個輸出每個不是零向量就是單位向量， 且兩兩正交。 |
+| **`GramSchmidt.gs_orth`** | 定理 | **Gram–Schmidt 輸出兩兩正交**：`i ≠ j ⇒ ⟨gs v i, gs v j⟩ = 0`。 |
+| `GramSchmidt.gs_zero_or_unit` | 定理 | 每個輸出不是零向量就是單位向量。 |
+
+### 張成空間的保持
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `GramSchmidt.gs_mem_span_aux` | 定理 | 前 `k` 個輸出都在 `span{v₀, …, v_{k-1}}` 中。 |
+| **`GramSchmidt.gs_mem_span`** | 定理 | **`gs v k ∈ span{v₀, …, v_k}`**（輸出在輸入張成的空間中）。 |
+| **`GramSchmidt.mem_span_gs`** | 定理 | **`v k ∈ span{gs v 0, …, gs v k}`**（輸入在輸出張成的空間中）。 |
+| **`GramSchmidt.span_gs_iff`** | 定理 | **張成空間保持**：`span{v₀, …, v_{k-1}} = span{gs v 0, …, gs v (k-1)}`。 |
+| **`GramSchmidt.gs_orthonormal_of_residual_ne`** | 定理 | 殘差全非零（線性獨立）時，**Gram–Schmidt 輸出是標準正交族**。 |
+| `GramSchmidt.expand_gs` | 定理 | 線性獨立時，`span{v₀, …, v_{k-1}}` 中的向量以內積為座標展開： `x = Σ_{i<k} ⟨x, gs v i⟩ (gs v i)`。 |
+
+---
+
+## 70. Minilib.SpectralPrep
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Spectral.mulVec` | 定義 | 矩陣乘向量：`(A x)ᵢ = Σⱼ Aᵢⱼ xⱼ`。 |
+| `Spectral.quad` | 定義 | 二次型（Rayleigh 商的分子）：`⟨x, Ax⟩`。 |
+| `Spectral.Symm` | 定義 | 對稱矩陣。 |
+| `Spectral.mulVec_vadd` | 定理 | `mulVec` 對向量可加。 |
+| `Spectral.mulVec_vsmul` | 定理 | `mulVec` 對向量齊次。 |
+| `Spectral.mulVec_vzero` | 定理 | `mulVec` 把零向量送到零向量。 |
+| **`Spectral.dot_mulVec_symm`** | 定理 | **對稱矩陣自伴**：`⟨x, Ay⟩ = ⟨y, Ax⟩`。 |
+
+### 數列極限的補充：乘積與子數列
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Spectral.seq_mul`** | 定理 | **收斂數列的乘積收斂**。 |
+| `Spectral.seq_comp_strictMono` | 定理 | 子數列保持收斂（`φ` 嚴格遞增）。 |
+| `Spectral.subseqIdx` | 定義 | 子數列指標的遞迴挑選：`next k N` 在 `N` 之後挑第 `k` 項。 |
+| **`Spectral.exists_subseq_tendsTo`** | 定理 | **有界實數列有收斂子數列**（Bolzano–Weierstrass 的子數列形式， 由聚點形式逐項挑選指標）。 |
+| `Spectral.seq_sumFin` | 定理 | 有限和的極限：逐項收斂 ⇒ 和收斂。 |
+| **`Spectral.seq_dot`** | 定理 | **內積的連續性**（逐座標收斂形式）。 |
+| **`Spectral.seq_quad`** | 定理 | **二次型的連續性**（逐座標收斂形式）。 |
+| `Spectral.strictMono_lt` | 定理 | 嚴格遞增指標的單調性：`a < b ⇒ φ a < φ b`。 |
+| **`Spectral.vec_seqCompact`** | 定理 | **`ℝⁿ` 的序列緊緻**：座標有界的向量序列有逐座標收斂的子數列 （對維度歸納的對角論證）。 |
+
+### 界：單位向量的座標與二次型
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Spectral.abs_sumFin_le` | 定理 | `sumFin` 的三角不等式。 |
+| `Spectral.sumFin_le_sumFin` | 定理 | `sumFin` 的逐項單調性。 |
+| `Spectral.term_le_sumFin` | 定理 | 非負項的和不小於每一項。 |
+| **`Spectral.coord_abs_le_one`** | 定理 | **單位向量的每個座標絕對值 `≤ 1`**。 |
+| `Spectral.mul_le_of_le_one` | 定理 | 輔助：`0 ≤ a ≤ 1`、`0 ≤ b ≤ S` ⇒ `a * b ≤ S`。 |
+| **`Spectral.quad_abs_le`** | 定理 | **單位向量上二次型的界**：`\|⟨x, Ax⟩\| ≤ Σᵢⱼ \|Aᵢⱼ\|`。 |
+
+### 正交補中的單位向量與 Rayleigh 商最大值
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Spectral.exists_unit_orth`** | 定理 | **`m < n` 時存在與 `f 0, …, f (m-1)` 都正交的單位向量** （齊次方程組的自由變數個數 `≥ 1`，經秩–零化度）。 |
+| **`Spectral.rayleigh_max`** | 定理 | **Rayleigh 商最大值存在**：在單位球面與 `f 0, …, f (m-1)` 的 正交補的交集上，`⟨x, Ax⟩` 取得最大值（`m < n` 保證集合非空； 序列緊緻 + 二次型連續性）。 |
+
+---
+
+## 71. Minilib.Spectral
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Spectral.quad_vsmul` | 定理 | 二次型的齊次性：`⟨cx, A(cx)⟩ = c²⟨x, Ax⟩`。 |
+| `Spectral.quad_vadd_vsmul` | 定理 | 沿 `u + t·w` 的二次型展開（`A` 對稱）。 |
+| `Spectral.dot_vadd_vsmul_self` | 定理 | 沿 `u + t·w` 的範數平方展開（`u` 單位、`w ⊥ u`）。 |
+| **`Spectral.eq_zero_of_forall_le`** | 定理 | **變分引理**：`∀ t, 2tc ≤ t²K` 迫使 `c = 0` （取 `t = c/(\|K\|+1)`）。 |
+| **`Spectral.exists_eigenvector_orth`** | 定理 | **最大值點是特徵向量**：在已選特徵向量 `f 0, …, f (m-1)` （`m < n`）的正交補中，存在單位特徵向量且與它們都正交。 |
+| **`Spectral.exists_orthonormal_eigenfamily`** | 定理 | **貪婪歸納**：`m ≤ n` 時存在 `m` 個兩兩正交的單位特徵向量。 |
+| **`Spectral.spectral_theorem`** | 定理 | **譜定理**：實對稱矩陣有標準正交特徵基—— 存在 `e : Fin n → Vec n` 與特徵值 `lam`，使 `e` 標準正交且 每個 `e k` 是特徵值 `lam k` 的特徵向量。 |
+
+---
+
+## 72. Minilib.Order
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1784,7 +3512,7 @@
 
 ---
 
-## 45. Minilib.Real
+## 73. Minilib.Real
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1833,7 +3561,7 @@
 
 ---
 
-## 46. Minilib.Limits
+## 74. Minilib.Limits
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1913,7 +3641,7 @@
 
 ---
 
-## 47. Minilib.RealAnalysis
+## 75. Minilib.RealAnalysis
 
 ### 中間值定理（Real，第 6 步）
 
@@ -1983,7 +3711,7 @@
 
 ---
 
-## 48. Minilib.InverseFun
+## 76. Minilib.InverseFun
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -1991,7 +3719,7 @@
 
 ---
 
-## 49. Minilib.Sqrt
+## 77. Minilib.Sqrt
 
 ### 非負數的平方比較（泛型有序域）
 
@@ -2047,7 +3775,7 @@
 
 ---
 
-## 50. Minilib.SqrtIrrational
+## 78. Minilib.SqrtIrrational
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2056,7 +3784,7 @@
 
 ---
 
-## 51. Minilib.Convex
+## 79. Minilib.Convex
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2068,7 +3796,7 @@
 
 ---
 
-## 52. Minilib.Sequence
+## 80. Minilib.Sequence
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2116,7 +3844,7 @@
 
 ---
 
-## 53. Minilib.UniformLimit
+## 81. Minilib.UniformLimit
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2126,7 +3854,63 @@
 
 ---
 
-## 54. Minilib.TermwiseSeries
+## 82. Minilib.ArzelaAscoli
+
+### 子列指標
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `ArzelaAscoli.StrictInc` | 定義 | 子列指標：逐步嚴格遞增的 `φ : Nat → Nat`。 |
+| `ArzelaAscoli.strictInc_id` | 定理 | 恆等指標是子列指標。 |
+| **`ArzelaAscoli.StrictInc.le_of_le`** | 定理 | **子列指標單調**：`m ≤ n ⇒ φ m ≤ φ n`。 |
+| **`ArzelaAscoli.StrictInc.lt_of_lt`** | 定理 | **子列指標嚴格單調**：`m < n ⇒ φ m < φ n`。 |
+| **`ArzelaAscoli.StrictInc.le_apply`** | 定理 | **子列指標不小於恆等**：`n ≤ φ n`。 |
+| `ArzelaAscoli.StrictInc.comp` | 定理 | 子列指標的複合仍是子列指標。 |
+| **`ArzelaAscoli.seqTendsTo_comp_inc`** | 定理 | **收斂數列的子列收斂到同一極限**。 |
+
+### 從聚點抽收斂子列
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `ArzelaAscoli.subseqOf` | 定義 | 依「下一步」函數遞迴造子列指標：`φ 0 = next 0 0`， `φ (n+1) = next (n+1) (φ n)`。 |
+| **`ArzelaAscoli.exists_subseq_tendsTo_of_bounded`** | 定理 | **有界數列有收斂子列**（Bolzano–Weierstrass 的子列形式）： 由聚點 `L` 逐項挑 `\|u (φ n) − L\| < 1/(n+1)` 且 `φ` 嚴格遞增。 |
+| **`ArzelaAscoli.exists_subseq_tendsTo_list`** | 定理 | **有限個點上同時收斂的子列**：`F` 在點表 `pts` 的每點逐點有界， 則有子列在每點都收斂（對點表歸納，逐點用 BW 抽子列再複合）。 |
+
+### 有限 δ-網
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`ArzelaAscoli.exists_natCast_le_lt`** | 定理 | **取整**：`0 ≤ y` 時有自然數 `k` 使 `k ≤ y < k + 1`。 |
+| **`ArzelaAscoli.exists_net`** | 定理 | **`[a, b]` 的有限 `δ`-網**：有限點表，點都在 `[a, b]` 內， 且 `[a, b]` 中每點與某網點距離 `< δ`。 |
+
+### 等度連續與一致收斂（區間版）
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`ArzelaAscoli.EquicontinuousOn`** | 定義 | **一致等度連續**：`δ` 與 `n` 及點都無關。 |
+| **`ArzelaAscoli.PointwiseBoundedOn`** | 定義 | **逐點有界**：每點 `x ∈ [a, b]` 處數列 `F n x` 有界（界可依賴 `x`）。 |
+| **`ArzelaAscoli.UnifConvOn`** | 定義 | **在 `[a, b]` 上一致收斂**。 |
+| `ArzelaAscoli.clamp` | 定義 | 把 `x` 夾進 `[a, b]`（極限函數的延拓用）。 |
+| **`ArzelaAscoli.clamp_mem`** | 定理 | **clamp 的值落在 `[a, b]`**。 |
+| **`ArzelaAscoli.clamp_eq_of_mem`** | 定理 | **區間內的點 clamp 後不變**。 |
+| **`ArzelaAscoli.abs_clamp_sub_le`** | 定理 | **clamp 不放大到區間內點的距離**：`x₀ ∈ [a, b]` 時 `\|clamp y − x₀\| ≤ \|y − x₀\|`。 |
+
+### 巢狀子列與對角線
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `ArzelaAscoli.netPts` | 定義 | 第 `m` 層的 `1/(m+1)`-網（由 `exists_net` 選定）。 |
+| **`ArzelaAscoli.netPts_spec`** | 定理 | **`netPts` 是 `1/(m+1)`-網**。 |
+| `ArzelaAscoli.nestedSubseq` | 定義 | 巢狀子列：第 `m+1` 層是第 `m` 層再複合 `step` 選出的子列。 |
+| **`ArzelaAscoli.nestedSubseq_inc`** | 定理 | **巢狀子列每層都是子列指標**（若 `step` 選出的都是）。 |
+| **`ArzelaAscoli.nestedSubseq_factor`** | 定理 | **深層是淺層的子列**：`m ≤ k` 時 `Φ k = Φ m ∘ θ`，`θ` 為子列指標。 |
+| **`ArzelaAscoli.exists_N_cauchy_list`** | 定理 | **有限點表上一致 Cauchy 的門檻**：在每點收斂 ⇒ 有共同的 `N` 使所有網點處 `i, j ≥ N` 時函數值差 `< ε`。 |
+| **`ArzelaAscoli.exists_unifCauchy_subseq`** | 定理 | **一致 Cauchy 子列存在**（Arzelà–Ascoli 的核心）： 等度連續 + 逐點有界 ⇒ 有子列在 `[a, b]` 上一致 Cauchy。 |
+| **`ArzelaAscoli.arzela_ascoli`** | 定理 | **Arzelà–Ascoli 定理**：`[a, b]` 上一致等度連續且逐點有界的函數列 有子列在 `[a, b]` 上一致收斂，極限函數在 `[a, b]` 上連續 （以 clamp 延拓到全直線）。 |
+
+---
+
+## 83. Minilib.TermwiseSeries
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2153,7 +3937,7 @@
 
 ---
 
-## 55. Minilib.Series
+## 84. Minilib.Series
 
 ### 數列的兩個序性質
 
@@ -2239,7 +4023,7 @@
 
 ---
 
-## 56. Minilib.InvSquares
+## 85. Minilib.InvSquares
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2250,7 +4034,7 @@
 
 ---
 
-## 57. Minilib.QMAM
+## 86. Minilib.QMAM
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2259,7 +4043,7 @@
 
 ---
 
-## 58. Minilib.AMHM
+## 87. Minilib.AMHM
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2269,7 +4053,7 @@
 
 ---
 
-## 59. Minilib.ChebyshevSum
+## 88. Minilib.ChebyshevSum
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2278,7 +4062,7 @@
 
 ---
 
-## 60. Minilib.Cesaro
+## 89. Minilib.Cesaro
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2288,7 +4072,7 @@
 
 ---
 
-## 61. Minilib.JensenN
+## 90. Minilib.JensenN
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2300,7 +4084,7 @@
 
 ---
 
-## 62. Minilib.Topology
+## 91. Minilib.Topology
 
 ### 開集
 
@@ -2337,7 +4121,7 @@
 
 ---
 
-## 63. Minilib.GenTopology
+## 92. Minilib.GenTopology
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2363,7 +4147,7 @@
 
 ---
 
-## 64. Minilib.CompactInterval
+## 93. Minilib.CompactInterval
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2373,7 +4157,7 @@
 
 ---
 
-## 65. Minilib.Connected
+## 94. Minilib.Connected
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2384,7 +4168,7 @@
 
 ---
 
-## 66. Minilib.ProdTop
+## 95. Minilib.ProdTop
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2400,7 +4184,7 @@
 
 ---
 
-## 67. Minilib.MetricCompact
+## 96. Minilib.MetricCompact
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2416,7 +4200,7 @@
 
 ---
 
-## 68. Minilib.UrysohnMetric
+## 97. Minilib.UrysohnMetric
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2435,7 +4219,112 @@
 
 ---
 
-## 69. Minilib.NormedSpace
+## 98. Minilib.FundamentalGroupPrep
+
+### 連續性工具
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `TopSp.continuous_const` | 定理 | 常函數連續。 |
+| `TopSp.continuous_prod_real` | 定理 | 實值函數在乘積上連續的 ε-δ 判準（盒子鄰域）。 |
+| `TopSp.eps_delta_of_continuous_prod_real` | 定理 | 連續蘊含逐點 ε-δ（乘積定義域、實值）。 |
+| `TopSp.continuous_prod_real_of_lip` | 定理 | Lipschitz 型估計蘊含連續（乘積定義域、實值）。 |
+| `TopSp.continuous_affine` | 定理 | 仿射函數 `(s, t) ↦ a * s + b * t + c` 連續。 |
+| `TopSp.abs_min_sub_le` | 定理 | `min` 的 Lipschitz 估計。 |
+| `TopSp.continuous_min_prod` | 定理 | 兩個連續實值函數的 `min` 連續（乘積定義域）。 |
+| `TopSp.mul_le_mul_of_nonneg` | 定理 | 非負情形的乘積單調性。 |
+| `TopSp.continuous_mul_prod` | 定理 | 兩個連續實值函數的乘積連續（乘積定義域）。 |
+| `TopSp.continuous_add_prod` | 定理 | 兩個連續實值函數的和連續（乘積定義域）。 |
+| `TopSp.continuous_affine_one` | 定理 | 一元仿射函數 `t ↦ a * t + b` 連續。 |
+| `TopSp.isOpen_lt` | 定理 | `{t \| t < c}` 是開集。 |
+| `TopSp.isOpen_gt` | 定理 | `{t \| c < t}` 是開集。 |
+| **`TopSp.continuous_paste_one`** | 定理 | **貼合引理（一元）**：在 `c` 兩側分別連續且在 `c` 相接，則整體連續。 |
+| **`TopSp.continuous_paste_snd`** | 定理 | **貼合引理（乘積、第二座標）**：在 `t = c` 兩側分別連續且相接，則整體連續。 |
+| **`TopSp.continuous_paste_fst`** | 定理 | **貼合引理（乘積、第一座標）**：由第二座標版經交換座標得到。 |
+| `TopSp.continuous_sub_const` | 定理 | `t ↦ t - a` 連續。 |
+| `TopSp.continuous_const_sub` | 定理 | `t ↦ a - t` 連續。 |
+
+---
+
+## 99. Minilib.FundamentalGroup
+
+### Moore 道路
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`TopSp.Path`** | 結構 | **Moore 道路**：長度 `length ≥ 0`，`t ≤ 0` 停在起點 `x`，`t ≥ length` 停在終點 `y`。 |
+| `TopSp.Path.constPath` | 定義 | 常值道路（長度 0）。 |
+| **`TopSp.Path.concat`** | 定義 | **串接**：先走 `p`（長度 `p.length`），再走 `q`；總長度相加。 |
+| **`TopSp.Path.reverse`** | 定義 | **反向道路**：沿 `p` 倒著走。 |
+| **`TopSp.Path.delay`** | 定義 | **延遲**：先在起點等 `a ≥ 0`，再走 `p`。 |
+| `TopSp.Path.concat_assoc` | 定理 | 串接結合律（逐點相等，Moore 道路的優點）。 |
+| `TopSp.Path.const_concat` | 定理 | 左單位元：常值道路串接 `p` 等於 `p`（逐點相等）。 |
+| `TopSp.Path.concat_const` | 定理 | 右單位元：`p` 串接常值道路等於 `p`（逐點相等）。 |
+| `TopSp.Path.reverse_reverse` | 定理 | 反向的反向是原道路。 |
+
+### 同倫
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `TopSp.clamp01` | 定義 | 把參數夾進 `[0, 1]`。 |
+| `TopSp.clamp01_nonneg` | 定理 |  |
+| `TopSp.clamp01_le_one` | 定理 |  |
+| `TopSp.clamp01_of_mem` | 定理 |  |
+| `TopSp.clamp01_zero` | 定理 |  |
+| `TopSp.clamp01_one` | 定理 |  |
+| `TopSp.abs_max_sub_le` | 定理 | `max` 的 Lipschitz 估計。 |
+| `TopSp.continuous_max_prod` | 定理 | 兩個連續實值函數的 `max` 連續（乘積定義域）。 |
+| `TopSp.continuous_neg_prod` | 定理 | 連續實值函數取負連續（乘積定義域）。 |
+| `TopSp.continuous_fst_real` | 定理 | 第一座標（實值）連續。 |
+| `TopSp.continuous_snd_real` | 定理 | 第二座標（實值）連續。 |
+| `TopSp.continuous_const_real` | 定理 | 常值實值函數連續（乘積定義域）。 |
+| `TopSp.continuous_clamp01_fst` | 定理 | `(s, t) ↦ clamp01 s` 連續。 |
+| `TopSp.continuous_homotopy_comp` | 定理 | 同倫與連續參數函數合成仍連續。 |
+| **`TopSp.PathHomotopic`** | 定義 | **道路同倫**（固定端點）：`H 0 = p`、`H 1 = q`，且每個 `H s` 都是 從 `x` 到 `y` 的 Moore 道路（共同長度上界 `L`）。 |
+| `TopSp.PathHomotopic.refl` | 定理 | 同倫自反。 |
+| `TopSp.PathHomotopic.symm` | 定理 | 同倫對稱。 |
+| `TopSp.PathHomotopic.trans` | 定理 | 同倫傳遞（在 `s = 1/2` 貼合）。 |
+| **`TopSp.delay_homotopic`** | 定理 | **等待時間不影響同倫類**：`p` 與延遲版同倫。 |
+| `TopSp.concat_congr_right` | 定理 | 串接對第二個因子同倫相容。 |
+| `TopSp.concat_congr_left` | 定理 | 串接對第一個因子同倫相容（經延遲把貼合點對齊）。 |
+| **`TopSp.concat_congr`** | 定理 | **串接與同倫相容**。 |
+| **`TopSp.concat_reverse_homotopic`** | 定理 | **逆元同倫**：`p` 串接反向道路同倫於常值道路（走一半再折返）。 |
+| `TopSp.reverse_congr` | 定理 | 反向與同倫相容。 |
+
+### 基本群
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `TopSp.loopSetoid` | 實例 | 迴路上的同倫等價關係。 |
+| **`TopSp.FundamentalGroup`** | 定義 | **基本群** `π₁(T, x)`：基點 `x` 處迴路的同倫類。 |
+| `TopSp.FundamentalGroup.mk` | 定義 | 迴路的同倫類。 |
+| `TopSp.FundamentalGroup.mk_eq_of_homotopic` | 定理 | 同倫的迴路給出相同的基本群元素。 |
+| `TopSp.FundamentalGroup.mul` | 定義 | 基本群的乘法（串接）。 |
+| `TopSp.FundamentalGroup.one` | 定義 | 基本群的單位元（常值迴路）。 |
+| `TopSp.FundamentalGroup.inv` | 定義 | 基本群的逆元（反向迴路）。 |
+| `TopSp.FundamentalGroup.mk_mul` | 定理 |  |
+| `TopSp.FundamentalGroup.mk_inv` | 定理 |  |
+| **`TopSp.FundamentalGroup.group`** | 實例 | **基本群是群**。 |
+| `TopSp.FundamentalGroup.mul_right_inv'` | 定理 | 右逆元律（由左逆元律導出，亦可直接由逆元同倫得到）。 |
+
+### 可縮空間與誘導同態
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`TopSp.Contractible`** | 定義 | **可縮**：存在把整個空間連續收縮到基點 `x` 的同倫（基點不動）。 |
+| `TopSp.loop_homotopic_const_of_contractible` | 定理 | 可縮空間中每個迴路都同倫於常值迴路。 |
+| **`TopSp.fundamentalGroup_trivial_of_contractible`** | 定理 | **可縮空間的基本群平凡**。 |
+| **`TopSp.contractible_real`** | 定理 | **實直線可縮**（直線同倫）。 |
+| **`TopSp.fundamentalGroup_real_trivial`** | 定理 | **`π₁(ℝ)` 平凡**。 |
+| `TopSp.mapPath` | 定義 | 連續映射把道路送到道路。 |
+| `TopSp.mapPath_homotopic` | 定理 | 連續映射保持同倫。 |
+| **`TopSp.mapFundamentalGroup`** | 定義 | **誘導同態**：連續映射（保基點）誘導基本群之間的映射。 |
+| `TopSp.mapFundamentalGroup_one` | 定理 | 誘導映射保單位元。 |
+| `TopSp.mapFundamentalGroup_mul` | 定理 | 誘導映射保乘法（故為群同態）。 |
+
+---
+
+## 100. Minilib.NormedSpace
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2465,7 +4354,7 @@
 
 ---
 
-## 70. Minilib.InnerProduct
+## 101. Minilib.InnerProduct
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2485,7 +4374,7 @@
 
 ---
 
-## 71. Minilib.BestApprox
+## 102. Minilib.BestApprox
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2497,7 +4386,7 @@
 
 ---
 
-## 72. Minilib.BanachFixed
+## 103. Minilib.BanachFixed
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2509,7 +4398,7 @@
 
 ---
 
-## 73. Minilib.BanachSeries
+## 104. Minilib.BanachSeries
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2520,7 +4409,7 @@
 
 ---
 
-## 74. Minilib.BoundedOps
+## 105. Minilib.BoundedOps
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2546,7 +4435,7 @@
 
 ---
 
-## 75. Minilib.Baire
+## 106. Minilib.Baire
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2563,7 +4452,7 @@
 
 ---
 
-## 76. Minilib.UniformBound
+## 107. Minilib.UniformBound
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2573,7 +4462,7 @@
 
 ---
 
-## 77. Minilib.OpenMapping
+## 108. Minilib.OpenMapping
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2604,7 +4493,7 @@
 
 ---
 
-## 78. Minilib.Hilbert
+## 109. Minilib.Hilbert
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2626,7 +4515,7 @@
 
 ---
 
-## 79. Minilib.Riesz
+## 110. Minilib.Riesz
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2640,7 +4529,7 @@
 
 ---
 
-## 80. Minilib.Parseval
+## 111. Minilib.Parseval
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2654,7 +4543,7 @@
 
 ---
 
-## 81. Minilib.Contraction
+## 112. Minilib.Contraction
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2668,7 +4557,110 @@
 
 ---
 
-## 82. Minilib.EIrrational
+## 113. Minilib.PicardLindelof
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Picard.clamp` | 定義 | 把 `t` 夾進 `[a, b]`（區間外取端點），使迭代函數在全直線有定義且連續。 |
+| `Picard.clamp_mem` | 定理 | clamp 落在區間內。 |
+| `Picard.clamp_of_mem` | 定理 | 區間內的點 clamp 後不變。 |
+| **`Picard.clamp_lip`** | 定理 | **clamp 是 1-Lipschitz**。 |
+| **`Picard.pic`** | 定義 | **Picard 迭代**：`pic 0 ≡ y₀`，`pic (n+1) t = y₀ + ∫ₐ^{clamp t} f(s, pic n s) ds`。 |
+| **`Picard.IsSolution`** | 定義 | **解**：在 `[a, b]` 連續、滿足初值與積分方程。 |
+| `Picard.abs_integral_le` | 定理 | 積分的基本估計：`\|g\| ≤ K` ⇒ `\|∫ₓʸ g\| ≤ K(y − x)`。 |
+| `Picard.abs_integral_le_integral` | 定理 | 積分估計（函數版）：`\|g\| ≤ φ` ⇒ `\|∫ₐᵗ g\| ≤ ∫ₐᵗ φ`。 |
+| **`Picard.cont_integrand`** | 定理 | **被積函數連續**：`y` 處處連續、`f` 對 `t` 處處連續、對 `y` Lipschitz ⇒ `s ↦ f(s, y(s))` 處處連續。 |
+| `Picard.contOn_of_cont` | 定理 | 處處連續 ⇒ 區間上連續。 |
+| **`Picard.bdd_abs`** | 定理 | **連續函數在閉區間上有界**（絕對值版）。 |
+| **`Picard.integral_lip`** | 定理 | **積分函數 Lipschitz**：`\|∫ₐᵗ g − ∫ₐˢ g\| ≤ K\|t − s\|`（`s, t ∈ [a, b]`）。 |
+| **`Picard.pic_cont`** | 定理 | **每個 Picard 迭代處處連續**。 |
+| `Picard.expTerm_zero_succ` | 定理 | `expTerm 0 (n+1) = 0`。 |
+| **`Picard.integral_expTerm_le`** | 定理 | **關鍵估計**：`\|g(s)\| ≤ K·L·expTerm (L(s−a)) n` ⇒ `\|∫ₐᵗ g\| ≤ K·expTerm (L(t−a)) (n+1)`（FTC 第二部分）。 |
+| **`Picard.pic_diff_le`** | 定理 | **階乘衰減估計**：`\|pic (n+1) t − pic n t\| ≤ M(b−a)·(L(t−a))ⁿ/n!`。 |
+| `Picard.pic_dist_le` | 定理 | 迭代距離以指數級數尾巴控制：`\|pic (n+d) t − pic n t\| ≤ C·(Sₙ₊_d − Sₙ)`。 |
+| **`Picard.pic_cauchy`** | 定理 | **迭代逐點 Cauchy**（在 `[a, b]` 上一致地由級數尾巴控制）。 |
+| `Picard.pic_clamp` | 定理 | 迭代只依賴 clamp 後的值。 |
+| **`Picard.pic_tail_le`** | 定理 | **尾巴界**：極限與第 `n` 個迭代之差 ≤ `C·(exp(L(b−a)) − Sₙ)`。 |
+| **`Picard.cont_of_pic_tail`** | 定理 | **一致收斂 ⇒ 極限連續**（由尾巴界，ε/3 論證）。 |
+| **`Picard.integral_eq_of_pic_tail`** | 定理 | **極限滿足積分方程**：`y t = y₀ + ∫ₐᵗ f(s, y(s)) ds`。 |
+| **`Picard.exists_solution`** | 定理 | **Picard–Lindelöf 存在性**：全域 Lipschitz 右端 ⇒ `[a, b]` 上有解， 且解是 Picard 迭代的一致極限。 |
+| `Picard.expTerm_tends_zero` | 定理 | 指數級數的通項趨於 0：`expTerm c n → 0`。 |
+| **`Picard.solution_unique`** | 定理 | **唯一性**：兩解在 `[a, b]` 上相等（差滿足階乘估計，∀n）。 |
+| `Picard.deriv_congr_local` | 定理 | 導數是局部性質（局部相等 ⇒ 導數相同）。 |
+| **`Picard.solution_deriv`** | 定理 | **解滿足 ODE**：`(a, b)` 內 `y'(x) = f(x, y(x))`（FTC 第一部分）。 |
+| **`Picard.picard_lindelof`** | 定理 | **Picard–Lindelöf 定理**：`y' = f(t, y)`、`y(a) = y₀` 在 `[a, b]` 上 **存在唯一解**，且解是 Picard 迭代的逐點（一致）極限、`(a, b)` 內滿足 ODE。 |
+
+---
+
+## 114. Minilib.Gronwall
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Gronwall.contOn_sub` | 定理 | 連續函數在子區間上連續（`ContinuousOn` 的限制）。 |
+| `Gronwall.contOn_of_cont` | 定理 | 處處連續 ⇒ 任一區間上 `ContinuousOn`。 |
+| **`Gronwall.integral_self`** | 定理 | **退化區間積分為零**：`∫ₐᵃ u = 0`（由區間可加性消去）。 |
+| **`Gronwall.deriv_integral`** | 定理 | **積分上限函數的導數**：`u` 處處連續、`a ≤ t ≤ b` ⇒ `(∫_{a-1}^t u)' = u(t)`（下限平移使 `t` 落在開區間內，用 FTC 第一部分）。 |
+| `Gronwall.continuousAt_abs_of_cont` | 定理 | `\|w\|` 處處連續（`w` 處處連續時）。 |
+| **`Gronwall.gronwall_integral`** | 定理 | **Grönwall 不等式（積分型）**：`u` 處處連續、`0 ≤ L`，且 `u(t) ≤ A + L·∫ₐᵗ u(s) ds` 於 `[a, b]`，則 `u(t) ≤ A·exp(L(t−a))`。 |
+| **`Gronwall.gronwall_differential`** | 定理 | **Grönwall 不等式（微分型）**：`u` 處處可微、`u'(t) ≤ L·u(t)` 於 `[a, b]`、 `0 ≤ L`，則 `u(t) ≤ u(a)·exp(L(t−a))`。 |
+| `Gronwall.abs_sub_le_integral` | 定理 | ODE 解的差滿足 Grönwall 前提：`\|y(t) − z(t)\| ≤ \|y(a) − z(a)\| + L·∫ₐᵗ \|y − z\|`（右端對 `y` 全域 Lipschitz、解滿足積分方程）。 |
+| **`Gronwall.ode_continuous_dependence`** | 定理 | **對初值的連續依賴（定量版）**：右端對 `y` 全域 Lipschitz（常數 `L ≥ 0`） 的 ODE 兩解滿足 `\|y(t) − z(t)\| ≤ \|y(a) − z(a)\|·exp(L(t−a))` 於 `[a, b]`。 |
+| **`Gronwall.ode_unique_of_lipschitz`** | 定理 | **解的唯一性**：同初值 ⇒ 兩解在 `[a, b]` 上相等（Grönwall 推論）。 |
+| **`Gronwall.ode_continuous_dependence_eps`** | 定理 | **對初值的連續依賴（`ε`–`δ` 版）**：任給 `ε > 0`，初值差小於 `ε·exp(−L(b−a))` 時，兩解在整個 `[a, b]` 上差小於 `ε`。 |
+
+---
+
+## 115. Minilib.LinearODE
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `LinearODE.IsSol` | 定義 | `y` 是 `y'' + p·y' + q·y = 0` 的解，`y'` 為其導函數。 |
+| `LinearODE.sol_zero` | 定理 | 零函數是解。 |
+| `LinearODE.sol_add` | 定理 | 解對加法封閉。 |
+| `LinearODE.sol_const_mul` | 定理 | 解對常數倍封閉。 |
+| `LinearODE.sol_sub` | 定理 | 解對減法封閉。 |
+
+### 唯一性：能量法
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `LinearODE.energy_bound` | 定理 | 能量 `E = w² + w'²` 的導數界：`E' ≤ K·E`，`K = 1 + \|q\| + 2\|p\|`。 |
+| `LinearODE.sol_eq_zero_nonneg` | 定理 | 初值為零的解在 `t ≥ 0` 處為零（能量 + Grönwall 微分型）。 |
+| **`LinearODE.sol_unique`** | 定理 | **唯一性**：初值 `(y 0, y' 0)` 決定整個解。 `t < 0` 由反射 `ŵ(s) = w(−s)`（滿足 `p ↦ −p` 的方程）化約。 |
+
+### 基本解
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `LinearODE.deriv_exp_mul` | 定理 | `(exp (r t))' = r·exp (r t)`。 |
+| `LinearODE.deriv_cos_mul` | 定理 | `(cos (b t))' = −b·sin (b t)`。 |
+| `LinearODE.deriv_sin_mul` | 定理 | `(sin (b t))' = b·cos (b t)`。 |
+| **`LinearODE.exp_sol`** | 定理 | **指數解**：`r` 是特徵方程 `r² + p r + q = 0` 的根 ⇒ `exp (r t)` 是解。 |
+| **`LinearODE.texp_sol`** | 定理 | **重根解**：`r` 是重根（`2r + p = 0` 且滿足特徵方程）⇒ `t·exp (r t)` 是解。 |
+| **`LinearODE.ecos_sol`** | 定理 | **振盪解（cos）**：`2a + p = 0`、`a² + b² = q`（共軛複根 `a ± b i`） ⇒ `exp (a t)·cos (b t)` 是解。 |
+| **`LinearODE.esin_sol`** | 定理 | **振盪解（sin）**：同上，`exp (a t)·sin (b t)` 是解。 |
+
+### 通解形式與存在性
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `LinearODE.exists_sol_exp_exp` | 定理 | 相異實根：任意初值有 `A·exp (r t) + B·exp (s t)` 形式的解實現。 |
+| **`LinearODE.sol_form_exp_exp`** | 定理 | **通解（相異實根）**：每個解都是 `A·exp (r t) + B·exp (s t)`。 |
+| `LinearODE.exists_sol_texp` | 定理 | 重根：任意初值有 `(A + B t)·exp (r t)` 形式的解實現。 |
+| **`LinearODE.sol_form_texp`** | 定理 | **通解（重根）**：每個解都是 `(A + B t)·exp (r t)`。 |
+| `LinearODE.exists_sol_ecos_esin` | 定理 | 共軛複根：任意初值有 `exp (a t)·(A·cos (b t) + B·sin (b t))` 形式的解實現。 |
+| **`LinearODE.sol_form_ecos_esin`** | 定理 | **通解（共軛複根）**：每個解都是 `exp (a t)·(A·cos (b t) + B·sin (b t))`。 |
+| `LinearODE.disc_roots` | 定理 | 判別式根公式：`d² = p² − 4q` ⇒ `(−p ± d)/2` 滿足特徵方程。 |
+| `LinearODE.disc_zero_root` | 定理 | 重根公式：`p² − 4q = 0` ⇒ `r = −p/2` 滿足特徵方程且 `2r + p = 0`。 |
+| `LinearODE.disc_neg_roots` | 定理 | 共軛複根公式：`d² = −(p² − 4q)` ⇒ `a = −p/2`、`b = d/2` 滿足 `2a + p = 0`、`a² + b² = q`。 |
+| **`LinearODE.sol_form_disc_pos`** | 定理 | **判別式 `D > 0`**：存在相異實根 `r ≠ s`，通解為 `A·exp (r t) + B·exp (s t)`。 |
+| **`LinearODE.sol_form_disc_zero`** | 定理 | **判別式 `D = 0`**：通解為 `(A + B t)·exp (r t)`，`r = −p/2`。 |
+| **`LinearODE.sol_form_disc_neg`** | 定理 | **判別式 `D < 0`**：通解為 `exp (a t)·(A·cos (b t) + B·sin (b t))`， `a = −p/2`、`b > 0`。 |
+| **`LinearODE.exists_sol_of_init`** | 定理 | **存在性**：任意初值 `(y0, y1)` 都有解實現。 與 `sol_unique` 合起來：解空間由初值雙射到 `ℝ²`，是二維的。 |
+
+---
+
+## 116. Minilib.EIrrational
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2686,7 +4678,7 @@
 
 ---
 
-## 83. Minilib.VectorNorm
+## 117. Minilib.VectorNorm
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2701,7 +4693,7 @@
 
 ---
 
-## 84. Minilib.Exp
+## 118. Minilib.Exp
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2748,7 +4740,7 @@
 
 ---
 
-## 85. Minilib.TaylorN
+## 119. Minilib.TaylorN
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2763,7 +4755,7 @@
 
 ---
 
-## 86. Minilib.Log
+## 120. Minilib.Log
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2783,7 +4775,7 @@
 
 ---
 
-## 87. Minilib.Trig
+## 121. Minilib.Trig
 
 ### 級數和
 
@@ -2822,7 +4814,7 @@
 
 ---
 
-## 88. Minilib.Integral
+## 122. Minilib.Integral
 
 ### 分割與 Riemann 和
 
@@ -2898,7 +4890,7 @@
 
 ---
 
-## 89. Minilib.Measure
+## 123. Minilib.Measure
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2915,7 +4907,7 @@
 
 ---
 
-## 90. Minilib.MeasureCont
+## 124. Minilib.MeasureCont
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2935,7 +4927,7 @@
 
 ---
 
-## 91. Minilib.LebesgueInt
+## 125. Minilib.LebesgueInt
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2977,7 +4969,7 @@
 
 ---
 
-## 92. Minilib.MCT
+## 126. Minilib.MCT
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -2989,7 +4981,7 @@
 
 ---
 
-## 93. Minilib.LayerCount
+## 127. Minilib.LayerCount
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3004,7 +4996,7 @@
 
 ---
 
-## 94. Minilib.LebesgueAdd
+## 128. Minilib.LebesgueAdd
 
 ### 層級計數
 
@@ -3053,7 +5045,7 @@
 
 ---
 
-## 95. Minilib.MeasClosure
+## 129. Minilib.MeasClosure
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3075,7 +5067,7 @@
 
 ---
 
-## 96. Minilib.DCT
+## 130. Minilib.DCT
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3085,7 +5077,7 @@
 
 ---
 
-## 97. Minilib.LIntStep
+## 131. Minilib.LIntStep
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3108,7 +5100,7 @@
 
 ---
 
-## 98. Minilib.LebRiemann
+## 132. Minilib.LebRiemann
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3145,7 +5137,7 @@
 
 ---
 
-## 99. Minilib.BorelCantelli
+## 133. Minilib.BorelCantelli
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3156,7 +5148,7 @@
 
 ---
 
-## 100. Minilib.MeasureExamples
+## 134. Minilib.MeasureExamples
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3170,7 +5162,7 @@
 
 ---
 
-## 101. Minilib.OuterMeasure
+## 135. Minilib.OuterMeasure
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3181,7 +5173,7 @@
 
 ---
 
-## 102. Minilib.Caratheodory
+## 136. Minilib.Caratheodory
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3198,7 +5190,7 @@
 
 ---
 
-## 103. Minilib.CaraTheorem
+## 137. Minilib.CaraTheorem
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3218,7 +5210,7 @@
 
 ---
 
-## 104. Minilib.DoubleSeries
+## 138. Minilib.DoubleSeries
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3238,7 +5230,7 @@
 
 ---
 
-## 105. Minilib.LebesgueOuter
+## 139. Minilib.LebesgueOuter
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3262,7 +5254,7 @@
 
 ---
 
-## 106. Minilib.HeineBorelCover
+## 140. Minilib.HeineBorelCover
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3270,7 +5262,7 @@
 
 ---
 
-## 107. Minilib.IntervalLength
+## 141. Minilib.IntervalLength
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3284,7 +5276,7 @@
 
 ---
 
-## 108. Minilib.LebesgueMeasure
+## 142. Minilib.LebesgueMeasure
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3301,7 +5293,7 @@
 
 ---
 
-## 109. Minilib.BernoulliProc
+## 143. Minilib.BernoulliProc
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3321,7 +5313,7 @@
 
 ---
 
-## 110. Minilib.BernoulliMoments
+## 144. Minilib.BernoulliMoments
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3347,7 +5339,7 @@
 
 ---
 
-## 111. Minilib.RandomWalk
+## 145. Minilib.RandomWalk
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3361,7 +5353,7 @@
 
 ---
 
-## 112. Minilib.WalkMartingale
+## 146. Minilib.WalkMartingale
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3375,7 +5367,7 @@
 
 ---
 
-## 113. Minilib.BernoulliMarkov
+## 147. Minilib.BernoulliMarkov
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3393,7 +5385,7 @@
 
 ---
 
-## 114. Minilib.StrongLLN
+## 148. Minilib.StrongLLN
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3404,7 +5396,185 @@
 
 ---
 
-## 115. Minilib.FTC
+## 149. Minilib.CondExp
+
+### 有限加權期望與分割
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `wExpect` | 定義 | 加權期望 `E[X] = Σ_{x∈xs} w x · X x`。 |
+| `cellProb` | 定義 | 第 `k` 格的總權重 `Σ_{c x = k} w x`。 |
+| `cellNum` | 定義 | 第 `k` 格上 `w·X` 的總和 `Σ_{c x = k} w x · X x`。 |
+| **`condExp`** | 定義 | **條件期望**：`X` 在 `x` 所在格上的加權平均（格權重為 0 時為 0）。 |
+| `listSum_map_congr` | 定理 | 逐點相等的函數，列表總和相等（任意樣本型別）。 |
+| `condExp_of_cell_eq` | 定理 | 條件期望只依賴所在格：同格的點取值相同（即對分割可測）。 |
+| `condExp_congr` | 定理 | 在 `xs` 上逐點相等，則條件期望相等。 |
+| `listSum_map_mul_right'` | 定理 | 總和右乘常數（任意樣本型別）。 |
+| `listSum_map_neg` | 定理 | 總和取負（任意樣本型別）。 |
+| `listSum_map_zero` | 定理 | 全零項的列表總和為零。 |
+
+### 分組求和引理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `sumRange_point_eq` | 定理 | 單點和：`Σ_{k<n} [j = k]·v = [j < n]·v`。 |
+| `sumRange_point` | 定理 | 單點和：`Σ_{k<n} [j = k]·v = v`（`j < n`）。 |
+| `sumRange_zero` | 定理 | 全零的有限和為零。 |
+| **`sumRange_cellNum`** | 定理 | **分組求和**：各格的 `cellNum` 加總就是全期望 `Σ_{k<n} Σ_{c x = k} w x X x = E[X]`（標籤都在 `n` 之內）。 |
+| **`wExpect_cell_const`** | 定理 | **分組求和（格上常數函數）**：`E[F ∘ c] = Σ_{k<n} F k · P(第 k 格)`。 |
+
+### 全期望公式
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `cellNum_eq_zero_of_cellProb_eq_zero` | 定理 | 格權重為零（權重非負）⇒ 該格的 `cellNum` 也為零。 |
+| **`expect_condExp`** | 定理 | **全期望公式**：`E[E[X\|c]] = E[X]`。 |
+
+### 線性性與提出已知因子
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `cellNum_add` | 定理 | `cellNum` 對 `X` 可加。 |
+| **`condExp_add`** | 定理 | **條件期望的線性性（加法）**。 |
+| `cellNum_smul` | 定理 | `cellNum` 對 `X` 齊次。 |
+| **`condExp_smul`** | 定理 | **條件期望的線性性（常數倍）**。 |
+| `condExp_const` | 定理 | 常數的條件期望是常數本身（格權重非零處）。 |
+| **`condExp_pull_out`** | 定理 | **提出已知因子**：`Y` 在每格上是常數（`Y y = h (c y)`）時， `E[Y·X\|c] = Y · E[X\|c]`。 |
+
+### 條件機率
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `indicator` | 定義 | 事件的指標函數 `1_A`。 |
+| **`condProb`** | 定義 | **條件機率** `P(A \| c = c x)`：`x` 所在格中 `A` 的權重比例。 |
+| **`condExp_indicator`** | 定理 | **指標函數的條件期望 = 條件機率**。 |
+| `condProb_eq` | 定理 | 條件機率的分子是「同格且屬於 `A`」的權重和。 |
+
+### 塔性質
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`tower`** | 定理 | **塔性質**：粗分割 `c` 由細分割 `d` 決定（`c y = φ (d y)`）時， `E[E[X\|c]\|d] = E[X\|c]`（在細格權重非零處）。 |
+| **`listSum_mul_cell_const`** | 定理 | **分組求和（一般形式）**：`Σ_x G x · F (d x) = Σ_{j<m} F j · Σ_{d x = j} G x`。 |
+| **`tower_coarse`** | 定理 | **塔性質（粗化方向）**：粗分割 `c` 由細分割 `d` 決定時， `E[E[Y\|d]\|c] = E[Y\|c]`（無條件成立）。 |
+
+### 鞅
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`IsMartingale`** | 定義 | **鞅**（對分割濾過 `cₙ`，標籤界 `bnd n`）： `Xₙ` 對 `cₙ` 可測（適應），且 `E[Xₙ₊₁\|cₙ] = Xₙ`（在權重非零的點上）。 |
+| `wExpect_congr_support` | 定理 | 在支撐上逐點相等 ⇒ 期望相等。 |
+| **`martingale_expect_const`** | 定理 | **鞅的期望恆定**：`E[Xₙ] = E[X₀]`。 |
+| **`martingale_increment_expect`** | 定理 | **鞅增量的期望為零**：`E[Xₙ₊₁ − Xₙ] = 0`。 |
+| `cellProb_pos_of_mem` | 定理 | 支撐點所在格的權重為正。 |
+| **`doob_martingale`** | 定理 | **Doob 鞅**：巢狀分割 `cₙ = φₙ ∘ cₙ₊₁`（粗化）時， `Xₙ = E[Y\|cₙ]` 是鞅。 |
+
+---
+
+## 150. Minilib.OptStop
+
+### 濾過與停時
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`IsFiltration`** | 定義 | **濾過巢狀**：`m ≤ n` 時粗分割 `cₘ` 由細分割 `cₙ` 決定 （存在 `φ` 使 `cₘ = φ ∘ cₙ`，在 `xs` 上）。 |
+| **`IsStoppingTime`** | 定義 | **停時**：每個 `{τ ≤ n}` 都是 `cₙ` 格的聯集—— 同格的兩點對「`τ ≤ n` 是否成立」意見一致。 |
+| **`stopped`** | 定義 | **停止過程** `X_{τ∧n}`。 |
+| **`stoppedValue`** | 定義 | **停止值** `X_τ`。 |
+| `isStoppingTime_const` | 定理 | 常數停時是停時。 |
+
+### 格上常數函數的表示與條件期望
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `exists_label_of_cell_const` | 定理 | 在 `xs` 上同格取值相同 ⇒ 存在標籤函數 `h` 使 `Y = h ∘ c`（在 `xs` 上）。 |
+| **`condExp_adapted`** | 定理 | **適應函數的條件期望是自己**：`Y` 在格上常數時 `E[Y\|c] = Y` （在支撐點上）。 |
+| `condExp_sub` | 定理 | 條件期望的差：`E[Y − Z\|c] = E[Y\|c] − E[Z\|c]`。 |
+
+### 停止過程是鞅
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `min_stop_eq_of_cell_eq` | 定理 | 同 `cₙ` 格的兩點，`τ∧n` 相同（濾過巢狀＋停時）。 |
+| **`stopped_cell_const`** | 定理 | **停止過程適應**：`X_{τ∧n}` 在 `cₙ` 格上常數。 |
+| **`stopped_succ`** | 定理 | **停止一步的分解**（逐路徑）： `X_{τ∧(n+1)} = X_{τ∧n} + 1_{τ>n}·(Xₙ₊₁ − Xₙ)`。 |
+| **`stopped_martingale`** | 定理 | **停止鞅仍是鞅**：`X` 是鞅、濾過巢狀、`τ` 是停時 ⇒ `X_{τ∧n}` 是鞅。 |
+
+### 選擇停止定理
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`optional_stopping`** | 定理 | **選擇停止定理（有界停時）**：`τ ≤ N` 時 `E[X_τ] = E[X₀]`。 |
+| `stopped_expect_const` | 定理 | 停止過程的期望恆定：`E[X_{τ∧n}] = E[X₀]`（不需 `τ` 有界）。 |
+
+### 賭徒破產
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `prob` | 定義 | 事件的機率（加權）：`P(A) = E[1_A]`。 |
+| `wExpect_add` | 定理 | 期望的線性性（加法）。 |
+| `wExpect_smul` | 定理 | 期望的線性性（常數倍）。 |
+| **`gamblers_ruin`** | 定理 | **賭徒破產（雙邊界）**：機率模型（總權重 1）中鞅由常數 `s` 出發， 有界停時 `τ` 處落在 `{lo, hi}` 上（`lo ≠ hi`），則 **`P(X_τ = hi) = (s − lo)/(hi − lo)`**。 |
+| **`gamblers_ruin_symmetric`** | 定理 | **賭徒破產（對稱邊界）**：由 0 出發、邊界 `−a` 與 `b`（`a, b > 0`）， 先到 `b` 的機率是 **`a/(a+b)`**。 |
+
+---
+
+## 151. Minilib.DoobMarkov
+
+### 期望的單調性
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `listSum_map_le` | 定理 | 列表總和的單調性（逐項 `≤`）。 |
+| **`wExpect_mono`** | 定理 | **期望的單調性**：權重非負、逐點 `Y ≤ Z`（在 `xs` 上） ⇒ `E[Y] ≤ E[Z]`。 |
+| **`posPart`** | 定義 | **正部** `(t)⁺ = max(t, 0)`。 |
+| `le_posPart` | 定理 |  |
+| `posPart_nonneg` | 定理 |  |
+| `posPart_le_abs` | 定理 |  |
+
+### 首次擊中時間是停時
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`hitTime`** | 定義 | **首次擊中時間**：最小的 `k ≤ N` 使 `λ ≤ Xₖ(x)`，不存在時為 `N` （對 `N` 遞迴定義：`N+1` 時先看 `N` 之前是否已擊中）。 |
+| `hitTime_le` | 定理 |  |
+| `le_hitTime_value` | 定理 | 擊中存在時，`τ` 處真的擊中：`λ ≤ X_τ`。 |
+| `hitTime_eq_of_not` | 定理 | 擊中不存在時，`τ = N`。 |
+| `hitTime_le_of_hit` | 定理 | `n` 之前已擊中（`n ≤ N`）⇒ `τ ≤ n`。 |
+| `hitTime_le_iff` | 定理 | `τ ≤ n`（`n < N`）⇔ `n` 之前已擊中。 |
+| `adapted_eq_of_cell_eq` | 定理 | 適應＋巢狀：同 `cₙ` 格的兩點，`k ≤ n` 時 `Xₖ` 取值相同。 |
+| **`hitTime_isStoppingTime`** | 定理 | **首次擊中時間是停時**。 |
+
+### Doob 極大不等式
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`doob_maximal`** | 定理 | **Doob 極大不等式**（有限模型鞅）：濾過巢狀時 **`λ·P(∃ k ≤ N, λ ≤ Xₖ) ≤ E[(X_N)⁺]`**。 |
+| **`doob_maximal_abs`** | 定理 | **Doob 極大不等式（絕對值形式）**： **`λ·P(∃ k ≤ N, λ ≤ Xₖ) ≤ E\|X_N\|`**。 |
+
+### 2 狀態 Markov 鏈
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`markov2Step`** | 定義 | **一步轉移**：分布 `p` 經轉移矩陣 `[[1−a, a], [b, 1−b]]` （列向量約定 `p ↦ p·P`）。 |
+| **`markov2Dist`** | 定義 | **分布迭代** `pₙ`：`p₀ = p`，`pₙ₊₁ = markov2Step a b pₙ`。 |
+| **`markov2Stationary`** | 定義 | **穩態分布** `π = (b/(a+b), a/(a+b))`。 |
+| `markov2Step_sum` | 定理 |  |
+| `markov2Dist_sum` | 定理 | 迭代保持分量和。 |
+| `markov2Dist_nonneg` | 定理 | `a, b ∈ [0, 1]` 時迭代保持分量非負。 |
+| `markov2Stationary_sum` | 定理 | 穩態分布的分量和為 1（`a + b ≠ 0`）。 |
+| `markov2Stationary_nonneg` | 定理 | `a, b ≥ 0`、`a + b > 0` 時穩態分布分量非負。 |
+| **`markov2Step_stationary`** | 定理 | **穩態分布是不動點**：`markov2Step a b π = π`（`a + b ≠ 0`）。 |
+| **`markov2Dist_explicit`** | 定理 | **顯式公式**：`p₀` 分量和為 1、`a + b ≠ 0` 時 **`pₙ = π + (1−a−b)ⁿ·(p₀ − π)`**（逐分量）。 |
+| **`markov2Dist_error_fst`** | 定理 | **誤差的幾何衰減**（第一分量）： `\|pₙ,₁ − π₁\| = \|1−a−b\|ⁿ·\|p₀,₁ − π₁\|`。 |
+| **`markov2Dist_error_snd`** | 定理 | **誤差的幾何衰減**（第二分量）。 |
+| `npow_tendsto_zero_of_abs_lt` | 定理 | `\|r\| < 1` ⇒ `rⁿ → 0`（幾何衰減）。 |
+| **`markov2Dist_tendsTo_fst`** | 定理 | **收斂到穩態**（第一分量）：`\|1−a−b\| < 1` 時 `pₙ,₁ → b/(a+b)`。 |
+| **`markov2Dist_tendsTo_snd`** | 定理 | **收斂到穩態**（第二分量）：`\|1−a−b\| < 1` 時 `pₙ,₂ → a/(a+b)`。 |
+
+---
+
+## 152. Minilib.FTC
 
 ### 第二部分
 
@@ -3430,7 +5600,7 @@
 
 ---
 
-## 116. Minilib.Substitution
+## 153. Minilib.Substitution
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3444,7 +5614,7 @@
 
 ---
 
-## 117. Minilib.IntegralMVT
+## 154. Minilib.IntegralMVT
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3453,7 +5623,7 @@
 
 ---
 
-## 118. Minilib.Leibniz
+## 155. Minilib.Leibniz
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3497,7 +5667,7 @@
 
 ---
 
-## 119. Minilib.IntegralCS
+## 156. Minilib.IntegralCS
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3510,7 +5680,7 @@
 
 ---
 
-## 120. Minilib.LogIntegral
+## 157. Minilib.LogIntegral
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3519,7 +5689,7 @@
 
 ---
 
-## 121. Minilib.ExpLogIntegral
+## 158. Minilib.ExpLogIntegral
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3529,7 +5699,7 @@
 
 ---
 
-## 122. Minilib.SinSqIntegral
+## 159. Minilib.SinSqIntegral
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3540,7 +5710,7 @@
 
 ---
 
-## 123. Minilib.IntegralAbs
+## 160. Minilib.IntegralAbs
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3549,7 +5719,7 @@
 
 ---
 
-## 124. Minilib.IntegralTest
+## 161. Minilib.IntegralTest
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3559,7 +5729,7 @@
 
 ---
 
-## 125. Minilib.LatticeRiemann
+## 162. Minilib.LatticeRiemann
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3579,7 +5749,7 @@
 
 ---
 
-## 126. Minilib.SinPowIntegral
+## 163. Minilib.SinPowIntegral
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3592,7 +5762,7 @@
 
 ---
 
-## 127. Minilib.FourierOrtho
+## 164. Minilib.FourierOrtho
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3621,7 +5791,7 @@
 
 ---
 
-## 128. Minilib.FourierBessel
+## 165. Minilib.FourierBessel
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3640,7 +5810,7 @@
 
 ---
 
-## 129. Minilib.RiemannLebesgue
+## 166. Minilib.RiemannLebesgue
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3652,7 +5822,7 @@
 
 ---
 
-## 130. Minilib.Basel
+## 167. Minilib.Basel
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3683,7 +5853,7 @@
 
 ---
 
-## 131. Minilib.FejerKernel
+## 168. Minilib.FejerKernel
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3699,7 +5869,7 @@
 
 ---
 
-## 132. Minilib.WallisPrep
+## 169. Minilib.WallisPrep
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3717,7 +5887,7 @@
 
 ---
 
-## 133. Minilib.Wallis
+## 170. Minilib.Wallis
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3730,7 +5900,7 @@
 
 ---
 
-## 134. Minilib.Fubini
+## 171. Minilib.Fubini
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3762,7 +5932,7 @@
 
 ---
 
-## 135. Minilib.EVT2
+## 172. Minilib.EVT2
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3776,7 +5946,7 @@
 
 ---
 
-## 136. Minilib.PolyCalculus
+## 173. Minilib.PolyCalculus
 
 ### 連續與導數
 
@@ -3809,7 +5979,7 @@
 
 ---
 
-## 137. Minilib.Geometry
+## 174. Minilib.Geometry
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3896,7 +6066,7 @@
 
 ---
 
-## 138. Minilib.PlaneCurve
+## 175. Minilib.PlaneCurve
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3916,7 +6086,7 @@
 
 ---
 
-## 139. Minilib.CurveRigid
+## 176. Minilib.CurveRigid
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3930,7 +6100,44 @@
 
 ---
 
-## 140. Minilib.Hyperbolic
+## 177. Minilib.CurveFundamental
+
+### 帶號積分：連續函數的全域原函數
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| **`Curve.signedIntegral`** | 定義 | **帶號積分** `∫₀ˢ f`：`s ≥ 0` 時為 `∫₀ˢ f`，`s < 0` 時為 `−∫ₛ⁰ f`。 |
+| `Curve.deriv_congr` | 定理 | 導數是局部性質：兩函數在 `a` 附近相等，導數相同。 |
+| `Curve.deriv_signedIntegral_aux` | 定理 | 帶號積分求導的輔助版：任取 `a < 0`、`a ≤ s − 1`， 在 `s` 附近帶號積分等於 `∫ₐˢ f − ∫ₐ⁰ f`，再用 FTC 第一定理。 |
+| **`Curve.deriv_signedIntegral`** | 定理 | **帶號積分是原函數**：`f` 處處連續 ⇒ `(∫₀ˢ f)' = f(s)`（所有 `s`，含負的）。 |
+| `Curve.signedIntegral_zero` | 定理 | 帶號積分在 0 處為 0。 |
+
+### 存在性：由曲率積分出曲線
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Curve.angleOf` | 定義 | 切角 `θ(s) = θ₀ + ∫₀ˢ κ`。 |
+| **`Curve.deriv_angleOf`** | 定理 | **切角的導數是曲率** `θ' = κ`。 |
+| `Curve.curveX` | 定義 | 由曲率造出的曲線的 x 分量 `x₀ + ∫₀ˢ cos θ`。 |
+| `Curve.curveY` | 定義 | 由曲率造出的曲線的 y 分量 `y₀ + ∫₀ˢ sin θ`。 |
+| `Curve.continuous_cos_angleOf` | 定理 | `cos θ`、`sin θ` 處處連續（θ 可微、cos/sin 可微）。 |
+| `Curve.continuous_sin_angleOf` | 定理 | `sin θ` 處處連續。 |
+| **`Curve.deriv_curve`** | 定理 | **曲線的一階導數是單位切向量** `(cos θ, sin θ)`。 |
+| **`Curve.deriv_curve'`** | 定理 | **曲線的二階導數** `(−κ sin θ, κ cos θ)`。 |
+| **`Curve.exists_curve_of_curvature`** | 定理 | **存在性**：任一處處連續的 `κ` 都是某條單位速率曲線的曲率， 且可指定起點與初始切角。 |
+
+### 唯一性：同曲率單位速率曲線只差剛體運動
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Curve.curvNum_of_curvature` | 定理 | 單位速率時曲率分子就是曲率。 |
+| **`Curve.frenet`** | 定理 | **Frenet 方程**：單位速率曲線的加速度是 `κ` 倍法向量， `x'' = −κy'`、`y'' = κx'`。由 `x'² + y'² = 1` 微分得 `x'x'' + y'y'' = 0`， 與曲率分子 `x'y'' − y'x'' = κ` 聯立解出。 |
+| **`Curve.curve_unique_up_to_rigid`** | 定理 | **唯一性**：兩條單位速率、同曲率 `κ` 的曲線只差旋轉加平移。 兩切向量的內積 `u` 與外積 `v` 由 Frenet 方程知導數為零，故為常數 `c, s`（`c² + s² = 1`），且第二條的切向量處處是第一條的旋轉； 再積分回位置。 |
+| **`Curve.plane_curve_fundamental`** | 定理 | **平面曲線基本定理**（存在 + 唯一）：處處連續的 `κ` 恰是一條 單位速率曲線的曲率，且任何兩條這樣的曲線只差剛體運動。 |
+
+---
+
+## 178. Minilib.Hyperbolic
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3947,7 +6154,7 @@
 
 ---
 
-## 141. Minilib.Mobius
+## 179. Minilib.Mobius
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -3968,7 +6175,101 @@
 
 ---
 
-## 142. Minilib.VectorCalculus
+## 180. Minilib.HyperbolicDist
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Hyperbolic.cosh` | 定義 | 雙曲餘弦 `cosh x = (eˣ + e⁻ˣ)/2`。 |
+| `Hyperbolic.sinh` | 定義 | 雙曲正弦 `sinh x = (eˣ − e⁻ˣ)/2`。 |
+| `Hyperbolic.two_inv_two` | 定理 |  |
+| `Hyperbolic.cosh_zero` | 定理 |  |
+| `Hyperbolic.sinh_zero` | 定理 |  |
+| **`Hyperbolic.cosh_sq_sub_sinh_sq`** | 定理 | **`cosh² − sinh² = 1`**。 |
+| **`Hyperbolic.cosh_add`** | 定理 | **加法公式** `cosh (x + y) = cosh x cosh y + sinh x sinh y`。 |
+| `Hyperbolic.cosh_nonneg` | 定理 |  |
+| `Hyperbolic.sinh_nonneg_of_nonneg` | 定理 | `x ≥ 0 ⇒ sinh x ≥ 0`。 |
+| **`Hyperbolic.cosh_mono`** | 定理 | **`cosh` 在 `[0, ∞)` 上單調**：`0 ≤ x ≤ y ⇒ cosh x ≤ cosh y`。 |
+| `Hyperbolic.le_of_cosh_le` | 定理 | `cosh` 在 `[0, ∞)` 上是單射的順序版：`cosh x ≤ cosh y ⇒ x ≤ y`（`x, y ≥ 0`）。 |
+| `Hyperbolic.one_le_cosh` | 定理 |  |
+| `Hyperbolic.arcosh` | 定義 | 反雙曲餘弦 `arcosh t = log (t + √(t² − 1))`（`t ≥ 1` 時有意義）。 |
+| `Hyperbolic.arcosh_nonneg` | 定理 |  |
+| **`Hyperbolic.cosh_arcosh`** | 定理 | **`cosh (arcosh t) = t`**（`t ≥ 1`）。 |
+| **`Hyperbolic.sinh_arcosh`** | 定理 | **`sinh (arcosh t) = √(t² − 1)`**（`t ≥ 1`）。 |
+| `Hyperbolic.arcosh_one` | 定理 |  |
+| `Hyperbolic.arcosh_cosh` | 定理 | `arcosh (cosh x) = x`（`x ≥ 0`）。 |
+| `Hyperbolic.coshDist` | 定義 | `cosh (hdist z w) = 1 + \|z − w\|²/(2 Im z · Im w)` 的右邊。 |
+| **`Hyperbolic.hdist`** | 定義 | **雙曲距離公式**：`hdist z w = arcosh (1 + \|z − w\|²/(2 Im z · Im w))`。 |
+| `Hyperbolic.sinhDist` | 定義 | `sinh (hdist z w)`，即 `√(coshDist² − 1)`。 |
+| `Hyperbolic.dsq_nonneg` | 定理 |  |
+| `Hyperbolic.dsq_comm` | 定理 |  |
+| `Hyperbolic.dsq_self` | 定理 |  |
+| `Hyperbolic.dsq_pos_of_ne` | 定理 |  |
+| `Hyperbolic.one_le_coshDist` | 定理 |  |
+| `Hyperbolic.coshDist_comm` | 定理 |  |
+| `Hyperbolic.coshDist_self` | 定理 |  |
+| `Hyperbolic.one_lt_coshDist` | 定理 | `z ≠ w ⇒ coshDist z w > 1`（上半平面內）。 |
+| **`Hyperbolic.cosh_hdist`** | 定理 | **距離公式的 `cosh` 形式**：`cosh (hdist z w) = 1 + \|z−w\|²/(2 Im z Im w)`。 |
+| `Hyperbolic.sinh_hdist` | 定理 |  |
+| `Hyperbolic.hdist_nonneg` | 定理 |  |
+| `Hyperbolic.hdist_comm` | 定理 |  |
+| `Hyperbolic.hdist_self` | 定理 |  |
+| **`Hyperbolic.hdist_eq_zero_iff`** | 定理 | **`hdist z w = 0 ↔ z = w`**（上半平面內）。 |
+| `Hyperbolic.sinhDist_nonneg` | 定理 |  |
+| `Hyperbolic.sinhDist_sq` | 定理 |  |
+| `Hyperbolic.sinhDist_comm` | 定理 |  |
+| **`Hyperbolic.hdist_invariant`** | 定理 | **保持 `Δ` 且保持上半平面的變換是等距**。 |
+| **`Hyperbolic.hdist_mobius`** | 定理 | **Möbius 變換是等距**（`ad − bc = 1`）。 |
+| `Hyperbolic.cosh_neg` | 定理 |  |
+| **`Hyperbolic.hdist_vertical`** | 定理 | **垂直線上的距離公式**：`hdist (x, y) (x, y') = \|log y' − log y\|`。 |
+| `Hyperbolic.lift` | 定義 | hyperboloid lift：上半平面點映到 Minkowski 空間的單位雙曲面。 |
+| `Hyperbolic.mink` | 定義 | Minkowski 內積 `p₀q₀ − p₁q₁ − p₂q₂`。 |
+| **`Hyperbolic.mink_lift`** | 定理 | **lift 把 `coshDist` 變成 Minkowski 內積**。 |
+| `Hyperbolic.mink_lift_self` | 定理 |  |
+| `Hyperbolic.mink_nonpos_of_perp` | 定理 | 與單位類時向量 `q` Minkowski 正交的向量是類空的：`mink u u ≤ 0`。 |
+| **`Hyperbolic.mink_sq_le`** | 定理 | **反 Cauchy–Schwarz**：`q^⊥` 上 `(mink u v)² ≤ mink u u · mink v v`。 |
+| **`Hyperbolic.mink_triangle`** | 定理 | **Minkowski 三角不等式（cosh 形式）**：單位類時向量 `mink p r ≤ mink p q · mink q r + √((mink p q)²−1) √((mink q r)²−1)`。 |
+| **`Hyperbolic.hdist_triangle`** | 定理 | **雙曲距離的三角不等式**：`hdist z w ≤ hdist z u + hdist u w`。 |
+
+---
+
+## 181. Minilib.HyperbolicTriangle
+
+| 名稱 | 種類 | 說明 |
+|---|---|---|
+| `Hyperbolic.dir` | 定義 | 測地線 `p q` 在 `p` 處的切方向（半圓與垂直線的統一公式，指向 `q`）。 |
+| `Hyperbolic.dot2` | 定義 |  |
+| `Hyperbolic.cross2` | 定義 |  |
+| `Hyperbolic.normSq2` | 定義 |  |
+| `Hyperbolic.dir_ne_zero` | 定理 |  |
+| `Hyperbolic.normSq2_pos` | 定理 |  |
+| `Hyperbolic.exists_cos_eq` | 定理 | `[0, π]` 上 `cos` 取遍 `[-1, 1]`（IVT）。 |
+| `Hyperbolic.arccos` | 定義 | 反餘弦：`[-1, 1]` 上取 `[0, π]` 中的原像（區間外為 `0`）。 |
+| `Hyperbolic.arccos_spec` | 定理 |  |
+| `Hyperbolic.sin_pos_of_lt_pi` | 定理 | `(0, π)` 上 `sin > 0`。 |
+| **`Hyperbolic.cos_strictAnti`** | 定理 | **`cos` 在 `[0, π]` 上嚴格遞減**。 |
+| `Hyperbolic.angleAt` | 定義 | 頂點 `p` 處的雙曲角：測地線 `pq`、`pr` 切方向的夾角（模型共形）。 |
+| `Hyperbolic.dot2_sq_le` | 定理 |  |
+| `Hyperbolic.angleAt_spec` | 定理 |  |
+| `Hyperbolic.sinhDist_pos_of_ne` | 定理 |  |
+| `Hyperbolic.normSq2_dir` | 定理 | `\|dir A B\|² = \|A − B\|² · \|A − B̄\|²`（`B̄` 為共軛反射）。 |
+| **`Hyperbolic.sqrt_normSq2_dir`** | 定理 | **`\|dir A B\| = 2 Im A · Im B · sinh (hdist A B)`**。 |
+| **`Hyperbolic.dot2_dir`** | 定理 | **切方向內積恆等式**（餘弦定律的分子）。 |
+| **`Hyperbolic.cos_angleAt`** | 定理 | **雙曲餘弦定律**： `cos A = (cosh b cosh c − cosh a)/(sinh b sinh c)`（`a = BC, b = CA, c = AB`）。 |
+| `Hyperbolic.heronS` | 定義 | Heron 量 `S = √(1 + 2 cosh a cosh b cosh c − cosh²a − cosh²b − cosh²c)`。 |
+| `Hyperbolic.heronS_nonneg` | 定理 |  |
+| **`Hyperbolic.sin_angleAt`** | 定理 | **正弦定律（Heron 形式）**：`sin A = S/(sinh b sinh c)`。 |
+| `Hyperbolic.angleAt_pos_of_cross` | 定理 | 非退化（切方向不平行）⇒ 頂角嚴格介於 `0, π`，且 `S > 0`。 |
+| `Hyperbolic.cos_pi_sub` | 定理 |  |
+| `Hyperbolic.lt_of_cos_lt` | 定理 | `cos` 嚴格遞減的逆否形式：`[0, π]` 內 `cos y < cos x ⇒ x < y`。 |
+| `Hyperbolic.heronS_sq_of_pos` | 定理 |  |
+| `Hyperbolic.sin_add_angles_pos` | 定理 | `sin (α + β) > 0`（`S = heronS A B C > 0` 時）：分子化簡為 `S·(cosh c − 1)(cosh a + cosh b)` 除以正的分母。 |
+| `Hyperbolic.cos_add_angles_add_cos_pos` | 定理 | `cos (α + β) + cos γ > 0`（`S = heronS A B C > 0` 時）：分子化簡為 `(cosh c − 1)·S²` 除以正的分母。 |
+| **`Hyperbolic.angle_sum_lt_pi`** | 定理 | **雙曲三角形角和 `< π`**：非退化三角形三內角和嚴格小於 `π`（虧格為正）。 |
+| **`Hyperbolic.defect_pos`** | 定理 | **虧格為正**：`π − (A + B + C) > 0`。 |
+
+---
+
+## 182. Minilib.VectorCalculus
 
 ### 平面曲線
 
@@ -4023,7 +6324,7 @@
 
 ---
 
-## 143. Minilib.FDeriv
+## 183. Minilib.FDeriv
 
 ### 一維輔助：導數 ⇔ 線性誤差界
 
@@ -4081,7 +6382,7 @@
 
 ---
 
-## 144. Minilib.LineIntegral
+## 184. Minilib.LineIntegral
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4095,7 +6396,7 @@
 
 ---
 
-## 145. Minilib.Green
+## 185. Minilib.Green
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4115,7 +6416,7 @@
 
 ---
 
-## 146. Minilib.CauchyRect
+## 186. Minilib.CauchyRect
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4125,7 +6426,7 @@
 
 ---
 
-## 147. Minilib.Prob
+## 187. Minilib.Prob
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4166,7 +6467,7 @@
 
 ---
 
-## 148. Minilib.Stats
+## 188. Minilib.Stats
 
 ### 有限統計
 
@@ -4198,7 +6499,7 @@
 
 ---
 
-## 149. Minilib.DiscreteProb
+## 189. Minilib.DiscreteProb
 
 ### 均勻分佈：`ProbSpace` 公理的具體模型
 
@@ -4272,7 +6573,7 @@
 
 ---
 
-## 150. Minilib.Weierstrass
+## 190. Minilib.Weierstrass
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4284,7 +6585,7 @@
 
 ---
 
-## 151. Minilib.Complex
+## 191. Minilib.Complex
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4410,7 +6711,7 @@
 
 ---
 
-## 152. Minilib.ComplexDeriv
+## 192. Minilib.ComplexDeriv
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4424,7 +6725,7 @@
 
 ---
 
-## 153. Minilib.ComplexRules
+## 193. Minilib.ComplexRules
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4442,7 +6743,7 @@
 
 ---
 
-## 154. Minilib.CExpDeriv
+## 194. Minilib.CExpDeriv
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4470,7 +6771,7 @@
 
 ---
 
-## 155. Minilib.PathIntegral
+## 195. Minilib.PathIntegral
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4495,7 +6796,7 @@
 
 ---
 
-## 156. Minilib.SegIntAlg
+## 196. Minilib.SegIntAlg
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4523,7 +6824,7 @@
 
 ---
 
-## 157. Minilib.GoursatPrep
+## 197. Minilib.GoursatPrep
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4574,7 +6875,7 @@
 
 ---
 
-## 158. Minilib.Goursat
+## 198. Minilib.Goursat
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4590,7 +6891,7 @@
 
 ---
 
-## 159. Minilib.GoursatVertex
+## 199. Minilib.GoursatVertex
 
 ### 凸包
 
@@ -4641,7 +6942,7 @@
 
 ---
 
-## 160. Minilib.CPrimitive
+## 200. Minilib.CPrimitive
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4654,7 +6955,7 @@
 
 ---
 
-## 161. Minilib.CircleInt
+## 201. Minilib.CircleInt
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4695,7 +6996,7 @@
 
 ---
 
-## 162. Minilib.CMeanValue
+## 202. Minilib.CMeanValue
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4712,7 +7013,7 @@
 
 ---
 
-## 163. Minilib.Liouville
+## 203. Minilib.Liouville
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4741,7 +7042,7 @@
 
 ---
 
-## 164. Minilib.MaxModulus
+## 204. Minilib.MaxModulus
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4753,7 +7054,7 @@
 
 ---
 
-## 165. Minilib.CExp
+## 205. Minilib.CExp
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4797,7 +7098,7 @@
 
 ---
 
-## 166. Minilib.Pi
+## 206. Minilib.Pi
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4828,7 +7129,7 @@
 
 ---
 
-## 167. Minilib.Polar
+## 207. Minilib.Polar
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4839,7 +7140,7 @@
 
 ---
 
-## 168. Minilib.RootsOfUnity
+## 208. Minilib.RootsOfUnity
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4852,7 +7153,7 @@
 
 ---
 
-## 169. Minilib.RootsSum
+## 209. Minilib.RootsSum
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4862,7 +7163,7 @@
 
 ---
 
-## 170. Minilib.TrigIneq
+## 210. Minilib.TrigIneq
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4877,7 +7178,7 @@
 
 ---
 
-## 171. Minilib.PiBounds
+## 211. Minilib.PiBounds
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4893,7 +7194,7 @@
 
 ---
 
-## 172. Minilib.SinLimit
+## 212. Minilib.SinLimit
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4902,7 +7203,7 @@
 
 ---
 
-## 173. Minilib.Jordan
+## 213. Minilib.Jordan
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4911,7 +7212,7 @@
 
 ---
 
-## 174. Minilib.ExpIneq
+## 214. Minilib.ExpIneq
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4921,7 +7222,7 @@
 
 ---
 
-## 175. Minilib.AMGM
+## 215. Minilib.AMGM
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4934,7 +7235,7 @@
 
 ---
 
-## 176. Minilib.WeightedAMGM
+## 216. Minilib.WeightedAMGM
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4942,7 +7243,7 @@
 
 ---
 
-## 177. Minilib.ExpGrowth
+## 217. Minilib.ExpGrowth
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4953,7 +7254,7 @@
 
 ---
 
-## 178. Minilib.ExpPowBound
+## 218. Minilib.ExpPowBound
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4964,7 +7265,7 @@
 
 ---
 
-## 179. Minilib.ELimit
+## 219. Minilib.ELimit
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4974,7 +7275,7 @@
 
 ---
 
-## 180. Minilib.LogGrowth
+## 220. Minilib.LogGrowth
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4982,7 +7283,7 @@
 
 ---
 
-## 181. Minilib.EulerGamma
+## 221. Minilib.EulerGamma
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -4994,7 +7295,7 @@
 
 ---
 
-## 182. Minilib.LogBounds
+## 222. Minilib.LogBounds
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -5006,7 +7307,7 @@
 
 ---
 
-## 183. Minilib.StirlingSeq
+## 223. Minilib.StirlingSeq
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -5018,7 +7319,7 @@
 
 ---
 
-## 184. Minilib.Stirling
+## 224. Minilib.Stirling
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -5035,7 +7336,7 @@
 
 ---
 
-## 185. Minilib.LogTaylor
+## 225. Minilib.LogTaylor
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -5046,7 +7347,7 @@
 
 ---
 
-## 186. Minilib.BinomLog
+## 226. Minilib.BinomLog
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -5057,7 +7358,7 @@
 
 ---
 
-## 187. Minilib.LocalLimit
+## 227. Minilib.LocalLimit
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -5075,7 +7376,7 @@
 
 ---
 
-## 188. Minilib.CLTPrep
+## 228. Minilib.CLTPrep
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -5092,7 +7393,7 @@
 
 ---
 
-## 189. Minilib.CLT
+## 229. Minilib.CLT
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -5111,7 +7412,7 @@
 
 ---
 
-## 190. Minilib.EBounds
+## 230. Minilib.EBounds
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -5120,7 +7421,7 @@
 
 ---
 
-## 191. Minilib.FactUpper
+## 231. Minilib.FactUpper
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -5130,7 +7431,7 @@
 
 ---
 
-## 192. Minilib.ExpLimit
+## 232. Minilib.ExpLimit
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -5140,7 +7441,7 @@
 
 ---
 
-## 193. Minilib.Rpow
+## 233. Minilib.Rpow
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -5159,7 +7460,7 @@
 
 ---
 
-## 194. Minilib.Young
+## 234. Minilib.Young
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -5168,7 +7469,7 @@
 
 ---
 
-## 195. Minilib.Holder
+## 235. Minilib.Holder
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
@@ -5178,7 +7479,7 @@
 
 ---
 
-## 196. Minilib.PolyEst
+## 236. Minilib.PolyEst
 
 ### 模長的補充
 
@@ -5215,7 +7516,7 @@
 
 ---
 
-## 197. Minilib.FTA
+## 237. Minilib.FTA
 
 ### 冪的補充
 
@@ -5253,7 +7554,7 @@
 
 ---
 
-## 198. Minilib.Eigen
+## 238. Minilib.Eigen
 
 | 名稱 | 種類 | 說明 |
 |---|---|---|
